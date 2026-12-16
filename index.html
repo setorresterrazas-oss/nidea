@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.1 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -856,6 +856,37 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 }
 @media(max-width:365px){.title{font-size:22px}.subtitle{font-size:9px}.date-badge{font-size:10px}.header .rules-btn{padding:5px}.habit-item{padding:9px 7px;gap:6px}}
 button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointer}button.cal-c[style*="background"]{color:#15110a;font-weight:700}button.cal-c:disabled{cursor:default}.hb-row[hidden]{display:none}
+.manager{max-height:92dvh;height: min(780px,92dvh)}
+.manageTabs,.manageTools,.manageHelp,.habitActions{display:flex;align-items:center;gap:6px;margin:8px 0}
+.manager button:not(.dash-close),.habitActions button,.backToList{border:1px solid var(--border3);background:var(--bg3);color:var(--text);min-height:44px;cursor:pointer;font:500 13px Inter,sans-serif;line-height:1.3;border-radius:10px;padding:6px}
+.manageTabs button,.habitActions button{flex:1;min-width:0}
+.manager .manageTabs button{font-size:clamp(11px,3.2vw,13px);padding:4px 1px}
+.manager .manageTabs button[aria-pressed=true],.manager #hb-new{background:#e9c975;color:#241905;font-weight:650}
+.manager #hb-new{padding:7px 12px}
+.manageTools input{min-width:0;flex:1;background:var(--bg);border:1px solid var(--border3);border-radius:10px;color:var(--text);font-size:16px;height:44px;padding:0 12px}
+.manageHelp p,.manageName small,.manageNote{font-size:12px;color:#b9a887;line-height:1.45}
+.manageHelp p{flex:1;margin:0}.manageNote{color:#f3ce78;overflow-wrap:anywhere}
+.manageItem{padding:6px 0;border-bottom:1px solid var(--border2)}
+.manager .manageName{width:100%;display:flex;align-items:flex-start;flex-direction:column;gap:3px;border:0;background:none;text-align:left;overflow-wrap:anywhere;font-size:15px}
+.manager .manageName[aria-pressed]{padding-left:38px;position:relative}
+.manageName[aria-pressed]:before{position:absolute;top:13px;left:8px;content:'';width:20px;height:20px;border-radius:6px;border:1px solid var(--border3);text-align:center}
+.manager .manageName[aria-pressed=true]{background:var(--bg4)}
+.manageName[aria-pressed=true]:before{content:'✓';background:#e9c975;color:#211708}
+.manager .habitActions [data-action=delete],.manager .habitActions [data-action=purge],.habitActions [data-action=delete]{color:#ffa896;border-color:#783f35;background:#341d17}
+.manager .habitActions [data-action=edit]{color:#f3ce78}
+#batchActions{position:sticky;bottom:0;padding:8px 0;background:var(--bg2);box-shadow:0 12px 0 12px var(--bg2);font-size:12px}
+#batchActions button:disabled{opacity:.5}
+.inlineOptions[hidden],.ed-f[hidden]{display:none!important}
+.inlineOptions{margin:-2px 0 10px}
+.moreHabit{min-width:44px;letter-spacing:1px}
+.dash-close.backToList{width:auto;flex-shrink:0;padding:0 12px;color:#f3ce78}
+#node-sheet .habitActions button{min-height:44px}
+@media(max-width:390px){.quickBtn{padding:6px;margin-right:3px}.moreHabit{min-width:40px}}
+#node-sheet.manager .moreSettings summary{font-size:12px;line-height:1.5;color:#e3c987;padding:9px 0}
+.manager .manageTabs{position:sticky;top:53px;z-index:4;background:var(--bg2);padding:4px 0}
+.manageNote:not(:empty){border-left:2px solid var(--gold);padding:6px 9px;background:var(--bg3)}
+.manager .manageHelp button{font-size:12px}
+@media(max-width:365px){.manager .habitActions button{font-size:12px}}
 </style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1040,7 +1071,7 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
 <div class="tabpanel" id="tab-home" role="tabpanel" aria-labelledby="tb-home"></div>
 <div class="tabpanel" id="tab-roadmap" role="tabpanel" aria-labelledby="tb-roadmap" hidden></div>
 <div class="tabpanel" id="tab-habits" role="tabpanel" aria-labelledby="tb-habits" hidden>
-<div class="hab-btns"><button type="button" class="hab-open" id="hab-open">Hábitos y objetivos ›<small>Vinculá cada hábito a su objetivo</small></button><button type="button" class="hab-open" id="rest-open">Descanso y recuperación ›<small>Domingos libres, pausas y retomar</small></button></div>
+<div class="hab-btns"><button type="button" class="hab-open" id="hab-open">Gestionar hábitos ›<small>Editar, archivar o eliminar</small></button><button type="button" class="hab-open" id="rest-open">Descanso y recuperación ›<small>Domingos libres, pausas y retomar</small></button></div>
 <div class="rest-banner" id="rest-banner" hidden></div>
 <div class="identity-grid" id="identity-grid"></div>
 <div class="id-hint" id="hab-audit" role="status"></div>
@@ -1208,10 +1239,10 @@ function logDay(id,ds=today()){
  for(const date of Object.keys(d.blunderLog||{}))if(date>=ds&&calcStreak(d.hist,rulesAt(id,date)?.f||h.f,date,id,true)>0){
  delete d.blunderLog[date];D._debts=(D._debts||[]).filter(x=>x.hid!==id||x.kind!=='break'||x.date!==date||x.paid)
  }
- saveData(D);savePlan();rmHide();render();rmRefresh()
+ saveData(D);savePlan();finishHabitChange()
  if(!failed){
  const undo=document.getElementById('undo-day')
- clearTimeout(undo.timer);undo.hidden=false;undo.onclick=()=>{[D,PSTATE]=JSON.parse(prev);saveData(D);savePlan();undo.hidden=true;rmHide();render();rmRefresh()}
+ clearTimeout(undo.timer);undo.hidden=false;undo.onclick=()=>{[D,PSTATE]=JSON.parse(prev);saveData(D);savePlan();undo.hidden=true;finishHabitChange()}
  undo.timer=setTimeout(()=>undo.hidden=true,7000)
  }
  }
@@ -1222,12 +1253,12 @@ function editFields(c,isNew){
  const m=GSTATE.hab[c.id]||{},rule=m.rules?.at(-1)
  return `${!isNew?`<label class="ed-f"><span>Aplicar nueva frecuencia y descansos</span><select id="when"><option value="next">Desde el próximo lunes · ${fmtShort(addDays(weekMonday(today()),7))}</option><option value="today">Desde hoy</option></select></label>`:''}
  <label class="ed-f"><span>Objetivo asociado</span><select id="assoc"><option value="">Sin objetivo</option>${GSTATE.goals.filter(x=>!x.archived||x.id===m.goal).map(x=>`<option value="${esc(x.id)}" ${x.id===m.goal?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
- <details class="hm-card" open><summary>Medición y descanso</summary>
+ <details class="hm-card"><summary>Medición y descanso</summary>
  <div class="ed-row"><label class="ed-f"><span>Meta por día</span><input id="target" type="number" step="any" min="0" value="${m.target||''}" placeholder="Opcional"></label><label class="ed-f"><span>Unidad</span><input id="unit" maxlength="18" value="${esc(m.unit)}" placeholder="Minutos"></label></div>
  <label class="ed-chk"><input type="checkbox" id="customRest" ${rule?.days?'checked':''}> Personalizar días de descanso</label>
  <div class="days">${['D','L','M','X','J','V','S'].map((v,i)=>`<label><input type="checkbox" value="${i}" ${rule?.days?.includes(i)?'checked':''}><span>${v}</span></label>`).join('')}</div>
  <p class="ns-note">Marcá los días libres. Sin personalizar, se usa el descanso general.</p></details>
- <label class="ed-f"><span>Tipo</span><select id="kind">${Object.entries(HAB_KINDS).map(([v,l])=>`<option value="${v}" ${m.kind===v?'selected':''}>${l}</option>`).join('')}</select></label>
+ <details class="hm-card"><summary>Tipo y penalidades</summary><label class="ed-f"><span>Tipo</span><select id="kind">${Object.entries(HAB_KINDS).map(([v,l])=>`<option value="${v}" ${m.kind===v?'selected':''}>${l}</option>`).join('')}</select></label>
  <label class="ed-chk"><input id="noPen" type="checkbox" ${m.noPen?'checked':''}> Sin penalidades automáticas</label>
  ${[...RUT_HABS,SPORT_HAB].includes(c.id)?`<label class="ed-chk"><input type="checkbox" id="autoFreq" ${c.manual?'':'checked'}> Tomar frecuencia de la rutina</label>`:''}`
 }
@@ -1235,6 +1266,11 @@ function wireEdit(sheet,c,isNew){
  const q=s=>sheet.querySelector(s),rule=GSTATE.hab[c.id]?.rules?.at(-1)
  if(rule)q('#eh-f').value=rule.f
  if(rule?.from>today()){q('#when').parentElement.insertAdjacentHTML('afterend','<p class="ns-note">Cambio programado para '+fmtShort(rule.from)+'. Frecuencia actual · '+esc(c.f)+'</p>')}
+ if(q('#when')){
+ const box=q('#when').parentElement,refresh=()=>{const v=q('#customRest').checked?[...sheet.querySelectorAll('.days input:checked')].map(x=>+x.value):null
+ box.hidden=q('#eh-f').value===(rule?.f||c.f)&&JSON.stringify(v)===JSON.stringify(rule?.days??null)}
+ sheet.querySelectorAll('#eh-f,#customRest,.days input').forEach(x=>x.addEventListener('change',refresh));refresh()
+ }
  const sync=()=>{q('.days').hidden=!q('#customRest').checked;q('#eh-f').disabled=!!q('#autoFreq')?.checked}
  q('#customRest').onchange=sync;if(q('#autoFreq'))q('#autoFreq').onchange=sync;sync()
  if(isNew)return
@@ -1502,7 +1538,7 @@ const PENALTIES={};
 const BRILLIANT_CRIT={};
 function penText(hid,l){const f=PENALTIES[hid];return f?f(l):'Penalidad pendiente';}
 function debtsOf(hid){return (D._debts||[]).filter(x=>x.hid===hid);}
-function pendingDebts(hid){return (D._debts||[]).filter(x=>!x.paid&&(!hid||x.hid===hid));}
+function pendingDebts(hid){return (D._debts||[]).filter(x=>!x.paid&&!suppressed(x.hid)&&!isArch(x.hid)&&(!hid||x.hid===hid));}
 function penalties(id){return GSTATE.cfg.mode!=='soft'&&!GSTATE.hab[id]?.noPen}
 function isLocked(hid){return penalties(hid)&&GSTATE.cfg.mode==='hard'&&pendingDebts(hid).length>=DEBT_CAP;}
 function addDebt(hid,level,kind,why,wk){if(!penalties(hid))return;
@@ -1574,7 +1610,7 @@ function renderDebtPanel(){
     return;
   }
   const grp=['c','a','t'].map(k=>{
-    const L=pend.filter(x=>HABITS.find(h=>h.id===x.hid).k===k);
+    const L=pend.filter(x=>HABITS.find(h=>h.id===x.hid)?.k===k);
     return L.length?`<div class="debt-grp ${k}">${esc(ID_CFG[k].label)}</div>`+L.map(x=>debtRowHTML(x,true,k)).join(''):'';
   }).join('');
   host.innerHTML=`<div class="debt-h"><span>⚖ Penalidades pendientes</span><b>${pend.length}</b></div>${grp}`;
@@ -1794,6 +1830,14 @@ function habitRow(h,td,k,indented){
   const hr=item.querySelector('.habit-right');
   hr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openHabitDash(h.id);}});
   wrap.appendChild(item);
+  const more=document.createElement('button')
+  more.type='button';more.className='quickBtn moreHabit';more.textContent='•••'
+  more.setAttribute('aria-label','Más opciones de '+h.name);more.setAttribute('aria-expanded','false')
+  const options=document.createElement('div');options.className='habitActions inlineOptions';options.hidden=true
+  options.innerHTML='<button data-action="archive">Archivar</button><button data-action="delete">Eliminar</button>'
+  more.onclick=e=>{e.stopPropagation();options.hidden=!options.hidden;more.setAttribute('aria-expanded',String(!options.hidden))}
+  options.onclick=e=>{if(e.target.dataset.action)manageHabit(e.target.dataset.action,[h.id])}
+  info.appendChild(more);wrap.appendChild(options)
   if(showPicker){
     wrap.appendChild(buildQualityPicker(h.id));
     if(BRILLIANT_CRIT[h.id]){
@@ -2504,7 +2548,7 @@ function render(){
   const container=document.getElementById('habits-container');
   container.innerHTML='';
   document.querySelector('.daily-bar').style.display=AH.length?'':'none';
-  if(!AH.length){container.innerHTML='<div class="rm-empty">No hay hábitos activos. Tus rutinas ahora viven como actividades progresivas en el road map. Los puntos históricos se conservan en cada identidad.</div>';return;}
+  if(!AH.length){container.innerHTML='<div class="rm-empty">No hay hábitos activos.<button class="ns-btn" onclick="rmOpenEdHab()">＋ Crear hábito</button><button class="ed-add" onclick="rmOpenHabs();manager.view=habitBin().length?&quot;bin&quot;:&quot;arch&quot;;showManager()">Ver archivados y papelera</button></div>';return;}
   {const rc=document.createElement('div');rc.innerHTML=rutCardHTML();container.appendChild(rc.firstElementChild);wireRut(container);}
   ['c','a','t'].forEach(k=>{
     const isC=collapsed[k];
@@ -2671,7 +2715,7 @@ function nextAction(){return nextActions(1)[0]||null;}
 // ── Pestañas ─────────────────────────────────────────────
 let curTab='home';
 const TAB_IDS=['home','roadmap','habits','stats','week'];
-function syncTabs(){const hb=document.getElementById('tb-habits');if(hb)hb.hidden=!activeHabits().length;}
+function syncTabs(){document.getElementById('tb-habits').hidden=false}
 function tabOrder(){return TAB_IDS.filter(t=>!document.getElementById('tb-'+t).hidden);}
 function setTab(name,noScroll){
   syncCustomHabits();
@@ -2835,9 +2879,17 @@ function rmShow(){
   const ov=document.getElementById('node-overlay');
   ov.classList.add('open');ov.setAttribute('aria-hidden','false');
   document.body.classList.add('dash-open');
-  const c=document.getElementById('ns-close');if(c)c.focus();
+  const c=document.getElementById('ns-close');if(c){
+    refreshBackLabel(document.getElementById('node-sheet'))
+    c.focus({preventScroll:true})
+  }
 }
 function rmHide(){
+  if(manager&&!rmSheet?.habs){showManager();return}
+  const anchor=manager?.anchor
+  manager=null
+  if(anchor){const el=document.getElementById('hm-habs');if(el)window.scrollBy(0,el.getBoundingClientRect().top-anchor.y)}
+  document.getElementById('node-sheet').onscroll=null
   const ov=document.getElementById('node-overlay');
   ov.classList.remove('open');ov.setAttribute('aria-hidden','true');
   if(!document.getElementById('dash-overlay').classList.contains('open'))document.body.classList.remove('dash-open');
@@ -2850,7 +2902,7 @@ function rmOpenEdMs(id){rmSheet={edMs:true,id};rmRenderSheet();rmShow();}
 function rmRefresh(){
   syncCustomHabits();
   syncTabs();
-  if(curTab==='habits'&&!activeHabits().length){setTab('home',true);return;}
+
   if(curTab==='stats')renderStats();
   if(curTab==='habits')render();
   if(curTab==='home')renderHome();
@@ -3032,7 +3084,7 @@ function habWeek(h){
   const n=datesInWeek(mon).filter(x=>d.hist.includes(x)).length;
   return{n,of:FREQ_NUM[h.f]||7,pts:weekPtsOf({hist:d.hist||[],qualityLog:d.qualityLog||{},blunderLog:d.blunderLog||{}},mon)};
 }
-function rmOpenHabs(){rmSheet={habs:true};rmRenderSheet();rmShow();}
+
 function rmOpenXp(){rmSheet={xp:true};rmRenderSheet();rmShow();}
 function rmRenderXp(sheet){
   sheet.className='dash-sheet';
@@ -3055,7 +3107,7 @@ function rmRenderXp(sheet){
     <div class="ed-msg" id="ed-msg" role="status"></div>
     <button class="ns-btn" id="xp-save">Guardar valores</button>
     <button type="button" class="ed-danger" id="xp-reset">Volver a los valores iniciales</button>`;
-  sheet.querySelector('#ns-close').onclick=rmHide;
+  sheet.querySelector('#ns-close').onclick=rmHide;refreshBackLabel(sheet);
   const apply=v=>{GSTATE.cfg.xp=v;saveGoals();rmRefresh();rmRenderXp(sheet);};
   sheet.querySelector('#xp-save').onclick=()=>{
     const n=id=>Math.max(0,Math.min(999,Math.round(+sheet.querySelector(id).value||0)));
@@ -3067,7 +3119,7 @@ function rmRenderXp(sheet){
 }
 
 // ── Archivo de hábitos, domingos libres y pausas (v26) ───
-function isArch(hid){const m=GSTATE.hab[hid];return !!(m&&m.arch);}
+function isArch(hid){const m=GSTATE.hab[hid];return !!(m&&m.arch)||suppressed(hid);}
 function hRef(hid,ref){const m=GSTATE.hab[hid],r=ref||today();return (m&&m.arch&&r>m.arch.on)?m.arch.on:r;}
 function activeHabits(){return HABITS.filter(h=>!isArch(h.id));}
 function hptsAt(h,ref){return ptsAt(D[h.id]||{hist:[]},h.f,hRef(h.id,ref));}
@@ -3101,8 +3153,8 @@ function renderRestBanner(){
   const td=today(),AH=activeHabits();
   const rs=AH.filter(h=>isRestDay(h.id,td)),ps=AH.filter(h=>pauseOn(h.id,td)&&!isRestDay(h.id,td));
   let t='';
-  if(AH.length&&rs.length===AH.length)t='Hoy es domingo libre: nada se penaliza ni rompe racha. Si igual marcás un hábito, suma.';
-  else if(rs.length)t='Domingo libre para: '+rs.map(h=>h.name).join(', ')+'.';
+  if(AH.length&&rs.length===AH.length)t='Hoy es día libre: nada se penaliza ni rompe racha. Si igual marcás un hábito, suma.';
+  else if(rs.length)t='Día libre para: '+rs.map(h=>h.name).join(', ')+'.';
   if(ps.length)t+=(t?' ':'')+(ps.length===AH.length?'Todos los hábitos están en pausa hoy.':'En pausa hoy: '+ps.map(h=>h.name).join(', ')+'.');
   el.hidden=!t;el.textContent=t;
 }
@@ -3134,7 +3186,7 @@ function rmRenderRest(sheet){
     <div class="ed-row"><button type="button" class="ns-btn ghost" id="rc-grace" style="margin-top:0">Retomar con gracia (3 días)</button><button type="button" class="ns-btn ghost" id="rc-p7" style="margin-top:0">Pausar 7 días</button></div>
     ${recs?`<div class="dash-h" style="margin-top:14px"><span>Últimas recuperaciones</span></div>${recs}`:''}`;
   const q=s=>sheet.querySelector(s);
-  q('#ns-close').onclick=rmHide;
+  q('#ns-close').onclick=rmHide;refreshBackLabel(sheet);
   q('#rs-on').onchange=e=>{GSTATE.cfg.rest.on=e.target.checked;saveGoals();render();};
   sheet.querySelectorAll('[data-endp]').forEach(b=>b.onclick=()=>{
     const p=GSTATE.pauses.find(x=>x.id===b.dataset.endp);if(!p)return;
@@ -3165,35 +3217,155 @@ function rmRenderRest(sheet){
   q('#rc-p7').onclick=()=>rec('Pausa 7 d',7);
   sheet.scrollTop=0;
 }
-// Panel de hábitos: tipo, objetivo, descanso dominical y archivados
+// El gestor mantiene el contexto al abrir una ficha y volver.
+let manager=null
+const habitBin=()=>GSTATE.habitBin??=[]
+const hiddenHabits=()=>GSTATE.hiddenHabits??=[]
+function suppressed(id){
+ return !!GSTATE.habitBin?.some(x=>x.c.id===id)||!!GSTATE.hiddenHabits?.some(x=>x.id===id)
+}
+function rmOpenHabs(event){
+ manager={anchor:event?.currentTarget?.id==='hm-habs'?{y:event.currentTarget.getBoundingClientRect().top}:null,view:'active',search:'',scroll:0,selected:new Set(),notice:'',multi:false}
+ showManager()
+}
+function showManager(){
+ rmSheet={habs:true}
+ rmRenderSheet()
+ rmShow()
+ document.getElementById('node-sheet').scrollTop=manager.scroll
+}
+function finishHabitChange(){
+ const pos=window.scrollY
+ rmSheet=null
+ render();rmRefresh()
+ if(manager)showManager()
+ else rmHide()
+ window.scrollTo(0,pos)
+}
+function manageHabit(action,ids){
+ const bin=habitBin()
+ const valid=ids.filter(id=>action==='recover'||action==='purge'?bin.some(x=>x.c.id===id):GSTATE.cust.some(c=>c.id===id))
+ if(!valid.length)return
+ const names=valid.map(id=>(GSTATE.cust.find(c=>c.id===id)||bin.find(x=>x.c.id===id).c).name)
+ const subject=valid.length===1?'«'+names[0]+'»':valid.length+' hábitos'
+ if(action==='delete'&&!confirm('¿Mover '+subject+' a la papelera?\nDejará de sumar puntos. Podés restaurarlo con su historial. Los objetivos, rutinas e hitos se conservan.'))return
+ if(action==='purge'&&!confirm('¿Borrar definitivamente '+subject+' y su historial de este perfil? No se puede deshacer. Los hitos y sus registros se conservan.'))return
+ const before=JSON.stringify(GSTATE)
+ const dataBefore=action==='purge'?JSON.stringify(D):null
+ for(const id of valid){
+   const m=habMeta(id),c=GSTATE.cust.find(x=>x.id===id)
+   if(action==='archive')m.arch={on:today(),to:'Archivado por vos'}
+   if(action==='restore'){
+     if(m.arch&&m.arch.on<today())GSTATE.pauses.push({id:uid('p'),hid:id,from:m.arch.on,to:addDays(today(),-1),why:'Archivado'})
+     m.arch=null
+     if(c.roots.length&&c.roots.every(r=>!PTASK[r]))c.roots=[]
+   }
+   if(action==='delete'){
+     bin.push({c,on:today(),index:GSTATE.cust.indexOf(c)})
+     GSTATE.cust.splice(GSTATE.cust.indexOf(c),1)
+   }
+   if(action==='recover'||action==='purge'){
+     const [item]=bin.splice(bin.findIndex(x=>x.c.id===id),1)
+     if(action==='recover'){
+       if(!m.arch&&item.on<today())GSTATE.pauses.push({id:uid('p'),hid:id,from:item.on,to:addDays(today(),-1),why:'En la papelera'})
+       GSTATE.cust.splice(item.index,0,item.c)
+     }else{
+       if(item.c.roots.length||[...RUT_HABS,SPORT_HAB].includes(id))hiddenHabits().push({id,roots:item.c.roots})
+       delete GSTATE.hab[id];delete D[id]
+       GSTATE.pauses=GSTATE.pauses.filter(p=>p.hid!==id)
+       D._debts=(D._debts||[]).filter(x=>x.hid!==id)
+     }
+   }
+ }
+ try{
+   db.setItem(GOALS_KEY,JSON.stringify(GSTATE))
+   if(dataBefore)db.setItem('tgc_data',JSON.stringify(D))
+ }catch{
+   GSTATE=JSON.parse(before);reindex()
+   if(dataBefore){D=JSON.parse(dataBefore);try{db.setItem(GOALS_KEY,before)}catch{}}
+   return
+ }
+ if(action==='delete')for(const id of valid){
+   const index=HABITS.findIndex(h=>h.id===id)
+   if(index>=0)HABITS.splice(index,1)
+   delete HAB_CHAIN[id];delete PENALTIES[id]
+ }
+ if(action==='recover'||action==='restore'){
+   GSTATE.cust.forEach(regHabit)
+   const order=new Map(GSTATE.cust.map((c,i)=>[c.id,i]))
+   HABITS.sort((a,b)=>order.get(a.id)-order.get(b.id))
+ }
+ saveGoals()
+ const verb={archive:'Archivado',delete:'En la papelera',restore:'Activo de nuevo',recover:'Recuperado',purge:'Borrado definitivo'}[action]
+ if(manager){manager.notice=verb+' · '+subject;manager.selected.clear();manager.multi=false}
+ finishHabitChange()
+ if(!manager)showToast(subject,0,verb+' · Gestionar hábitos')
+}
+function refreshBackLabel(sheet){
+ const b=sheet.querySelector('#ns-close')
+ if(manager&&b&&!rmSheet?.habs){b.textContent='‹ Volver';b.classList.add('backToList');b.setAttribute('aria-label','Volver a gestionar hábitos')}
+}
 function rmRenderHabs(sheet){
-  sheet.className='dash-sheet';
-  const goals=GSTATE.goals.filter(g=>!g.archived);
-  const row=h=>{const m=habMeta(h.id);
-    return `<div class="hb-row"><div class="hb-top"><b>${esc(h.name)}</b><small>${esc(ID_CFG[h.k].label)} · ${h.f}</small></div>
-      <button type="button" class="ed-add" data-hedit="${h.id}">Editar hábito</button>
-      <button class="ed-add" data-log="${esc(h.id)}">Registro e historial</button></div>`;};
-  const arch=HABITS.filter(h=>isArch(h.id));
-  const arow=h=>{const m=habMeta(h.id);
-    return `<div class="hb-row"><div class="hb-top"><b>${esc(h.name)}</b><small>${hptsAt(h,today())} pts conservados</small></div>
-      <div class="hb-note">${esc(m.arch.to)}</div>
-      <button type="button" class="ed-add" data-hrestore="${h.id}">Restaurar como hábito</button></div>`;};
-  sheet.innerHTML=`
-    <div class="dash-top"><div><div class="dash-kicker">HÁBITOS</div><div class="ns-title" id="ns-title">Hábitos y objetivos</div></div>
-    <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
-    <p class="ns-desc">Los hábitos son los medios: vinculá cada uno al objetivo al que sirve y se verá en la ficha de la meta.</p>
-    <button type="button" class="ns-btn" id="hb-new">＋ Nuevo hábito</button>
-    ${activeHabits().length?'':'<p class="ns-note">Todavía no tenés hábitos. Creá el primero: algo que quieras repetir con constancia (diario o varias veces por semana).</p>'}
-    <label class="ed-f"><span>Buscar hábito</span><input type="search" id="filterHab" placeholder="Escribí un nombre"></label>
-    ${activeHabits().map(row).join('')}
-    ${arch.length?`<div class="dash-h" style="margin-top:16px"><span>Archivados (${arch.length})</span></div><p class="ns-note">Ya no se registran, pero sus puntos siguen sumando como histórico en cada identidad.</p>${arch.map(arow).join('')}`:''}`;
-  sheet.querySelector('#ns-close').onclick=rmHide;
-  sheet.querySelector('#filterHab').oninput=e=>{const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();sheet.querySelectorAll('.hb-row').forEach(r=>r.hidden=!norm(r.querySelector('b').textContent).includes(norm(e.target.value.trim())))}
-  sheet.querySelector('#hb-new').onclick=()=>rmOpenEdHab('');
-  sheet.querySelectorAll('[data-hedit]').forEach(b=>b.onclick=()=>rmOpenEdHab(b.dataset.hedit));
-  sheet.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>logDay(b.dataset.log));
-  sheet.querySelectorAll('[data-hrestore]').forEach(b=>b.onclick=()=>{habMeta(b.dataset.hrestore).arch=null;saveGoals();render();syncTabs();rmRenderHabs(sheet);});
-  sheet.scrollTop=0;
+ const state=manager
+ sheet.className='dash-sheet manager'
+ const lists={active:activeHabits(),arch:HABITS.filter(h=>isArch(h.id)),bin:habitBin().map(x=>x.c)}
+ const labels={active:'Activos',arch:'Archivados',bin:'Papelera'}
+ const actions={active:[['edit','Editar'],['archive','Archivar'],['delete','Eliminar']],arch:[['restore','Reactivar'],['delete','Eliminar']],bin:[['recover','Recuperar'],['purge','Borrar para siempre']]}
+ const buttons=multi=>actions[state.view].filter(([a])=>!multi||a!=='edit').map(([a,label])=>`<button type="button" data-action="${a}">${label}</button>`).join('')
+ const help={active:'Archivar conserva tus puntos. Eliminar mueve el hábito a la papelera.',arch:'Los hábitos archivados conservan sus puntos y dejan de generar penalidades.',bin:'Los hábitos en la papelera no suman puntos. Podés recuperarlos hasta que los borres definitivamente.'}
+ sheet.innerHTML=`<div class="dash-top"><div><div class="dash-kicker">AJUSTES</div><div class="ns-title" id="ns-title">Gestionar hábitos</div></div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
+ <div class="manageTabs">${Object.keys(lists).map(k=>`<button data-list="${k}" aria-pressed="${k===state.view}">${labels[k]} <small>${lists[k].length}</small></button>`).join('')}</div>
+ <div class="manageTools"><input id="filterHab" aria-label="Buscar hábito" type="search" placeholder="Buscar hábito" value="${esc(state.search)}"><button id="hb-new">＋ Nuevo</button></div>
+ <details class="moreSettings"><summary>Personalizar identidades, descansos y XP</summary><div class="habitActions"><button id="goIds">Identidades</button><button id="goRest">Descansos</button><button id="goXp">Puntos XP</button></div></details>
+ <div class="manageHelp"><p>${help[state.view]}</p><button id="selectHab">${state.multi?'Cancelar':'Seleccionar'}</button></div>
+ <div role="status" class="manageNote">${esc(state.notice)}</div>
+ <div id="manageRows"></div>
+ ${state.multi?`<div id="batchActions" class="habitActions"><strong></strong>${buttons(true)}</div>`:''}`
+ const q=s=>sheet.querySelector(s)
+ q('#ns-close').onclick=rmHide
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ const count=()=>{
+   if(!state.multi)return
+   q('#batchActions strong').textContent=state.selected.size+' sel.'
+   sheet.querySelectorAll('#batchActions button').forEach(b=>b.disabled=!state.selected.size)
+ }
+ function rows(){
+   const results=lists[state.view].filter(h=>norm(h.name).includes(norm(state.search.trim())))
+   q('#manageRows').innerHTML=results.map(h=>{
+     const meta=habMeta(h.id)
+     const desc=state.view==='arch'?hptsAt(h,today())+' puntos conservados':state.view==='bin'?(meta.arch?'Vuelve a Archivados':'Vuelve a Activos'):ID_CFG[h.k].label+' · '+h.f
+     return `<section class="manageItem" data-id="${esc(h.id)}"><button class="manageName" data-action="${state.multi?'pick':state.view==='active'?'log':'none'}" ${state.multi?'aria-pressed="'+state.selected.has(h.id)+'"':state.view==='active'?'':'disabled'}><b>${esc(h.name)}</b><small>${esc(desc)}</small></button>${state.multi?'':'<div class="habitActions">'+buttons(false)+'</div>'}</section>`
+   }).join('')||`<p class="ns-desc">${state.search?'Sin coincidencias.':({active:'No tenés hábitos activos. Creá uno o reactivá uno archivado.',arch:'No hay hábitos archivados.',bin:'La papelera está vacía.'})[state.view]}</p>`
+   count()
+ }
+ rows()
+ sheet.onscroll=()=>{if(rmSheet?.habs&&manager===state)state.scroll=sheet.scrollTop}
+ q('#filterHab').oninput=e=>{state.search=e.target.value;rows()}
+ q('#goIds').onclick=rmOpenIds
+ q('#goRest').onclick=rmOpenRest
+ q('#goXp').onclick=rmOpenXp
+ q('.moreSettings').open=!!state.options
+ q('.moreSettings').ontoggle=e=>{if(e.target.isConnected)state.options=e.target.open}
+ q('#hb-new').onclick=()=>rmOpenEdHab('')
+ q('#selectHab').onclick=()=>{state.multi=!state.multi;state.selected.clear();state.notice='';showManager()}
+ sheet.querySelectorAll('[data-list]').forEach(b=>b.onclick=()=>{
+   Object.assign(state,{view:b.dataset.list,scroll:0,search:'',notice:'',multi:false});state.selected.clear();showManager()
+ })
+ function handle(e){
+   const b=e.target.closest('button[data-action]');if(!b)return
+   const a=b.dataset.action,id=b.closest('[data-id]')?.dataset.id
+   state.scroll=sheet.scrollTop;state.notice=''
+   if(a==='pick'){
+     if(state.selected.has(id))state.selected.delete(id);else state.selected.add(id)
+     b.setAttribute('aria-pressed',state.selected.has(id));count();return
+   }
+   if(a==='edit')return rmOpenEdHab(id)
+   if(a==='log')return logDay(id)
+   if(a!=='none')manageHabit(a,id?[id]:[...state.selected])
+ }
+ q('#manageRows').onclick=handle
+ if(state.multi)q('#batchActions').onclick=handle
+ sheet.scrollTop=state.scroll
 }
 
 // ── Temporadas, Inicio y diagnóstico (v28) ───────────────
@@ -3297,7 +3469,7 @@ function diagSVG(items){
   return s+'</svg>';
 }
 // ── Versión personalizable: hábitos propios, identidades, ejemplo, reinicio ──
-function rmOpenEdHab(id){rmSheet={edHab:true,id:id||''};rmRenderSheet();rmShow();}
+function rmOpenEdHab(id){if(manager?.multi){manager.multi=false;manager.selected.clear()}rmSheet={edHab:true,id:id||''};rmRenderSheet();rmShow();}
 function rmRenderEdHab(sheet){
   const isNew=!rmSheet.id;
   const c=isNew?{name:'',k:'c',f:'Diario',pen:'',roots:[]}:GSTATE.cust.find(x=>x.id===rmSheet.id);
@@ -3310,11 +3482,12 @@ function rmRenderEdHab(sheet){
     <div class="ed-f"><span>Identidad</span><div class="ed-seg" id="eh-k">${['c','a','t'].map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${esc(ID_CFG[x].label)}</button>`).join('')}</div></div>
     <label class="ed-f"><span>Frecuencia</span><select id="eh-f">${Object.keys(FREQ_NUM).map(f=>`<option value="${f}"${f===c.f?' selected':''}>${f==='Diario'?'Todos los días':f==='Semanal'?'1 vez por semana':f.replace('x/sem',' veces por semana')}</option>`).join('')}</select></label>
     ${editFields(c,isNew)}
-    <label class="ed-f"><span>Penalidad si cortás la racha</span><input id="eh-pen" maxlength="90" value="${esc(c.pen||'')}" placeholder="Ej. 10 min extra del hábito, sin celular"></label>
+    <label class="ed-f"><span>Penalidad si cortás la racha</span><input id="eh-pen" maxlength="90" value="${esc(c.pen||'')}" placeholder="Ej. 10 min extra del hábito, sin celular"></label></details>
     ${c.roots&&c.roots.length?'<p class="ns-note">Este hábito está vinculado a un contador del road map: marcarlo allá o acá es lo mismo.</p>':''}
     <div class="ed-msg" id="eh-msg" role="alert"></div>
-    <button class="ns-btn" id="eh-save">${isNew?'Crear hábito':'Guardar cambios'}</button>
-    ${isNew?'':`<button type="button" class="ed-danger" id="recordDay">Registro e historial</button><button class="ed-add" id="duplicate">Duplicar hábito</button><button type="button" class="ed-danger" id="eh-arch">Archivar hábito (conserva sus puntos)</button>${c.roots&&c.roots.length?'':'<button type="button" class="ed-danger" id="eh-del">Eliminar hábito</button>'}`}`;
+    ${isNew?'':`<div class="habitActions"><button type="button" id="recordDay">Historial</button><button id="duplicate">Duplicar</button></div>
+    <div class="habitActions"><button id="eh-arch">Archivar</button><button id="eh-del" data-action="delete">Eliminar</button></div>`}
+    <button class="ns-btn" id="eh-save">${isNew?'Crear hábito':'Guardar cambios'}</button>`;
   sheet.querySelector('#ns-close').onclick=rmHide;
   sheet.querySelectorAll('#eh-k button').forEach(b=>b.onclick=()=>{k=b.dataset.k;sheet.className='dash-sheet '+k;sheet.querySelectorAll('#eh-k button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
   wireEdit(sheet,c,isNew);
@@ -3334,14 +3507,14 @@ function rmRenderEdHab(sheet){
     if(q('#autoFreq'))o.manual=!q('#autoFreq').checked
     o.name=name;o.k=k;o.pen=sheet.querySelector('#eh-pen').value.trim();
     if(isNew)GSTATE.cust.push(o);
-    regHabit(o);saveData(D);saveGoals();rmHide();render();rmRefresh();if(isNew)setTab('habits');
-    showToast(name,0,isNew?'Hábito creado':'Cambios guardados');
+    regHabit(o);saveData(D);saveGoals();if(manager){manager.notice=isNew?'Hábito creado · '+name:'Cambios guardados · '+name;finishHabitChange()}
+    else{rmHide();render();rmRefresh();if(isNew)setTab('habits')}
+    if(!manager)showToast(name,0,isNew?'Hábito creado':'Cambios guardados');
   };
-  const ar=sheet.querySelector('#eh-arch');
-  if(ar)armBtn(ar,'Tocar de nuevo: se archiva',()=>{habMeta(c.id).arch={on:today(),to:'Archivado por vos'};saveGoals();rmHide();render();rmRefresh();});
-  const dl=sheet.querySelector('#eh-del');
-  if(dl)dl.textContent='Mover a archivados';
-  if(dl)dl.remove();
+  if(!isNew){
+    sheet.querySelector('#eh-arch').onclick=()=>manageHabit('archive',[c.id])
+    sheet.querySelector('#eh-del').onclick=()=>manageHabit('delete',[c.id])
+  }
   sheet.scrollTop=0;
 }
 function rmOpenIds(){rmSheet={ids:true};rmRenderSheet();rmShow();}
@@ -3354,7 +3527,7 @@ function rmRenderIds(sheet){
     ${['c','a','t'].map((x,i)=>`<label class="ed-f"><span>Identidad ${i+1}</span><input data-id="${x}" maxlength="22" value="${esc(ID_CFG[x].label)}" placeholder="${esc(ID_DEF[x])}"></label>`).join('')}
     <button class="ns-btn" id="id-save">Guardar</button><button type="button" class="ed-danger" id="id-def">Volver a los nombres originales</button>`;
   sheet.querySelector('#ns-close').onclick=rmHide;
-  const done=()=>{applyIds();saveGoals();rmHide();render();rmRefresh();};
+  const done=()=>{applyIds();saveGoals();finishHabitChange()};
   sheet.querySelector('#id-save').onclick=()=>{sheet.querySelectorAll('[data-id]').forEach(i=>{GSTATE.cfg.ids[i.dataset.id]=i.value.trim();});done();};
   sheet.querySelector('#id-def').onclick=()=>{GSTATE.cfg.ids={};done();};
   sheet.scrollTop=0;
@@ -3377,7 +3550,7 @@ function loadExample(){
      ms('ex_p1','Idea','Definir la idea en una frase','Qué problema resuelve y para quién.',{min:30}),
      ms('ex_p2','Investigar','Investigar qué existe','Tres referencias parecidas y qué hacen distinto.',{req:['ex_p1'],min:60}),
      ms('ex_p3','Prototipo','Armar un primer prototipo','Lo mínimo que se pueda mostrar.',{req:['ex_p1','ex_p2'],w:3,min:120})]});
-  if(!GSTATE.cust.some(c=>c.id==='ex_h1')){const c={id:'ex_h1',name:'Meditar',k:'t',f:'Diario',pen:'10 min extra de silencio, sin celular',roots:[]};GSTATE.cust.push(c);regHabit(c);}
+  if(!suppressed('ex_h1')&&!GSTATE.cust.some(c=>c.id==='ex_h1')){const c={id:'ex_h1',name:'Meditar',k:'t',f:'Diario',pen:'10 min extra de silencio, sin celular',roots:[]};GSTATE.cust.push(c);regHabit(c);}
   const se=seasonNow();if(se)['ex_guitarra','ex_salud','ex_proyecto'].forEach(id=>{if(!se.pri.includes(id)&&se.pri.length<3)se.pri.push(id);});
   reindex();syncCustomHabits();saveData(D);saveGoals();
   return true;
@@ -3477,11 +3650,11 @@ function depHTML(ds,r,isTd,dis,mon){
   return head+seg+body;
 }
 function ensureSportHab(){
-  if(SPORT_HAB==='train'||!sports().length)return;
+  if(suppressed(SPORT_HAB)||SPORT_HAB==='train'||!sports().length)return;
   const n=Math.max(1,Math.min(7,sports().length)),f=n===1?'Semanal':n+'x/sem';
   let c=GSTATE.cust.find(x=>x.id===SPORT_HAB);
   if(!c){c={id:SPORT_HAB,name:'Deporte',k:'t',f,pen:'',roots:[]};GSTATE.cust.push(c);regHabit(c);}
-  else{if(!c.manual&&c.f!==f)changeRule(c,f,rulesAt(c.id,today())?.days||null,today());regHabit(c);const m=habMeta(SPORT_HAB);if(m.arch)m.arch=null;}
+  else{if(!c.manual&&c.f!==f)changeRule(c,f,rulesAt(c.id,today())?.days||null,today());regHabit(c);}
   saveGoals();
 }
 function spSanitize(list){
@@ -3539,6 +3712,7 @@ function rmRenderSpEd(sheet){
   sheet.scrollTop=keep;
 }
 function rutHab(hid,on){
+  if(isArch(hid)||suppressed(hid))return false;
   const d=D[hid];if(!d)return false;const td=today(),has=d.hist.includes(td);
   if(on&&!has){
     if(isLocked(hid)){showToast(HABITS.find(h=>h.id===hid).name,0,'🔒 Bloqueado: saldá una penalidad para seguir');return false;}
@@ -3724,6 +3898,7 @@ function ensureRutHabits(){
   const nW=Object.keys(RUT.wk).length,nM=Object.keys(RUT.ml).filter(d=>RUT.ml[d].it.length).length;
   const fr=n=>n>=7?'Diario':n===1?'Semanal':n+'x/sem';
   [[RUT_HABS[0],'Entrenar (rutina)',nW,fr(Math.max(1,nW))],[RUT_HABS[1],'Plan de alimentación',nM,'Diario']].forEach(([id,name,n,f])=>{
+    if(suppressed(id))return;
     let c=GSTATE.cust.find(x=>x.id===id);
     if(n&&!c){c={id,name,k:'t',f,pen:'',roots:[]};GSTATE.cust.push(c);regHabit(c);}
     else if(c){if(!c.manual&&c.f!==f)changeRule(c,f,rulesAt(c.id,today())?.days||null,today());regHabit(c);const m=habMeta(id);if(!n&&!m.arch)m.arch={on:today(),to:'Sin rutina'};else if(n&&m.arch&&m.arch.to==='Sin rutina')m.arch=null;}
@@ -4098,7 +4273,7 @@ function renderHome(){
   html+=`<div class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+
     items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pts en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
     :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
-  html+=`<div class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Hábitos y objetivos</span><span class="hm-s">Vincular hábitos archivados o restaurarlos</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">Cambiar los nombres: ${['c','a','t'].map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
+  html+=`<div class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">Cambiar los nombres: ${['c','a','t'].map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
   host.innerHTML=html;
   const q=s=>host.querySelector(s);
   wireHabCard(host);wireRut(host);wireMonday(host);wireCal(host);
@@ -4257,6 +4432,7 @@ function habSyncToChain(hid,on,td=today()){
 function habLinkTxt(hid){const ch=habChain(hid);if(!ch)return '';const c=chainActiveMs(ch)||ch[ch.length-1];return ' · Road map: '+c.label+' '+rmCount(c)+'/'+c.count;}
 // Todo contador del road map tiene su hábito (los que no están en el catálogo se crean solos)
 function regHabit(c){
+  if(suppressed(c.id))return;
   const rule=rulesAt(c.id,today());if(rule)c.f=rule.f
   const h=HABITS.find(x=>x.id===c.id);
   if(h){h.name=c.name;h.k=c.k;h.f=c.f;}else HABITS.push({id:c.id,name:c.name,k:c.k,f:c.f,dyn:true});
@@ -4272,11 +4448,15 @@ function syncCustomHabits(){
     const reg=regHabit;
     GSTATE.cust.forEach(reg);
     const covered=new Set();
+    for(const c of [...habitBin().map(x=>x.c),...hiddenHabits()]){
+      for(const r of c.roots||[])if(PTASK[r])chainOf(PTASK[r]).forEach(x=>covered.add(x.id))
+    }
     Object.keys(HAB_CHAIN).forEach(hid=>(HAB_CHAIN[hid]||[]).forEach(r=>{const m=PTASK[r];if(m)chainOf(m).forEach(x=>covered.add(x.id));}));
     activeGoals().forEach(g=>g.ms.forEach(m=>{
       if(!m.count||m.locked||m.linked||covered.has(m.id))return;
       const chn=chainOf(m);chn.forEach(x=>covered.add(x.id));
       const root=chn.find(x=>!x.req.some(r=>chn.some(y=>y.id===r)))||chn[0];
+      if(suppressed('cx_'+root.id))return;
       const c={id:'cx_'+root.id,name:root.label.replace(/\s+(I|II|III)$/,'')||root.title,k:g.k,f:root.count>=20?'Diario':'4x/sem',roots:[root.id]};
       GSTATE.cust.push(c);reg(c);
       const hm=habMeta(c.id);hm.kind='linked';hm.goal=g.id;
