@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.2 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.3 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -811,17 +811,6 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
    Nivel 1: títulos de apartado y deporte seleccionado (dorado con resplandor)
    Nivel 2: nombres de ítems y palabras clave (dorado claro)
    Nivel 3: descripciones (apagado) */
-:root{--glow-s:0 0 12px rgba(var(--key-rgb,226,196,90),.16);--hi-bg:linear-gradient(180deg,rgba(var(--key-rgb,226,196,90),.07),rgba(var(--key-rgb,226,196,90),0) 60%)}
-.dash-sheet .dash-h span:first-child{color:var(--gold2);font-weight:700;text-shadow:0 0 12px rgba(var(--key-rgb,226,196,90),.35)}
-.dash-sheet .ed-seg button{color:#b79f55}
-.dash-sheet .ed-seg button[aria-pressed="true"]{color:var(--gold2);font-weight:700;text-shadow:0 0 12px rgba(var(--key-rgb,226,196,90),.4);box-shadow:var(--glow-s);background-image:var(--hi-bg)}
-.dash-sheet .rut-tx b{color:var(--muted);font-weight:800;letter-spacing:.01em}
-.dash-sheet .ns-note b{color:var(--gold2)}
-.gd-sec summary{color:var(--gold2)}
-.gd-sec[open]{border-color:rgba(var(--key-rgb,226,196,90),.55);box-shadow:var(--glow-s)}
-.gd-sec[open] summary{text-shadow:0 0 12px rgba(var(--key-rgb,226,196,90),.35)}
-.gd-body b{color:var(--text);font-weight:700}
-.gd-feat b{color:var(--gold2)}
 .cal-it span{color:var(--text);font-weight:600}
  
 .betaBar,.recent,.days{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
@@ -922,6 +911,75 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
 #rules-panel [hidden]{display:none!important}
 @media(max-width:365px){.lookOptions button{font-size:12px;padding:7px 5px}.lookDots i{width:11px;height:11px}.lookLaunch{font-size:11px}}
 [data-skin=custom]{--accent-f3ce78:var(--gold2);--accent-e9c975:var(--gold2);--accent-e2bf61:var(--gold2);--accent-e9ca83:var(--gold2);--accent-e8ca83:var(--gold2);--accent-e3c987:var(--gold2);--shade-b9a887:var(--muted);--shade-2a2316:var(--bg4);--shade-0c0a06:var(--on-key)}
+/* Contraste de lectura y acentos discretos */
+:root[data-skin=original]{--bg:#171513;--bg2:#201e1b;--bg3:#282522;--bg4:#35302b;--text:#f1ede7;--muted:#bcb5ac;--muted2:#aaa197;--gold:#cfaf79;--gold2:#e4c99d;--border:#ffffff16;--border2:#ffffff25;--border3:#ffffff3a;--accent-e2bf61:#ddc398;--accent-e9c975:#ddc398;--accent-f3ce78:var(--text);--accent-e8ca83:var(--text);--accent-e9ca83:var(--text);--accent-e3c987:var(--muted);--shade-b9a887:var(--muted)}
+:root{--glow-s:none;--hi-bg:none}
+body :is(.dash-sheet,.hm-card,.header,.rules-panel,.tabbar,.id-card,.habit-item) *{text-shadow:none!important}
+#rules-panel{background:var(--bg2);border-color:var(--border);padding:14px;border-radius:16px}
+#rules-panel :is(.gd-h2,.gd-sec summary,.gd-sec[open] summary,.gd-btn,.rules-title,.gd-close,.gd-day b,.gd-feat b){color:var(--text);box-shadow:none;text-shadow:none}
+#rules-panel .gd-h2{font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+#rules-panel .gd-day{grid-template-columns:1fr;gap:0;padding:0 12px;border-radius:12px;background:var(--bg3)}
+#rules-panel .gd-day>div{background:none;border:0;border-radius:0;padding:12px 0}
+#rules-panel .gd-day>div+div{border-top:1px solid var(--border)}
+#rules-panel .gd-sec{background:none;border:0;border-bottom:1px solid var(--border2);border-radius:0;box-shadow:none;margin:0}
+#rules-panel .gd-sec summary{padding:14px 3px;font:500 14px/1.4 Inter,sans-serif;min-height:52px}
+#rules-panel .gd-sec summary:after{content:'+';font-size:19px;color:var(--muted)}
+#rules-panel .gd-sec[open] summary:after{content:'−';color:var(--gold2)}
+#rules-panel .gd-body{font-size:14px;padding:0 4px 16px;line-height:1.6}
+#rules-panel .gd-ic{display:none}
+#rules-panel .gd-btn,.rules-btn{background:var(--bg3);border-color:var(--border2);color:var(--text)}
+.dash-sheet .dash-h span:first-child,.dash-sheet .ns-note b,.dash-sheet .ed-seg button,.hm-card>small,.hm-card .dash-h span:first-child,#node-sheet summary,.dash-sheet .dash-kicker,.hm-card .hm-link{color:var(--text)}
+.dash-sheet .ed-seg button[aria-pressed=true]{color:var(--text);box-shadow:none;background:var(--bg4)}
+.dash-sheet .ed-seg button:not([aria-pressed=true]){color:var(--muted)}
+.dash-sheet .ns-title,.title,.habit-name{color:var(--text)}
+.betaBar button,.tabbar button,.homeTools button,.ed-add{touch-action:manipulation}
+.homeTools,.symbolTools,.focusHead,.orderLine{display:flex;align-items:center;gap:8px}
+.homeTools{margin-bottom:14px}
+.homeTools button,.focusHead button,.symbolTools button,.orderLine button,.avatarOptions button,.symbolGrid button,.orderLine i{border:1px solid var(--border2);background:var(--bg2);color:var(--text);font:500 13px Inter,sans-serif;border-radius:11px;min-height:46px;padding:9px;cursor:pointer}
+.homeTools button{flex:1}.homeTools button:first-child{background:var(--text);color:var(--bg);font-weight:600}
+#tab-home>[hidden]{display:none!important}
+.orderLine{border-bottom:1px solid var(--border);padding:5px 0;gap:5px;scroll-margin:90px}
+.orderLine button[data-move="0"]{display:flex;align-items:center;gap:9px;flex:1;text-align:left;padding:4px 0;border:0;min-width:0}
+.orderLine i{display:grid;place-items:center;min-height:22px;height:22px;width:22px;padding:0;border-radius:6px;flex-shrink:0}
+.orderLine button[aria-pressed=true] i{background:var(--gold2);color:var(--on-key,#171513)}
+.orderLine button[aria-pressed=false]{color:var(--muted)}
+.orderLine button:not(:first-child){width:44px;font-size:19px;background:var(--bg3)}
+.orderLine button:disabled{opacity:.25}
+.iconsPanel{border:1px solid var(--border2);padding:5px 10px;border-radius:12px;margin:10px 0}
+#node-sheet .iconsPanel summary{display:flex;align-items:center;gap:10px;min-height:46px;font-size:14px;list-style:none;padding:3px 0}
+.iconsPanel summary small{margin-left:auto;color:var(--muted)}
+.symbolPreview{font-size:23px}
+.symbolTools{margin:8px 0}.symbolTools input{background:var(--bg);color:var(--text);font-size:16px;min-width:0;flex:1;border:1px solid var(--border2);border-radius:9px;padding:10px;min-height:46px}
+.symbolGrid,.avatarOptions{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:4px;margin-bottom:8px}
+.iconsPanel h4{font:500 12px Inter,sans-serif;color:var(--muted);margin:14px 0 6px}
+.symbolGrid button,.avatarOptions button{background:var(--bg3);font-size:22px;padding:4px}
+.symbolGrid button[aria-pressed=true],.avatarOptions button[aria-pressed=true]{border-color:var(--gold);outline:1px solid var(--gold)}
+.avatarOptions{grid-template-columns:repeat(3,1fr)}
+.avatarOptions small{display:block;font-size:11px;margin:3px 0}
+.avatarOptions button:disabled,.lookOptions button:disabled{opacity:.65;cursor:default}
+.lookOptions button:disabled{flex-wrap:wrap}
+body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){display:none!important}
+#todayOnly{max-width:560px;margin:0 auto;padding:0 6px}
+.focusHead{justify-content:space-between;border-bottom:1px solid var(--border2);padding:4px 0 14px}
+.focusHead button{padding:0 20px}.focusHead span{font-size:14px;font-weight:600}
+.focusDate{color:var(--muted);margin:32px 0 6px;font-size:14px}
+#todayOnly h1{letter-spacing:-.035em;font:600 32px/1.2 Inter,sans-serif;margin-bottom:18px}
+.focusBar{height:5px;background:var(--bg4);border-radius:8px;overflow:hidden}
+.focusBar i{display:block;height:100%;background:var(--up)}
+#todayOnly summary,#todayOnly h2{font:500 14px Inter,sans-serif;color:var(--muted);margin:20px 0 4px;padding:12px 0}
+#todayOnly summary{cursor:pointer;min-height:46px}
+.focusRow{display:flex;align-items:center;gap:14px;background:none;width:100%;text-align:left;color:var(--text);border:0;border-bottom:1px solid var(--border2);padding:17px 0;cursor:pointer;font:500 17px/1.4 Inter,sans-serif;overflow-wrap:anywhere}
+.focusRow small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.focusCheck{flex:none;border:1.5px solid var(--muted);display:grid;place-items:center;width:25px;height:25px;border-radius:50%}
+#rankNotice{position:fixed;top:calc(env(safe-area-inset-top) + 20px);left:50%;transform:translateX(-50%);border:1px solid var(--border3);color:var(--text);background:var(--bg3);border-radius:16px;padding:15px 22px;z-index:11000;pointer-events:none;max-width:92%;width:max-content;text-align:center}
+@media(prefers-reduced-motion:no-preference){#rankNotice:not([hidden]){animation:rankRise .48s ease-out}@keyframes rankRise{from{transform:translate(-50%,12px) scale(.94);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}}
+.focusHead{position:sticky;top:0;background:var(--bg);z-index:2;padding-top:calc(10px + env(safe-area-inset-top))}
+.homeTools button{min-width:0;padding:10px 3px}
+#rules-panel .gd-x,#rules-panel .gd-body b,.header .rules-btn{color:var(--text);text-shadow:none;box-shadow:none}
+#rules-panel .gd-body p{margin:0 0 12px}
+#rules-panel .gd-body p:last-child{margin:0}
+@media(max-width:380px){.header .subtitle{letter-spacing:.07em;line-height:1.4}.date-badge{white-space:normal}.symbolTools button{padding:5px}}
+@media(prefers-reduced-motion:reduce){.dash-sheet{animation:none!important}}
 </style><style id="skinVars"></style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -940,10 +998,10 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
   <div class="t-rank" id="t-rank"></div>
 </div>
 
-<div class="header">
+<div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.2</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.3</div>
     <button class="lookLaunch" onclick="appearance()"><i></i><i></i><i></i>Apariencia</button>
   </div>
   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
@@ -970,11 +1028,17 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
     <div><b>3 · Revisá tu avance</b><small>Tocá los puntos del hábito para ver su calendario. En Revisión podés planificar la próxima semana.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="rmOpenHabs()">Gestionar hábitos</button><button class="gd-btn" onclick="appearance()">Probar colores</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.2</div>
+  <div class="gd-h2">Guía rápida · Beta 1.3</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
+  <details class="gd-sec"><summary>Novedades · Personalizá tu día</summary><div class="gd-body">
+  <p><b>Íconos.</b> Al crear o editar un hábito, abrí Ícono del hábito. Elegí entre 48 opciones, pegá un emoji o tocá Sin ícono. Guardá el hábito.</p>
+  <p><b>Inicio → Organizar inicio.</b> Tocá el nombre de una tarjeta para ocultarla o mostrarla. Movela con las flechas y guardá. Restablecer recupera el orden original y muestra todo lo disponible.</p>
+  <p><b>Inicio → Concentración.</b> Tocá un hábito para marcarlo o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. También aparecen hitos disponibles con vencimiento hoy o anterior, sin contadores ni tareas de Google. Tocá Salir para volver.</p>
+  <p><b>Apariencia → Avatar y emblemas.</b> Elegí tu símbolo y guardá el estilo. Tu récord de Progress XP desbloquea emblemas a los 30, 120, 270 y 480 puntos. Al subir de nivel o rango aparece un aviso breve fuera de Concentración.</p>
+  </div></details>
   <details class="gd-sec" id="gd-own"><summary>Apariencia y colores</summary><div class="gd-body">
-  <p>Tocá <b>Apariencia</b> bajo el título o en Inicio → Ajustes. Probá una de las seis paletas y elegí un estilo. Clásico mantiene la tipografía original, Moderno redondea las tarjetas y Compacto muestra más información.</p>
+  <p>Tocá <b>Apariencia</b> bajo el título o en Inicio → Ajustes. Hay seis paletas iniciales. Aurora se abre con 30 Progress XP y Coral con 120. Elegí también un estilo. Clásico mantiene la tipografía original, Moderno redondea las tarjetas y Compacto muestra más información.</p>
   <p>En <b>Elegir mis colores</b> podés cambiar el fondo, el acento y cada identidad. Las señales de calidad y alerta mantienen sus propios colores. La app ajusta el contraste. Tocá <b>Guardar estilo</b> para este perfil o <b>Cancelar</b> para descartar la prueba.</p>
   <p>Para restablecer todo, tocá <b>Volver al diseño original</b> y guardá.</p></div></details>
   <details class="gd-sec"><summary>Editar, duplicar y organizar hábitos</summary><div class="gd-body">
@@ -1100,6 +1164,168 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
 </div>
 
 <script>
+const iconSets=[
+ ['Estudio','📚 📖 ✍️ 🧠 💻 📊 🎓 🧮 🗣️ 🔬 🎧 📝'],
+ ['Salud','💧 🥗 🛌 🧘 🌱 🪥 💊 🫖 🧴 🍎 🫀 🥑'],
+ ['Movimiento','🏓 🏐 🏃 🏋️ 🚴 🏊 🥊 ⚽ 🏀 🎾 🥾 🛹'],
+ ['Vida','🎸 🎨 ♟️ 📷 🐾 💬 🏠 💼 💰 🎯 ☀️ 🌙']
+]
+function cleanIcon(s){
+ const v=String(s||'').trim().slice(0,32)
+ return typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('es').segment(v)][0]?.segment||'':Array.from(v)[0]||''
+}
+function habitTitle(h){
+ const icon=cleanIcon(GSTATE.hab[h.id]?.icon)
+ return (icon?icon+' ':'')+h.name
+}
+function iconPickerHTML(id){
+ const icon=cleanIcon(GSTATE.hab[id]?.icon)
+ return `<details class="iconsPanel"><summary><span class="symbolPreview">${esc(icon)||'＋'}</span>Ícono del hábito <small>Cambiar</small></summary>
+ <div class="symbolTools"><input id="customIcon" maxlength="32" placeholder="Pegá un emoji o símbolo" aria-label="Ícono personalizado" value="${esc(icon)}"><button type="button" id="noIcon">Sin ícono</button></div>
+ ${iconSets.map(([name,items])=>`<h4>${name}</h4><div class="symbolGrid">${items.split(' ').map(x=>`<button type="button" aria-pressed="${icon===x}" data-symbol="${x}">${x}</button>`).join('')}</div>`).join('')}</details>`
+}
+function wireIconPicker(sheet){
+ const input=sheet.querySelector('#customIcon'),p=sheet.querySelector('.iconsPanel')
+ const show=()=>{
+   const icon=cleanIcon(input.value)
+   p.querySelector('.symbolPreview').textContent=icon||'＋'
+   p.querySelectorAll('[data-symbol]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.symbol===icon)))
+ }
+ input.oninput=show
+ input.onchange=()=>{input.value=cleanIcon(input.value);show()}
+ p.onclick=e=>{
+   const b=e.target.closest('[data-symbol],#noIcon');if(!b)return
+   input.value=b.dataset.symbol||'';show();p.open=false
+   p.querySelector('summary').focus({preventScroll:true})
+ }
+}
+const homeNames={start:'Primeros pasos',season:'Temporada',monday:'Aviso del lunes',calendar:'Tu día · Google',routine:'Mi rutina',goals:'Objetivos prioritarios',next:'Siguientes acciones',habits:'Hábitos',debt:'Penalidades',strategy:'Progreso estratégico',discipline:'Disciplina',diagnosis:'Diagnóstico',settings:'Ajustes'}
+function homePrefs(cfg){
+ const keys=Object.keys(homeNames),known=k=>keys.includes(k)
+ return {order:[...new Set([...(Array.isArray(cfg?.order)?cfg.order.filter(known):[]),...keys])],hidden:Array.isArray(cfg?.hidden)?cfg.hidden.filter(known):[]}
+}
+function arrangeHome(host){
+ const pref=homePrefs(GSTATE.cfg.home)
+ const cards=[...host.children]
+ for(const id of pref.order){
+   const el=cards.find(c=>c.dataset.home===id)
+   if(!el)continue
+   el.hidden=pref.hidden.includes(id)
+   host.appendChild(el)
+ }
+ host.insertAdjacentHTML('afterbegin','<div class="homeTools"><button onclick="openFocus()">◎ Concentración</button><button onclick="organizeHome()">Organizar inicio</button></div>')
+ if(!cards.some(x=>!x.hidden))host.insertAdjacentHTML('beforeend','<p class="ns-desc">No hay tarjetas visibles hoy. Tocá Organizar inicio para elegirlas.</p>')
+}
+function organizeHome(){
+ let v=homePrefs(GSTATE.cfg.home)
+ const q=betaPanel('Organizar inicio',`<p class="ns-desc">Tocá una tarjeta para mostrarla u ocultarla. Usá las flechas para moverla. Algunas aparecen solo cuando hay datos.</p>
+ <div id="cardRows"></div><button class="ed-add" id="allCards">Restablecer orden y mostrar todo</button>
+ <div class="lookFoot"><button class="ed-add" id="homeCancel">Cancelar</button><button class="ns-btn" id="homeSave">Guardar</button></div>`)
+ const rows=q('#cardRows')
+ function draw(){
+   rows.innerHTML=v.order.map((key,i)=>{
+     const shown=!v.hidden.includes(key),title=homeNames[key]
+     return `<div class="orderLine" data-card="${key}"><button aria-pressed="${shown}" data-move="0"><i aria-hidden="true">${shown?'✓':''}</i>${title}</button><button data-move="-1" aria-label="Subir ${title}" ${i===0?'disabled':''}>↑</button><button data-move="1" aria-label="Bajar ${title}" ${i===v.order.length-1?'disabled':''}>↓</button></div>`
+   }).join('')
+ }
+ draw()
+ rows.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return
+  const key=b.parentElement.dataset.card,i=v.order.indexOf(key),delta=Number(b.dataset.move)
+  if(!delta)v.hidden=v.hidden.includes(key)?v.hidden.filter(x=>x!==key):[...v.hidden,key]
+  else{const j=i+delta;if(j<0||j>=v.order.length)return;[v.order[i],v.order[j]]=[v.order[j],v.order[i]]}
+  draw()
+  const el=rows.querySelector('[data-card="'+key+'"]')
+  el.querySelector('[data-move="'+delta+'"]').focus({preventScroll:true})
+  el.scrollIntoView({block:'nearest'})
+ }
+ q('#allCards').onclick=()=>{v=homePrefs();draw()}
+ q('#homeCancel').onclick=rmHide
+ q('#homeSave').onclick=()=>{
+  const prev=GSTATE.cfg.home;GSTATE.cfg.home=v
+  try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE))}catch{GSTATE.cfg.home=prev;return}
+  saveGoals();rmHide();renderHome();window.scrollTo(0,0)
+ }
+}
+let inFocus=false,focusScroll=0
+function openFocus(){
+ if(inFocus)return
+ focusScroll=window.scrollY;inFocus=true
+ document.body.classList.add('inFocus')
+ document.getElementById('todayOnly').hidden=false
+ drawFocus();window.scrollTo(0,0);document.getElementById('endFocus').focus({preventScroll:true})
+}
+function leaveFocus(){
+ inFocus=false;document.body.classList.remove('inFocus')
+ document.getElementById('todayOnly').hidden=true
+ setTab(curTab,true);window.scrollTo(0,focusScroll)
+}
+function focusList(td){
+ const mon=weekMonday(td)
+ return activeHabits().filter(h=>{
+  const d=D[h.id]
+  if(!d||isOff(h.id,td))return false
+  const freq=FREQ_NUM[rulesAt(h.id,td)?.f||h.f]||7
+  if(freq===7||d.hist.includes(td))return true
+  const available=datesInWeek(mon).filter(x=>!isOff(h.id,x)).length
+  return d.hist.filter(x=>x>=mon&&x<td).length<Math.min(freq,available)
+ })
+}
+function drawFocus(){
+ if(!inFocus)return
+ const td=today(),list=focusList(td),done=list.filter(h=>D[h.id].hist.includes(td)),remaining=list.filter(h=>!D[h.id].hist.includes(td))
+ const tasks=activeMs().filter(m=>!m.locked&&!m.count&&m.due&&m.due<=td&&rmStatus(m)==='avail').sort((a,b)=>a.due.localeCompare(b.due))
+ const host=document.getElementById('todayOnly')
+ const row=(h,checked)=>{
+  const m=habMeta(h.id),v=D[h.id].entries?.[td]?.amount??(checked?m.target:0)
+  return `<button class="focusRow" data-do="${esc(h.id)}"><span class="focusCheck" aria-hidden="true">${checked?'✓':''}</span><span>${esc(habitTitle(h))}<small>${isLocked(h.id)?'Bloqueado · ver penalidades':m.target?esc(v+' / '+m.target+' '+m.unit):checked?'Completado · tocar para revisar':esc(ID_CFG[h.k].label)}</small></span></button>`
+ }
+ const n=remaining.length+tasks.length,expanded=host.querySelector('details')?.open
+ host.innerHTML=`<div class="focusHead"><span>◎ Concentración</span><button id="endFocus">Salir</button></div>
+ <p class="focusDate">${esc(fmtD(td))}</p><h1>${n===0?'Todo al día':n===1?'1 pendiente':n+' pendientes'}</h1>
+ ${list.length?`<div class="focusBar"><i style="width:${100*done.length/list.length}%"></i></div><p class="ns-note">${done.length} de ${list.length} hábitos completados</p>`:''}
+ ${remaining.map(h=>row(h,false)).join('')}
+ ${tasks.length?'<h2>Hitos con fecha</h2>':''}
+ ${tasks.map(m=>`<button class="focusRow" data-task="${esc(m.id)}"><span aria-hidden="true">◇</span><span>${esc(m.title)}<small>${m.due===td?'Hoy':'Vencido · '+fmtShort(m.due)}</small></span></button>`).join('')}
+ ${!n?'<p class="ns-desc">No quedan hábitos programados ni hitos disponibles con vencimiento hasta hoy.</p>':''}
+ ${done.length?`<details ${expanded?'open':''}><summary>Completados hoy · ${done.length}</summary>${done.map(h=>row(h,true)).join('')}</details>`:''}`
+ host.querySelector('#endFocus').onclick=leaveFocus
+ host.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{
+   const id=b.dataset.do
+   if(isLocked(id)&&!D[id].hist.includes(td))return openHabitDash(id)
+   if(D[id].entries?.[td])return logDay(id)
+   toggle(id);drawFocus()
+ })
+ host.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.task))
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawFocus()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&inFocus&&!rmSheet&&!dash.k)leaveFocus()},true)
+const milestones=[0,30,120,270,480]
+const emblems=['🌱','🧭','🦊','🦉','🐉']
+function rewardXP(){return Math.max(Number(PSTATE.bestProgress)||0,xpSum())}
+function avatarMark(){return emblems.includes(GSTATE.cfg.avatar)?GSTATE.cfg.avatar:'◉'}
+function showPlayer(){
+ const el=document.getElementById('profileBtn')
+ el.textContent=avatarMark()+' '+readProfiles()[pid]
+}
+function rewardPanel(){
+ return `<details class="hm-card"><summary>Avatar y emblemas · ${rewardXP()} XP récord</summary><p class="ns-note">Elegí un emblema como avatar del perfil. Se desbloquean con Progress XP.</p><div class="avatarOptions">${['◉',...emblems].map((x,i)=>{
+ const amount=milestones[i-1]||0
+ return `<button data-emblem="${x}" ${rewardXP()<amount?'disabled':''} aria-label="Avatar ${x} · ${amount} XP">${x}<small>${i===0?'Original':amount?amount+' XP':'Libre'}</small></button>`
+ }).join('')}</div></details>`
+}
+function levelNotice(label){
+ if(inFocus||failed)return
+ const el=document.getElementById('rankNotice')
+ el.textContent='✦  '+label;el.hidden=false
+ clearTimeout(el.timer);el.timer=setTimeout(()=>el.hidden=true,2500)
+}
+function celebrateHabit(id,prev,next){
+ const a=getRank(prev,HABIT_RANKS),b=getRank(next,HABIT_RANKS)
+ if(b.m>a.m)levelNotice('Nuevo rango · '+b.n)
+}
+
+
 let memoryOnly=false
 function storage(key){
  try{const store=window[key];store.getItem('tg');return store}catch{
@@ -1202,7 +1428,7 @@ function changeRule(c,f,days,from){
 }
 function logDay(id,ds=today()){
  const h=HABITS.find(x=>x.id===id),d=D[id],m=habMeta(id),entry=d.entries?.[ds]||{},done=d.hist.includes(ds)
- const q=betaPanel(h.name,`<label class="ed-f"><span>Fecha del registro</span><input id="day" type="date" max="${today()}" value="${ds}"></label>
+ const q=betaPanel(habitTitle(h),`<label class="ed-f"><span>Fecha del registro</span><input id="day" type="date" max="${today()}" value="${ds}"></label>
  <div class="ed-row"><button id="yday" class="ed-add">Ayer</button><button id="now" class="ed-add">Hoy</button></div>
  <p class="ns-note">${done?'Completado':'Sin completar'} · ${esc(rulesAt(id,ds)?.f||h.f)}</p>
  ${m.target?`<label class="ed-f"><span>Cantidad · meta de ${m.target} ${esc(m.unit)}</span><input id="amount" type="number" min="0" step="any" value="${entry.amount??(done?m.target:0)}"></label><p id="percent" class="ns-note"></p>`:''}
@@ -1222,7 +1448,7 @@ function logDay(id,ds=today()){
  if(amt&&!clear&&(!amt.value||!amt.checkValidity())){amt.required=true;amt.reportValidity();return}
  const on=!clear&&(!amt||+amt.value>=m.target)
  if(!done&&on&&isLocked(id))return showToast(h.name,0,'Saldá una penalidad para continuar')
- const prev=JSON.stringify([D,PSTATE])
+ const prev=JSON.stringify([D,PSTATE]),oldRankStreak=calcStreak(d.hist,h.f)
  d.entries??={}
  if(clear)delete d.entries[ds];else d.entries[ds]={amount:amt?+amt.value:null,note:q('#note').value.trim(),target:m.target||0}
  d.hist=d.hist.filter(x=>x!==ds)
@@ -1234,7 +1460,7 @@ function logDay(id,ds=today()){
  for(const date of Object.keys(d.blunderLog||{}))if(date>=ds&&calcStreak(d.hist,rulesAt(id,date)?.f||h.f,date,id,true)>0){
  delete d.blunderLog[date];D._debts=(D._debts||[]).filter(x=>x.hid!==id||x.kind!=='break'||x.date!==date||x.paid)
  }
- saveData(D);savePlan();finishHabitChange()
+ saveData(D);savePlan();finishHabitChange();if(ds===today())celebrateHabit(id,oldRankStreak,d.prevStreak)
  if(!failed){
  const undo=document.getElementById('undo-day')
  clearTimeout(undo.timer);undo.hidden=false;undo.onclick=()=>{[D,PSTATE]=JSON.parse(prev);saveData(D);savePlan();undo.hidden=true;finishHabitChange()}
@@ -1585,7 +1811,7 @@ function debtRowHTML(x,showName,k){
   return `<div class="debt-row${x.paid?' paid':''}" role="checkbox" aria-checked="${x.paid}" tabindex="0" data-did="${x.id}">
     <div class="debt-ck">${x.paid?'✓':''}</div>
     <div class="debt-main">
-      <div class="debt-top">${showName?`<span class="debt-name">${esc(h.name)}</span>`:''}<span class="debt-lv l${x.level}">NV.${x.level}</span></div>
+      <div class="debt-top">${showName?`<span class="debt-name">${esc(habitTitle(h))}</span>`:''}<span class="debt-lv l${x.level}">NV.${x.level}</span></div>
       <div class="debt-txt">${esc(penText(x.hid,x.level))}</div>
       <div class="debt-why">${x.why}${x.paid?' · saldada '+fmtShort(x.paidAt):''}</div>
     </div></div>`;
@@ -1652,6 +1878,7 @@ function toggle(id){
 function applyQuality(id,qualityId){
   const td=today(),d=D[id],h=HABITS.find(x=>x.id===id);
   if(isLocked(id))return;
+  const oldRankStreak=calcStreak(d.hist,h.f);
   if(!d.hist.includes(td)){
     d.hist.push(td);d.completedAt=Date.now();
     // sin recorte de 150 días: el dashboard necesita todo el historial
@@ -1664,7 +1891,7 @@ function applyQuality(id,qualityId){
   activePicker=null;
   saveData(D);
   const q=getQuality(qualityId);
-  const ns=calcStreak(d.hist,h.f);
+  const ns=calcStreak(d.hist,h.f);celebrateHabit(id,oldRankStreak,ns);
   const sign=q.delta>0?'+':'';
   showToast(h.name+' — '+q.symbol+' '+q.label, ns,
     getRank(ns,HABIT_RANKS).n+(q.delta!==0?` (${sign}${q.delta} pts)`:''));
@@ -1796,7 +2023,7 @@ function habitRow(h,td,k,indented){
   const nameRow=document.createElement('div');
   nameRow.className='habit-name-row';
   const nameEl=document.createElement('span');
-  nameEl.className='habit-name';nameEl.textContent=h.name;
+  nameEl.className='habit-name';nameEl.textContent=habitTitle(h);
   nameRow.appendChild(nameEl);
   const badge=qualityBadgeEl(todayQ);
   if(badge)nameRow.appendChild(badge);
@@ -1812,7 +2039,7 @@ function habitRow(h,td,k,indented){
       ${blunderHTML}
       ${debtHTML}
     </div>
-    <div class="habit-right" role="button" tabindex="0" aria-label="Ver dashboard de ${esc(h.name)}">
+    <div class="habit-right" role="button" tabindex="0" aria-label="Ver dashboard de ${esc(habitTitle(h))}">
       <div class="habit-pts ${k}">${pts}<span class="chev">›</span></div>
       ${trendBadge(tr,true)}
       ${s>0?`<div class="habit-streak">${s}d</div>`:''}
@@ -2261,7 +2488,7 @@ function renderHabitDash(){
       <div>
         ${dash.prev?'<button class="dash-back" id="dash-back">‹ Volver</button>':''}
         <div class="dash-kicker">${esc(ID_CFG[k].label.toUpperCase())}${parent?' · '+parent.toUpperCase():''} · ${h.f.toUpperCase()}</div>
-        <div class="dash-eyebrow">${esc(h.name)}</div>
+        <div class="dash-eyebrow">${esc(habitTitle(h))}</div>
         <div class="dash-hero">${cur}<span class="dash-unit"> pts</span></div>
         <div class="dash-sub"><span>${rk.n}</span>${trendBadge(trendOf(r=>ptsAt(d,h.f,r)))}<span>vs hace ${TREND_DAYS} días</span></div>
       </div>
@@ -2298,20 +2525,20 @@ function renderHabitDash(){
     <div class="dash-card">
       <div class="dash-h"><span>Evolución de puntos</span></div>
       <div class="chart-host" id="ch-pts" tabindex="0" role="img"
-        aria-label="Evolución de puntos de ${esc(h.name)}: de ${pts[0]} a ${cur} en ${rangeLbl}. Usá las flechas para recorrer los días."></div>
+        aria-label="Evolución de puntos de ${esc(habitTitle(h))}: de ${pts[0]} a ${cur} en ${rangeLbl}. Usá las flechas para recorrer los días."></div>
       ${fewData?`<div class="dash-note">Todavía no hay cumplimientos en este período: el gráfico se arma a medida que lo completás.</div>`:''}
     </div>
 
     <div class="dash-card">
       <div class="dash-h"><span>Racha</span><span style="text-transform:none;letter-spacing:0">${freq<7?'días cumplidos acumulados':'días seguidos'}</span></div>
       <div class="chart-host" id="ch-strk" tabindex="0" role="img"
-        aria-label="Evolución de la racha de ${esc(h.name)}: de ${strk[0]} a ${s} días. Usá las flechas para recorrer los días."></div>
+        aria-label="Evolución de la racha de ${esc(habitTitle(h))}: de ${strk[0]} a ${s} días. Usá las flechas para recorrer los días."></div>
     </div>
 
     <div class="dash-card">
       <div class="dash-h"><span>Puntos ganados por día</span><span style="text-transform:none;letter-spacing:0">${days.length} días</span></div>
       <div class="chart-host" id="ch-earn" tabindex="0" role="img"
-        aria-label="Puntos ganados por día en ${esc(h.name)}, coloreados por calidad. Usá las flechas para recorrer los días."></div>
+        aria-label="Puntos ganados por día en ${esc(habitTitle(h))}, coloreados por calidad. Usá las flechas para recorrer los días."></div>
       <div class="dq" style="margin-top:10px">
         ${QUALITIES.filter(q=>!q.autoOnly).map(q=>`<div class="dq-i${qc[q.id]?'':' zero'}"><span class="q-badge ${q.cls}">${q.symbol}</span>${qc[q.id]}</div>`).join('')}
         <div class="dq-i${blunders?'':' zero'}" title="Blunders automáticos"><span class="q-badge q-blunder">??</span>${blunders}</div>
@@ -2330,7 +2557,7 @@ function renderHabitDash(){
       <button class="dash-link" id="dash-tbl" aria-expanded="${dash.table}">${dash.table?'Ocultar tabla':'Ver como tabla'}</button>
     </div>
     ${dash.table?`<div class="dash-tablewrap"><table class="dash-table">
-      <caption class="sr-only">Historial diario de ${esc(h.name)}</caption>
+      <caption class="sr-only">Historial diario de ${esc(habitTitle(h))}</caption>
       <thead><tr><th>Fecha</th><th>Calidad</th><th>Pts día</th><th>Racha</th><th>Total</th></tr></thead>
       <tbody>${hist.map(({ds,i})=>{const e=i?earnedAt(ds):null;return `<tr><td>${fmtShort(ds)}</td><td>${e?e.q.symbol:'—'}</td><td>${i?(e?sgn(e.v):'0'):'inicio'}</td><td>${strk[i]}d</td><td>${pts[i]}</td></tr>`;}).join('')}</tbody>
     </table></div>`:''}
@@ -2502,7 +2729,7 @@ function renderAudit(){
   };
 }
 function habRootsAny(hid){return (HAB_CHAIN[hid]||[]).map(id=>PTASK[id]).filter(Boolean);}
-function render(){
+function render(){drawFocus();
   const td=today();
   renderAudit();
   const fmt=new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
@@ -2646,7 +2873,9 @@ const palettes=[
  ['Bosque','#0e1c18','#b5df87','#7cdbcf','#f7b6a1','#efcd75'],
  ['Órbita','#17132a','#cbb1ff','#8ddcf7','#ff98c6','#e7cf75'],
  ['Grafito','#131519','#e7e9f0','#97baff','#f3b4a0','#87d9c0'],
- ['Papel','#f7f4eb','#82421e','#265294','#943759','#21634a']
+ ['Papel','#f7f4eb','#82421e','#265294','#943759','#21634a'],
+ ['Aurora','#101b23','#9feebb','#85c8ff','#e7a0e7','#d3e885'],
+ ['Coral','#25171e','#ffb09c','#9fd8f8','#f9a2bf','#e5cb90']
 ]
 const skinStyles=['Clásico','Moderno','Compacto']
 function validSkin(v){
@@ -2666,7 +2895,7 @@ function applySkin(value){
  const classic=name==='Clásica'&&colors.join()===palettes[0].slice(1).join()
  root.dataset.skin=classic?'original':'custom'
  root.dataset.layout=['classic','modern','compact'][skinStyles.indexOf(style)]
- document.querySelector('meta[name=theme-color]').content=base
+ document.querySelector('meta[name=theme-color]').content=classic?'#171513':base
  const target=document.getElementById('skinVars')
  if(classic){target.textContent='';return false}
  const light=lumHex(base)>.179,ink=light?'#000000':'#ffffff'
@@ -2694,12 +2923,12 @@ function applySkin(value){
  return adjusted
 }
 function appearance(){
- let draft=validSkin(GSTATE.cfg.appearance)
+ let draft=validSkin(GSTATE.cfg.appearance),avatar=avatarMark()
  const q=betaPanel('Apariencia',`<div class="lookSample"><div><span>VISTA PREVIA</span><b>Lectura</b></div><strong>15 / 20</strong><div class="lookTrack"><i></i></div><div class="lookIds">${['c','a','t'].map(k=>`<span style="color:var(--${k}-text)">● ${esc(ID_CFG[k].label)}</span>`).join('')}</div></div>
- <div class="lookHeading">Paleta</div><div class="lookOptions">${palettes.map(([n,b,a,...ids],i)=>`<button data-palette="${i}" style="background:${b};color:${a}"><span>${n}</span><span class="lookDots">${[a,...ids].map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`).join('')}</div>
+ <div class="lookHeading">Paleta</div><div class="lookOptions">${palettes.map(([n,b,a,...ids],i)=>`<button data-palette="${i}" ${i>=6&&rewardXP()<(i===6?30:120)?'disabled':''} style="background:${b};color:${a}"><span>${n}${i>=6&&rewardXP()<(i===6?30:120)?' 🔒 '+(i===6?30:120)+' XP':''}</span><span class="lookDots">${[a,...ids].map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`).join('')}</div>
  <div class="lookHeading">Estilo</div><div class="ed-seg" id="looks">${skinStyles.map(s=>`<button data-look="${s}">${s}</button>`).join('')}</div>
  <details class="hm-card"><summary>Elegir mis colores</summary><div class="pickColors">${['Fondo','Acento',...['c','a','t'].map(k=>ID_CFG[k].label)].map((s,i)=>`<label><input type="color" data-pick="${i}" aria-label="${esc(s)}"><span>${esc(s)}</span></label>`).join('')}</div></details>
- <p class="ns-note" role="status" id="contrastNote"></p><button class="ed-add" id="resetLook">Volver al diseño original</button>
+ ${rewardPanel()}<p class="ns-note" role="status" id="contrastNote"></p><button class="ed-add" id="resetLook">Volver al diseño original</button>
  <div class="lookFoot"><button class="ed-add" id="cancelLook">Cancelar</button><button class="ns-btn" id="saveLook">Guardar estilo</button></div>`)
  rmSheet.skin=true
  const all=s=>document.querySelectorAll('#node-sheet '+s)
@@ -2707,19 +2936,21 @@ function appearance(){
    const adjusted=applySkin(draft)
    all('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',palettes[+b.dataset.palette].slice(1).join()===draft.colors.join()))
    all('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===draft.style))
+   all('[data-emblem]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.emblem===avatar)))
    all('[data-pick]').forEach(b=>b.value=draft.colors[+b.dataset.pick])
    q('#contrastNote').textContent=adjusted?'Ajustamos el contraste para que puedas leer los textos.':'La vista previa no cambia tu perfil hasta que guardes.'
  }
  all('[data-palette]').forEach(b=>b.onclick=()=>{const p=palettes[+b.dataset.palette];draft.name=p[0];draft.colors=p.slice(1);draw()})
  all('[data-look]').forEach(b=>b.onclick=()=>{draft.style=b.dataset.look;draw()})
+ all('[data-emblem]').forEach(b=>b.onclick=()=>{avatar=b.dataset.emblem;draw()})
  all('[data-pick]').forEach(b=>b.oninput=()=>{draft.colors[+b.dataset.pick]=b.value;draw()})
- q('#resetLook').onclick=()=>{draft=validSkin(null);draw()}
+ q('#resetLook').onclick=()=>{draft=validSkin(null);avatar='◉';draw()}
  q('#cancelLook').onclick=rmHide
  q('#saveLook').onclick=()=>{
-   const prev=GSTATE.cfg.appearance
+   const prev=GSTATE.cfg.appearance,oldAvatar=GSTATE.cfg.avatar;GSTATE.cfg.avatar=avatar
    GSTATE.cfg.appearance=draft
-   try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE))}catch{GSTATE.cfg.appearance=prev;return}
-   saveGoals();rmHide();showToast('Apariencia',0,'Estilo guardado en este perfil')
+   try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE))}catch{GSTATE.cfg.appearance=prev;GSTATE.cfg.avatar=oldAvatar;return}
+   saveGoals();showPlayer();rmHide();showToast('Apariencia',0,'Estilo guardado en este perfil')
  }
  draw()
 }
@@ -2975,7 +3206,7 @@ function rmShow(){
     c.focus({preventScroll:true})
   }
 }
-function rmHide(){
+function rmHide(){drawFocus();
   if(rmSheet?.skin)applySkin(GSTATE.cfg.appearance)
   if(manager&&!rmSheet?.habs){showManager();return}
   const anchor=manager?.anchor
@@ -2991,7 +3222,7 @@ function rmOpenSheet(id){rmSheet={id};rmRenderSheet();rmShow();}
 function rmOpenGoal(){rmSheet={goal:true};rmRenderSheet();rmShow();}
 function rmOpenEdGoal(id){rmSheet={edGoal:true,id};rmRenderSheet();rmShow();}
 function rmOpenEdMs(id){rmSheet={edMs:true,id};rmRenderSheet();rmShow();}
-function rmRefresh(){
+function rmRefresh(){drawFocus();
   syncCustomHabits();
   syncTabs();
 
@@ -3152,6 +3383,8 @@ function xpSync(){
   let ch=false;
   Object.keys(want).forEach(k=>{const o=PSTATE.xp[k],n=want[k];if(!o||o.t!==n.t||o.w!==n.w||o.g!==n.g||o.k!==n.k||o.d!==n.d){PSTATE.xp[k]=n;ch=true;}});
   Object.keys(PSTATE.xp).forEach(k=>{if(exist.has(k)&&!want[k]){delete PSTATE.xp[k];ch=true;}});
+  const was=Number(PSTATE.bestProgress)||0,total=xpSum()
+  if(total>was){PSTATE.bestProgress=total;ch=true;if(xpLevel(total).n>xpLevel(was).n&&document.readyState!=='loading')levelNotice('Nivel '+xpLevel(total).n)}
   if(ch)try{db.setItem(PLAN_KEY,JSON.stringify(PSTATE));}catch(e){}
 }
 function xpSum(f){return Object.values(PSTATE.xp).reduce((s,e)=>(!f||f(e))?s+xpAmt(e):s,0);}
@@ -3255,7 +3488,7 @@ function rmRenderRest(sheet){
   const td=today(),AH=activeHabits(),r=GSTATE.cfg.rest;
   const nm=id=>id==='all'?'Todos los hábitos':(HABITS.find(h=>h.id===id)||{name:id}).name;
   const live=GSTATE.pauses.filter(p=>!p.to||p.to>=td);
-  const opts=AH.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');
+  const opts=AH.map(h=>`<option value="${h.id}">${esc(habitTitle(h))}</option>`).join('');
   const recs=GSTATE.rec.slice(-5).reverse().map(x=>`<div class="ns-hist"><span>${esc(nm(x.hid))} · ${esc((REC_CAUSES[x.cause]||['—'])[0])}</span><span>${esc(x.action)} · ${fmtShort(x.d)}</span></div>`).join('');
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">DESCANSO</div><div class="ns-title" id="ns-title">Descanso y recuperación</div></div>
@@ -3426,7 +3659,7 @@ function rmRenderHabs(sheet){
    q('#manageRows').innerHTML=results.map(h=>{
      const meta=habMeta(h.id)
      const desc=state.view==='arch'?hptsAt(h,today())+' puntos conservados':state.view==='bin'?(meta.arch?'Vuelve a Archivados':'Vuelve a Activos'):ID_CFG[h.k].label+' · '+h.f
-     return `<section class="manageItem" data-id="${esc(h.id)}"><button class="manageName" data-action="${state.multi?'pick':state.view==='active'?'log':'none'}" ${state.multi?'aria-pressed="'+state.selected.has(h.id)+'"':state.view==='active'?'':'disabled'}><b>${esc(h.name)}</b><small>${esc(desc)}</small></button>${state.multi?'':'<div class="habitActions">'+buttons(false)+'</div>'}</section>`
+     return `<section class="manageItem" data-id="${esc(h.id)}"><button class="manageName" data-action="${state.multi?'pick':state.view==='active'?'log':'none'}" ${state.multi?'aria-pressed="'+state.selected.has(h.id)+'"':state.view==='active'?'':'disabled'}><b>${esc(habitTitle(h))}</b><small>${esc(desc)}</small></button>${state.multi?'':'<div class="habitActions">'+buttons(false)+'</div>'}</section>`
    }).join('')||`<p class="ns-desc">${state.search?'Sin coincidencias.':({active:'No tenés hábitos activos. Creá uno o reactivá uno archivado.',arch:'No hay hábitos archivados.',bin:'La papelera está vacía.'})[state.view]}</p>`
    count()
  }
@@ -3571,6 +3804,7 @@ function rmRenderEdHab(sheet){
     <div class="dash-top"><div><div class="dash-kicker">${isNew?'NUEVO HÁBITO':'EDITAR HÁBITO'}</div><div class="ns-title" id="ns-title">${isNew?'Hábito':esc(c.name)}</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
     <label class="ed-f"><span>Nombre</span><input id="eh-name" maxlength="40" value="${esc(c.name)}" placeholder="Ej. Meditar, Leer, Entrenar"></label>
+    ${iconPickerHTML(c.id)}
     <div class="ed-f"><span>Identidad</span><div class="ed-seg" id="eh-k">${['c','a','t'].map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${esc(ID_CFG[x].label)}</button>`).join('')}</div></div>
     <label class="ed-f"><span>Frecuencia</span><select id="eh-f">${Object.keys(FREQ_NUM).map(f=>`<option value="${f}"${f===c.f?' selected':''}>${f==='Diario'?'Todos los días':f==='Semanal'?'1 vez por semana':f.replace('x/sem',' veces por semana')}</option>`).join('')}</select></label>
     ${editFields(c,isNew)}
@@ -3582,7 +3816,7 @@ function rmRenderEdHab(sheet){
     <button class="ns-btn" id="eh-save">${isNew?'Crear hábito':'Guardar cambios'}</button>`;
   sheet.querySelector('#ns-close').onclick=rmHide;
   sheet.querySelectorAll('#eh-k button').forEach(b=>b.onclick=()=>{k=b.dataset.k;sheet.className='dash-sheet '+k;sheet.querySelectorAll('#eh-k button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
-  wireEdit(sheet,c,isNew);
+  wireEdit(sheet,c,isNew);wireIconPicker(sheet);
   sheet.querySelector('#eh-save').onclick=()=>{
     const name=sheet.querySelector('#eh-name').value.trim();
     if(!name){sheet.querySelector('#eh-msg').textContent='Poné un nombre al hábito.';return;}
@@ -3595,7 +3829,7 @@ function rmRenderEdHab(sheet){
     if(f!==(last?.f||o.f)||JSON.stringify(days)!==JSON.stringify(last?.days??null)){
       changeRule(o,f,days,!isNew&&q('#when').value==='next'?addDays(weekMonday(today()),7):today())
     }
-    Object.assign(m,{target:+q('#target').value,unit:q('#unit').value.trim()||'unidades',goal:q('#assoc').value,kind:q('#kind').value,noPen:q('#noPen').checked})
+    Object.assign(m,{icon:cleanIcon(q('#customIcon').value),target:+q('#target').value,unit:q('#unit').value.trim()||'unidades',goal:q('#assoc').value,kind:q('#kind').value,noPen:q('#noPen').checked})
     if(q('#autoFreq'))o.manual=!q('#autoFreq').checked
     o.name=name;o.k=k;o.pen=sheet.querySelector('#eh-pen').value.trim();
     if(isNew)GSTATE.cust.push(o);
@@ -4321,40 +4555,40 @@ function goRoadmap(gid){if(gid)rmPick(gid);setTab('roadmap');}
 function renderHome(){
   const host=document.getElementById('tab-home'),td=today(),se=seasonNow();
   let html='';
-  if(!GSTATE.goals.length&&!HABITS.length)html+=`<div class="hm-card"><div class="dash-h"><span>Cómo empezar</span></div><p class="ns-note" style="margin:0 0 8px">Todavía está vacío. Creá tu primer objetivo, sumá un hábito o cargá un ejemplo para explorar.</p><button type="button" class="ns-btn" id="em-goal">＋ Crear objetivo</button><button type="button" class="ed-add" id="em-hab">＋ Crear hábito</button><button type="button" class="ed-add" id="em-ex">Cargar un ejemplo</button></div>`;
+  if(!GSTATE.goals.length&&!HABITS.length)html+=`<div data-home="start" class="hm-card"><div class="dash-h"><span>Cómo empezar</span></div><p class="ns-note" style="margin:0 0 8px">Todavía está vacío. Creá tu primer objetivo, sumá un hábito o cargá un ejemplo para explorar.</p><button type="button" class="ns-btn" id="em-goal">＋ Crear objetivo</button><button type="button" class="ed-add" id="em-hab">＋ Crear hábito</button><button type="button" class="ed-add" id="em-ex">Cargar un ejemplo</button></div>`;
   if(se){
     const total=daysBetween(se.from,se.to)+1,el=Math.max(0,Math.min(total,daysBetween(se.from,td)+1)),left=Math.max(0,daysBetween(td,se.to));
     const st=seasonStats(se);
-    html+=`<button type="button" class="hm-card hm-season" id="hm-season"><small>Temporada actual</small><b>${esc(se.name)}</b>
+    html+=`<button type="button" data-home="season" class="hm-card hm-season" id="hm-season"><small>Temporada actual</small><b>${esc(se.name)}</b>
       <span>${fmtShort(se.from)} → ${fmtShort(se.to)} · ${td>se.to?'terminada':td<se.from?'empieza pronto':'día '+el+' de '+total+' · faltan '+left+' d'}</span>
       <div class="rm-bar" style="--ik:var(--muted2);margin:8px 0 4px"><i style="width:${Math.round(el/total*100)}%"></i></div>
       <span>Tiempo ${Math.round(el/total*100)}% · avance del plan en la temporada ${st.gain>=0?'+':''}${st.gain} pts</span></button>`;
-  }else html+=`<div class="hm-card"><small>Temporada actual</small><b>Sin temporada</b><button type="button" class="ns-btn" id="hm-newseason" style="margin-top:8px">Crear temporada</button></div>`;
-  html+=mondayHTML();
-  html+=calCardHTML();
-  html+=rutCardHTML();
+  }else html+=`<div data-home="season" class="hm-card"><small>Temporada actual</small><b>Sin temporada</b><button type="button" class="ns-btn" id="hm-newseason" style="margin-top:8px">Crear temporada</button></div>`;
+  html+=mondayHTML().replace('class="hm-card','data-home="monday" class="hm-card');
+  html+=calCardHTML().replace('class="hm-card','data-home="calendar" class="hm-card');
+  html+=rutCardHTML().replace('class="hm-card','data-home="routine" class="hm-card');
   // objetivos prioritarios
   const pri=se?activeGoals().filter(g=>se.pri.includes(g.id)):[];
-  html+=`<div class="hm-card"><div class="dash-h"><span>Objetivos prioritarios</span></div>`+(pri.length?pri.map(g=>{
+  html+=`<div data-home="goals" class="hm-card"><div class="dash-h"><span>Objetivos prioritarios</span></div>`+(pri.length?pri.map(g=>{
     const p=rmAreaProg(g.id),dl=dueLabel(g.due,g.ms.length&&g.ms.every(rmIsDone));
     return `<button type="button" class="hm-row" data-g="${esc(g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}</span><span class="hm-s">${p.pct}%${dl?' · '+dl.txt:''}</span><div class="rm-bar ${g.k}" style="margin:6px 0 0"><i style="width:${p.pct}%"></i></div></button>`;
   }).join(''):'<p class="ns-note">Elegí los objetivos prioritarios en la temporada.</p>')+`</div>`;
   // siguientes acciones
   const nx=nextActions(3);
-  html+=`<div class="hm-card"><div class="dash-h"><span>Siguientes acciones</span><button type="button" class="hm-link" id="hm-exp">Exportar a Notion</button></div>`+(nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles por ahora.</p>')+`</div>`;
-  html+=habCardHTML(activeMs().filter(m=>m.count&&!m.locked&&!rmIsDone(m)&&rmStatus(m)!=='lock').slice(0,8),'Hábitos');
+  html+=`<div data-home="next" class="hm-card"><div class="dash-h"><span>Siguientes acciones</span><button type="button" class="hm-link" id="hm-exp">Exportar a Notion</button></div>`+(nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles por ahora.</p>')+`</div>`;
+  const linkedCard=habCardHTML(activeMs().filter(m=>m.count&&!m.locked&&!rmIsDone(m)&&rmStatus(m)!=='lock').slice(0,8),'Hábitos');
   const pendD=pendingDebts();
-  if(pendD.length)html+=`<div class="hm-card"><div class="dash-h"><span>⚖ Penalidades pendientes</span><span>${pendD.length}</span></div><div id="hm-debts">${pendD.map(x=>debtRowHTML(x,true,'')).join('')}</div><p class="ns-note">Tocá una para marcarla como saldada.</p></div>`;
+  if(pendD.length)html+=`<div data-home="debt" class="hm-card"><div class="dash-h"><span>⚖ Penalidades pendientes</span><span>${pendD.length}</span></div><div id="hm-debts">${pendD.map(x=>debtRowHTML(x,true,'')).join('')}</div><p class="ns-note">Tocá una para marcarla como saldada.</p></div>`;
   // progreso estratégico
   if(se){
     const st=seasonStats(se),sh=seasonShares(se);
-    html+=`<div class="hm-card"><div class="dash-h"><span>Progreso estratégico</span><span style="text-transform:none;letter-spacing:0">${rmTotalPct()}% del plan</span></div>`+CAT_KEYS.map(c=>{
+    html+=`<div data-home="strategy" class="hm-card"><div class="dash-h"><span>Progreso estratégico</span><span style="text-transform:none;letter-spacing:0">${rmTotalPct()}% del plan</span></div>`+CAT_KEYS.map(c=>{
       const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);
       return `<div class="dist"><div class="dist-l"><span>${CATS[c][0]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;
     }).join('')+`<div class="dash-note">Esfuerzo real (Progress XP + repeticiones) contra el reparto previsto (marca blanca). Son prioridades, no obligaciones.</div></div>`;
     const wk=weekMonday(td),reps=repsUpTo(td)-repsUpTo(addDays(wk,-1)),disW=disciplineTotal()-disciplineTotal(addDays(wk,-1));
     const ev=wkEvents();const act=datesInWeek(wk).filter(d=>d<=td&&ev[d]&&(ev[d].tasks.length||ev[d].habits.length)).length;
-    html+=`<div class="hm-card"><div class="dash-h"><span>Disciplina</span></div><div class="dash-tiles" style="margin:0">
+    html+=`<div data-home="discipline" class="hm-card"><div class="dash-h"><span>Disciplina</span></div><div class="dash-tiles" style="margin:0">
       <div class="tile"><div class="tile-l">Discipline XP</div><div class="tile-v">${disciplineTotal()}</div><div class="tile-s">${disW>=0?'+':''}${disW} esta semana</div></div>
       <div class="tile"><div class="tile-l">Repeticiones</div><div class="tile-v">${reps}</div><div class="tile-s">esta semana</div></div>
       <div class="tile"><div class="tile-l">Días con avance</div><div class="tile-v">${act}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / ${Math.max(1,datesInWeek(wk).filter(d=>d<=td).length)}</span></div><div class="tile-s">esta semana</div></div>
@@ -4362,11 +4596,18 @@ function renderHome(){
   }
   // diagnóstico
   const items=activeGoals().filter(g=>g.ms.length).map(diagOf).map((d,i)=>Object.assign(d,{n:i+1}));
-  html+=`<div class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+
+  html+=`<div data-home="diagnosis" class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+
     items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pts en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
     :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
-  html+=`<div class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button class="hm-row" onclick="appearance()"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">Cambiar los nombres: ${['c','a','t'].map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
-  host.innerHTML=html;
+  html+=`<div data-home="settings" class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button class="hm-row" onclick="appearance()"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">Cambiar los nombres: ${['c','a','t'].map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
+
+ const singles=activeHabits().filter(h=>!habChain(h.id)?.length)
+ if(linkedCard||singles.length)html+='<div data-home="habits">'+linkedCard+(singles.length?'<div class="hm-card"><div class="dash-h"><span>Hábitos diarios y semanales</span></div>'+singles.map(h=>{
+ const m=habMeta(h.id),d=D[h.id],v=d?.entries?.[td]?.amount||0
+ return `<button class="hm-row" data-local="${esc(h.id)}"><span class="hm-t">${esc(habitTitle(h))}</span><span>${d?.hist.includes(td)?'✓':isOff(h.id,td)?'Descanso':m.target?esc(v+' / '+m.target):'Registro'}</span></button>`
+ }).join('')+'</div>':'')+'</div>'
+  host.innerHTML=html;arrangeHome(host)
+  host.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>logDay(b.dataset.local))
   const q=s=>host.querySelector(s);
   wireHabCard(host);wireRut(host);wireMonday(host);wireCal(host);
   const hd=q('#hm-debts');if(hd)wireDebtRows(hd);
@@ -4571,7 +4812,7 @@ function habCardHTML(list,title){
   if(!list.length)return '';
   return `<div class="hm-card habcard"><div class="dash-h"><span>${title||'Hábitos'}</span><span style="text-transform:none;letter-spacing:0">+${dMult()} Discipline XP por repetición</span></div>`+list.map(m=>{
     const n=rmCount(m),st=rmStatus(m),u=m.unit||['vez','veces'],g=areaOf(m.area);
-    return `<div class="hab-row${st==='lock'?' lock':''}"><button type="button" class="hab-info" data-open="${esc(m.id)}"><span class="hab-t">${esc(m.title)}</span><small>${esc(g?g.name:'')} · ${n}/${m.count} ${esc(m.count===1?u[0]:u[1])}${st==='lock'?' · bloqueado':''}${(()=>{const k=st==='lock'?0:streakFor(m);return k>=2?' · <b class="stk">racha '+k+' d</b>':'';})()}</small><div class="rm-bar" style="--ik:var(--q-good);margin:5px 0 0"><i style="width:${Math.round(rmFrac(m)*100)}%"></i></div></button>${st==='done'?'<span class="q-badge q-good">!?</span>':`<button type="button" class="hab-plus" data-plus="${esc(m.id)}" aria-label="Sumar una repetición: ${esc(m.title)}">+1</button>`}</div>`;
+    return `<div class="hab-row${st==='lock'?' lock':''}"><button type="button" class="hab-info" data-open="${esc(m.id)}"><span class="hab-t">${esc(cleanIcon(GSTATE.hab[habOfMs(m)]?.icon))} ${esc(m.title)}</span><small>${esc(g?g.name:'')} · ${n}/${m.count} ${esc(m.count===1?u[0]:u[1])}${st==='lock'?' · bloqueado':''}${(()=>{const k=st==='lock'?0:streakFor(m);return k>=2?' · <b class="stk">racha '+k+' d</b>':'';})()}</small><div class="rm-bar" style="--ik:var(--q-good);margin:5px 0 0"><i style="width:${Math.round(rmFrac(m)*100)}%"></i></div></button>${st==='done'?'<span class="q-badge q-good">!?</span>':`<button type="button" class="hab-plus" data-plus="${esc(m.id)}" aria-label="Sumar una repetición: ${esc(m.title)}">+1</button>`}</div>`;
   }).join('')+`</div>`;
 }
 function wireHabCard(host){
@@ -4975,7 +5216,7 @@ function initBackup(){
   };
 }
 
-document.getElementById('profileBtn').textContent='◉ '+readProfiles()[pid]
+showPlayer()
 ensureSeason();
 syncCustomHabits();
 ensureRutHabits();
