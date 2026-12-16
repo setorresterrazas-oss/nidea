@@ -2,14 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE GAME — Sistema de Identidad</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#16110b">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -792,6 +786,12 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 .wkrow small{grid-column:2;color:var(--muted2);font-size:11px}
 .hm-card .ed-f textarea{min-height:64px}
 
+.gd-feats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.gd-feat{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;min-height:84px;padding:11px 11px 10px;border-radius:11px;border:1px solid var(--border2);background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(201,162,39,.02) 70%),var(--bg2);color:var(--text);cursor:pointer;font:inherit}
+.gd-feat span{font-size:20px;line-height:1}
+.gd-feat b{font:600 13px 'Inter',sans-serif;color:var(--gold2)}
+.gd-feat small{font-size:11.5px;line-height:1.35;color:var(--muted)}
+.gd-feat:active{border-color:var(--gold)}
 .pl-it{display:flex;align-items:stretch;gap:4px;margin-top:6px}
 .pl-it .hm-row{margin-top:0;flex:1;min-width:0}
 .pl-it .pl-x{flex:0 0 44px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);color:var(--muted);font-size:14px;cursor:pointer}
@@ -800,20 +800,12 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 .pl-sub{font:600 11px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 0}
 .mon-card{position:relative}
 .mon-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:15px;cursor:pointer}
-
 .gg-st{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 0 0;min-height:18px}
 .gg-st.err{color:var(--down)}.gg-st.ok{color:var(--up)}
 .gg-steps{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--text)}
 .cal-it{display:flex;gap:10px;font-size:13px;margin-top:6px}.cal-it b{flex:0 0 54px;color:var(--gold2);font-weight:600}
 .cal-list{max-height:230px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:6px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding-bottom:6px}
 .cal-list::-webkit-scrollbar{width:4px}.cal-list::-webkit-scrollbar-thumb{background:var(--border3);border-radius:2px}
-
-.gd-feats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.gd-feat{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;min-height:84px;padding:11px 11px 10px;border-radius:11px;border:1px solid var(--border2);background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(201,162,39,.02) 70%),var(--bg2);color:var(--text);cursor:pointer;font:inherit}
-.gd-feat span{font-size:20px;line-height:1}
-.gd-feat b{font:600 13px 'Inter',sans-serif;color:var(--gold2)}
-.gd-feat small{font-size:11.5px;line-height:1.35;color:var(--muted)}
-.gd-feat:active{border-color:var(--gold)}
 
 /* ── Brillo por niveles dentro de paneles desplegables (v56) ──
    Nivel 1: títulos de apartado y deporte seleccionado (dorado con resplandor)
@@ -831,9 +823,42 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 .gd-body b{color:var(--text);font-weight:700}
 .gd-feat b{color:var(--gold2)}
 .cal-it span{color:var(--text);font-weight:600}
+ 
+.betaBar,.recent,.days{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.betaBar button,.quickBtn,.days span,#undo-day{border:1px solid var(--border3);background:var(--bg3);color:var(--text);border-radius:12px;padding:10px 12px;font:500 12px Inter,sans-serif;cursor:pointer}
+.betaBar button{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:11px 4px}
+.betaBar button:last-child,#undo-day{color:#201706;background:#e2bf61}
+.days[hidden]{display:none}.days label{flex:1;position:relative}.days input{position:absolute;opacity:0}.days span{display:block;text-align:center;padding:10px 0}.days input:checked+span{background:#e2bf61;color:#201706}.days input:focus-visible+span{outline:2px solid white}
+.quickBtn{margin:6px 5px 0 0;font-size:11px;padding:8px 10px;color:#e8ca83}
+#save-error,#undo-day{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99999;width:min(92%,420px)}
+#save-error{top:0;bottom:auto;background:#852621;color:white;padding:12px}
+#node-sheet summary{cursor:pointer;color:#e9ca83;font-size:14px;padding:8px 0}
+#node-sheet .ed-f{min-width:0}#node-sheet input,#node-sheet select{max-width:100%}
+@media(max-width:639px){
+ body{padding:max(12px,env(safe-area-inset-top)) 12px calc(94px + env(safe-area-inset-bottom))}
+ .header{margin-bottom:8px;gap:6px}
+ .betaBar{margin:8px 0 16px}
+ .betaBar button,.quickBtn,.ed-add,.days span,.dash-close,.ed-danger,.ns-btn,.ed-seg button,.rules-btn{min-height:44px}
+ .dash-close{min-width:44px}
+ .tabbar{position:fixed;inset:auto 0 0 0;border-radius:16px 16px 0 0;padding:5px 4px calc(5px + env(safe-area-inset-bottom));margin:0;gap:1px;box-shadow:0 -4px 20px #110d09ad}
+ .tabbar button{min-width:0;font-size:clamp(10px,2.9vw,13px);padding:0 1px;letter-spacing:0;line-height:1.3;min-height:54px}
+ .tabbar button:before{display:block;font:20px/1.25 sans-serif;margin-bottom:2px}
+ #tb-home:before{content:'⌂'}#tb-habits:before{content:'✓'}#tb-roadmap:before{content:'◎'}#tb-stats:before{content:'▥'}#tb-week:before{content:'↻'}
+ .dash-sheet{max-height:94dvh;padding:14px 14px calc(22px + env(safe-area-inset-bottom))}
+ .dash-sheet input,.dash-sheet select,.dash-sheet textarea{font-size:16px!important}
+ #eh-save,#record{position:sticky;bottom:0;z-index:3;box-shadow:0 6px 0 8px var(--bg2)}
+ .quickBtn{padding:8px;font-size:12px;overflow-wrap:anywhere;max-width:100%}
+ .habit-name,.ns-title,.hb-top b{overflow-wrap:anywhere}
+ #undo-day,#toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+ .days span{display:flex;align-items:center;justify-content:center}
+ .recent button{flex:1}
+ .habit-item .habit-right{min-width:44px;min-height:44px}
+}
+@media(max-width:365px){.title{font-size:22px}.subtitle{font-size:9px}.date-badge{font-size:10px}.header .rules-btn{padding:5px}.habit-item{padding:9px 7px;gap:6px}}
+button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointer}button.cal-c[style*="background"]{color:#15110a;font-weight:700}button.cal-c:disabled{cursor:default}.hb-row[hidden]{display:none}
 </style>
 </head>
-<body>
+<body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
 <div class="dash-overlay" id="dash-overlay" aria-hidden="true">
   <div class="dash-sheet" id="dash-sheet" role="dialog" aria-modal="true" aria-label="Dashboard de identidad"></div>
@@ -852,7 +877,7 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 <div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad</div>
+    <div class="subtitle">Sistema de Identidad · Beta</div>
   </div>
   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
     <div class="date-badge" id="date-badge"></div>
@@ -860,7 +885,7 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
   </div>
 </div>
 
-<div class="tabbar" role="tablist" aria-label="Secciones">
+<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button><button onclick="rmOpenHabs()">Gestionar</button><button onclick="rmOpenEdHab('')">＋ Hábito</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
   <button type="button" role="tab" id="tb-home" data-tab="home" aria-selected="true" aria-controls="tab-home">Inicio</button>
   <button type="button" role="tab" id="tb-roadmap" data-tab="roadmap" aria-selected="false" aria-controls="tab-roadmap" tabindex="-1">Road map</button>
   <button type="button" role="tab" id="tb-habits" data-tab="habits" aria-selected="false" aria-controls="tab-habits" tabindex="-1">Hábitos</button>
@@ -878,10 +903,17 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
     <div class="gd-quote"><span>Los hábitos son los medios.</span><span>Los hitos son las evidencias.</span><span>Los objetivos son la dirección.</span><span>Las identidades son quién querés llegar a ser.</span></div>
   </div>
 
+  <div class="gd-h2">Empezá en 5 minutos</div>
+  <div class="gd-day">
+    <div><b>1 · Nombrá tus identidades</b><small>Inicio › Ajustes › Mis identidades: quién querés llegar a ser.</small></div>
+    <div><b>2 · Creá un objetivo</b><small>Road map › ＋ Objetivo: algo concreto y con fecha.</small></div>
+    <div><b>3 · Sumá 3 hitos</b><small>Pasos chicos y verificables. Si se repiten, hacelos contador.</small></div>
+    <div><b>4 · Elegí 1 o 2 hábitos</b><small>Inicio › Ajustes › Hábitos y objetivos. Empezá con poco.</small></div>
+  </div>
   <div class="gd-h2">El sistema en 4 capas</div>
   <div class="gd-steps">
-    <div class="gd-step"><span class="gd-n">1</span><div><b>Identidades</b><small>Quién querés ser: Científico, Artista y Templado. Cada punto que ganás las hace subir de rango. Podés renombrarlas en Inicio › Ajustes.</small></div></div>
-    <div class="gd-step"><span class="gd-n">2</span><div><b>Objetivos</b><small>Hacia dónde vas (Profesor de inglés, Universidad, Cuerpo y alma). Cada uno tiene su road map.</small></div></div>
+    <div class="gd-step"><span class="gd-n">1</span><div><b>Identidades</b><small>Quién querés ser: tres identidades que vos nombrás. Cada punto que ganás las hace subir de rango. Podés renombrarlas en Inicio › Ajustes.</small></div></div>
+    <div class="gd-step"><span class="gd-n">2</span><div><b>Objetivos</b><small>Hacia dónde vas (Aprender guitarra, Salud y energía, Proyecto personal). Cada uno tiene su road map.</small></div></div>
     <div class="gd-step"><span class="gd-n">3</span><div><b>Hitos</b><small>Las evidencias: pasos que dependen unos de otros hasta llegar a la meta. Los repetitivos son contadores.</small></div></div>
     <div class="gd-step"><span class="gd-n">4</span><div><b>Hábitos</b><small>Lo que repetís para sostenerlo todo. Cada contador del road map es también un hábito: marcarlo en un lado lo marca en el otro.</small></div></div>
   </div>
@@ -893,7 +925,7 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
     <div><b>Cerrá hitos</b><small>Cuando terminás un paso, tocalo en el Road map.</small></div>
     <div><b>Revisá la semana</b><small>Un rato por semana en Revisión: previsión de bloques, notas y reflexión.</small></div>
   </div>
-  <div class="gd-cta"><button type="button" class="gd-btn" onclick="guideGo('home')">Ir a Inicio</button><button type="button" class="gd-btn" onclick="guideGo('roadmap')">Ir al Road map</button><button type="button" class="gd-btn" onclick="guideGo(&quot;rut&quot;)">Rutina de hoy</button></div>
+  <div class="gd-cta"><button type="button" class="gd-btn" onclick="guideGo('home')">Ir a Inicio</button><button type="button" class="gd-btn" onclick="guideGo('roadmap')">Ir al Road map</button></div>
 
   <div class="gd-h2">Funciones nuevas</div>
   <div class="gd-feats">
@@ -903,7 +935,7 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
     <button type="button" class="gd-feat" onclick="guideOpen('gd-day')"><span>🗓</span><b>Tu día</b><small>Calendar, tareas y siguientes acciones.</small></button>
     <button type="button" class="gd-feat" onclick="guideOpen('gd-sync')"><span>☁️</span><b>Sincronización</b><small>Tus datos en todos tus dispositivos.</small></button>
     <button type="button" class="gd-feat" onclick="guideOpen('gd-app')"><span>📲</span><b>App instalable</b><small>Con su ícono, a pantalla completa.</small></button>
-    <button type="button" class="gd-feat" onclick="guideOpen(&quot;gd-rut&quot;)"><span>💪</span><b>Rutina y postura</b><small>Qué toca hoy, con tu progreso.</small></button><button type="button" class="gd-feat" onclick="guideOpen(&quot;gd-sport&quot;)"><span>🏐</span><b>Tu deporte</b><small>Armá tus sesiones por bloques.</small></button>
+    <button type="button" class="gd-feat" onclick="guideOpen(&quot;gd-rut&quot;)"><span>💪</span><b>Mi rutina</b><small>Pesas y comidas del día, editables.</small></button><button type="button" class="gd-feat" onclick="guideOpen(&quot;gd-sport&quot;)"><span>🏐</span><b>Tu deporte</b><small>Armá tus sesiones por bloques.</small></button>
     <button type="button" class="gd-feat" onclick="guideOpen('gd-own')"><span>✏️</span><b>Hacelo tuyo</b><small>Hábitos, identidades y XP editables.</small></button>
   </div>
 
@@ -915,7 +947,7 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
     <b>Previsión de la semana:</b> dos listas, <i>Bloque 1</i> y <i>Bloque 2</i> (tus dos bloques de estudio o trabajo del día), sin horarios. Tocá <b>＋ Agregar</b> y elegí hitos o misiones de tu road map, hasta 5 por bloque. Si no sabés por dónde empezar, <b>Sugerir</b> la arma con tus próximas acciones más importantes. Los ítems hechos se tachan.<br>
     <b>Notas de la semana:</b> una línea sobre qué hiciste o dónde quedaste, con día, bloque y un enlace opcional de Drive (Google Docs, PDF, apuntes).<br>
     <b>Reflexión:</b> qué funcionó, qué ajustás y el foco de la próxima semana.<br><br>
-    Además, <b>Estado para Claude</b> arma un resumen de todo esto. Es un resumen listo para pegar en un chat nuevo con Claude: objetivos, hábitos de la semana, tu previsión, reflexión y notas. Así retoma tu semana sin depender del historial.
+    Además, <b>Copiar mi estado</b> arma un resumen de todo esto. Es un resumen listo para copiar: objetivos, hábitos de la semana, tu previsión, reflexión y notas. Pegalo en un chat con tu asistente de IA, o guardalo en tus notas, para retomar tu semana sin perder el hilo.
   </div></details>
 
   <details class="gd-sec" id="gd-mon"><summary><span class="gd-ic">⏰</span>Aviso del lunes</summary><div class="gd-body">
@@ -933,7 +965,7 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
   <details class="gd-sec" id="gd-sync"><summary><span class="gd-ic">☁️</span>Sincronización con Google Drive</summary><div class="gd-body">
     Con <b>Inicio › Ajustes › Google</b> guardás una copia de todos tus datos en una carpeta privada de tu Drive, que solo esta app puede ver, y la traés en cualquier otro dispositivo.<br><br>
     <b>Antes de empezar (una sola vez):</b> necesitás un ID de cliente gratuito de Google Cloud. La misma pantalla trae los pasos, y la conexión sigue siendo tuya: nadie más accede a tus datos. Si preferís no hacerlo, el <b>Respaldo de datos</b> (exportar e importar un archivo) hace lo mismo a mano.<br><br>
-    <b>Cómo se usa:</b> Este dispositivo tiene tus datos de siempre: conectá y tocá <b>Guardar copia</b>. En los demás, conectá y tocá <b>Traer la copia de Drive</b>. Podés activar que la copia se guarde sola unos segundos después de cada cambio.<br><br>
+    <b>Cómo se usa:</b> En tu dispositivo principal conectá y tocá <b>Guardar copia</b>. En los demás, conectá con la misma cuenta y tocá <b>Traer la copia de Drive</b>. Podés activar que la copia se guarde sola unos segundos después de cada cambio.<br><br>
     <b>Cuidado con los dos dispositivos:</b> gana la última copia guardada, no se fusionan. Si Drive tiene una versión más nueva, la app no la pisa sin preguntarte. Y <i>Traer</i> reemplaza lo de ese dispositivo, pero antes guarda una copia de seguridad. Cada hora hay que tocar <b>Conectar</b> de nuevo, porque Google vence la sesión.
   </div></details>
 
@@ -942,12 +974,12 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
     <b>Ojo:</b> la app instalada y el navegador pueden guardar los datos por separado. Si la app aparece vacía, conectá Google y tocá <b>Traer la copia de Drive</b>.
   </div></details>
   
-  <details class="gd-sec" id="gd-rut"><summary><span class="gd-ic">💪</span>Rutina y postura del día</summary><div class="gd-body">
-    En <b>Cuerpo y alma</b>, <b>Hábitos</b> e <b>Inicio</b> hay una tarjeta con lo que toca hoy: pesas los lunes, miércoles y viernes, las comidas de cada día y tu rutina de postura. Marcá cada ejercicio y comida, anotá el peso que usás y mirá cómo subís.<br><br>
-    Completar todos los ejercicios cuenta como una sesión de <i>Entrenar</i>; marcar al menos 2/3 de las comidas cuenta como <i>Alimentación</i>, y ambas se sincronizan con el road map. Todo es editable desde <b>✎ Editar mi rutina</b>: ejercicios, comidas y postura.
+  <details class="gd-sec" id="gd-rut"><summary><span class="gd-ic">💪</span>Mi rutina del día</summary><div class="gd-body">
+    Armá tu rutina en Inicio › Ajustes › <b>Mi rutina</b> (o tocando la tarjeta “Mi rutina”): tus sesiones de pesas por día y tu plan de comidas, todo editable. Cada día la tarjeta te muestra qué toca; marcás ejercicios y comidas, anotás el peso que usás y mirás tu progreso.<br><br>
+    Completar todos los ejercicios cuenta como una sesión de <i>Entrenar</i>; marcar al menos 2/3 de las comidas cuenta como <i>Plan de alimentación</i>.
   </div></details>
   <details class="gd-sec" id="gd-sport"><summary><span class="gd-ic">🏐</span>Tu deporte</summary><div class="gd-body">
-    Dentro de <b>Rutina del día</b> (Inicio o Hábitos, tarjeta “Hoy · Cuerpo y alma”) encontrás <b>Tu deporte</b>: una sesión por deporte, armada en bloques con su tiempo. Tocá el deporte, marcá cada bloque al hacerlo o usá <b>Marcar sesión completa</b>. Una sesión completa cuenta para el hábito <b>Train</b>.<br>
+    Dentro de <b>Mi rutina del día</b> (tarjeta “Hoy · Mi rutina”) encontrás <b>Tu deporte</b>: una sesión por deporte, armada en bloques con su tiempo. Tocá el deporte, marcá cada bloque al hacerlo o usá <b>Marcar sesión completa</b>. Una sesión completa cuenta para el hábito <b>Deporte</b>, que se crea solo la primera vez que guardás un deporte.<br>
     <b>Armá la tuya:</b> tocá <b>✎ Editar</b>. Ahí cambiás el nombre, el <i>foco por semana</i> (una línea por semana, se repite en ciclo), la nota de la sesión y los bloques (nombre, minutos, qué hacés, “va bien si…” y “si cuesta…”). Podés subir y bajar bloques, agregar hasta 12 y tener hasta 8 deportes. Lo que ya marcaste no se pierde al editar.<br>
     <b>Cierre de la semana:</b> cada deporte tiene sus campos para anotar cómo te fue, y salen en “Estado para Claude”.
   </div></details>
@@ -999,7 +1031,7 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
   </div></details>
 
   <details class="gd-sec"><summary><span class="gd-ic">🧰</span>Tus datos y respaldos</summary><div class="gd-body">
-    <b>Notion</b> es para planificar la semana y <b>Calendar</b> para los bloques de tiempo; <b>THE GAME</b> marca la dirección. Desde Revisión podés exportar tus próximas acciones como checklist para Notion.<br><br>Tus datos viven en este dispositivo: hacé un respaldo seguido desde “Respaldo de datos” (exportás un archivo y lo importás donde quieras), o sincronizalos con Drive. Antes de cualquier importación la app guarda una copia de lo que tenías.
+    Tus datos viven en este dispositivo: hacé un respaldo seguido desde “Respaldo de datos” (exportás un archivo y lo importás donde quieras), o sincronizalos con Drive. Antes de cualquier importación la app guarda una copia de lo que tenías.
   </div></details>
 
   <button type="button" class="gd-close" onclick="toggleRules()">Cerrar guía</button>
@@ -1042,57 +1074,191 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 </div>
 
 <script>
+let memoryOnly=false
+function storage(key){
+ try{const store=window[key];store.getItem('tg');return store}catch{
+ memoryOnly=true;const data=new Map()
+ return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)}
+ }}
+const session=storage('sessionStorage'),nativeStore=storage('localStorage'),profileKey='tg.beta.2:',listKey=profileKey+'profiles'
+let failed=false
+function warning(){
+ failed=true
+ const a=document.getElementById('save-error');a.hidden=false
+ a.textContent='No se pudo guardar. Mantené esta pestaña abierta y descargá una copia desde Perfiles.'
+}
+function readProfiles(){return JSON.parse(nativeStore.getItem(listKey)||'{"base":"Mi perfil"}')}
+const pid=session.getItem(profileKey)||nativeStore.getItem(profileKey)||'base'
+const prefix=profileKey+pid+':'
+const db={getItem:k=>nativeStore.getItem(prefix+k),removeItem:k=>nativeStore.removeItem(prefix+k),setItem(k,v){
+ try{nativeStore.setItem(prefix+k,v)}catch(e){warning();throw e}
+}}
+if(memoryOnly)warning()
+function enterProfile(id){nativeStore.setItem(profileKey,id);session.setItem(profileKey,id);location.reload()}
+function betaPanel(title,html){
+ rmSheet={beta:true}
+ const el=document.getElementById('node-sheet')
+ el.className='dash-sheet'
+ el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">THE GAME · BETA</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
+ el.querySelector('#ns-title').textContent=title
+ el.querySelector('#ns-close').onclick=rmHide
+ el.scrollTop=0;rmShow()
+ return s=>el.querySelector(s)
+}
+function betaBackup(){
+ const blob=new Blob([JSON.stringify({app:'THE GAME',version:'beta-2',data:{tgc_data:D,tgc_goals:GSTATE,tgc_plan:PSTATE}})],{type:'application/json'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='THE_GAME_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function convert(files){
+ const tpl=files.find(x=>x.template)?.template
+ const source=files.find(x=>x.data)?.data
+ if(files.some(x=>x.app!=='THE GAME')||(!tpl&&!source)||files.filter(x=>x.data).length>1)throw Error('Elegí una copia de THE GAME o una plantilla.')
+ if(source?.tgc_data&&source.tgc_goals?.goals&&!tpl)return {tgc_data:source.tgc_data,tgc_goals:source.tgc_goals,tgc_plan:source.tgc_plan||{}}
+ if(!tpl?.habits||source&&!source.the_game_v6)throw Error('Para la versión personal seleccioná juntos Perfil_personal.json y el respaldo original.')
+ const g=source?.the_game_goals_v1||{goals:tpl.goals},d=source?.the_game_v6||{},plan=source?.the_game_plan_v1||{}
+ g.cfg??={};g.cfg.ids={...tpl.ids,...g.cfg.ids};g.rut??=tpl.rut;g.cust??=[];g.hab??={}
+ for(const h of tpl.habits)if(!g.cust.some(c=>c.id===h.id)){
+ Object.assign(h,g.hab[h.id]?.ov||{});h.manual=true
+ h.roots=h.roots.filter(r=>g.goals.some(x=>x.ms.some(m=>m.id===r)))
+ g.cust.push(h)
+ }
+ g.personal=true;g.onboarded=true;g.cfg.mode??='hard'
+ return {tgc_data:d,tgc_goals:g,tgc_plan:plan}
+}
+function oldBackup(){
+ const data={}
+ for(const k of ['the_game_v6','the_game_plan_v1','the_game_goals_v1'])data[k]=JSON.parse(nativeStore.getItem(k)||'null')
+ return {app:'THE GAME',data}
+}
+function profiles(){
+ const all=readProfiles()
+ const legacy=!!nativeStore.getItem('the_game_v6')
+ const q=betaPanel('Perfiles locales',`<p class="ns-desc">Cada navegador guarda su propio progreso. Cualquiera que use este navegador puede abrir estos perfiles. No hay contraseña ni sincronización automática entre dispositivos.</p>
+ ${Object.entries(all).map(([id,name])=>`<button class="ed-add" data-profile="${esc(id)}">${id===pid?'✓ ':''}${esc(name)}</button>`).join('')}
+ <button class="ns-btn" id="exportBeta">Descargar mi respaldo</button>
+ <label class="ed-f"><span>Modo de este perfil</span><select id="mode"><option value="soft">Flexible · sin penalidad automática</option><option value="normal">Equilibrado · sin bloqueo</option><option value="hard">Competitivo · bloqueo a las 3 deudas</option></select></label>
+ <label class="ed-f"><span>Nombre del perfil</span><input maxlength="30" id="newName" value="${esc(all[pid])}"></label>
+ <button class="ed-add" id="rename">Renombrar perfil actual</button>
+ <button class="ed-add" id="create">Crear perfil vacío con ese nombre</button>
+ <details class="hm-card"><summary>Importar en un perfil nuevo</summary><p class="ns-note">Elegí tu respaldo JSON. Para migrar la versión personal, seleccioná en conjunto la plantilla privada y el respaldo. La plantilla sola carga los hábitos sin historial. Usá únicamente archivos propios.</p><input type="file" multiple accept=".json" id="files" style="width:100%"> ${legacy?'<label class="ed-chk"><input type="checkbox" id="localOld"> Combinar la plantilla con mi progreso personal anterior en este navegador</label>':''}<button class="ns-btn" id="importProfile">Importar copia</button></details><p class="ed-msg" role="alert" id="profileError"></p>`)
+ q('#mode').value=GSTATE.cfg.mode||'normal'
+ q('#mode').onchange=e=>{GSTATE.cfg.mode=e.target.value;saveGoals();render();rmRefresh()}
+ document.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>b.dataset.profile===pid?rmHide():enterProfile(b.dataset.profile))
+ q('#exportBeta').onclick=betaBackup
+ const create=async op=>{
+ try{
+ const name=q('#newName').value.trim();if(!name)throw Error('Escribí un nombre.')
+ const id=op==='rename'?pid:uid('p')
+ if(op==='import'){
+ const fs=[...q('#files').files]
+ const items=await Promise.all(fs.map(async f=>JSON.parse(await f.text())))
+ if(q('#localOld')?.checked)items.push(oldBackup())
+ const data=convert(items)
+ if(!Array.isArray(data.tgc_goals.goals)||!Array.isArray(data.tgc_goals.cust||[]))throw Error('Respaldo incompleto')
+ for(const [k,v] of Object.entries(data))nativeStore.setItem(profileKey+id+':'+k,JSON.stringify(v))
+ }
+ const next=readProfiles();next[id]=name===all[pid]&&id!==pid?name+' · copia':name
+ nativeStore.setItem(listKey,JSON.stringify(next));enterProfile(id)
+ }catch(e){q('#profileError').textContent=e.message}
+ }
+ q('#rename').onclick=()=>create('rename');q('#create').onclick=()=>create('new');q('#importProfile').onclick=()=>create('import')
+}
+function rulesAt(id,date){
+ const m=GSTATE.hab[id]||{}
+ return (m.rules||[]).filter(x=>x.from<=date).at(-1)
+}
+function changeRule(c,f,days,from){
+ const m=habMeta(c.id)
+ if(!m.rules)m.rules=[{from:'0001-01-01',f:c.f,days:null,rest:m.rest!==false}]
+ m.rules=m.rules.filter(x=>x.from<from)
+ m.rules.push({from,f,days})
+ c.f=rulesAt(c.id,today()).f
+}
+function logDay(id,ds=today()){
+ const h=HABITS.find(x=>x.id===id),d=D[id],m=habMeta(id),entry=d.entries?.[ds]||{},done=d.hist.includes(ds)
+ const q=betaPanel(h.name,`<label class="ed-f"><span>Fecha del registro</span><input id="day" type="date" max="${today()}" value="${ds}"></label>
+ <div class="ed-row"><button id="yday" class="ed-add">Ayer</button><button id="now" class="ed-add">Hoy</button></div>
+ <p class="ns-note">${done?'Completado':'Sin completar'} · ${esc(rulesAt(id,ds)?.f||h.f)}</p>
+ ${m.target?`<label class="ed-f"><span>Cantidad · meta de ${m.target} ${esc(m.unit)}</span><input id="amount" type="number" min="0" step="any" value="${entry.amount??(done?m.target:0)}"></label><p id="percent" class="ns-note"></p>`:''}
+ <label class="ed-f"><span>Calidad</span><select id="qual">${QUALITIES.filter(x=>!x.autoOnly).map(x=>`<option value="${x.id}" ${(d.qualityLog[ds]||'good')===x.id?'selected':''}>${x.label} · ${x.delta} pts</option>`).join('')}</select></label>
+ <label class="ed-f"><span>Nota del día</span><input id="note" maxlength="220" value="${esc(entry.note)}"></label>
+ <button class="ns-btn" id="record">Guardar registro</button>
+ ${done||d.entries?.[ds]?'<button class="ed-danger" id="clearDay">Quitar registro de este día</button>':''}
+ <button class="ed-add" id="config">Editar hábito</button>
+ <p class="ns-note">Últimos registros</p><div class="recent">${[...new Set([...d.hist,...Object.keys(d.entries||{})])].sort().reverse().slice(0,14).map(x=>`<button class="rules-btn" data-when="${esc(x)}">${fmtShort(x)}</button>`).join('')||'Todavía no hay registros.'}</div>`)
+ q('#day').onchange=e=>{if(e.target.value&&e.target.value<=today())logDay(id,e.target.value);else e.target.value=ds}
+ q('#yday').onclick=()=>logDay(id,addDays(today(),-1));q('#now').onclick=()=>logDay(id)
+ q('#config').onclick=()=>rmOpenEdHab(id)
+ document.querySelectorAll('[data-when]').forEach(b=>b.onclick=()=>logDay(id,b.dataset.when))
+ const amt=q('#amount')
+ if(amt){amt.oninput=()=>q('#percent').textContent=Math.round(+amt.value/m.target*100)+' % de la meta · al llegar al 100 % suma a la racha';amt.oninput()}
+ function commit(clear){
+ if(amt&&!clear&&(!amt.value||!amt.checkValidity())){amt.required=true;amt.reportValidity();return}
+ const on=!clear&&(!amt||+amt.value>=m.target)
+ if(!done&&on&&isLocked(id))return showToast(h.name,0,'Saldá una penalidad para continuar')
+ const prev=JSON.stringify([D,PSTATE])
+ d.entries??={}
+ if(clear)delete d.entries[ds];else d.entries[ds]={amount:amt?+amt.value:null,note:q('#note').value.trim(),target:m.target||0}
+ d.hist=d.hist.filter(x=>x!==ds)
+ if(on){d.hist.push(ds);d.hist.sort();d.qualityLog[ds]=q('#qual').value}else delete d.qualityLog[ds]
+ if(ds===today())d.completedAt=on?Date.now():0
+ if(on!==done)habSyncToChain(id,on,ds)
+ if(ds<D._start)D._start=ds
+ d.prevStreak=calcStreak(d.hist,h.f);d.best=Math.max(d.prevStreak,...d.hist.map(x=>calcStreak(d.hist,h.f,x)))
+ for(const date of Object.keys(d.blunderLog||{}))if(date>=ds&&calcStreak(d.hist,rulesAt(id,date)?.f||h.f,date,id,true)>0){
+ delete d.blunderLog[date];D._debts=(D._debts||[]).filter(x=>x.hid!==id||x.kind!=='break'||x.date!==date||x.paid)
+ }
+ saveData(D);savePlan();rmHide();render();rmRefresh()
+ if(!failed){
+ const undo=document.getElementById('undo-day')
+ clearTimeout(undo.timer);undo.hidden=false;undo.onclick=()=>{[D,PSTATE]=JSON.parse(prev);saveData(D);savePlan();undo.hidden=true;rmHide();render();rmRefresh()}
+ undo.timer=setTimeout(()=>undo.hidden=true,7000)
+ }
+ }
+ q('#record').onclick=()=>commit(false)
+ if(q('#clearDay'))q('#clearDay').onclick=()=>commit(true)
+}
+function editFields(c,isNew){
+ const m=GSTATE.hab[c.id]||{},rule=m.rules?.at(-1)
+ return `${!isNew?`<label class="ed-f"><span>Aplicar nueva frecuencia y descansos</span><select id="when"><option value="next">Desde el próximo lunes · ${fmtShort(addDays(weekMonday(today()),7))}</option><option value="today">Desde hoy</option></select></label>`:''}
+ <label class="ed-f"><span>Objetivo asociado</span><select id="assoc"><option value="">Sin objetivo</option>${GSTATE.goals.filter(x=>!x.archived||x.id===m.goal).map(x=>`<option value="${esc(x.id)}" ${x.id===m.goal?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+ <details class="hm-card" open><summary>Medición y descanso</summary>
+ <div class="ed-row"><label class="ed-f"><span>Meta por día</span><input id="target" type="number" step="any" min="0" value="${m.target||''}" placeholder="Opcional"></label><label class="ed-f"><span>Unidad</span><input id="unit" maxlength="18" value="${esc(m.unit)}" placeholder="Minutos"></label></div>
+ <label class="ed-chk"><input type="checkbox" id="customRest" ${rule?.days?'checked':''}> Personalizar días de descanso</label>
+ <div class="days">${['D','L','M','X','J','V','S'].map((v,i)=>`<label><input type="checkbox" value="${i}" ${rule?.days?.includes(i)?'checked':''}><span>${v}</span></label>`).join('')}</div>
+ <p class="ns-note">Marcá los días libres. Sin personalizar, se usa el descanso general.</p></details>
+ <label class="ed-f"><span>Tipo</span><select id="kind">${Object.entries(HAB_KINDS).map(([v,l])=>`<option value="${v}" ${m.kind===v?'selected':''}>${l}</option>`).join('')}</select></label>
+ <label class="ed-chk"><input id="noPen" type="checkbox" ${m.noPen?'checked':''}> Sin penalidades automáticas</label>
+ ${[...RUT_HABS,SPORT_HAB].includes(c.id)?`<label class="ed-chk"><input type="checkbox" id="autoFreq" ${c.manual?'':'checked'}> Tomar frecuencia de la rutina</label>`:''}`
+}
+function wireEdit(sheet,c,isNew){
+ const q=s=>sheet.querySelector(s),rule=GSTATE.hab[c.id]?.rules?.at(-1)
+ if(rule)q('#eh-f').value=rule.f
+ if(rule?.from>today()){q('#when').parentElement.insertAdjacentHTML('afterend','<p class="ns-note">Cambio programado para '+fmtShort(rule.from)+'. Frecuencia actual · '+esc(c.f)+'</p>')}
+ const sync=()=>{q('.days').hidden=!q('#customRest').checked;q('#eh-f').disabled=!!q('#autoFreq')?.checked}
+ q('#customRest').onchange=sync;if(q('#autoFreq'))q('#autoFreq').onchange=sync;sync()
+ if(isNew)return
+ q('#recordDay').onclick=()=>logDay(c.id)
+ q('#duplicate').onclick=()=>{
+ const o={...c,id:uid('h_'),name:(c.name.slice(0,30)+' · copia'),roots:[]}
+ GSTATE.cust.push(o);const {arch,rules,...m}=habMeta(c.id);GSTATE.hab[o.id]={...m}
+ regHabit(o);saveGoals();saveData(D);render();rmRefresh();rmOpenEdHab(o.id)
+ }
+}
+
 // ── HABITS ───────────────────────────────────────────────
-const HABITS = [
-  {id:'dreams',       name:'Dreams',          k:'a', f:'Diario'},
-  {id:'brilliant_h',  name:'Brilliant',       k:'c', f:'Diario'},
-  {id:'facu',         name:'Facu',            k:'c', f:'5x/sem', parent:'human_behavior'},
-  {id:'proyectos',    name:'Proyectos',       k:'c', f:'2x/sem', parent:'human_behavior'},
-  {id:'participar',   name:'Participar',      k:'c', f:'Diario',  parent:'human_behavior'},
-  {id:'charlar',      name:'Charlar',         k:'c', f:'Diario',  parent:'human_behavior'},
-  {id:'lugar',        name:'Lugar',           k:'c', f:'Diario',  parent:'human_behavior'},
-  {id:'torneo',       name:'Torneo',          k:'a', f:'Semanal'},
-  {id:'train',        name:'Train',           k:'a', f:'2x/sem'},
-  {id:'move',         name:'Entrenar (rutina)', k:'a', f:'3x/sem'},
-  {id:'music',        name:'Music',           k:'a', f:'2x/sem'},
-  {id:'chess',        name:'Chess',           k:'a', f:'Diario'},
-  {id:'flexy',        name:'Flexy',           k:'a', f:'Diario'},
-  {id:'meditar',      name:'Meditar',         k:'t', f:'Diario'},
-  {id:'let_him_cook', name:'Alimentación (plan)', k:'t', f:'Diario'},
-  {id:'inner_self',   name:'Inner self (us)', k:'t', f:'Diario'},
-  {id:'dental',       name:'Dental',          k:'t', f:'Diario'},
-  {id:'skin',         name:'Skin',            k:'t', f:'Diario'},
-  // Hábitos vinculados a contadores del road map (v36)
-  {id:'superprof',    name:'Superprof',       k:'c', f:'5x/sem', dyn:true},
-  {id:'estadistica',  name:'Estadística I',   k:'c', f:'4x/sem', dyn:true},
-  {id:'mate2',        name:'Matemática II',   k:'c', f:'4x/sem', dyn:true},
-  {id:'morris',       name:'Lectura Morris',  k:'c', f:'4x/sem', dyn:true},
-  {id:'manejo_h',     name:'Manejo',          k:'t', f:'2x/sem', dyn:true},
-  {id:'the_game',     name:'THE GAME',        k:'c', f:'Diario', dyn:true},
-  {id:'mejoras_tg',   name:'Mejoras de THE GAME', k:'c', f:'2x/sem', dyn:true},
-  {id:'productos',    name:'Productos importadora', k:'c', f:'2x/sem', dyn:true},
-  {id:'proveedores',  name:'Proveedores',     k:'c', f:'Semanal', dyn:true},
-  {id:'contactar',    name:'Contactar cercanos', k:'c', f:'2x/sem', dyn:true},
-  {id:'charla_prof',  name:'Charla profunda', k:'c', f:'Semanal', dyn:true},
-  {id:'networking',   name:'Networking',      k:'c', f:'2x/sem', dyn:true},
-  {id:'guitarra',     name:'Guitarra',        k:'a', f:'4x/sem', dyn:true},
-  {id:'puzzles',      name:'Puzzles',         k:'a', f:'Diario', dyn:true},
-];
+const HABITS = [];
+if(pid==='base'&&!db.getItem('tgc_goals')&&nativeStore.getItem('tgc_goals')){
+ try{for(const key of ['tgc_data','tgc_plan','tgc_goals'])if(nativeStore.getItem(key))db.setItem(key,nativeStore.getItem(key))}catch{warning()}
+}
+const RUT_HABS=(()=>{try{return JSON.parse(db.getItem('tgc_goals')||'{}')?.personal}catch{return false}})()?['move','let_him_cook']:['rut_train','rut_meals'];
 
-(function buildWeights(){
-  const counts={c:0,a:0,t:0};
-  const base=HABITS.filter(h=>!h.dyn);
-  base.forEach(h=>counts[h.k]++);
-  const avg=base.length/3;
-  HABITS._weights={c:avg/counts.c,a:avg/counts.a,t:avg/counts.t};
-})();
+HABITS._weights={c:1,a:1,t:1};
 
-const PARENTS={
-  human_behavior:{id:'human_behavior',name:'Human Behavior',k:'c'},
-};
+const PARENTS={};
 
-const ID_CFG={c:{label:'Cientifico'},a:{label:'Artista'},t:{label:'Templado'}};
-const ID_DEF={c:'Cientifico',a:'Artista',t:'Templado'};
+const ID_CFG={c:{label:'Mente'},a:{label:'Creatividad'},t:{label:'Cuerpo'}};
+const ID_DEF={c:'Mente',a:'Creatividad',t:'Cuerpo'};
 
 const HABIT_RANKS=[
   {n:'Inicio',m:0},{n:'Primera victoria',m:7},{n:'En proceso',m:15},
@@ -1121,7 +1287,6 @@ const QUALITIES=[
 function getQuality(qid){return QUALITIES.find(q=>q.id===qid)||QUALITIES[2];}
 
 const FREQ_NUM={'Diario':7,'6x/sem':6,'5x/sem':5,'4x/sem':4,'3x/sem':3,'2x/sem':2,'Semanal':1};
-const RUT_HABS=['move','let_him_cook','posture'];
 
 // ── UTILS ────────────────────────────────────────────────
 function today(){
@@ -1145,13 +1310,15 @@ function datesInWeek(mon){return Array.from({length:7},(_,i)=>addDays(mon,i));}
 //   · Semana con cuota parcial cubierta por escudos → racha congelada (no suma, no rompe)
 //   · Semana sin cuota y sin escudos → racha se rompe
 // `ref` (opcional) = fecha de referencia 'YYYY-MM-DD'; permite reconstruir la racha de cualquier día pasado.
-function calcStreak(hist,freqStr,ref){
+function calcStreak(hist,freqStr,ref,forcedId,excludeDay){
   if(!hist||!hist.length)return 0;
-  const freq=FREQ_NUM[freqStr]||7;
+  const id=forcedId||hidOf(hist),rule=id&&rulesAt(id,ref||today()),start=rule?.from
+  const freq=FREQ_NUM[rule?.f||freqStr]||7;
+  const carry=()=>calcStreak(hist,freqStr,addDays(start,-1),id)
   const set=new Set(hist);
-  const td=ref||today();
+  const td=ref||today();if(excludeDay)set.delete(td);
   // Días libres (domingos) y pausas: no cuentan como falta ni cortan la racha
-  const hid=hidOf(hist);
+  const hid=id;
   const off=hid?(ds=>isOff(hid,ds)):(()=>false);
 
   if(freq===7){
@@ -1161,6 +1328,7 @@ function calcStreak(hist,freqStr,ref){
     let s=0;
     for(let i=0;i<1000;i++){
       const ds=localStr(cur);
+      if(start&&ds<start)return s+carry()
       if(set.has(ds)){s++;cur.setDate(cur.getDate()-1);}
       else if(off(ds)){cur.setDate(cur.getDate()-1);}
       else break;
@@ -1172,8 +1340,9 @@ function calcStreak(hist,freqStr,ref){
   let monday=weekMonday(td);
   let streak=0;
   for(let w=0;w<200;w++){
-    const dates=datesInWeek(monday);
-    const avail=7-dates.filter(off).length;
+    if(start&&addDays(monday,6)<start)return streak+carry()
+    const dates=datesInWeek(monday).filter(x=>!start||x>=start);
+    const avail=dates.length-dates.filter(off).length;
     const required=Math.min(freq,avail);
     const shields=avail-required;
     const completions=dates.filter(d=>d<=td&&set.has(d)).length;
@@ -1273,10 +1442,10 @@ function parentPoints(pid){
 // ── STORAGE ──────────────────────────────────────────────
 // v6 = RESET TOTAL de puntajes y rachas (clave nueva → arranca de cero).
 function loadData(){
-  try{const r=localStorage.getItem('the_game_v6');if(r)return JSON.parse(r);}catch(e){}
+  try{const r=db.getItem('tgc_data');if(r)return JSON.parse(r);}catch(e){}
   return{};
 }
-function saveData(D){try{localStorage.setItem('the_game_v6',JSON.stringify(D));}catch(e){}try{ggDirty();}catch(e){}}
+function saveData(D){try{db.setItem('tgc_data',JSON.stringify(D));}catch(e){}try{ggDirty();}catch(e){}}
 
 // ── STATE ────────────────────────────────────────────────
 let D=loadData();
@@ -1310,7 +1479,7 @@ function checkAutoBlunders(){
     const d=D[h.id];if(!d||isArch(h.id))return;
     const prev=d.prevStreak||0;
     const cur=calcStreak(d.hist,h.f);
-    if(prev>=3&&cur===0&&d.lastAutoBlunderDate!==td){
+    if(penalties(h.id)&&prev>=3&&cur===0&&d.lastAutoBlunderDate!==td){
       d.blunderLog[td]=-3;
       d.lastAutoBlunderDate=td;
       d.lastAutoBlunderPrev=prev;
@@ -1328,43 +1497,15 @@ function checkAutoBlunders(){
 // ── PENALIDADES (reglas autoimpuestas) ───────────────────
 // Cada hábito tiene una penalidad temática; nivel 2 = doble y nivel 3 = triple de la base.
 const DEBT_CAP=3;
-const PENALTIES={
-  meditar:     l=>`${10*l} min extra de meditación, sin celular`,
-  let_him_cook:l=>`Meal prep de ${l} día${l>1?'s':''} para mañana y lavar todo`,
-  inner_self:  l=>`${l} llamada${l>1?'s':''} de 15 min a alguien que no ves hace tiempo`,
-  dental:      l=>`${l} rutina${l>1?'s':''} extra completa${l>1?'s':''}: cepillado de 3 min cronometrados e hilo`,
-  skin:        l=>`Rutina de noche extra con ${5*l} min de masaje facial`,
-  torneo:      l=>`Escribir ${3*l} errores de tu última performance y cómo corregirlos`,
-  train:       l=>`${5*l} min de técnica en solitario (saques o multibola)`,
-  move:        l=>`${3*l} series de plancha de 30 s`,
-  music:       l=>`${15*l} min de ejercicios técnicos con metrónomo, sin tocar canciones`,
-  chess:       l=>`${10*l} puzzles sin pistas`,
-  flexy:       l=>`${10*l} min de elongación pasiva profunda`,
-  dreams:      l=>`Escribir ${l} sueño${l>1?'s':''} que recuerdes, con más detalle y buena estructura narrativa (inicio, desarrollo, cierre)`,
-  brilliant_h: l=>`${l} clase${l>1?'s':''} extra de Brilliant y ${3*l} problemas de repaso`,
-  facu:        l=>`${30*l} min de estudio sin celular sobre el tema más flojo`,
-  proyectos:   l=>`${30*l} min en la tarea que venís evitando`,
-  participar:  l=>`Escribir ${3*l} preguntas o comentarios para la próxima clase`,
-  charlar:     l=>`Iniciar conversación con ${l} persona${l>1?'s':''} nueva${l>1?'s':''}`,
-  lugar:       l=>`${l} hora${l>1?'s':''} extra de estudio en el lugar de estudio`,
-};
+const PENALTIES={};
 // Criterio para marcar Brilliant (se muestra al elegir la calidad)
-const BRILLIANT_CRIT={
-  meditar:'10 minutos o más', let_him_cook:'cocinar las 3 comidas (al menos una cuenta)',
-  inner_self:'te contactaste y ayudaste a tus seres queridos', dental:'3 cepillados + hilo dental de noche',
-  skin:'mañana y noche, con bloqueador y crema', torneo:'jugaste al menos uno, con buena performance',
-  train:'asististe a entrenamiento con buena performance', move:'gym, aerobics o entrenamiento funcional',
-  music:'practicaste guitarra con buena performance', chess:'puzzles y una partida rápida con buena performance',
-  flexy:'elongaciones/flexibilidad con buena performance', dreams:'registro más detallado',
-  brilliant_h:'resolviste más de una clase', facu:'buen avance en el tema del curso',
-  proyectos:'buen avance según el tópico', participar:'entablaste relación con los profesores',
-  charlar:'hiciste nuevos amigos', lugar:'cuanto más tiempo estés, más cerca del Brilliant',
-};
+const BRILLIANT_CRIT={};
 function penText(hid,l){const f=PENALTIES[hid];return f?f(l):'Penalidad pendiente';}
 function debtsOf(hid){return (D._debts||[]).filter(x=>x.hid===hid);}
 function pendingDebts(hid){return (D._debts||[]).filter(x=>!x.paid&&(!hid||x.hid===hid));}
-function isLocked(hid){return pendingDebts(hid).length>=DEBT_CAP;}
-function addDebt(hid,level,kind,why,wk){
+function penalties(id){return GSTATE.cfg.mode!=='soft'&&!GSTATE.hab[id]?.noPen}
+function isLocked(hid){return penalties(hid)&&GSTATE.cfg.mode==='hard'&&pendingDebts(hid).length>=DEBT_CAP;}
+function addDebt(hid,level,kind,why,wk){if(!penalties(hid))return;
   if(!D._debts)D._debts=[];
   const id=hid+'|'+kind+'|'+(wk||today());
   if(D._debts.some(x=>x.id===id))return;
@@ -1442,7 +1583,7 @@ function renderDebtPanel(){
 
 // ── TOAST ────────────────────────────────────────────────
 let toastTimer=null;
-function showToast(name,streak,extra,q){
+function showToast(name,streak,extra,q){if(failed){warning();return}
   document.getElementById('t-name').textContent=name;
   document.getElementById('t-streak').textContent=streak>0?streak+' días de racha':'';
   document.getElementById('t-rank').textContent=extra;
@@ -1455,6 +1596,8 @@ function showToast(name,streak,extra,q){
 
 // ── TOGGLE ───────────────────────────────────────────────
 function toggle(id){
+  if(habMeta(id).target)return logDay(id)
+  if(D[id].entries)delete D[id].entries[today()]
   const td=today(),d=D[id],had=d.hist.includes(td);
   if(had){
     // Deshacer: solo borrar de hist y qualityLog — calcPoints recalcula solo
@@ -1603,7 +1746,7 @@ function habitRow(h,td,k,indented){
     </div>`;
   }
 
-  const npend=pendingDebts(h.id).length,locked=npend>=DEBT_CAP;
+  const npend=pendingDebts(h.id).length,locked=isLocked(h.id);
   const debtHTML=npend?`<div class="debt-chip${locked?' lock':''}">${locked?'🔒 Bloqueado · ':'⚖ '}${npend}/${DEBT_CAP} penalidad${npend>1?'es':''}</div>`:'';
 
   const item=document.createElement('div');
@@ -1621,7 +1764,7 @@ function habitRow(h,td,k,indented){
     <div class="checkbox ${isDone?'checked '+k:''}"></div>
     <div class="habit-info">
       <div class="habit-meta">
-        <span style="opacity:0.7">${h.f}${habLinkTxt(h.id)}</span>
+        <span style="opacity:0.7">${h.f}${esc(habLinkTxt(h.id))}</span>
         <span class="habit-rank-tag rank-tag-${k}">${rk.n}</span>
       </div>
       ${shieldHTML}
@@ -1638,6 +1781,11 @@ function habitRow(h,td,k,indented){
   // Insert name row at top of habit-info
   const info=item.querySelector('.habit-info');
   info.insertBefore(nameRow,info.firstChild);
+  const meta=habMeta(h.id),amount=d.entries?.[today()]?.amount
+  for(const [label,fn] of [[meta.target?((amount??(isDone?meta.target:0))+'/'+meta.target+' '+meta.unit):'Registro',logDay],['Editar',rmOpenEdHab]]){
+    const b=document.createElement('button');b.className='quickBtn';b.textContent=label
+    b.onclick=e=>{e.stopPropagation();fn(h.id)};info.appendChild(b)
+  }
 
   item.addEventListener('click',e=>{
     if(e.target.closest('.habit-right')){e.stopPropagation();openHabitDash(h.id);return;}
@@ -2025,7 +2173,7 @@ function renderHabitDash(){
     const e=earnedAt(ds),fut=ds>td;
     const lbl=fmtD(ds)+(fut?'':e?' · '+e.q.symbol+' '+e.q.label+' ('+sgn(e.v)+')':' · no cumplido');
     const bg=e&&!fut?`background:${e.q.color};`:'';
-    return `<div class="cal-c${fut?' fut':''}${ds===td?' today':''}${!e&&!fut?' miss':''}" style="${bg}" title="${lbl}" aria-label="${lbl}"></div>`;
+    return `<button data-logday="${ds}" ${fut?"disabled":""} class="cal-c${fut?' fut':''}${ds===td?' today':''}${!e&&!fut?' miss':''}" style="${bg}" title="${lbl}" aria-label="${lbl}">${Number(ds.slice(-2))}</button>`;
   }).join('');
 
   // semanas (solo hábitos no diarios)
@@ -2033,8 +2181,8 @@ function renderHabitDash(){
   if(freq<7){
     const sh=getShields(d.hist,h.f);
     const rowsW=[0,1,2,3,4].map(w=>{
-      const m=addDays(mon,-7*w),st=weekStatus(set,freq,m,w===0);
-      return `<div class="wk-row"><span class="wk-d">Sem. ${fmtShort(m)}</span><span class="wk-n">${st.comp}/${freq}</span><span class="wk-s ${st.cls}">${st.txt}</span></div>`;
+      const m=addDays(mon,-7*w),end=w===0?td:addDays(m,6),quota=Math.min(FREQ_NUM[rulesAt(h.id,end)?.f||h.f],datesInWeek(m).filter(x=>!isOff(h.id,x)).length),st=weekStatus(set,quota,m,w===0);
+      return `<div class="wk-row"><span class="wk-d">Sem. ${fmtShort(m)}</span><span class="wk-n">${st.comp}/${quota}</span><span class="wk-s ${st.cls}">${st.txt}</span></div>`;
     }).join('');
     const icons=sh?Array.from({length:sh.total},(_,i)=>`<span style="font-size:13px;opacity:${i<sh.remaining?1:.18}">🛡</span>`).join(''):'';
     weeksHTML=`<div class="dash-card">
@@ -2046,7 +2194,7 @@ function renderHabitDash(){
   }
 
   const pend=pendingDebts(h.id),paidL=debtsOf(h.id).filter(x=>x.paid).sort((a,b)=>(b.paidAt||'').localeCompare(a.paidAt||'')).slice(0,4);
-  const lockedH=pend.length>=DEBT_CAP;
+  const lockedH=isLocked(h.id);
   const debtSection=`<div class="dash-card">
       <div class="dash-h"><span>⚖ Penalidades</span><span style="text-transform:none;letter-spacing:0">${pend.length}/${DEBT_CAP} pendientes</span></div>
       ${lockedH?`<div class="debt-lock"><span>🔒</span><span>Hábito bloqueado: no podés marcarlo ni sumar racha hasta saldar una penalidad. Los días que cumplas mientras tanto se pierden.</span></div>`:''}
@@ -2124,7 +2272,7 @@ function renderHabitDash(){
     <div class="dash-card">
       <div class="dash-h"><span>Últimas 5 semanas</span><span style="text-transform:none;letter-spacing:0">color = calidad</span></div>
       <div class="cal-h">${['L','M','M','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}</div>
-      <div class="cal">${cal}</div>
+      <div class="cal">${cal}</div><p class="ns-note">Tocá una fecha para editar el registro.</p><button id="dashEdit" class="ed-add">Editar hábito</button>
     </div>
 
     ${weeksHTML}
@@ -2145,6 +2293,8 @@ function renderHabitDash(){
   sheet.querySelector('#dash-tbl').onclick=()=>{dash.table=!dash.table;renderDash();};
   wireDebtRows(sheet);
 
+  sheet.querySelectorAll('[data-logday]').forEach(b=>b.onclick=()=>{closeDash();logDay(h.id,b.dataset.logday)})
+  sheet.querySelector('#dashEdit').onclick=()=>{closeDash();rmOpenEdHab(h.id)}
   const subPts=i=>{
     if(i===0)return 'punto de partida';
     const e=earnedAt(dates[i]),diff=pts[i]-pts[i-1];
@@ -2384,59 +2534,14 @@ function render(){
 
 
 // ══ PLAN: OBJETIVOS, HITOS Y ROAD MAP (v24) ═════════════════
-// Los objetivos y hitos se editan desde la app (clave the_game_goals_v1).
-// El progreso (hecho, contadores, misiones) vive aparte en the_game_plan_v1.
-const PLAN_KEY='the_game_plan_v1';
-const GOALS_KEY='the_game_goals_v1';
+// Los objetivos y hitos se editan desde la app (clave tgc_goals).
+// El progreso (hecho, contadores, misiones) vive aparte en tgc_plan.
+const PLAN_KEY='tgc_plan';
+const GOALS_KEY='tgc_goals';
 // Semilla: solo se usa la primera vez, para convertir tu Mapa en objetivos editables.
-const SEED_AREAS=[
-  {id:'ingles',name:'Profesor de inglés',k:'c',goal:'Clases presenciales y Preply en marcha',ctx:'Las clases presenciales en Perú son mi prioridad. Cuando mejore mi promedio, voy a priorizar pasantías y trabajos vinculados con Economía.'},
-  {id:'uni',name:'Universidad',k:'c',goal:'Listo para el intensivo del 1/2',ctx:'Matemática Aplicada II aprobada con 4. El intensivo presencial de Análisis Estadístico I empieza el 1/2/2027.'},
-  {id:'psico',name:'Psicología',k:'c',goal:'Decidir: Economía o psicología del consumidor',ctx:'Lectura liviana de Psicología General, de Charles Morris. Quiero explorar la psicología del consumidor y comparar cuánto me interesa con Economía.'},
-  {id:'ielts',name:'Resultado de IELTS',k:'c',goal:'IELTS visible en CV, LinkedIn y perfiles',ctx:'IELTS Academic banda 7. El objetivo del examen ya está cumplido. Queda registrar el resultado en CV, LinkedIn y perfiles.'},
-  {id:'manejo',name:'Manejo y licencia',k:'t',goal:'Listo para sacar la licencia',ctx:'Tengo acceso a un auto en Perú y experiencia yendo hacia adelante. Voy a practicar con un familiar al lado, en un lugar privado o vacío.'},
-  {id:'vida',name:'Trámites y vida',k:'t',goal:'Listo para Work and Holiday',ctx:'Estoy en Perú desde el 5/12 y vuelvo a fines de enero. Tengo previsto un Work and Holiday en Australia entre diciembre de 2027 y febrero de 2028.'}
-];
+const SEED_AREAS=[];
 function mkTask(id,area,label,title,desc,min,pri,req,o){return Object.assign({id,area,label,title,desc,min,pri,req},o||{});}
-const SEED_TASKS=[
-  // Profesor de inglés
-  mkTask('oferta','ingles','Definir oferta','Definir mi oferta presencial','Niños y adolescentes, sesiones de 60 minutos. Elegir precio y lugar en Perú.',25,1,[]),
-  mkTask('contactos','ingles','Lista de contactos','Armar una lista de 10 a 15 contactos','Priorizar conocidos que tengan hijos o puedan referirme a familias.',30,1,['oferta']),
-  mkTask('difusion','ingles','Flyer y WhatsApp','Preparar el flyer y el mensaje de WhatsApp','Mencionar el formato presencial, el público y la clase de prueba gratis.',25,1,['contactos']),
-  mkTask('referidos','ingles','Pedir referidos','Escribir a 10 conocidos y pedir referidos','Ofrecer clases de prueba gratis y coordinar dos sesiones con niveles distintos.',40,1,['difusion']),
-  mkTask('plan','ingles','Plan 4 clases','Planear las cuatro primeras clases','Definir un objetivo, una actividad y un cierre por clase. Adaptar la prueba a cada nivel.',60,1,['contactos']),
-  mkTask('prueba1','ingles','Clase de prueba 1','Dar la primera clase de prueba','Confirmar el horario con un conocido. Registrar qué funcionó y qué ajustar.',60,1,['referidos','plan']),
-  mkTask('prueba2','ingles','Clase de prueba 2','Dar la segunda clase de prueba','Confirmar el horario con una persona de otro nivel para ajustar la dificultad.',60,1,['prueba1']),
-  mkTask('revisar','ingles','Ver tutores Preply','Mirar cómo se presentan otros tutores de Preply','Comparar video, precio, texto y enfoque de la clase de prueba.',40,2,[]),
-  mkTask('equipo','ingles','Equipo Preply','Mejorar cámara, luz e internet para Preply','Hacer una grabación corta de prueba y revisar imagen, audio y estabilidad.',45,2,['revisar']),
-  mkTask('video','ingles','Video Preply','Grabar el video de presentación para Preply','Usar el formato elegido tras revisar otros perfiles y probar el equipo.',60,2,['equipo']),
-  mkTask('perfil','ingles','Perfil Preply','Crear el perfil de Preply','Subir el video y completar texto, tarifa y descripción de la clase de prueba.',45,2,['video']),
-  mkTask('italki','ingles','Revisar italki','Revisar Community Tutor en italki','Chequear los requisitos de capacitación y decidir si conviene esperar a tener experiencia presencial.',30,2,['perfil']),
-  mkTask('linkedin','ingles','LinkedIn','Armar mi perfil de LinkedIn','Agregar Economía en la UBA e Idiomas PUCP C1. Incluir IELTS Academic banda 7 en el mismo bloque.',45,1,[]),
-  mkTask('cv','ingles','CV es / en','Terminar mi CV en español e inglés','Incluir IELTS Academic banda 7 en ambas versiones.',55,3,['linkedin']),
-  mkTask('tefl','ingles','Comparar TEFL','Comparar tres cursos TEFL','Anotar precio, horas y acreditación de cada curso.',45,2,[]),
-  mkTask('padres','ingles','Hablar con padres','Hablar con mis padres sobre financiar el TEFL','Mostrar las opciones y acordar cuánto podríamos pagar.',25,2,['tefl']),
-  mkTask('super','ingles','Superprof','Revisar consultas en Superprof','El aviso ya está publicado por debajo del promedio. Responder consultas y ajustar la tarifa a la baja gradualmente si corresponde.',15,3,[],{count:7,unit:['revisión','revisiones']}),
-  // Universidad
-  mkTask('equiv','uni','Equivalencias','Consultar equivalencias del plan nuevo','Enviar la consulta sobre las materias y guardar la respuesta.',25,2,[]),
-  mkTask('estad','uni','Análisis Estadístico I','Preparar Análisis Estadístico I','Avanzar con el tema que definiste en Notion esta semana y anotar las dudas.',90,2,[],{count:14,unit:['sesión','sesiones']}),
-  mkTask('mate','uni','Matemática Aplicada II','Estudiar Matemática Aplicada II','Repasar un tema y hacer ejercicios para afianzar lo aprendido.',90,2,[],{count:21,unit:['sesión','sesiones']}),
-  // Psicología
-  mkTask('morris','psico','Leer Psicología General','Leer Psicología General (Morris)','Anotar 3 ideas, 1 aplicación al consumidor y 1 línea sobre cuánto me gustó en comparación con Economía.',60,3,[],{count:6,unit:['lectura','lecturas']}),
-  // IELTS
-  mkTask('resultado','ielts','IELTS banda 7','IELTS Academic banda 7','Objetivo alcanzado antes de empezar este plan.',0,3,[],{locked:true}),
-  mkTask('l-ielts','ielts','En LinkedIn','Cargar IELTS en LinkedIn','Es parte del paso de LinkedIn: se marca junto con él.',45,1,['resultado'],{linked:'linkedin'}),
-  mkTask('cv-ielts','ielts','En los dos CV','Cargar IELTS en los dos CV','Es parte del paso del CV: se marca junto con él.',55,3,['resultado'],{linked:'cv'}),
-  mkTask('perfiles-ielts','ielts','En perfiles de tutor','Cargar IELTS en los perfiles de tutor','Agregar la banda 7 en Preply y en los demás perfiles que admitan la credencial.',25,3,['resultado','perfil']),
-  // Manejo y licencia
-  mkTask('licencia','manejo','Requisitos de licencia','Averiguar requisitos de licencia en Argentina','Anotar edad, documentos, costo, exámenes teórico, psicofísico y práctico, y si puedo sacar turno desde Perú.',35,3,[]),
-  mkTask('auto','manejo','Práctica de manejo','Practicar manejo con un familiar','Primero controles, espejos, pedales, arranque y frenado suave; después marcha atrás, giros y estacionamiento a baja velocidad. Siempre con un familiar al lado, en un lugar privado o vacío.',60,3,[],{count:13,unit:['práctica','prácticas']}),
-  // Trámites y vida
-  mkTask('conexion','vida','SIM o roaming','Resolver SIM o roaming y probar la conexión','Comprobar señal y estabilidad para dar clases en Perú.',25,3,[]),
-  mkTask('banco','vida','Plata y tarjeta','Organizar plata y tarjeta para Perú','Revisar el efectivo, avisar al banco y abrir la hoja de gastos.',25,3,[]),
-  mkTask('analitico','vida','Analítico UBA','Pedir el analítico oficial de la UBA','Guardar la constancia del pedido para Work and Holiday.',30,3,[]),
-  mkTask('carta','vida','Carta de apoyo','Leer la carta de apoyo de Relaciones Exteriores','Anotar cómo se tramita y qué documentación pide para Work and Holiday.',25,3,[])
-];
+const SEED_TASKS=[];
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -2453,7 +2558,7 @@ function seedGoals(){
 }
 function loadGoals(){
   let o=null;
-  try{o=JSON.parse(localStorage.getItem(GOALS_KEY)||'null');}catch(e){}
+  try{o=JSON.parse(db.getItem(GOALS_KEY)||'null');}catch(e){}
   if(!o||!Array.isArray(o.goals))o=seedGoals();
   o.goals.forEach(g=>{
     g.ms=Array.isArray(g.ms)?g.ms:[];
@@ -2473,10 +2578,9 @@ function loadGoals(){
   const rc=(o.cfg.rest&&typeof o.cfg.rest==='object')?o.cfg.rest:{};
   o.cfg.ids=(o.cfg.ids&&typeof o.cfg.ids==='object')?o.cfg.ids:{};
   o.notes=Array.isArray(o.notes)?o.notes.filter(x=>x&&x.id&&x.d).map(x=>({id:x.id,d:x.d,b:[0,1,2].includes(x.b)?x.b:0,t:String(x.t||''),url:x.url||''})):[];
-  o.post=(o.post&&typeof o.post==='object')?o.post:{};if(typeof o.post.start!=='string')o.post.start='';
   o.rut=(o.rut&&typeof o.rut==='object'&&o.rut.wk&&o.rut.ml)?o.rut:null;
   o.rlog=(o.rlog&&typeof o.rlog==='object'&&!Array.isArray(o.rlog))?o.rlog:{};
-  o.cfg.rest={on:rc.on!==false,from:rc.from||'2026-12-08'};
+  o.cfg.rest={on:rc.on!==false,from:rc.from||today()};
   const mx=(o.cfg.matrix&&typeof o.cfg.matrix==='object')?o.cfg.matrix:{};
   o.cfg.matrix={dis:Math.max(1,Math.min(14,Math.round(+mx.dis||5))),prog:Math.max(1,Math.min(100,Math.round(+mx.prog||10)))};
   o.seasons=Array.isArray(o.seasons)?o.seasons.filter(x=>x&&x.from&&x.to).map(x=>{x.id=x.id||uid('s');x.name=x.name||'Temporada';x.dist=(x.dist&&typeof x.dist==='object')?x.dist:{econ:40,acad:30,pers:20,intl:10};x.pri=Array.isArray(x.pri)?x.pri:[];return x;}):[];
@@ -2489,7 +2593,7 @@ function loadGoals(){
 let GSTATE=loadGoals();
 function applyIds(){const i=GSTATE.cfg.ids||{};['c','a','t'].forEach(k=>{ID_CFG[k].label=(i[k]&&String(i[k]).trim())||ID_DEF[k];});}
 applyIds();
-function saveGoals(){try{localStorage.setItem(GOALS_KEY,JSON.stringify(GSTATE));}catch(e){}xpSync();try{ggDirty();}catch(e){}}
+function saveGoals(){try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE));}catch(e){}xpSync();try{ggDirty();}catch(e){}}
 let PTASK={};
 function reindex(){
   PTASK={};
@@ -2506,15 +2610,15 @@ const activeMs=()=>activeGoals().reduce((a,g)=>a.concat(g.ms),[]);
 // ── Estado de progreso: hecho, contadores, misiones, evidencias ──
 function loadPlan(){
   let o=null;
-  try{o=JSON.parse(localStorage.getItem(PLAN_KEY)||'null');}catch(e){}
+  try{o=JSON.parse(db.getItem(PLAN_KEY)||'null');}catch(e){}
   if(!o||typeof o!=='object')o={};
   ['done','count','mis','ev','xp'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={};});
   return o;
 }
 let PSTATE=loadPlan();
 xpSync();
-try{if(!localStorage.getItem(GOALS_KEY))saveGoals();}catch(e){}
-function savePlan(){try{localStorage.setItem(PLAN_KEY,JSON.stringify(PSTATE));}catch(e){}xpSync();try{ggDirty();}catch(e){}}
+try{if(!db.getItem(GOALS_KEY))saveGoals();}catch(e){}
+function savePlan(){try{db.setItem(PLAN_KEY,JSON.stringify(PSTATE));}catch(e){}xpSync();try{ggDirty();}catch(e){}}
 
 function rmCount(t){return (PSTATE.count[t.id]||[]).length;}
 function rmIsDone(t){
@@ -2573,7 +2677,7 @@ function setTab(name,noScroll){
   syncCustomHabits();
   syncTabs();
   if(!tabOrder().includes(name))name='home';
-  curTab=name;
+  curTab=name;try{db.setItem('lastTab',name)}catch{}
   TAB_IDS.forEach(t=>{
     document.getElementById('tab-'+t).hidden=(t!==name);
     const b=document.getElementById('tb-'+t);
@@ -2591,13 +2695,13 @@ function initTabs(){
       e.preventDefault();setTab(order[i]);document.getElementById('tb-'+order[i]).focus();
     };
   });
-  setTab('home',true);
+  setTab(db.getItem('lastTab')||'home',true);
 }
 
 // ── Road map: pantalla ───────────────────────────────────
-let rmArea=(function(){try{return localStorage.getItem('the_game_rm_area')||'';}catch(e){return '';}})();
+let rmArea=(function(){try{return db.getItem('tgc_rm_area')||'';}catch(e){return '';}})();
 let rmShowArch=false;
-function rmPick(id){rmArea=id;try{localStorage.setItem('the_game_rm_area',id);}catch(e){}}
+function rmPick(id){rmArea=id;try{db.setItem('tgc_rm_area',id);}catch(e){}}
 function dueLabel(ds,done){
   if(!ds)return '';
   const n=daysLeft(ds);
@@ -2639,8 +2743,8 @@ function renderRoadmap(){
     :`<div class="rm-empty">Este objetivo todavía no tiene hitos.<br>Agregá el primero con “＋ Hito”.</div>`}`;
   }
   const archHTML=arch.length?`<div class="rm-arch"><button type="button" id="rm-archtg" aria-expanded="${rmShowArch}">Archivados (${arch.length}) ${rmShowArch?'▴':'▾'}</button>${rmShowArch?arch.map(g=>`<button type="button" class="row" data-arch="${esc(g.id)}"><span>${esc(g.name)}</span><small>${rmAreaProg(g.id).pct}%</small></button>`).join(''):''}</div>`:'';
-  host.innerHTML=head+(a&&a.id==='templo'?rutCardHTML():'')+body+(a?habCardHTML(a.ms.filter(m=>m.count&&!m.locked),'Hábitos'):'')+archHTML;
-  wireHabCard(host);wireRut(host);
+  host.innerHTML=head+body+(a?habCardHTML(a.ms.filter(m=>m.count&&!m.locked),'Hábitos'):'')+archHTML;
+  wireHabCard(host);
   host.querySelectorAll('.rm-chip[data-area]').forEach(b=>b.onclick=()=>{rmPick(b.dataset.area);renderRoadmap();});
   const nxb=host.querySelector('.rm-next');if(nxb)nxb.onclick=()=>rmOpenSheet(nxb.dataset.open);
   host.querySelector('#rm-newgoal').onclick=()=>rmOpenEdGoal(null);
@@ -2770,12 +2874,13 @@ function rmRenderSheet(){
   if(rmSheet.edHab)return rmRenderEdHab(sheet);
   if(rmSheet.ids)return rmRenderIds(sheet);
   if(rmSheet.rut)return rmRenderRut(sheet);
-  if(rmSheet.gg)return rmRenderGg(sheet);
   if(rmSheet.pl)return rmRenderPl(sheet);
   if(rmSheet.sn)return rmRenderSn(sheet);
   if(rmSheet.cs)return rmRenderCs(sheet);
+  if(rmSheet.gg)return rmRenderGg(sheet);
   if(rmSheet.rutEd)return rmRenderRutEd(sheet);
   if(rmSheet.spEd)return rmRenderSpEd(sheet);
+  if(rmSheet.welcome)return rmRenderWelcome(sheet);
   if(rmSheet.rest)return rmRenderRest(sheet);
   if(rmSheet.season)return rmRenderSeason(sheet);
   if(rmSheet.thr)return rmRenderThr(sheet);
@@ -2903,7 +3008,7 @@ function xpSync(){
   let ch=false;
   Object.keys(want).forEach(k=>{const o=PSTATE.xp[k],n=want[k];if(!o||o.t!==n.t||o.w!==n.w||o.g!==n.g||o.k!==n.k||o.d!==n.d){PSTATE.xp[k]=n;ch=true;}});
   Object.keys(PSTATE.xp).forEach(k=>{if(exist.has(k)&&!want[k]){delete PSTATE.xp[k];ch=true;}});
-  if(ch)try{localStorage.setItem(PLAN_KEY,JSON.stringify(PSTATE));}catch(e){}
+  if(ch)try{db.setItem(PLAN_KEY,JSON.stringify(PSTATE));}catch(e){}
 }
 function xpSum(f){return Object.values(PSTATE.xp).reduce((s,e)=>(!f||f(e))?s+xpAmt(e):s,0);}
 function xpLevel(x){const n=Math.floor(Math.sqrt(x/30))+1;return{n,next:30*n*n};}
@@ -2920,7 +3025,7 @@ const XP_TXT={ms:'Hito',mi:'Misión',big:'Misión importante',goal:'Objetivo'};
 
 // ── Hábitos ↔ objetivos ──────────────────────────────────
 const HAB_KINDS={maint:'Mantenimiento',linked:'Vinculado a un objetivo',replace:'Reemplazo previsto'};
-const HAB_NOTE={facu:'Roadmap académico',proyectos:'Roadmaps individuales',brilliant_h:'Árbol de conocimientos',participar:'Misión semanal',charlar:'Objetivo social flexible',lugar:'Herramienta de estudio, sin XP propio',torneo:'Hito deportivo',music:'Árbol de habilidades musicales',chess:'Roadmap de rendimiento y Elo',dreams:'Diario personal opcional'};
+const HAB_NOTE={};
 function habMeta(hid){return GSTATE.hab[hid]||(GSTATE.hab[hid]={goal:'',kind:HAB_NOTE[hid]?'replace':hid==='train'?'linked':'maint'});}
 function habWeek(h){
   const d=D[h.id]||{hist:[],qualityLog:{},blunderLog:{}},mon=weekMonday(today());
@@ -2962,12 +3067,14 @@ function rmRenderXp(sheet){
 }
 
 // ── Archivo de hábitos, domingos libres y pausas (v26) ───
-const REST_FROM='2026-12-08';
 function isArch(hid){const m=GSTATE.hab[hid];return !!(m&&m.arch);}
 function hRef(hid,ref){const m=GSTATE.hab[hid],r=ref||today();return (m&&m.arch&&r>m.arch.on)?m.arch.on:r;}
 function activeHabits(){return HABITS.filter(h=>!isArch(h.id));}
 function hptsAt(h,ref){return ptsAt(D[h.id]||{hist:[]},h.f,hRef(h.id,ref));}
 function isRestDay(hid,ds){
+  const rule=rulesAt(hid,ds)
+  if(rule?.days)return rule.days.includes(new Date(ds+'T12:00:00').getDay())
+  if(rule?.rest===false)return false
   const r=GSTATE.cfg.rest;
   if(!r.on||ds<r.from)return false;
   if(new Date(ds+'T12:00:00').getDay()!==0)return false;
@@ -2976,138 +3083,6 @@ function isRestDay(hid,ds){
 function pauseOn(hid,ds){return GSTATE.pauses.some(p=>(p.hid==='all'||p.hid===hid)&&ds>=p.from&&(!p.to||ds<=p.to));}
 function isOff(hid,ds){return isRestDay(hid,ds)||pauseOn(hid,ds);}
 function hidOf(hist){for(const h of HABITS){const d=D[h.id];if(d&&d.hist===hist)return h.id;}return '';}
-
-function migrate26(){
-  if(GSTATE.mig26)return;
-  const td=today();
-  const ms=(id,label,title,desc,pri)=>({id,label,title,desc,min:0,pri:pri||2,w:1,due:'',req:[],count:0,unit:null,locked:false,linked:'',missions:[]});
-  const mk=(id,name,k,ctx,list)=>({id,name,k,goal:'',ctx,prio:2,due:'',archived:false,ms:list||[]});
-  const add=g=>{if(!GSTATE.goals.some(x=>x.id===g.id))GSTATE.goals.push(g);};
-  add(mk('templo','Cuerpo y alma; un templo','t','Entrenamiento, deporte y rutinas de cuidado de cuerpo y mente.',
-    [ms('torneo-hito','Torneo','Jugar un torneo','Antes era el hábito Torneo. Ajustalo a tu objetivo deportivo.')]));
-  add(mk('proyectos','Proyectos','c','Antes era el hábito Proyectos. Cada proyecto tendrá su propio roadmap.'));
-  add(mk('social','Social','c','Antes era el hábito Charlar: un objetivo social flexible.'));
-  add(mk('musica','Música','a','Antes era el hábito Music: árbol de habilidades musicales.'));
-  add(mk('ajedrez','Ajedrez','a','Antes era el hábito Chess: rendimiento y Elo.'));
-  const psi=GSTATE.goals.find(g=>g.id==='psico');
-  if(psi&&!psi.ms.some(m=>m.id==='dreams-diario'))
-    psi.ms.push(ms('dreams-diario','Diario de sueños','Llevar un diario de sueños (opcional)','Antes era el hábito Dreams: escritura personal opcional, para ganar soltura al escribir.',3));
-  const to={facu:'Universidad · roadmap académico',proyectos:'Proyectos',participar:'Universidad · misión semanal',charlar:'Social',
-    lugar:'Herramienta de estudio, sin XP propio',torneo:'Cuerpo y alma; un templo',music:'Música',chess:'Ajedrez',
-    dreams:'Psicología · diario opcional',brilliant_h:'Eliminado: sus puntos quedan como histórico'};
-  Object.keys(to).forEach(h=>{const m=habMeta(h);if(!m.arch)m.arch={on:td,to:to[h]};});
-  ['train','move','flexy','meditar','let_him_cook','inner_self','dental','skin'].forEach(h=>{const m=habMeta(h);m.goal='templo';m.kind='linked';});
-  GSTATE.mig26=true;
-  reindex();saveGoals();
-}
-
-
-// ── Cuerpo y alma; un templo: los 8 hábitos pasan a actividades progresivas (v27) ──
-const TEMPLO=[
-  ['tr','Train','train',[
-    ['Asistir a entrenar','Cada asistencia a entrenamiento suma 1. Foco: ir y entrenar completo.',8,['asistencia','asistencias']],
-    ['Entrenar con foco técnico','Sumá una por sesión en la que trabajes un fundamento puntual (saques o multibola).',8,['sesión','sesiones']],
-    ['Entrenar con buena performance','Sesiones de entrenamiento en las que rendiste bien y lo notaste.',8,['sesión','sesiones']]]],
-  ['mv','Move','move',[
-    ['Moverme (gym, aerobics o funcional)','Cada sesión de gym, aerobics o entrenamiento funcional suma 1.',12,['sesión','sesiones']],
-    ['Sesión completa con rutina','Sesiones completas, con rutina armada de antemano.',12,['sesión','sesiones']],
-    ['Semanas con 4 sesiones','Sumá 1 por cada semana en la que llegaste a las 4 sesiones.',4,['semana','semanas']]]],
-  ['fx','Flexy','flexy',[
-    ['Elongar','Cada sesión de elongación o flexibilidad suma 1.',10,['sesión','sesiones']],
-    ['Elongación profunda','Elongación pasiva profunda, con buena performance.',15,['sesión','sesiones']],
-    ['Flexibilidad diaria','Días en que elongaste, hasta volverlo rutina.',21,['día','días']]]],
-  ['md','Meditar','meditar',[
-    ['Meditar 5 minutos','Sesiones de meditación de 5 minutos o más.',7,['sesión','sesiones']],
-    ['Meditar 10 minutos','Sesiones de 10 minutos o más, sin celular.',14,['sesión','sesiones']],
-    ['Meditación sostenida','Sesiones de 10 minutos o más, hasta consolidar el hábito.',21,['sesión','sesiones']]]],
-  ['lc','Let him cook','let_him_cook',[
-    ['Cocinar una comida','Cada comida que cocinás vos suma 1.',7,['comida','comidas']],
-    ['Meal prep','Preparar las comidas del día siguiente y lavar todo.',4,['meal prep','meal preps']],
-    ['Cocinar las 3 comidas','Días en que cocinaste las 3 comidas.',7,['día','días']]]],
-  ['is','Inner self','inner_self',[
-    ['Escribir a alguien querido','Cada mensaje a una persona querida suma 1.',7,['contacto','contactos']],
-    ['Llamar a alguien','Llamadas de 15 minutos a alguien que no ves hace tiempo.',5,['llamada','llamadas']],
-    ['Ayudar a alguien','Ayudar con algo concreto a un ser querido.',5,['ayuda','ayudas']]]],
-  ['dn','Dental','dental',[
-    ['Cepillado y seda de noche','Noches con cepillado e hilo dental.',14,['noche','noches']],
-    ['3 cepillados al día','Días con los 3 cepillados, de 3 minutos cada uno.',14,['día','días']],
-    ['Rutina dental completa','Días con 3 cepillados e hilo dental de noche.',30,['día','días']]]],
-  ['sk','Skin','skin',[
-    ['Rutina de noche','Noches con la rutina de piel completa.',14,['noche','noches']],
-    ['Mañana y noche','Días con rutina de piel de mañana y de noche.',14,['día','días']],
-    ['Con bloqueador y crema','Días con mañana y noche, incluyendo bloqueador y crema.',30,['día','días']]]]
-];
-function migrate27(){
-  if(GSTATE.mig27)return;
-  const td=today(),g=GSTATE.goals.find(x=>x.id==='templo');
-  if(g){
-    const roman=['I','II','III'];
-    TEMPLO.forEach(([pre,name,hid,levels])=>{
-      levels.forEach((L,i)=>{
-        const id=pre+(i+1);
-        if(g.ms.some(m=>m.id===id))return;
-        g.ms.push({id,label:name+' '+roman[i],title:L[0],desc:L[1]+' ('+name+', nivel '+roman[i]+')',min:0,pri:2,w:i+1,due:'',
-          req:i?[pre+i]:[],count:L[2],unit:L[3],locked:false,linked:'',missions:[]});
-      });
-    });
-    const tor=g.ms.find(m=>m.id==='torneo-hito');
-    if(tor&&!tor.req.length)tor.req=['tr3'];
-  }
-  TEMPLO.forEach(([pre,name,hid])=>{const m=habMeta(hid);if(!m.arch)m.arch={on:td,to:'Cuerpo y alma; un templo · '+name+' I–III'};});
-  GSTATE.mig27=true;
-  reindex();saveGoals();
-}
-
-// ── Road maps provisionales (v32): Social, Música, Proyectos, Ajedrez ──
-const U=(a,b)=>[a,b];
-const RM_NEW={
- social:{goal:'Relaciones sólidas y una red de contactos activa',ctx:'Proyecto de consolidación: fortalecer mis relaciones sociales y, en paralelo, hacer networking.',ms:[
-  ['so1','Lista cercanos','Armar mi lista de 8 a 10 personas cercanas',"Personas con las que quiero fortalecer el vínculo.",20,1,[],0,null],
-  ['so2','Contactar','Escribir o llamar a alguien de mi lista','Una conversación real, no solo un mensaje de cortesía.',0,1,['so1'],8,U('contacto','contactos')],
-  ['so3','Plan juntos','Organizar un plan con 2 o 3 amigos','Una salida, comida o actividad en grupo.',30,1,['so2'],0,null],
-  ['so4','Charla profunda','Tener conversaciones profundas con personas de mi lista','Preguntar, escuchar y contar algo personal.',0,1,['so2'],3,U('charla','charlas')],
-  ['so5','Círculo firme','Mantener contacto regular con toda mi lista','Nadie de la lista queda más de un mes sin contacto.',0,2,['so3','so4'],0,null],
-  ['so6','Mapa de contactos','Listar 10 contactos de interés profesional','Docentes, ex compañeros, tutores o gente del rubro que me interesa.',30,1,[],0,null],
-  ['so7','Mensaje base','Escribir mi mensaje de presentación','Corto, claro y adaptable a cada persona.',25,1,['so6'],0,null],
-  ['so8','Mensajes enviados','Escribir a contactos nuevos o dormidos','Presentarme o retomar el contacto con un motivo claro.',0,1,['so7'],10,U('mensaje','mensajes')],
-  ['so9','Primera reunión','Concretar una conversación con alguien nuevo de mi red','Café, llamada o videollamada para conocer su camino.',0,1,['so8'],0,null],
-  ['so10','Red activa','Sostener seguimiento con 3 contactos de networking','Retomar cada contacto con algo útil o una novedad.',0,2,['so9'],0,null]]},
- musica:{goal:'Tocar guitarra a nivel básico',ctx:'Pequeño proyecto: aprender lo básico de guitarra y llegar a tocar una canción completa.',ms:[
-  ['mu1','Guitarra lista','Tener una guitarra disponible y aprender a afinarla','Conseguirla o usar una prestada; afinar con una app.',30,1,[],0,null],
-  ['mu2','Postura y rasgueo','Practicar postura, agarre y rasgueo básico','Sesiones cortas, mejor seguido que largo.',0,1,['mu1'],7,U('práctica','prácticas')],
-  ['mu3','Primeros acordes','Aprender 4 acordes básicos (Em, Am, C, G)','Sonar limpio cada cuerda.',0,2,['mu2'],10,U('práctica','prácticas')],
-  ['mu4','Cambios de acorde','Practicar cambios entre acordes sin parar','Empezar lento y subir el ritmo.',0,2,['mu3'],14,U('práctica','prácticas')],
-  ['mu5','Primera canción','Tocar una canción sencilla completa','Con acordes y ritmo, aunque vaya lento.',0,2,['mu4'],0,null],
-  ['mu6','Tocar para alguien','Tocar la canción para otra persona','Cierra el proyecto: perder la vergüenza.',0,2,['mu5'],0,null]]},
- proyectos:{goal:'Mejorar THE GAME y consolidar la idea de importadora',ctx:'Por ahora dos proyectos: perfeccionar esta app y llevar a un plan concreto mi idea de importar productos a Argentina.',ms:[
-  ['pj1','Usar el juego','Usar THE GAME todos los días durante dos semanas','Anotar qué molesta y qué falta.',0,1,[],14,U('día','días')],
-  ['pj2','Lista de mejoras','Elegir las 5 mejoras más importantes de THE GAME','Prioridad por impacto y esfuerzo.',30,1,['pj1'],0,null],
-  ['pj3','Mejoras hechas','Implementar mejoras de THE GAME','Una por vez, probada antes de seguir.',0,1,['pj2'],5,U('mejora','mejoras')],
-  ['pj4','Versión revisada','Evaluar la nueva versión de THE GAME','Qué quedó mejor y qué sigue.',20,2,['pj1','pj3'],0,null],
-  ['pj5','Idea en una página','Escribir la idea de la importadora en una página','Qué producto, para quién y por qué tiene sentido.',45,1,[],0,null],
-  ['pj6','Productos candidatos','Investigar productos candidatos para importar','Precio de origen, precio local y demanda.',0,1,['pj5'],5,U('producto','productos')],
-  ['pj7','Normas de importación','Entender requisitos de importación en Argentina','Aduana, impuestos, permisos y trámites.',60,1,['pj5'],0,null],
-  ['pj8','Costos y margen','Armar la planilla de costos y margen de un producto','Con flete, impuestos y precio de venta.',60,2,['pj6','pj7'],0,null],
-  ['pj9','Proveedores','Contactar proveedores','Pedir precios, mínimos y plazos.',0,1,['pj6'],3,U('proveedor','proveedores')],
-  ['pj10','Decisión del modelo','Redactar el modelo de negocio y decidir si sigue','Documento corto con la decisión.',60,3,['pj8','pj9'],0,null]]},
- ajedrez:{goal:'Mejorar mi táctica con práctica diaria de puzzles',ctx:'Contadores de puzzles para hacer cada día.',ms:[
-  ['aj1','Puzzles I','Resolver puzzles tácticos','Uno o más por día, con calma.',0,1,[],30,U('puzzle','puzzles')],
-  ['aj2','Puzzles II','Seguir resolviendo puzzles tácticos','Subir la dificultad.',0,2,['aj1'],60,U('puzzle','puzzles')],
-  ['aj3','Puzzles III','Resolver puzzles tácticos más difíciles','Sin mirar la pista.',0,3,['aj2'],100,U('puzzle','puzzles')],
-  ['aj4','Racha de 7 días','Hacer puzzles 7 días seguidos','Constancia por encima de cantidad.',0,1,[],7,U('día','días')]]}
-};
-function migrate29(){
-  if(GSTATE.mig29)return;
-  Object.keys(RM_NEW).forEach(id=>{
-    const g=GSTATE.goals.find(x=>x.id===id),R=RM_NEW[id];
-    if(!g||g.ms.length)return;
-    if(!g.goal||/^Antes era/.test(g.ctx||''))g.goal=g.goal||R.goal;
-    g.ctx=R.ctx;
-    R.ms.forEach(([mid,label,title,desc,min,w,req,count,unit])=>g.ms.push({id:mid,label,title,desc,min,pri:2,w,due:'',req:req.slice(),count,unit,locked:false,linked:'',missions:[]}));
-  });
-  GSTATE.mig29=true;
-  reindex();saveGoals();
-}
 
 // ── Descanso y recuperación ──────────────────────────────
 const REC_CAUSES={
@@ -3176,7 +3151,7 @@ function rmRenderRest(sheet){
     const c=q('#rc-c').value,hid=q('#rc-h').value;
     q('#rc-s').textContent=REC_CAUSES[c][1];
     const n=pendingDebts(hid).length;
-    q('#rc-d').textContent=n>=DEBT_CAP?'Este hábito está bloqueado (3 penalidades). Saldá una desde el panel de penalidades para desbloquearlo.':n?`Tiene ${n} penalidad${n>1?'es':''} pendiente${n>1?'s':''}.`:'No tiene penalidades pendientes.';
+    q('#rc-d').textContent=isLocked(hid)?'Este hábito está bloqueado (3 penalidades). Saldá una desde el panel de penalidades para desbloquearlo.':n?`Tiene ${n} penalidad${n>1?'es':''} pendiente${n>1?'s':''}.`:'No tiene penalidades pendientes.';
   };
   q('#rc-c').onchange=upd;q('#rc-h').onchange=upd;upd();
   const rec=(action,days)=>{
@@ -3197,9 +3172,7 @@ function rmRenderHabs(sheet){
   const row=h=>{const m=habMeta(h.id);
     return `<div class="hb-row"><div class="hb-top"><b>${esc(h.name)}</b><small>${esc(ID_CFG[h.k].label)} · ${h.f}</small></div>
       <button type="button" class="ed-add" data-hedit="${h.id}">Editar hábito</button>
-      <div class="ed-row"><label class="ed-f"><span>Tipo</span><select data-hk="${h.id}">${Object.keys(HAB_KINDS).map(k=>`<option value="${k}"${k===m.kind?' selected':''}>${HAB_KINDS[k]}</option>`).join('')}</select></label>
-      <label class="ed-f"><span>Objetivo</span><select data-hg="${h.id}"><option value="">Sin objetivo</option>${goals.map(g=>`<option value="${esc(g.id)}"${g.id===m.goal?' selected':''}>${esc(g.name)}</option>`).join('')}</select></label></div>
-      <label class="ed-chk"><input type="checkbox" data-hr="${h.id}" ${m.rest!==false?'checked':''}> Descansa los domingos</label></div>`;};
+      <button class="ed-add" data-log="${esc(h.id)}">Registro e historial</button></div>`;};
   const arch=HABITS.filter(h=>isArch(h.id));
   const arow=h=>{const m=habMeta(h.id);
     return `<div class="hb-row"><div class="hb-top"><b>${esc(h.name)}</b><small>${hptsAt(h,today())} pts conservados</small></div>
@@ -3210,21 +3183,22 @@ function rmRenderHabs(sheet){
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
     <p class="ns-desc">Los hábitos son los medios: vinculá cada uno al objetivo al que sirve y se verá en la ficha de la meta.</p>
     <button type="button" class="ns-btn" id="hb-new">＋ Nuevo hábito</button>
+    ${activeHabits().length?'':'<p class="ns-note">Todavía no tenés hábitos. Creá el primero: algo que quieras repetir con constancia (diario o varias veces por semana).</p>'}
+    <label class="ed-f"><span>Buscar hábito</span><input type="search" id="filterHab" placeholder="Escribí un nombre"></label>
     ${activeHabits().map(row).join('')}
     ${arch.length?`<div class="dash-h" style="margin-top:16px"><span>Archivados (${arch.length})</span></div><p class="ns-note">Ya no se registran, pero sus puntos siguen sumando como histórico en cada identidad.</p>${arch.map(arow).join('')}`:''}`;
   sheet.querySelector('#ns-close').onclick=rmHide;
+  sheet.querySelector('#filterHab').oninput=e=>{const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();sheet.querySelectorAll('.hb-row').forEach(r=>r.hidden=!norm(r.querySelector('b').textContent).includes(norm(e.target.value.trim())))}
   sheet.querySelector('#hb-new').onclick=()=>rmOpenEdHab('');
   sheet.querySelectorAll('[data-hedit]').forEach(b=>b.onclick=()=>rmOpenEdHab(b.dataset.hedit));
-  sheet.querySelectorAll('[data-hk]').forEach(s=>s.onchange=()=>{habMeta(s.dataset.hk).kind=s.value;saveGoals();});
-  sheet.querySelectorAll('[data-hg]').forEach(s=>s.onchange=()=>{habMeta(s.dataset.hg).goal=s.value;saveGoals();});
-  sheet.querySelectorAll('[data-hr]').forEach(c=>c.onchange=()=>{habMeta(c.dataset.hr).rest=c.checked;saveGoals();render();});
-  sheet.querySelectorAll('[data-hrestore]').forEach(b=>b.onclick=()=>{habMeta(b.dataset.hrestore).arch=null;saveGoals();render();rmRenderHabs(sheet);});
+  sheet.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>logDay(b.dataset.log));
+  sheet.querySelectorAll('[data-hrestore]').forEach(b=>b.onclick=()=>{habMeta(b.dataset.hrestore).arch=null;saveGoals();render();syncTabs();rmRenderHabs(sheet);});
   sheet.scrollTop=0;
 }
 
 // ── Temporadas, Inicio y diagnóstico (v28) ───────────────
-const CATS={econ:['Trabajo','Independencia económica y trabajo'],acad:['Académico','Desarrollo académico y profesional'],pers:['Personal','Desarrollo personal y deportivo'],intl:['Internacional','Oportunidades internacionales']};
-const CAT_DEF={ingles:'econ',uni:'acad',psico:'acad',ielts:'acad',manejo:'pers',vida:'intl',templo:'pers',proyectos:'acad',social:'pers',musica:'pers',ajedrez:'pers'};
+const CATS={econ:['Trabajo','Trabajo y dinero'],acad:['Estudio','Estudio y carrera'],pers:['Personal','Salud y desarrollo personal'],intl:['Aventura','Viajes, proyectos y otros']};
+const CAT_DEF={};
 const CAT_KEYS=['econ','acad','pers','intl'];
 function catOf(g){return CATS[g.cat]?g.cat:(CAT_DEF[g.id]||'pers');}
 function daysBetween(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);}
@@ -3322,60 +3296,61 @@ function diagSVG(items){
   });
   return s+'</svg>';
 }
-// ── Hábitos propios e identidades editables (v41) ────────
+// ── Versión personalizable: hábitos propios, identidades, ejemplo, reinicio ──
 function rmOpenEdHab(id){rmSheet={edHab:true,id:id||''};rmRenderSheet();rmShow();}
 function rmRenderEdHab(sheet){
   const isNew=!rmSheet.id;
-  let c=isNew?{name:'',k:'c',f:'Diario',pen:'',roots:[]}:GSTATE.cust.find(x=>x.id===rmSheet.id),st=false;
-  if(!c&&!isNew){const h=HABITS.find(x=>x.id===rmSheet.id);if(!h){rmHide();return;}st=true;const ov=habMeta(h.id).ov||{};c={id:h.id,name:h.name,k:h.k,f:h.f,pen:ov.pen||'',roots:HAB_CHAIN[h.id]||[]};}
+  const c=isNew?{name:'',k:'c',f:'Diario',pen:'',roots:[]}:GSTATE.cust.find(x=>x.id===rmSheet.id);
+  if(!c){rmHide();return;}
   let k=c.k;sheet.className='dash-sheet '+k;
-  const linked=c.roots&&c.roots.length;
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">${isNew?'NUEVO HÁBITO':'EDITAR HÁBITO'}</div><div class="ns-title" id="ns-title">${isNew?'Hábito':esc(c.name)}</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
-    <label class="ed-f"><span>Nombre</span><input id="eh-name" maxlength="40" value="${esc(c.name)}" placeholder="Ej. Leer, Estirar"></label>
-    <div class="ed-f"><span>Identidad${st?' (fija para no alterar tus puntos)':''}</span><div class="ed-seg" id="eh-k">${['c','a','t'].map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}"${st?' disabled':''}>${esc(ID_CFG[x].label)}</button>`).join('')}</div></div>
+    <label class="ed-f"><span>Nombre</span><input id="eh-name" maxlength="40" value="${esc(c.name)}" placeholder="Ej. Meditar, Leer, Entrenar"></label>
+    <div class="ed-f"><span>Identidad</span><div class="ed-seg" id="eh-k">${['c','a','t'].map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${esc(ID_CFG[x].label)}</button>`).join('')}</div></div>
     <label class="ed-f"><span>Frecuencia</span><select id="eh-f">${Object.keys(FREQ_NUM).map(f=>`<option value="${f}"${f===c.f?' selected':''}>${f==='Diario'?'Todos los días':f==='Semanal'?'1 vez por semana':f.replace('x/sem',' veces por semana')}</option>`).join('')}</select></label>
-    <label class="ed-f"><span>Penalidad si cortás la racha</span><input id="eh-pen" maxlength="90" value="${esc(c.pen||'')}" placeholder="${esc(isNew?'Ej. 10 min extra, sin celular':penText(c.id,1))}"></label>
-    ${linked?'<p class="ns-note">Vinculado a un contador del road map: marcarlo allá o acá es lo mismo.</p>':''}
+    ${editFields(c,isNew)}
+    <label class="ed-f"><span>Penalidad si cortás la racha</span><input id="eh-pen" maxlength="90" value="${esc(c.pen||'')}" placeholder="Ej. 10 min extra del hábito, sin celular"></label>
+    ${c.roots&&c.roots.length?'<p class="ns-note">Este hábito está vinculado a un contador del road map: marcarlo allá o acá es lo mismo.</p>':''}
     <div class="ed-msg" id="eh-msg" role="alert"></div>
     <button class="ns-btn" id="eh-save">${isNew?'Crear hábito':'Guardar cambios'}</button>
-    ${isNew?'':`<button type="button" class="ed-danger" id="eh-arch">Archivar hábito (conserva sus puntos)</button>${(linked||st)?'':'<button type="button" class="ed-danger" id="eh-del">Eliminar hábito</button>'}`}`;
+    ${isNew?'':`<button type="button" class="ed-danger" id="recordDay">Registro e historial</button><button class="ed-add" id="duplicate">Duplicar hábito</button><button type="button" class="ed-danger" id="eh-arch">Archivar hábito (conserva sus puntos)</button>${c.roots&&c.roots.length?'':'<button type="button" class="ed-danger" id="eh-del">Eliminar hábito</button>'}`}`;
   sheet.querySelector('#ns-close').onclick=rmHide;
   sheet.querySelectorAll('#eh-k button').forEach(b=>b.onclick=()=>{k=b.dataset.k;sheet.className='dash-sheet '+k;sheet.querySelectorAll('#eh-k button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+  wireEdit(sheet,c,isNew);
   sheet.querySelector('#eh-save').onclick=()=>{
     const name=sheet.querySelector('#eh-name').value.trim();
     if(!name){sheet.querySelector('#eh-msg').textContent='Poné un nombre al hábito.';return;}
-    const f=sheet.querySelector('#eh-f').value,pen=sheet.querySelector('#eh-pen').value.trim();
-    if(st){habMeta(c.id).ov={name,f,pen};applyHabOv();}
-    else{
-      const o=isNew?{id:uid('h_'),roots:[]}:GSTATE.cust.find(x=>x.id===c.id);
-      o.name=name;o.k=k;o.f=f;o.pen=pen;
-      if(isNew)GSTATE.cust.push(o);
-      regHabit(o);
+    const o=isNew?{id:uid('h_'),roots:[]}:c;
+    const q=s=>sheet.querySelector(s),f=q('#eh-f').value
+    const days=q('#customRest').checked?[...sheet.querySelectorAll('.days input:checked')].map(x=>+x.value):null
+    if(days?.length===7||!q('#target').checkValidity()){q('#eh-msg').textContent='Revisá la meta y dejá al menos un día activo.';return}
+    const m=habMeta(o.id),last=m.rules?.at(-1)
+    if(isNew)o.f=f
+    if(f!==(last?.f||o.f)||JSON.stringify(days)!==JSON.stringify(last?.days??null)){
+      changeRule(o,f,days,!isNew&&q('#when').value==='next'?addDays(weekMonday(today()),7):today())
     }
-    saveData(D);saveGoals();rmHide();render();rmRefresh();
+    Object.assign(m,{target:+q('#target').value,unit:q('#unit').value.trim()||'unidades',goal:q('#assoc').value,kind:q('#kind').value,noPen:q('#noPen').checked})
+    if(q('#autoFreq'))o.manual=!q('#autoFreq').checked
+    o.name=name;o.k=k;o.pen=sheet.querySelector('#eh-pen').value.trim();
+    if(isNew)GSTATE.cust.push(o);
+    regHabit(o);saveData(D);saveGoals();rmHide();render();rmRefresh();if(isNew)setTab('habits');
     showToast(name,0,isNew?'Hábito creado':'Cambios guardados');
   };
   const ar=sheet.querySelector('#eh-arch');
   if(ar)armBtn(ar,'Tocar de nuevo: se archiva',()=>{habMeta(c.id).arch={on:today(),to:'Archivado por vos'};saveGoals();rmHide();render();rmRefresh();});
   const dl=sheet.querySelector('#eh-del');
-  if(dl)armBtn(dl,'Tocar de nuevo: se borra con su historial',()=>{
-    GSTATE.cust=GSTATE.cust.filter(x=>x.id!==c.id);
-    const i=HABITS.findIndex(h=>h.id===c.id);if(i>=0)HABITS.splice(i,1);
-    delete HAB_CHAIN[c.id];delete D[c.id];delete GSTATE.hab[c.id];delete PENALTIES[c.id];
-    D._debts=(D._debts||[]).filter(x=>x.hid!==c.id);GSTATE.pauses=GSTATE.pauses.filter(p=>p.hid!==c.id);
-    saveData(D);saveGoals();rmHide();render();rmRefresh();
-  });
+  if(dl)dl.textContent='Mover a archivados';
+  if(dl)dl.remove();
   sheet.scrollTop=0;
 }
 function rmOpenIds(){rmSheet={ids:true};rmRenderSheet();rmShow();}
 function rmRenderIds(sheet){
   sheet.className='dash-sheet';
   sheet.innerHTML=`
-    <div class="dash-top"><div><div class="dash-kicker">AJUSTES</div><div class="ns-title" id="ns-title">Mis identidades</div></div>
+    <div class="dash-top"><div><div class="dash-kicker">AJUSTES</div><div class="ns-title" id="ns-title">Tus identidades</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
-    <p class="ns-desc">Las identidades representan quién querés llegar a ser. Cambiá el nombre que las representa: tus puntos y rachas no se tocan.</p>
+    <p class="ns-desc">Las identidades representan quién querés llegar a ser. Cada hábito y objetivo pertenece a una. Ponales el nombre que te represente.</p>
     ${['c','a','t'].map((x,i)=>`<label class="ed-f"><span>Identidad ${i+1}</span><input data-id="${x}" maxlength="22" value="${esc(ID_CFG[x].label)}" placeholder="${esc(ID_DEF[x])}"></label>`).join('')}
     <button class="ns-btn" id="id-save">Guardar</button><button type="button" class="ed-danger" id="id-def">Volver a los nombres originales</button>`;
   sheet.querySelector('#ns-close').onclick=rmHide;
@@ -3384,31 +3359,53 @@ function rmRenderIds(sheet){
   sheet.querySelector('#id-def').onclick=()=>{GSTATE.cfg.ids={};done();};
   sheet.scrollTop=0;
 }
+function loadExample(){
+  if(GSTATE.goals.some(g=>g.id.startsWith('ex_')))return false;
+  const ms=(id,label,title,desc,o)=>Object.assign({id,label,title,desc,min:0,pri:2,w:1,due:'',req:[],count:0,unit:null,locked:false,linked:'',missions:[]},o||{});
+  const U=['vez','veces'];
+  GSTATE.goals.push(
+   {id:'ex_guitarra',name:'Aprender guitarra',k:'a',goal:'Tocar una canción completa',ctx:'Ejemplo: un objetivo creativo con pasos que dependen unos de otros.',prio:2,due:'',archived:false,cat:'pers',ms:[
+     ms('ex_g1','Afinar','Aprender a afinar y la postura','Sentarte bien y afinar sin ayuda.',{min:30}),
+     ms('ex_g2','Acordes','Dominar tres acordes básicos','Mi, La y Re, con cambios limpios.',{req:['ex_g1'],min:45}),
+     ms('ex_g3','Práctica','Practicar acordes',' Repeticiones de 15 minutos.',{req:['ex_g1'],count:12,unit:['práctica','prácticas']}),
+     ms('ex_g4','Canción','Tocar una canción completa','La meta: de principio a fin sin parar.',{req:['ex_g2','ex_g3'],w:3,min:60})]},
+   {id:'ex_salud',name:'Salud y energía',k:'t',goal:'Una rutina que se sostenga',ctx:'Ejemplo: cuerpo y energía, con un contador de repeticiones.',prio:2,due:'',archived:false,cat:'pers',ms:[
+     ms('ex_s1','Rutina','Definir mi rutina semanal','Días, horarios y lugar.',{min:20}),
+     ms('ex_s2','Entrenar','Entrenar',' Cada sesión suma constancia.',{req:['ex_s1'],count:12,unit:['sesión','sesiones']}),
+     ms('ex_s3','Chequeo','Hacerme un chequeo médico','Pedir el turno y ir.',{req:['ex_s1'],min:40})]},
+   {id:'ex_proyecto',name:'Proyecto personal',k:'c',goal:'Un primer prototipo funcionando',ctx:'Ejemplo: un proyecto con investigación y entrega.',prio:2,due:'',archived:false,cat:'acad',ms:[
+     ms('ex_p1','Idea','Definir la idea en una frase','Qué problema resuelve y para quién.',{min:30}),
+     ms('ex_p2','Investigar','Investigar qué existe','Tres referencias parecidas y qué hacen distinto.',{req:['ex_p1'],min:60}),
+     ms('ex_p3','Prototipo','Armar un primer prototipo','Lo mínimo que se pueda mostrar.',{req:['ex_p1','ex_p2'],w:3,min:120})]});
+  if(!GSTATE.cust.some(c=>c.id==='ex_h1')){const c={id:'ex_h1',name:'Meditar',k:'t',f:'Diario',pen:'10 min extra de silencio, sin celular',roots:[]};GSTATE.cust.push(c);regHabit(c);}
+  const se=seasonNow();if(se)['ex_guitarra','ex_salud','ex_proyecto'].forEach(id=>{if(!se.pri.includes(id)&&se.pri.length<3)se.pri.push(id);});
+  reindex();syncCustomHabits();saveData(D);saveGoals();
+  return true;
+}
+function afterBulk(){render();rmRefresh();}
+function rmRenderWelcome(sheet){
+  sheet.className='dash-sheet';
+  sheet.innerHTML=`
+    <div class="dash-top"><div><div class="dash-kicker">BIENVENIDO</div><div class="ns-title" id="ns-title">THE GAME</div></div>
+    <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
+    <p class="ns-desc">Un sistema de progresión personal. <b>Los hábitos son los medios, los hitos son las evidencias, los objetivos son la dirección</b> y las identidades representan quién querés llegar a ser.</p>
+    <div class="hm-card" style="margin-top:10px"><p class="ns-note" style="margin:0">1. Creá un <b>objetivo</b> y sus <b>hitos</b> en el Road map.<br>2. Sumá <b>hábitos</b> para sostenerlo (o dejá que un contador cree el suyo).<br>3. Marcá cada día: ganás XP, armás rachas y ves tu avance.<br>4. Todo es tuyo: nombres, identidades, frecuencias y penalidades se editan.</p></div>
+    <button class="ns-btn" id="w-start">Empezar desde cero</button>
+    <button type="button" class="ed-add" id="w-ex">Cargar un ejemplo para explorar</button><button class="ed-add" onclick="profiles()">Importar respaldo o plantilla</button>
+    <p class="ns-note"> ${nativeStore.getItem('the_game_v6')?'Detectamos tu versión personal anterior. Abrí Importar, elegí tu plantilla privada y marcá la casilla para combinar tu progreso. ':''}Tus datos se guardan solo en este navegador. Hacé un respaldo desde “Respaldo de datos” para no perderlos.</p>`;
+  sheet.querySelector('#ns-close').onclick=rmHide;
+  sheet.querySelector('#w-start').onclick=()=>{rmHide();afterBulk();};
+  sheet.querySelector('#w-ex').onclick=()=>{loadExample();rmHide();afterBulk();};
+  sheet.scrollTop=0;
+}
+function resetAll(){
+  try{db.setItem('tgc_before_import',buildBackup());}catch(e){}
+  ['tgc_data','tgc_plan','tgc_goals','tgc_rm_area'].forEach(k=>{try{db.removeItem(k);}catch(e){}});
+  location.reload();
+}
 
 // ── Rutina del día · Cuerpo y alma (v41) ─────────────────
-const RUT={
-  wk:{
-    1:{name:'Pecho y bíceps',blocks:[
-      {t:'Pecho',ex:[['Press pecho banco plano con barra recta','4 series: 12-10-8-6 (subiendo peso)'],['Press pecho banco inclinado con barra','4 series: 12-10-8-6'],['Cruces en polea hacia abajo','4×8'],['Aperturas en máquina (roja)','4×8']]},
-      {t:'Bíceps y antebrazo',ex:[['Curl de bíceps parado con barra recta','4 series: 12-10-8-6'],['Curl en banco Scott con barra Z','4 series: 12-10-8-6'],['Curl con mancuernas en banco a 45°','4×8'],['Antebrazo (toma palmar, dorsal y neutra)','3×15']]}]},
-    3:{name:'Espalda y tríceps',blocks:[
-      {t:'Espalda',ex:[['Tirones en polea al frente','3×10'],['Remo a 90° en máquina (roja), agarre abierto','3×10'],['Remo serrucho a un brazo con mancuerna','3×10'],['Pull face','3×10'],['Espinales (lumbares)','3×10']]},
-      {t:'Tríceps',ex:[['Empuje con barra recta en banco plano','3×10'],['Press francés','3×10'],['Extensión a un brazo en polea','3×10']]}]},
-    5:{name:'Piernas y hombros',blocks:[
-      {t:'Piernas',ex:[['Cuádriceps en sillón (extensiones)','3×10'],['Isquiotibiales en camilla','3×10'],['Sentadillas con barra o mancuerna','3×10'],['Abductores sentado','3×10'],['Prensa 45°','3×10'],['Gemelos en máquina parado','3×10']]},
-      {t:'Hombros',ex:[['Press hombros en máquina','3×10'],['Vuelos laterales','3×10'],['Vuelos posteriores','3×10'],['Manguito rotador con mancuernas','3×10']]}]}
-  },
-  ml:{
-    1:{name:'Lunes · día de entreno',it:[['Desayuno','Avena con leche, banana y un puñado de nueces'],['Colación','Yogur griego + fruta'],['Almuerzo','Pechuga de pollo, arroz integral, ensalada con aceite de oliva'],['Pre-entreno','Tostadas con miel + café'],['Post-entreno','Batido de proteína + banana'],['Cena','Carne magra, batata al horno, verduras salteadas']]},
-    2:{name:'Martes · descanso',it:[['Desayuno','Huevos revueltos (3) con pan integral y palta'],['Colación','Frutos secos + fruta'],['Almuerzo','Carne de ternera, puré de papa, ensalada'],['Colación','Queso port salut + tostadas'],['Cena','Pescado (merluza o salmón), quinoa, vegetales al vapor']]},
-    3:{name:'Miércoles · día de entreno',it:[['Desayuno','Avena con leche, miel y frutos rojos'],['Colación','Yogur + granola'],['Almuerzo','Pollo, fideos o arroz, ensalada'],['Pre-entreno','Banana + tostadas'],['Post-entreno','Batido de proteína + avena'],['Cena','Carne magra, arroz, verduras']]},
-    4:{name:'Jueves · descanso',it:[['Desayuno','Tostadas con palta y huevo'],['Colación','Fruta + puñado de almendras'],['Almuerzo','Milanesa al horno, puré, ensalada'],['Colación','Yogur griego'],['Cena','Pollo, batata, vegetales']]},
-    5:{name:'Viernes · día de entreno',it:[['Desayuno','Avena, leche, banana'],['Colación','Yogur + fruta'],['Almuerzo','Carne, arroz integral, ensalada'],['Pre-entreno','Tostadas con miel'],['Post-entreno','Batido de proteína'],['Cena','Pescado o pollo, quinoa, verduras']]},
-    6:{name:'Sábado · descanso',it:[['Desayuno','Huevos + pan integral'],['Colación','Frutos secos'],['Almuerzo','Comida libre moderada (mantené la proteína alta)'],['Colación','Yogur'],['Cena','Carne magra + ensalada abundante']]},
-    0:{name:'Domingo · descanso',it:[['Desayuno','Panqueques de avena y banana'],['Colación','Fruta'],['Almuerzo','Pollo o carne, arroz, vegetales'],['Colación','Queso + tostadas'],['Cena','Liviana: tortilla de verduras + ensalada']]}
-  },
-  notes:['Proteína: 1,6–2 g por kg de peso por día, repartida en todas las comidas.','Agua: 2,5–3 litros por día, más en días de entreno.','Dormí 7–8 horas: es clave para recuperarte y crecer.','Ajustá las porciones según tu peso y cómo evoluciones semana a semana.']
-};
+const RUT={wk:{},ml:{},notes:[]};
 const RUT_NAME={};
 function rutNorm(){
   Object.keys(RUT_NAME).forEach(k=>delete RUT_NAME[k]);
@@ -3434,66 +3431,18 @@ const rutDow=ds=>new Date(ds+'T12:00:00').getDay();
 function rutRL(ds){const r=GSTATE.rlog;const o=r[ds]||(r[ds]={});o.ex=o.ex||{};o.kg=o.kg||{};o.ml=o.ml||{};o.po=o.po||{};o.sp=o.sp||{};return o;}
 function rutIds(d){const w=RUT.wk[d],o=[];if(w)w.blocks.forEach(b=>b.ex.forEach(e=>o.push(e[2])));return o;}
 function rutMealIds(d){return RUT.ml[d]?RUT.ml[d].it.map(x=>x[2]):[];}
-// ── Postura diaria (v43) ─────────────────────────────────
-const POST={
-  warm:[['Alcances alternados hacia arriba (Cherry Pickers)','1 × 30 repeticiones'],['Círculos de cadera (Hip Stirs)','1 × 10 en cada sentido']],
-  R:{
-    A:[['Gato-vaca (Cat Cow)','2 × 10 repeticiones'],['Rotación activa sentada, mantenida (Seated Active Twist Hold)','2 × 30 s'],['Estiramiento de dorsales (Lat Stretch)','2 × 30 s'],['Flexión sentada con piernas extendidas (Seated Pike)','2 × 30 s']],
-    B:[['Estiramiento lateral (Lateral Stretch)','2 × 30 s'],['Elevaciones en plancha lateral (Side Plank Lifts)','2 × 10 repeticiones'],['Enhebrar la aguja, posición mantenida (Thread the Needle Hold)','2 × 30 s'],['Postura de la foca (Seal Pose)','2 × 30 s']],
-    C:[['Ángeles en la pared (Wall Angels)','2 × 10 repeticiones'],['Flexión gradual de columna de pie (Roll Down)','2 × 10 repeticiones'],['Extensión en la pared (Wall Extension)','2 × 30 s'],['Rotación pasiva sentada, mantenida (Seated Passive Twist Hold)','2 × 30 s']],
-    D:[['Flexiones en cobra (Cobra Push-ups)','2 × 10 por lado*'],['Estiramiento de columna (Spine Stretch)','2 × 10 por lado'],['Inclinación lateral en zancada (Lunging Side Bend)','2 × 10 por lado'],['Enhebrar la aguja, versión dinámica (Thread the Needle Reps)','2 × 30 s']],
-    E:[['Extensión básica de espalda (Basic Back Extension)','2 × 10 repeticiones'],['Posición de barquito (Hollow Hold)','2 × 30 s'],['Postura del gato (Cat)','2 × 30 s'],['Postura de la vaca (Cow)','2 × 30 s']],
-    F:[['Flexiones graduales de columna sentado (Seated Roll Downs)','2 × 10 en cada dirección'],['Descenso de manos por la pared hacia atrás (Wall Backbend Walkdown)','2 × 10 repeticiones'],['Elefante doble (Double Elephant)','2 × 15 repeticiones'],['Puente mantenido (Bridge Hold)','2 × 30 s']]
-  },
-  cal:[['A','B','A'],['B','C','D'],['C','D','E'],['F','E','F']],
-  reset:[['Ángeles en la pared (Wall Angels)','1 × 10 repeticiones'],['Extensión en la pared (Wall Extension)','1 × 30 s'],['Gato-vaca (Cat Cow)','1 × 10 repeticiones']]
-};
-function postDay(ds){
-  const st=GSTATE.post&&GSTATE.post.start;if(!st)return{none:true};
-  const n=daysBetween(st,ds);if(n<0)return{before:true,start:st};
-  const cyc=n%28,wk=Math.floor(cyc/7),pos=cyc%7,cycle=Math.floor(n/28)+1;
-  if(pos===6)return{rest:true,week:wk+1,cycle};
-  return{key:POST.cal[wk][pos%3],week:wk+1,pos:pos+1,cycle};
-}
-function postIds(ds){const p=postDay(ds);return p.key?POST.warm.map((_,i)=>'pw'+i).concat((POST.R[p.key]||[]).map((_,i)=>'pr'+i)):[];}
 rutLoad();
 
 function rutStat(ds){
   const d=rutDow(ds),ex=rutIds(d),ml=rutMealIds(d),r=GSTATE.rlog[ds]||{};
-  return{d,name:RUT.wk[d]?RUT.wk[d].name:null,exN:ex.length,exD:ex.filter(i=>r.ex&&r.ex[i]).length,mlN:ml.length,mlD:ml.filter(i=>r.ml&&r.ml[i]).length,pN:postIds(ds).length,pD:postIds(ds).filter(i=>r.po&&r.po[i]).length};
+  return{d,name:RUT.wk[d]?RUT.wk[d].name:null,exN:ex.length,exD:ex.filter(i=>r.ex&&r.ex[i]).length,mlN:ml.length,mlD:ml.filter(i=>r.ml&&r.ml[i]).length};
 }
 function rutLastKg(id,before){
   const ds=Object.keys(GSTATE.rlog).filter(x=>x<before&&GSTATE.rlog[x].kg&&GSTATE.rlog[x].kg[id]>0).sort();
   return ds.length?GSTATE.rlog[ds[ds.length-1]].kg[id]:null;
 }
-
 // ── Tu deporte: rutinas editables (v55) ──────────────────
-const SPORT_HAB='train';
-const SPORT_SEED={
-  vo:{name:'Vóley',min:35,blocks:[
-    ['Entrada en calor','5 min','Movilidad de hombros y tobillos, desplazamientos cortos y contactos suaves con pelota.','Sentís los hombros sueltos y la pelota sale controlada.','Hacé solo movilidad y contactos con pelota.'],
-    ['Saque por arriba','8 min','2 tandas de 6 saques. Primero repetí el lanzamiento y metela; con regularidad, apuntá a una zona amplia. Anotá cuántos entran de 12.','El lanzamiento cae siempre en el mismo lugar.','Sacá más cerca de la red hasta que entre.'],
-    ['Recepción y colocación','8 min','Con compañero: 6 recepciones al colocador y 6 colocaciones altas a un objetivo. Solo: marcá un punto en la pared y practicá dirección y control.','La pelota llega alta y al mismo punto.','Bajá la distancia y pedí pelotas fáciles.'],
-    ['Remate','7 min','Carrera de tres pasos a ritmo controlado (diestro: izquierda–derecha–izquierda; zurdo, al revés). Gesto de ataque sin salto; si la carrera sale fluida, unos pocos saltos suaves con aterrizaje equilibrado.','Los tres pasos salen parejos y aterrizás con los dos pies.','Hacé la carrera sin pelota y sin salto.'],
-    ['Posicionamiento y 5–1','7 min','Dibujá o marcá una rotación: dónde arrancás, qué hacés cuando se pone la pelota en juego y adónde volvés para defender o atacar. Una o dos rotaciones por sesión.','Podés explicar tu lugar sin mirar el dibujo.','Trabajá una sola rotación.']],
-    wk:['Medí tu punto de partida: anotá tus saques de 12, practicá la carrera sin pelota y ubicá tu posición en una rotación.','Repetí con control: apuntá a una zona amplia al sacar, repasá dos rotaciones y el gesto de ataque sin salto con una pelota fácil.','Sumá movimiento y decisión: si carrera y aterrizaje salen equilibrados, probá pocos remates con salto suave; repasá cómo cambia tu ubicación con el colocador adelante y atrás.','Llevalo al juego: repetí la prueba de 12 saques, revisá tu ubicación en recepción y defensa y, si hay colocador, ensayá el tiempo de entrada al remate.']},
-  tt:{name:'Tenis de mesa',min:40,blocks:[
-    ['Entrada en calor','5 min','Pasos laterales y peloteo suave. Buscá la distancia a la mesa y recuperá la posición después de cada golpe.','Volvés a la misma posición después de cada golpe.','Peloteo suave sin desplazarte.'],
-    ['Derecha y revés','10 min','5 min de cada golpe en diagonal a ritmo medio. Registrá tu mejor racha en tres intentos. Si perdés control al acelerar, volvé al ritmo anterior.','La racha sube sin acelerar.','Bajá el ritmo y contá solo golpes seguidos.'],
-    ['Desplazamiento','8 min','Una pelota al revés y otra a la derecha. Cuando mantengas el intercambio, que tu compañero alterne dos ubicaciones sin avisar.','Llegás a la pelota con los pies, no con el brazo.','Ubicaciones fijas y avisadas.'],
-    ['Saque, recepción y tercera pelota','10 min','Uno o dos saques que ya conocés. Alterná tandas de saque más primer golpe con tandas de recepción. Solo: 10 saques a un objetivo y desplazamientos sin pelota.','El saque cae donde lo decidiste.','Un solo saque y sin tercera pelota.'],
-    ['Juego aplicado','7 min','Puntos con una consigna, por ejemplo decidir antes del saque dónde querés jugar la tercera pelota o recuperar tu posición después de recibir.','Cumplís la consigna en la mayoría de los puntos.','Jugá a pocos puntos con una sola consigna.']],
-    wk:['Medí tu mejor racha de derecha y de revés a ritmo medio y repasá un saque conocido.','Alterná derecha y revés con un patrón fijo y practicá recibir corto o profundo según la pelota que llegue.','Pasá del patrón fijo a dos ubicaciones posibles y trabajá saque y tercera pelota con intención clara de dirección.','Repetí las rachas al ritmo de la semana 1 y jugá dos sets cortos aplicando tu patrón de saque o recepción.']}
-};
-const SPORT_NOTE={vo:'Normal: 35 min y, si hay, partido el fin de semana. Sin partido: sumá 20 min de desplazamientos y carrera de ataque. Poco tiempo: 25 min o el partido. Si salteás una, seguí donde quedaste sin duplicar la carga.',tt:'Normal: 40 min. Poco tiempo: 30 min. Con un segundo turno, jugá libre o recuperá una sesión perdida. Si salteás una, seguí donde quedaste sin duplicar la carga.'};
-const SPORT_FLD={vo:[{k:'sq',l:'Saques de vóley que entraron de 12',t:'n'},{k:'du',l:'Una duda de ubicación en vóley',t:'s'}],tt:[{k:'rd',l:'Mejor racha de derecha',t:'n'},{k:'rv',l:'Mejor racha de revés',t:'n'},{k:'co',l:'Qué te costó más en los puntos de tenis de mesa',t:'s'}]};
-function migrate55(){
-  if(GSTATE.mig55)return;
-  if(!Array.isArray(GSTATE.sports)){
-    GSTATE.sports=Object.keys(SPORT_SEED).map(k=>{const S=SPORT_SEED[k];return{id:k,name:S.name,foc:S.wk.slice(),note:SPORT_NOTE[k]||'',fields:SPORT_FLD[k],blocks:S.blocks.map((x,i)=>({id:String(i),t:x[0],min:parseInt(x[1],10)||0,d:x[2],ok:x[3],es:x[4]}))};});
-  }
-  GSTATE.mig55=true;saveGoals();
-}
+const SPORT_HAB='rut_sport';
 
 let spOpen=null,spEdI=0,spDraft=null;
 const lc1=t=>t.charAt(0).toLowerCase()+t.slice(1);
@@ -3532,7 +3481,7 @@ function ensureSportHab(){
   const n=Math.max(1,Math.min(7,sports().length)),f=n===1?'Semanal':n+'x/sem';
   let c=GSTATE.cust.find(x=>x.id===SPORT_HAB);
   if(!c){c={id:SPORT_HAB,name:'Deporte',k:'t',f,pen:'',roots:[]};GSTATE.cust.push(c);regHabit(c);}
-  else{c.f=f;regHabit(c);const m=habMeta(SPORT_HAB);if(m.arch)m.arch=null;}
+  else{if(!c.manual&&c.f!==f)changeRule(c,f,rulesAt(c.id,today())?.days||null,today());regHabit(c);const m=habMeta(SPORT_HAB);if(m.arch)m.arch=null;}
   saveGoals();
 }
 function spSanitize(list){
@@ -3602,32 +3551,22 @@ function rutSync(){
   const td=today(),st=rutStat(td),r=rutRL(td);
   if(st.exN){
     const full=st.exD>=st.exN;
-    if(full&&!r.mvAuto){if(rutHab('move',true))r.mvAuto=true;}
-    else if(!full&&r.mvAuto){rutHab('move',false);r.mvAuto=false;}
-  }
-  if(st.pN){
-    const full=st.pD>=st.pN;
-    if(full&&!r.pAuto){if(rutHab('posture',true))r.pAuto=true;}
-    else if(!full&&r.pAuto){rutHab('posture',false);r.pAuto=false;}
+    if(full&&!r.mvAuto){if(rutHab(RUT_HABS[0],true))r.mvAuto=true;}
+    else if(!full&&r.mvAuto){rutHab(RUT_HABS[0],false);r.mvAuto=false;}
   }
   const ok=st.mlN>0&&st.mlD>=rutNeed(st.mlN);
-  if(ok&&!r.mlAuto){if(rutHab('let_him_cook',true))r.mlAuto=true;}
-  else if(!ok&&r.mlAuto){rutHab('let_him_cook',false);r.mlAuto=false;}
-  // Flexy: postura completa o reset completo cuentan como elongación del día (v53)
-  const rsOk=POST.reset.length>0&&POST.reset.every((_,i)=>r.po['px'+i]);
-  const fl=(st.pN>0&&st.pD>=st.pN)||rsOk;
-  if(fl&&!r.fAuto){if(rutHab('flexy',true))r.fAuto=true;}
-  else if(!fl&&r.fAuto){rutHab('flexy',false);r.fAuto=false;}
-  // Train: una sesión de vóley o tenis de mesa completa (v53)
+  if(ok&&!r.mlAuto){if(rutHab(RUT_HABS[1],true))r.mlAuto=true;}
+  else if(!ok&&r.mlAuto){rutHab(RUT_HABS[1],false);r.mlAuto=false;}
   const tr=sports().some(S=>depDone(td,S.id));
-  if(tr&&!r.tAuto){if(rutHab('train',true))r.tAuto=true;}
-  else if(!tr&&r.tAuto){rutHab('train',false);r.tAuto=false;}
+  if(tr&&!r.tAuto){if(rutHab(SPORT_HAB,true))r.tAuto=true;}
+  else if(!tr&&r.tAuto){rutHab(SPORT_HAB,false);r.tAuto=false;}
   saveGoals();
 }
 function rutCardHTML(){
-  const s=rutStat(today()),tot=s.exN+s.mlN+s.pN,dn=s.exD+s.mlD+s.pD,pct=tot?Math.round(dn/tot*100):0;
-  return `<button type="button" class="hm-card hm-season rut-card"><small>Hoy · Cuerpo y alma</small><b>${s.name?esc(s.name):'Día de descanso'}</b>
-    <span>${s.exN?'Entrenamiento '+s.exD+'/'+s.exN+' · ':''}${s.pN?'Postura '+s.pD+'/'+s.pN+' · ':''}Comidas ${s.mlD}/${s.mlN}${s.exN?'':' · hoy no toca pesas'}</span>
+  if(!Object.keys(RUT.wk).length&&!Object.keys(RUT.ml).some(k=>RUT.ml[k].it.length))return `<button type="button" class="hm-card hm-season rut-card"><small>Mi rutina</small><b>Armá tu rutina</b><span>Cargá tus sesiones de pesas y tus comidas y vas a ver acá lo que toca hoy.</span></button>`;
+  const s=rutStat(today()),tot=s.exN+s.mlN,dn=s.exD+s.mlD,pct=tot?Math.round(dn/tot*100):0;
+  return `<button type="button" class="hm-card hm-season rut-card"><small>Hoy · Mi rutina</small><b>${s.name?esc(s.name):'Día de descanso'}</b>
+    <span>${s.exN?'Entrenamiento '+s.exD+'/'+s.exN+' · ':''}Comidas ${s.mlD}/${s.mlN}${s.exN?'':' · hoy no toca pesas'}</span>
     <div class="rm-bar" style="--ik:var(--t-fill);margin:8px 0 2px"><i style="width:${pct}%"></i></div></button>`;
 }
 function wireRut(host){host.querySelectorAll('.rut-card').forEach(b=>b.onclick=rmOpenRut);}
@@ -3647,33 +3586,21 @@ function rmRenderRut(sheet){
     const id=e[2],last=rutLastKg(id,ds),kg=r.kg[id];
     return `<div class="rut-row"><button type="button" class="rut-ck" data-ex="${id}" aria-pressed="${!!r.ex[id]}" aria-label="Marcar ${esc(e[0])}"${dis}>✓</button><div class="rut-tx"><b>${esc(e[0])}</b><small>${esc(e[1])}${last?' · última vez '+last+' kg':''}</small></div><input class="rut-kg" data-kg="${id}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" value="${kg>0?kg:''}" aria-label="Peso usado en ${esc(e[0])}"${dis}></div>`;
   }).join('')).join(''):`<p class="ns-note">Hoy no toca pesas. Descansá: el músculo crece mientras recuperás.</p>`;
-  const pd=postDay(ds),rsD=POST.reset.filter((_,i)=>r.po['px'+i]).length;
-  const prs=(e)=>pd.cycle>1?e[1].replace(/^2 ×/,'3 ×'):e[1];
-  const prow=(id,e)=>`<div class="rut-row"><button type="button" class="rut-ck" data-po="${id}" aria-pressed="${!!r.po[id]}" aria-label="Marcar ${esc(e[0])}"${dis}>✓</button><div class="rut-tx"><b>${esc(e[0])}</b><small>${esc(prs(e))}</small></div></div>`;
-  let postHTML='';
-  if(pd.none||pd.before)postHTML=`<p class="ns-note">${pd.before?'El programa arranca el '+fmtShort(pd.start)+'.':'Todavía no empezaste el programa.'}</p>`;
-  else if(pd.rest)postHTML=`<p class="ns-note">Día de descanso del programa (semana ${pd.week}): hoy solo el reset, si querés.</p>`;
-  else postHTML=`<div class="rut-sub">Calentamiento</div>`+POST.warm.map((e,i)=>prow('pw'+i,e)).join('')+`<div class="rut-sub">Rutina ${pd.key}</div>`+POST.R[pd.key].map((e,i)=>prow('pr'+i,e)).join('')+(pd.key==='D'?'<p class="ns-note">*La ficha dice “10 por lado”, aunque la imagen muestra un movimiento simétrico.</p>':'')+(pd.cycle>1?'<p class="ns-note">Ciclo '+pd.cycle+': sumá una 3.ª serie a cada ejercicio.</p>':'')+(isTd?'<button type="button" class="ed-add" id="rut-allpo">'+(stt.pD>=stt.pN?'Desmarcar postura':'Marcar postura completa')+'</button>':'');
-  postHTML+=isTd?'<button type="button" class="ed-danger" id="rut-postrestart">Reiniciar el programa desde hoy</button>':'';
   const depH=depHTML(ds,r,isTd,dis,mon);
   // progreso
   const wk=datesInWeek(mon).filter(x=>x<=td),ses=wk.filter(x=>{const s=rutStat(x);return s.exN&&s.exD>=s.exN;}).length,pl=wk.filter(x=>{const s=rutStat(x);return s.mlN>0&&s.mlD>=rutNeed(s.mlN);}).length;
   const prog={};Object.keys(GSTATE.rlog).sort().forEach(x=>{const k=GSTATE.rlog[x].kg||{};Object.keys(k).forEach(id=>{if(k[id]>0&&RUT_NAME[id]){const p=prog[id]||(prog[id]={first:k[id],best:0});p.last=k[id];p.best=Math.max(p.best,k[id]);}});});
   const progHTML=Object.keys(prog).length?Object.keys(prog).map(id=>{const p=prog[id],dif=Math.round((p.last-p.first)*10)/10;return `<div class="ns-hist"><span>${esc(RUT_NAME[id])}</span><b>${p.last} kg <small style="font-weight:400;color:var(--muted)">(mejor ${p.best}${dif?' · '+(dif>0?'+':'')+dif+' desde el inicio':''})</small></b></div>`;}).join(''):'<p class="ns-note">Anotá el peso que usás en cada ejercicio y acá vas a ver cómo subís.</p>';
   sheet.innerHTML=`
-    <div class="dash-top"><div><div class="dash-kicker">CUERPO Y ALMA</div><div class="ns-title" id="ns-title">Rutina del día</div></div>
+    <div class="dash-top"><div><div class="dash-kicker">MI RUTINA</div><div class="ns-title" id="ns-title">Rutina del día</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
     <div class="ed-seg" id="rut-days" style="margin-bottom:10px">${nm.map((n,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===sel}">${n}${RUT.wk[(i+1)%7]?' •':''}${addDays(mon,i)===td?'<br><small>hoy</small>':''}</button>`).join('')}</div>
-    <div class="ns-meta"><span class="ns-pill">${W?esc(W.name):'Descanso'}</span><span class="ns-pill">Racha entreno ${hs('move')} d · plan ${hs('let_him_cook')} d</span></div>
+    <div class="ns-meta"><span class="ns-pill">${W?esc(W.name):'Descanso'}</span><span class="ns-pill">Racha entreno ${hs(RUT_HABS[0])} d · plan ${hs(RUT_HABS[1])} d</span></div>
     ${isTd?'':'<p class="ns-note">Estás viendo otro día: solo se registra el de hoy.</p>'}
+    ${!Object.keys(RUT.wk).length&&!Object.keys(RUT.ml).some(k=>RUT.ml[k].it.length)?'<p class="ns-note">Todavía no cargaste tu rutina. Tocá “Editar mi rutina” (abajo) para armar tus sesiones de pesas y tu plan de comidas.</p>':''}
     <div class="dash-h" style="margin-top:12px"><span>Entrenamiento${W?' · '+stt.exD+'/'+stt.exN:''}</span></div>
     ${exHTML}
     ${W&&isTd?`<button type="button" class="ed-add" id="rut-allex">${stt.exD>=stt.exN?'Desmarcar entrenamiento':'Marcar entrenamiento completo'}</button><p class="ns-note">Al marcar todos los ejercicios cuenta como una sesión de Entrenar (rutina).</p>`:''}
-    <div class="dash-h" style="margin-top:16px"><span>Postura${stt.pN?' · '+stt.pD+'/'+stt.pN:''}</span><span style="text-transform:none;letter-spacing:0">${pd.key?'Sem '+pd.week+' · día '+pd.pos+' · ciclo '+pd.cycle:''}</span></div>
-    ${postHTML}
-    <div class="dash-h" style="margin-top:12px"><span>Reset de postura · ${rsD}/${POST.reset.length}</span><span style="text-transform:none;letter-spacing:0">opcional · 1 o 2 veces al día</span></div>
-    ${POST.reset.map((e,i)=>{const id='px'+i;return `<div class="rut-row"><button type="button" class="rut-ck" data-po="${id}" aria-pressed="${!!r.po[id]}" aria-label="Marcar ${esc(e[0])}"${dis}>✓</button><div class="rut-tx"><b>${esc(e[0])}</b><small>${esc(e[1])}</small></div></div>`;}).join('')}
-    <p class="ns-note">Hacelo sin dolor: una molestia leve de estiramiento es normal, pero si duele, parás. Si querés adaptarla, consultalo con un kinesiólogo.</p>
     ${depH}
     <div class="dash-h" style="margin-top:16px"><span>Alimentación · ${stt.mlD}/${stt.mlN}</span></div>
     ${stt.mlN?`<p class="ns-note" style="margin:0 0 4px">${esc(M.name||'Comidas de hoy')}. Cuenta como cumplido con al menos ${rutNeed(stt.mlN)} comidas.</p>`:'<p class="ns-note">No hay comidas cargadas para este día. Podés agregarlas en “Editar mi rutina”.</p>'}
@@ -3692,9 +3619,6 @@ function rmRenderRut(sheet){
   sheet.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{const l=rutRL(td);if(l.ml[b.dataset.ml])delete l.ml[b.dataset.ml];else l.ml[b.dataset.ml]=1;after();});
   sheet.querySelectorAll('[data-kg]').forEach(i=>i.onchange=()=>{const l=rutRL(td),v=parseFloat(String(i.value).replace(',','.'));if(v>0)l.kg[i.dataset.kg]=v;else delete l.kg[i.dataset.kg];saveGoals();rmRenderRut(sheet);});
   const ae=sheet.querySelector('#rut-allex');if(ae)ae.onclick=()=>{const l=rutRL(td),all=rutIds(dw);if(all.every(i=>l.ex[i]))all.forEach(i=>delete l.ex[i]);else all.forEach(i=>l.ex[i]=1);after();};
-  sheet.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{const l=rutRL(td);if(l.po[b.dataset.po])delete l.po[b.dataset.po];else l.po[b.dataset.po]=1;after();});
-  const ap=sheet.querySelector('#rut-allpo');if(ap)ap.onclick=()=>{const l=rutRL(td),all=postIds(td);if(all.every(i=>l.po[i]))all.forEach(i=>delete l.po[i]);else all.forEach(i=>l.po[i]=1);after();};
-  const pr=sheet.querySelector('#rut-postrestart');if(pr)armBtn(pr,'Tocar de nuevo: semana 1 desde hoy',()=>{GSTATE.post.start=td;saveGoals();rutSync();rmRefresh();rmRenderRut(sheet);});
   const am=sheet.querySelector('#rut-allml');if(am)am.onclick=()=>{const l=rutRL(td),all=rutMealIds(dw);if(all.every(i=>l.ml[i]))all.forEach(i=>delete l.ml[i]);else all.forEach(i=>l.ml[i]=1);after();};
   const spe=sheet.querySelector('#sp-edit');if(spe)spe.onclick=rmOpenSpEd;
   sheet.querySelectorAll('[data-spk]').forEach(b=>b.onclick=()=>{spOpen=spOpen===b.dataset.spk?null:b.dataset.spk;rmRenderRut(sheet);});
@@ -3789,56 +3713,22 @@ function rmRenderRutEd(sheet){
     const out=rutSanitize(dr);
     RUT.wk=out.wk;RUT.ml=out.ml;RUT.notes=out.notes;
     if(out.post&&typeof POST!=='undefined'){POST.warm=out.post.warm;POST.R=out.post.R;POST.reset=out.post.reset;}
-    GSTATE.rut=out;rutNorm();saveGoals();rutSync();rmRefresh();rmOpenRut();
+    GSTATE.rut=out;rutNorm();ensureRutHabits();saveGoals();rutSync();rmRefresh();rmOpenRut();
     showToast('Rutina',0,'Cambios guardados');
   };
   armBtn(q('#re-def'),'Tocar de nuevo: se descarta lo editado',()=>{rutDraft=JSON.parse(RUT_DEF);rutFixDraft();redraw();});
   sheet.scrollTop=keep;
 }
-function migrate41(){
-  if(GSTATE.mig41)return;
-  const fix=(id,t0,o)=>{const m=PTASK[id];if(m&&m.title===t0)Object.assign(m,o);};
-  fix('mv1','Moverme (gym, aerobics o funcional)',{title:'Entrenar con la rutina',desc:'Cada día de pesas (lun, mié, vie) completado en la rutina del día suma 1. (Move, nivel I)'});
-  fix('mv3','Semanas con 4 sesiones',{title:'Semanas con 3 sesiones',desc:'Sumá 1 por cada semana en la que completaste las 3 sesiones de la rutina. (Move, nivel III)'});
-  fix('lc1','Cocinar una comida',{title:'Seguir el plan de alimentación',desc:'Cada día que cumplís el plan de comidas suma 1. (Let him cook, nivel I)'});
-  GSTATE.mig41=true;saveGoals();
-}
 
-function migrate42(){
-  if(GSTATE.mig42)return;
-  if(!GSTATE.post.start)GSTATE.post.start=today();
-  const g=GSTATE.goals.find(x=>x.id==='templo');
-  if(g&&!g.ms.some(m=>m.id==='pst1')){
-    const roman=['I','II','III'];
-    [['Dos semanas de postura','12 sesiones completas (calentamiento + rutina del día).',12],['Un programa completo','24 sesiones: las 4 semanas del programa.',24],['Postura sostenida','48 sesiones más: dos ciclos con una serie extra.',48]].forEach((L,i)=>{
-      g.ms.push({id:'pst'+(i+1),label:'Postura '+roman[i],title:L[0],desc:L[1]+' (Postura, nivel '+roman[i]+')',min:0,pri:2,w:i+1,due:'',req:i?['pst'+i]:[],count:L[2],unit:['sesión','sesiones'],locked:false,linked:'',missions:[]});
-    });
-    reindex();
-  }
-  if(!GSTATE.cust.some(c=>c.id==='posture')){
-    const c={id:'posture',name:'Postura (rutina)',k:'t',f:'6x/sem',pen:'2 rondas extra de ángeles en la pared (10 repeticiones)',roots:['pst1']};
-    GSTATE.cust.push(c);regHabit(c);
-    const m=habMeta('posture');m.kind='linked';m.goal='templo';
-  }
-  GSTATE.mig42=true;saveGoals();saveData(D);
-}
-
-
-// v45: pendientes de Notion incorporados al road map como misiones e hitos (sin pestaña nueva)
-function migrate45(){
-  if(GSTATE.mig45)return;
-  const G=id=>GSTATE.goals.find(x=>x.id===id);
-  const mis=(gid,mid,list)=>{const g=G(gid),m=g&&g.ms.find(x=>x.id===mid);if(!m)return;list.forEach(([t,big])=>{if(!m.missions.some(x=>x.t===t))m.missions.push({id:uid('mi'),t,big:!!big});});};
-  const mk=(gid,id,label,title,desc,pri,due,list)=>{const g=G(gid);if(!g||g.ms.some(x=>x.id===id))return;
-    g.ms.push({id,label,title,desc,min:0,pri,w:1,due:due||'',req:[],count:0,unit:null,locked:false,linked:'',missions:(list||[]).map(t=>({id:uid('mi'),t,big:false}))});};
-  mis('uni','mate',[['Sistemas de ecuaciones diferenciales y en diferencias: 3 ejercicios nuevos y repaso de equilibrios',true],['Cálculo de variaciones y control óptimo: 3 ejercicios nuevos de la guía, sin teoría',true]]);
-  mis('ingles','cv',[['Ajustar los textos de perfil y el CV con el feedback de la clase de prueba',true]]);
-  mk('ingles','banco','Banco de temas','Armar un banco de 20 temas de conversación (A2, B1 y B2)','20 temas con 5 preguntas o actividades cada uno y vocabulario clave, por edad.',2,'2026-12-15',[]);
-  mk('vida','cancel','Cancelar suscripciones','Cancelar las suscripciones que ya no uso','Cada una en su fecha.',3,'2027-02-28',['Cancelar ChatGPT (25/12)','Cancelar Crunchyroll (25/12)','Cancelar el gym (1/1)','Cancelar la suscripción de audiolibros (28/2)']);
-  mk('vida','pend','Pendientes personales','Resolver mis pendientes personales','Cosas chicas que conviene sacarse de encima.',3,'',['Comentar la consulta al dentista','Comprar depilasao','Armar la mochila de emergencia (first objects)','Comprar un parche','Puzzle 4t']);
-  mk('vida','ideas','Ideas para más adelante','Ideas para más adelante (sin apuro)','Ideas que anoté y quiero retomar cuando haya espacio.',3,'',['Planear Año Nuevo','Cotizar Booking o Airbnb en Bután','Ver películas pendientes','Pensar tatuaje de cruz puñal','Pensar tatuaje de corte incaico / tumi','Checkear novedades de AI, mundos y demás']);
-  reindex();
-  GSTATE.mig45=true;saveGoals();
+function ensureRutHabits(){
+  const nW=Object.keys(RUT.wk).length,nM=Object.keys(RUT.ml).filter(d=>RUT.ml[d].it.length).length;
+  const fr=n=>n>=7?'Diario':n===1?'Semanal':n+'x/sem';
+  [[RUT_HABS[0],'Entrenar (rutina)',nW,fr(Math.max(1,nW))],[RUT_HABS[1],'Plan de alimentación',nM,'Diario']].forEach(([id,name,n,f])=>{
+    let c=GSTATE.cust.find(x=>x.id===id);
+    if(n&&!c){c={id,name,k:'t',f,pen:'',roots:[]};GSTATE.cust.push(c);regHabit(c);}
+    else if(c){if(!c.manual&&c.f!==f)changeRule(c,f,rulesAt(c.id,today())?.days||null,today());regHabit(c);const m=habMeta(id);if(!n&&!m.arch)m.arch={on:today(),to:'Sin rutina'};else if(n&&m.arch&&m.arch.to==='Sin rutina')m.arch=null;}
+  });
+  saveGoals();
 }
 
 
@@ -3957,8 +3847,8 @@ function claudeState(){
 }
 function rmRenderCs(sheet){
   sheet.className='dash-sheet';
-  sheet.innerHTML=`<div class="dash-top"><div><div class="dash-kicker">CLAUDE</div><div class="ns-title" id="ns-title">Estado para Claude</div></div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
-    <p class="ns-desc">Copiá este resumen y pegalo en un chat nuevo: Claude retoma tu semana sin depender del historial.</p>
+  sheet.innerHTML=`<div class="dash-top"><div><div class="dash-kicker">RESUMEN</div><div class="ns-title" id="ns-title">Copiar mi estado</div></div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
+    <p class="ns-desc">Copiá este resumen para guardarlo o pegarlo en un chat con tu asistente de IA, y retomá tu semana sin perder el hilo.</p>
     <textarea class="ns-evid" id="cs-txt" readonly aria-label="Estado" style="min-height:260px;font-family:monospace;font-size:12px">${esc(claudeState())}</textarea>
     <div class="ed-msg" id="cs-m" role="alert" style="color:var(--up)"></div>
     <button class="ns-btn" id="cs-copy">Copiar estado</button>`;
@@ -3977,13 +3867,13 @@ function wireMonday(host){
 
 
 // ── Google: Drive (copia), Calendar (lectura) y app instalable (v47) ──
-const GG_KEY='the_game_gcfg',GG_FILE='the_game_backup.json',CAL_KEY='the_game_cal';
+const GG_KEY='tgc_gcfg',GG_FILE='tg_beta_'+pid+'.json',CAL_KEY='tgc_cal';
 const GG_SCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/tasks.readonly';
-let GG=(function(){const d={cid:'',auto:false,cal:true,calIds:['primary'],lastRemote:'',lastSync:'',conn:false};try{return Object.assign(d,JSON.parse(localStorage.getItem(GG_KEY)||'{}'));}catch(e){return d;}})();
-let CAL=(function(){try{return JSON.parse(localStorage.getItem(CAL_KEY)||'null');}catch(e){return null;}})();
+let GG=(function(){const d={cid:'',auto:false,cal:true,calIds:['primary'],lastRemote:'',lastSync:'',conn:false};try{return Object.assign(d,JSON.parse(db.getItem(GG_KEY)||'{}'));}catch(e){return d;}})();
+let CAL=(function(){try{return JSON.parse(db.getItem(CAL_KEY)||'null');}catch(e){return null;}})();
 let ggTok=null,ggTimer=null,ggConflict=false,ggInst=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ggInst=e;});
-function ggSave(){try{localStorage.setItem(GG_KEY,JSON.stringify(GG));}catch(e){}}
+function ggSave(){try{db.setItem(GG_KEY,JSON.stringify(GG));}catch(e){}}
 function ggLoadGIS(){return new Promise((res,rej)=>{
   if(window.google&&google.accounts&&google.accounts.oauth2)return res();
   const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';
@@ -4022,12 +3912,12 @@ async function ggPull(){
   const f=await ggFind();if(!f)throw new Error('Todavía no hay copia en Drive.');
   const r=await ggFetch('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media');
   let obj;try{obj=JSON.parse(await r.text());}catch(e){throw new Error('La copia de Drive no es válida.');}
-  if(!(obj&&obj.app==='THE GAME'&&obj.data&&obj.data.the_game_v6))throw new Error('La copia de Drive no parece de THE GAME.');
+  if(!(obj&&obj.app==='THE GAME'&&obj.data&&obj.data.tgc_data))throw new Error('La copia de Drive no parece de THE GAME.');
   return{obj,f};
 }
 function ggApply(o){
-  localStorage.setItem('the_game_before_import',buildBackup());
-  BACKUP_KEYS.forEach(k=>{if(o.obj.data[k]!=null)localStorage.setItem(k,JSON.stringify(o.obj.data[k]));});
+  db.setItem('tgc_before_import',buildBackup());
+  BACKUP_KEYS.forEach(k=>{if(o.obj.data[k]!=null)db.setItem(k,JSON.stringify(o.obj.data[k]));});
   GG.lastRemote=o.f.modifiedTime;GG.lastSync=new Date().toISOString();ggSave();
   setTimeout(()=>location.reload(),400);
 }
@@ -4059,7 +3949,7 @@ async function ggCal(){
     tasks.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
   }catch(e){tErr=e.message||'No se pudieron leer las tareas.';}
   CAL={d:d0,at:Date.now(),items,tasks,tErr};
-  try{localStorage.setItem(CAL_KEY,JSON.stringify(CAL));}catch(e){}
+  try{db.setItem(CAL_KEY,JSON.stringify(CAL));}catch(e){}
 }
 async function ggCalList(){
   const r=await ggFetch('https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=reader&fields='+encodeURIComponent('items(id,summary,primary)'));
@@ -4148,7 +4038,7 @@ function rmRenderGg(sheet){
         const ids=[...box.querySelectorAll('[data-cid]:checked')].map(x=>x.dataset.cid);
         const pr=L.find(c=>c.primary);GG.calIds=ids.map(x=>(pr&&x===pr.id)?'primary':x);
         if(!GG.calIds.length)GG.calIds=['primary'];
-        ggSave();CAL=null;try{localStorage.removeItem(CAL_KEY);}catch(e){}
+        ggSave();CAL=null;try{db.removeItem(CAL_KEY);}catch(e){}
       });
     }).catch(e=>{box.innerHTML='<p class="ns-note" style="color:var(--down)">'+esc(e.message)+'</p>';});
   };
@@ -4158,11 +4048,13 @@ function rmRenderGg(sheet){
   const ib=q('#gg-inst');if(ib)ib.onclick=()=>{ggInst.prompt();ggInst=null;ib.remove();};
 }
 
+
 // ── Pantalla Inicio ──────────────────────────────────────
 function goRoadmap(gid){if(gid)rmPick(gid);setTab('roadmap');}
 function renderHome(){
   const host=document.getElementById('tab-home'),td=today(),se=seasonNow();
   let html='';
+  if(!GSTATE.goals.length&&!HABITS.length)html+=`<div class="hm-card"><div class="dash-h"><span>Cómo empezar</span></div><p class="ns-note" style="margin:0 0 8px">Todavía está vacío. Creá tu primer objetivo, sumá un hábito o cargá un ejemplo para explorar.</p><button type="button" class="ns-btn" id="em-goal">＋ Crear objetivo</button><button type="button" class="ed-add" id="em-hab">＋ Crear hábito</button><button type="button" class="ed-add" id="em-ex">Cargar un ejemplo</button></div>`;
   if(se){
     const total=daysBetween(se.from,se.to)+1,el=Math.max(0,Math.min(total,daysBetween(se.from,td)+1)),left=Math.max(0,daysBetween(td,se.to));
     const st=seasonStats(se);
@@ -4184,7 +4076,6 @@ function renderHome(){
   const nx=nextActions(3);
   html+=`<div class="hm-card"><div class="dash-h"><span>Siguientes acciones</span><button type="button" class="hm-link" id="hm-exp">Exportar a Notion</button></div>`+(nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles por ahora.</p>')+`</div>`;
   html+=habCardHTML(activeMs().filter(m=>m.count&&!m.locked&&!rmIsDone(m)&&rmStatus(m)!=='lock').slice(0,8),'Hábitos');
-  if(GSTATE.note40)html+=`<div class="hm-card"><div class="dash-h"><span>Ajuste de arranque</span></div><p class="ns-note" style="margin:0 0 8px">Para que el cambio de sistema no te penalice: se acreditó el mínimo de esta semana (${GSTATE.note40.filled} día${GSTATE.note40.filled===1?'':'s'} de hábitos, con su repetición en el road map) y se limpiaron ${GSTATE.note40.cleared} penalidad${GSTATE.note40.cleared===1?'':'es'} generadas desde el 7/12. La semana del 7/12 no se compara con la anterior.</p><button type="button" class="ns-btn ghost" id="hm-n40">Entendido</button></div>`;
   const pendD=pendingDebts();
   if(pendD.length)html+=`<div class="hm-card"><div class="dash-h"><span>⚖ Penalidades pendientes</span><span>${pendD.length}</span></div><div id="hm-debts">${pendD.map(x=>debtRowHTML(x,true,'')).join('')}</div><p class="ns-note">Tocá una para marcarla como saldada.</p></div>`;
   // progreso estratégico
@@ -4207,15 +4098,18 @@ function renderHome(){
   html+=`<div class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+
     items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pts en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
     :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
-  html+=`<div class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Hábitos y objetivos</span><span class="hm-s">Vincular hábitos archivados o restaurarlos</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">Cambiar los nombres: ${['c','a','t'].map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button></div>`;
+  html+=`<div class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Hábitos y objetivos</span><span class="hm-s">Vincular hábitos archivados o restaurarlos</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">Cambiar los nombres: ${['c','a','t'].map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
   host.innerHTML=html;
   const q=s=>host.querySelector(s);
-  wireHabCard(host);wireRut(host);
-  wireMonday(host);wireCal(host);
-  const n40=q('#hm-n40');if(n40)n40.onclick=()=>{GSTATE.note40=null;saveGoals();renderHome();};
+  wireHabCard(host);wireRut(host);wireMonday(host);wireCal(host);
   const hd=q('#hm-debts');if(hd)wireDebtRows(hd);
   const ex=q('#hm-exp');if(ex)ex.onclick=rmOpenExport;
-  q('#hm-habs').onclick=rmOpenHabs;q('#hm-rest').onclick=rmOpenRest;q('#hm-ids').onclick=rmOpenIds;q('#hm-gg').onclick=()=>{rmSheet={gg:true};rmRenderSheet();rmShow();};
+  q('#hm-habs').onclick=rmOpenHabs;q('#hm-rest').onclick=rmOpenRest;q('#hm-ids').onclick=rmOpenIds;q('#hm-gg').onclick=()=>{rmSheet={gg:true};rmRenderSheet();rmShow();};q('#hm-rut').onclick=rmOpenRut;
+  q('#hm-ex').onclick=()=>{loadExample();afterBulk();};
+  armBtn(q('#hm-reset'),'Tocar de nuevo: se borra todo',resetAll);
+  const eg=q('#em-goal');if(eg)eg.onclick=()=>rmOpenEdGoal();
+  const eh=q('#em-hab');if(eh)eh.onclick=()=>rmOpenEdHab('');
+  const ee=q('#em-ex');if(ee)ee.onclick=()=>{loadExample();afterBulk();};
   const hs=q('#hm-season');if(hs)hs.onclick=()=>rmOpenSeason(se.id);
   const ns=q('#hm-newseason');if(ns)ns.onclick=()=>rmOpenSeason('new');
   host.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>goRoadmap(b.dataset.g));
@@ -4294,10 +4188,10 @@ function rmRenderSeason(sheet){
   const dl=q('#se-del');if(dl)armBtn(dl,'Tocar de nuevo: se elimina la temporada',()=>{GSTATE.seasons=GSTATE.seasons.filter(x=>x!==cur);saveGoals();rmHide();rmRefresh();});
   sheet.scrollTop=0;
 }
-function migrate28(){
-  if(GSTATE.mig28)return;
-  if(!GSTATE.seasons.length)GSTATE.seasons.push({id:'s1',name:'Temporada 1',from:'2026-12-07',to:'2027-01-22',dist:{econ:40,acad:30,pers:20,intl:10},pri:['ingles','uni','vida'].filter(id=>areaOf(id))});
-  GSTATE.mig28=true;saveGoals();
+function ensureSeason(){
+  if(GSTATE.seasonInit)return;GSTATE.seasonInit=true;
+  if(!GSTATE.seasons.length){const t=today();GSTATE.seasons.push({id:'s1',name:'Mi primera temporada',from:t,to:addDays(t,41),dist:{econ:25,acad:25,pers:25,intl:25},pri:[]});}
+  saveGoals();
 }
 
 // ── Estética de ajedrez en el road map (v29) ─────────────
@@ -4326,9 +4220,7 @@ function bestStreak(set){
   while(x<=td){if(set.has(x))run++;else if(!isSun(x))run=0;if(run>best)best=run;x=addDays(x,1);}
   return best;
 }
-const HAB_CHAIN={train:['tr1'],move:['mv1'],flexy:['fx1'],meditar:['md1'],let_him_cook:['lc1'],inner_self:['is1'],dental:['dn1'],skin:['sk1'],
-  superprof:['super'],estadistica:['estad'],mate2:['mate'],morris:['morris'],manejo_h:['auto'],the_game:['pj1'],mejoras_tg:['pj3'],productos:['pj6'],proveedores:['pj9'],
-  contactar:['so2'],charla_prof:['so4'],networking:['so8'],guitarra:['mu2'],puzzles:['aj1','aj4']};
+const HAB_CHAIN={};
 function habRoots(hid){return (HAB_CHAIN[hid]||[]).map(id=>PTASK[id]).filter(Boolean);}
 function habChain(hid){
   if(isArch(hid))return null;
@@ -4351,8 +4243,8 @@ function habSyncFromChain(hid){
   const td=today(),reps=ch.some(x=>(PSTATE.count[x.id]||[]).includes(td)),done=D[hid].hist.includes(td);
   if(reps&&!done){habMark(hid);habSyncToChain(hid,true);}else if(!reps&&done)habUnmark(hid);
 }
-function habSyncToChain(hid,on){
-  const ch=habChain(hid);if(!ch)return;const td=today();
+function habSyncToChain(hid,on,td=today()){
+  const ch=habChain(hid);if(!ch)return;
   if(on){
     habRoots(hid).forEach(r=>{
       const rc=chainOf(r);
@@ -4363,85 +4255,15 @@ function habSyncToChain(hid,on){
   savePlan();
 }
 function habLinkTxt(hid){const ch=habChain(hid);if(!ch)return '';const c=chainActiveMs(ch)||ch[ch.length-1];return ' · Road map: '+c.label+' '+rmCount(c)+'/'+c.count;}
-function migrate34(){
-  if(GSTATE.mig34)return;
-  const td=today(),yd=addDays(td,-1);
-  Object.keys(HAB_CHAIN).forEach(hid=>{
-    const h=HABITS.find(x=>x.id===hid),m=habMeta(hid),d=D[hid];
-    if(!h||!d||!m.arch)return;
-    const on=m.arch.on;m.arch=null;m.kind='linked';m.goal='templo';
-    if(on&&on<=yd)GSTATE.pauses.push({id:uid('p'),hid,from:on,to:yd,why:'En el road map'});
-    const ch=habChain(hid);
-    if(ch){const ds=new Set();ch.forEach(x=>(PSTATE.count[x.id]||[]).forEach(e=>ds.add(e)));
-      ds.forEach(e=>{if(!d.hist.includes(e)){d.hist.push(e);d.qualityLog[e]='good';}});d.hist.sort();}
-    d.prevStreak=calcStreak(d.hist,h.f);d.best=Math.max(d.best||0,d.prevStreak);
-  });
-  GSTATE.mig34=true;saveData(D);saveGoals();
-}
-function migrate36(){
-  if(GSTATE.mig36)return;
-  HABITS.filter(h=>h.dyn).forEach(h=>{
-    const d=D[h.id],m=habMeta(h.id),ch=habChain(h.id);
-    if(!d)return;
-    const r=habRoots(h.id)[0];m.kind='linked';if(r)m.goal=r.area;
-    if(ch){const ds=new Set();ch.forEach(x=>(PSTATE.count[x.id]||[]).forEach(e=>ds.add(e)));
-      ds.forEach(e=>{if(!d.hist.includes(e)){d.hist.push(e);d.qualityLog[e]='good';}});d.hist.sort();}
-    d.prevStreak=calcStreak(d.hist,h.f);d.best=Math.max(d.best||0,d.prevStreak);
-  });
-  GSTATE.mig36=true;saveData(D);saveGoals();
-}
-(function(){
-  const pl=(l,a,b)=>l>1?b:a;
-  Object.assign(PENALTIES,{
-    superprof:l=>`Revisar Superprof y mejorar ${l} ${pl(l,'respuesta','respuestas')} o mensaje${pl(l,'','s')} de presentación`,
-    estadistica:l=>`${2*l} ejercicios extra de Análisis Estadístico I`,
-    mate2:l=>`${2*l} ejercicios extra de Matemática Aplicada II`,
-    morris:l=>`Leer ${5*l} páginas extra de Morris y anotar una idea clave`,
-    manejo_h:l=>`Repasar ${l} ${pl(l,'norma','normas')} de tránsito y practicar ${10*l} min de maniobras`,
-    the_game:l=>`Anotar ${l} ${pl(l,'mejora concreta','mejoras concretas')} para THE GAME`,
-    mejoras_tg:l=>`Probar a fondo ${l} ${pl(l,'función','funciones')} de THE GAME y anotar fallas`,
-    productos:l=>`Investigar ${l} ${pl(l,'producto candidato','productos candidatos')} más y anotar precio de origen y de venta`,
-    proveedores:l=>`Escribir a ${l} ${pl(l,'proveedor','proveedores')} extra para pedir precio y mínimos`,
-    contactar:l=>`Escribir a ${l} ${pl(l,'persona','personas')} más de mi lista`,
-    charla_prof:l=>`Tener una conversación de ${10*l} minutos sin celular con alguien cercano`,
-    networking:l=>`Enviar ${l} ${pl(l,'mensaje','mensajes')} de networking extra`,
-    guitarra:l=>`${10*l} minutos extra de práctica con metrónomo`,
-    puzzles:l=>`${5*l} puzzles extra`
-  });
-})();
-function migrate37(){
-  if(GSTATE.mig37)return;
-  ['social','proyectos'].forEach(id=>{
-    const g=areaOf(id),R=RM_NEW[id];if(!g||!R)return;
-    const ids=new Set(R.ms.map(x=>x[0]));
-    if(g.ms.length&&g.ms.every(m=>ids.has(m.id)))return;
-    if(g.ms.length)GSTATE.trash.push({goal:id,at:today(),ms:g.ms});
-    g.ms=[];g.goal=R.goal;g.ctx=R.ctx;
-    R.ms.forEach(([mid,label,title,desc,min,w,req,count,unit])=>g.ms.push({id:mid,label,title,desc,min,pri:2,w,due:'',req:req.slice(),count,unit,locked:false,linked:'',missions:[]}));
-  });
-  GSTATE.mig37=true;reindex();saveGoals();
-}
 // Todo contador del road map tiene su hábito (los que no están en el catálogo se crean solos)
 function regHabit(c){
+  const rule=rulesAt(c.id,today());if(rule)c.f=rule.f
   const h=HABITS.find(x=>x.id===c.id);
   if(h){h.name=c.name;h.k=c.k;h.f=c.f;}else HABITS.push({id:c.id,name:c.name,k:c.k,f:c.f,dyn:true});
   HAB_CHAIN[c.id]=c.roots||[];
   if(!D[c.id])D[c.id]={hist:[],best:0,completedAt:0,blunderLog:{},qualityLog:{}};
   D[c.id].qualityLog=D[c.id].qualityLog||{};D[c.id].blunderLog=D[c.id].blunderLog||{};
-  if(c.pen)PENALTIES[c.id]=l=>c.pen+(l>1?' (×'+l+')':'');
-  else if(!PENALTIES[c.id]||c.pen==='')PENALTIES[c.id]=l=>`${l} ${l>1?'sesiones extra':'sesión extra'} de ${c.name}`;
-}
-let PEN0=null;
-function applyHabOv(){
-  if(!PEN0)PEN0=Object.assign({},PENALTIES);
-  HABITS.forEach(h=>{
-    const m=GSTATE.hab[h.id],ov=m&&m.ov;
-    if(!h.n0){h.n0=h.name;h.f0=h.f;}
-    if(!ov)return;
-    h.name=ov.name||h.n0;h.f=ov.f||h.f0;
-    if(ov.pen)PENALTIES[h.id]=l=>ov.pen+(l>1?' (×'+l+')':'');
-    else if(PEN0[h.id])PENALTIES[h.id]=PEN0[h.id];
-  });
+  PENALTIES[c.id]=l=>c.pen?`${c.pen}${l>1?' (×'+l+')':''}`:`${l} ${l>1?'sesiones extra':'sesión extra'} de ${c.name}`;
 }
 function syncCustomHabits(){
   if(syncCustomHabits.busy)return;syncCustomHabits.busy=true;
@@ -4463,48 +4285,8 @@ function syncCustomHabits(){
       d.prevStreak=calcStreak(d.hist,c.f);d.best=Math.max(d.best||0,d.prevStreak);ch=true;
     }));
     GSTATE.cust.forEach(c=>{if(c.roots.length&&c.roots.every(r=>!PTASK[r])){const hm=habMeta(c.id);if(!hm.arch){hm.arch={on:td,to:'El contador ya no existe'};ch=true;}}});
-    if(ch){saveData(D);try{localStorage.setItem(GOALS_KEY,JSON.stringify(GSTATE));}catch(e){}}
+    if(ch){saveData(D);try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE));}catch(e){}}
   }finally{syncCustomHabits.busy=false;}
-}
-// Ajuste de arranque (una sola vez): acredita el mínimo hecho esta semana y limpia penalidades del tránsito
-function addRepOn(hid,ds){
-  habRoots(hid).forEach(r=>{
-    const rc=chainOf(r);
-    if(rc.some(x=>(PSTATE.count[x.id]||[]).includes(ds)))return;
-    const c=chainActiveMs(rc);if(!c)return;
-    const a=PSTATE.count[c.id]||(PSTATE.count[c.id]=[]);
-    if(a.length<c.count){a.push(ds);a.sort();}
-  });
-}
-function migrate40(){
-  if(GSTATE.mig40)return;
-  const START='2026-12-07',td=today(),yd=addDays(td,-1);
-  const from=weekMonday(td)>START?weekMonday(td):START;
-  let filled=0,cleared=0;
-  const elapsed=from<=yd?daysBetween(from,yd)+1:0;
-  activeHabits().forEach(h=>{
-    const d=D[h.id];if(!d)return;
-    if(elapsed>0){
-      const win=dateRange(from,yd),days=win.filter(x=>!isOff(h.id,x));
-      const k=h.f==='Diario'?7:(FREQ_NUM[h.f]||1);
-      const target=h.f==='Diario'?days.length:Math.min(days.length,Math.ceil(k*elapsed/7));
-      let need=target-days.filter(x=>d.hist.includes(x)).length;
-      days.forEach(x=>{
-        if(need<=0||d.hist.includes(x))return;
-        d.hist.push(x);d.qualityLog[x]='good';addRepOn(h.id,x);need--;filled++;
-      });
-      d.hist.sort();
-    }
-    Object.keys(d.blunderLog||{}).forEach(x=>{if(x>=START){delete d.blunderLog[x];}});
-    d.lastAutoBlunderDate=null;d.lastAutoBlunderPenalty=false;
-    d.prevStreak=calcStreak(d.hist,h.f);d.best=Math.max(d.best||0,d.prevStreak);
-  });
-  const before=(D._debts||[]).length;
-  D._debts=(D._debts||[]).filter(x=>x.paid||x.date<START);
-  cleared=before-D._debts.length;
-  if(!D._wkChecked||D._wkChecked<START)D._wkChecked=START;
-  GSTATE.mig40=true;GSTATE.note40={filled,cleared};
-  savePlan();saveData(D);saveGoals();
 }
 function habPlus(id){
   const t=PTASK[id];if(!t||!t.count||rmCount(t)>=t.count)return;
@@ -4649,7 +4431,7 @@ function reviewHTML(mon){
     <label class="ed-f"><span>¿Qué funcionó?</span><textarea class="ns-evid rv" data-f="won" maxlength="600">${esc(rv.won||'')}</textarea></label>
     <label class="ed-f"><span>¿Qué ajusto?</span><textarea class="ns-evid rv" data-f="adj" maxlength="600">${esc(rv.adj||'')}</textarea></label>
     <label class="ed-f"><span>Foco de la próxima semana</span><textarea class="ns-evid rv" data-f="focus" maxlength="600">${esc(rv.focus||'')}</textarea></label>
-    <div class="dash-h" style="margin-top:14px"><span>Próximas acciones</span><span style="display:flex;gap:12px;justify-content:flex-end"><button type="button" class="hm-link" id="rv-cs">Estado para Claude</button><button type="button" class="hm-link" id="rv-exp">Notion</button></span></div>
+    <div class="dash-h" style="margin-top:14px"><span>Próximas acciones</span><span style="display:flex;gap:12px;justify-content:flex-end"><button type="button" class="hm-link" id="rv-cs">Copiar mi estado</button><button type="button" class="hm-link" id="rv-exp">Notion</button></span></div>
     ${nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles.</p>'}</div>`;
 }
 
@@ -4684,7 +4466,7 @@ function rmRenderEdGoal(sheet){
     const o=isNew?{id:uid('g'),ms:[],archived:false}:g;
     o.name=name;o.k=k;o.goal=sheet.querySelector('#ed-goal').value.trim();o.ctx=sheet.querySelector('#ed-ctx').value.trim();
     o.cat=sheet.querySelector('#ed-cat').value;o.prio=+sheet.querySelector('#ed-prio').value;o.due=sheet.querySelector('#ed-due').value||'';
-    if(isNew){GSTATE.goals.push(o);}
+    if(isNew){GSTATE.goals.push(o);const se=seasonNow();if(se&&se.pri.length<3)se.pri.push(o.id);}
     saveGoals();reindex();rmPick(o.id);rmHide();rmRefresh();
     showToast(name,0,isNew?'Objetivo creado':'Cambios guardados');
   };
@@ -4860,13 +4642,13 @@ function renderWeek(){
 }
 
 // ── RESPALDO: exportar / importar ────────────────────────
-const BACKUP_KEYS=['the_game_v6','the_game_plan_v1','the_game_goals_v1'];
+const BACKUP_KEYS=['tgc_data','tgc_plan','tgc_goals'];
 function buildBackup(){
   try{saveData(D);}catch(e){}
   try{savePlan();saveGoals();}catch(e){}
   const data={};
-  BACKUP_KEYS.forEach(k=>{try{const r=localStorage.getItem(k);data[k]=r?JSON.parse(r):null;}catch(e){data[k]=null;}});
-  return JSON.stringify({app:'THE GAME',version:58,exportedAt:new Date().toISOString(),data},null,1);
+  BACKUP_KEYS.forEach(k=>{try{const r=db.getItem(k);data[k]=r?JSON.parse(r):null;}catch(e){data[k]=null;}});
+  return JSON.stringify({app:'THE GAME',version:'clean-4',exportedAt:new Date().toISOString(),data},null,1);
 }
 function bkMsg(t){document.getElementById('bk-msg').textContent=t;}
 function initBackup(){
@@ -4904,7 +4686,7 @@ function initBackup(){
   imp.onclick=()=>{
     let obj;
     try{obj=JSON.parse($('bk-text').value);}catch(e){disarm();bkMsg('El texto no es un respaldo válido.');return;}
-    const ok=obj&&obj.app==='THE GAME'&&obj.data&&typeof obj.data==='object'&&obj.data.the_game_v6&&typeof obj.data.the_game_v6==='object';
+    const ok=obj&&obj.app==='THE GAME'&&obj.data&&typeof obj.data==='object'&&obj.data.tgc_data&&typeof obj.data.tgc_data==='object';
     if(!ok){disarm();bkMsg('Ese texto no parece un respaldo de THE GAME.');return;}
     if(!armed){
       armed=true;imp.classList.add('armed');imp.textContent='Tocar de nuevo: reemplaza todo';
@@ -4913,35 +4695,25 @@ function initBackup(){
     }
     clearTimeout(timer);
     try{
-      localStorage.setItem('the_game_before_import',buildBackup()); // copia de seguridad del estado previo
-      BACKUP_KEYS.forEach(k=>{if(obj.data[k]!=null)localStorage.setItem(k,JSON.stringify(obj.data[k]));});
+      db.setItem('tgc_before_import',buildBackup()); // copia de seguridad del estado previo
+      BACKUP_KEYS.forEach(k=>{if(obj.data[k]!=null)db.setItem(k,JSON.stringify(obj.data[k]));});
       bkMsg('Importado. Recargando…');
       setTimeout(()=>location.reload(),500);
     }catch(e){disarm();bkMsg('No se pudo guardar. El navegador bloqueó el almacenamiento.');}
   };
 }
 
-migrate26();
-migrate27();
-migrate28();
-migrate29();
-migrate34();
-migrate36();
-migrate37();
+document.getElementById('profileBtn').textContent='◉ '+readProfiles()[pid]
+ensureSeason();
 syncCustomHabits();
-migrate40();
-migrate41();
-migrate42();
-migrate45();
-migrate55();
-applyHabOv();
+ensureRutHabits();
 checkAutoBlunders();
 render();
 initBackup();
-try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 document.getElementById('hab-open').onclick=rmOpenHabs;
 document.getElementById('rest-open').onclick=rmOpenRest;
 initTabs();
+if(!GSTATE.onboarded){GSTATE.onboarded=true;saveGoals();if(!GSTATE.goals.length&&!HABITS.length){rmSheet={welcome:true};rmRenderSheet();rmShow();}}
 let _rw=window.innerWidth;
 window.addEventListener('resize',()=>{
   const w=window.innerWidth;if(w===_rw)return;_rw=w;
@@ -4950,6 +4722,8 @@ window.addEventListener('resize',()=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rmSheet)rmHide();});
 document.getElementById('node-overlay').addEventListener('click',e=>{if(e.target.id==='node-overlay')rmHide();});
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+document.addEventListener('click',e=>{const u=document.getElementById('undo-day');if(e.target!==u)u.hidden=true},true)
 </script>
 </body>
 </html>
