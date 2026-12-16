@@ -980,6 +980,11 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 #rules-panel .gd-body p:last-child{margin:0}
 @media(max-width:380px){.header .subtitle{letter-spacing:.07em;line-height:1.4}.date-badge{white-space:normal}.symbolTools button{padding:5px}}
 @media(prefers-reduced-motion:reduce){.dash-sheet{animation:none!important}}
+
+.gamePromise{margin:14px 0 18px;text-align:left}
+.gamePromise p{font:500 clamp(18px,5vw,22px)/1.42 'Playfair Display',Georgia,serif;color:var(--text);margin:0 0 13px;text-wrap:pretty}
+.gamePromise p b{color:inherit;font-weight:700}
+.gamePrinciples{display:grid;gap:3px;border-left:2px solid var(--gold);padding-left:12px;font:400 13px/1.5 Inter,system-ui,sans-serif;color:var(--muted);text-wrap:pretty}
 </style><style id="skinVars"></style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1020,6 +1025,9 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 
 <div class="rules-panel" id="rules-panel">
   <div class="gd-top"><div class="rules-title">Guía de THE GAME</div><button type="button" class="gd-x" onclick="toggleRules()" aria-label="Cerrar la guía">✕</button></div>
+
+  <div class="gamePromise"><p>No es una lista de tareas: es el mapa de <b>quién querés llegar a ser</b> y la prueba, día a día, de que vas en esa dirección.</p>
+    <div class="gamePrinciples"><span>Los hábitos son los medios.</span><span>Los hitos son las evidencias.</span><span>Los objetivos son la dirección.</span><span>Las identidades son quién querés llegar a ser.</span></div></div>
 
   <div class="gd-h2">Primeros pasos</div>
   <div class="gd-day">
@@ -3887,7 +3895,7 @@ function rmRenderWelcome(sheet){
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">BIENVENIDO</div><div class="ns-title" id="ns-title">THE GAME</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
-    <p class="ns-desc">Un sistema de progresión personal. <b>Los hábitos son los medios, los hitos son las evidencias, los objetivos son la dirección</b> y las identidades representan quién querés llegar a ser.</p>
+    ${document.querySelector('#rules-panel .gamePromise').outerHTML}
     <div class="hm-card" style="margin-top:10px"><p class="ns-note" style="margin:0">1. Creá un <b>objetivo</b> y sus <b>hitos</b> en el Road map.<br>2. Sumá <b>hábitos</b> para sostenerlo (o dejá que un contador cree el suyo).<br>3. Marcá cada día: ganás XP, armás rachas y ves tu avance.<br>4. Todo es tuyo: nombres, identidades, frecuencias y penalidades se editan.</p></div>
     <button class="ns-btn" id="w-start">Empezar desde cero</button>
     <button type="button" class="ed-add" id="w-ex">Cargar un ejemplo para explorar</button><button class="ed-add" onclick="profiles()">Importar respaldo o plantilla</button>
