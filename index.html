@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.1 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.2 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -13,9 +13,9 @@
   --bg3:     #261d12;
   --bg4:     #2e2416;
 
-  --border:  rgba(180,140,60,0.13);
-  --border2: rgba(180,140,60,0.26);
-  --border3: rgba(180,140,60,0.44);
+  --border:  rgba(var(--key-rgb,180,140,60),0.13);
+  --border2: rgba(var(--key-rgb,180,140,60),0.26);
+  --border3: rgba(var(--key-rgb,180,140,60),0.44);
 
   --text:    #e8dcc8;
   --muted:   #9b8a6a;
@@ -252,13 +252,13 @@ body{
   white-space:nowrap
 }
 .rules-btn:hover{color:var(--gold2);border-color:var(--gold)}
-.rules-btn{color:var(--gold2);border-color:rgba(201,162,39,.5);background:rgba(201,162,39,.09);font-weight:600;box-shadow:0 0 12px rgba(201,162,39,.14)}
+.rules-btn{color:var(--gold2);border-color:rgba(var(--key-rgb,201,162,39),.5);background:rgba(var(--key-rgb,201,162,39),.09);font-weight:600;box-shadow:0 0 12px rgba(var(--key-rgb,201,162,39),.14)}
 .rules-btn .rb-ic{font-size:11px;margin-right:2px}
-.rules-btn[aria-expanded="true"]{background:rgba(201,162,39,.2);border-color:var(--gold)}
+.rules-btn[aria-expanded="true"]{background:rgba(var(--key-rgb,201,162,39),.2);border-color:var(--gold)}
 .gd-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .gd-top .rules-title{margin:0;font-size:15px}
 .gd-x{min-width:36px;min-height:36px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
-.gd-hero{border:1px solid var(--border3);border-radius:12px;padding:16px 14px;margin-bottom:14px;background:linear-gradient(160deg,rgba(201,162,39,.16),rgba(201,162,39,.03) 60%),var(--bg2);text-align:center}
+.gd-hero{border:1px solid var(--border3);border-radius:12px;padding:16px 14px;margin-bottom:14px;background:linear-gradient(160deg,rgba(var(--key-rgb,201,162,39),.16),rgba(var(--key-rgb,201,162,39),.03) 60%),var(--bg2);text-align:center}
 .gd-kick{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
 .gd-h{font:700 26px 'Playfair Display',serif;color:var(--text);margin:2px 0 8px;letter-spacing:.02em}
 .gd-hero p{font-size:13px;line-height:1.6;color:var(--text);margin:0 0 10px}
@@ -388,7 +388,7 @@ body{padding:12px}
 }
 
 /* ══ TENDENCIAS + DASHBOARD (v18) ══════════════════════════ */
-:root{--up:#6fcf7f;--down:#ec7063;--grid:rgba(180,140,60,0.13)}
+:root{--up:#6fcf7f;--down:#ec7063;--grid:rgba(var(--key-rgb,180,140,60),0.13)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .trend{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -506,7 +506,7 @@ body.dash-open{overflow:hidden}
 /* zona clickeable de puntos en cada hábito */
 .habit-right,.p-right{cursor:pointer;align-self:stretch;display:flex;flex-direction:column;justify-content:center;
   padding:4px 0 4px 12px;margin:-4px 0;border-left:1px solid var(--border);min-width:60px;-webkit-tap-highlight-color:transparent}
-.habit-right:hover,.p-right:hover{background:rgba(180,140,60,.07)}
+.habit-right:hover,.p-right:hover{background:rgba(var(--key-rgb,180,140,60),.07)}
 .habit-right:focus-visible,.p-right:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .chev{color:var(--muted2);font-size:13px;font-weight:400;margin-left:2px;font-family:'Inter',sans-serif}
 
@@ -567,7 +567,7 @@ body.dash-open{overflow:hidden}
 
 .rm-sum{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
 .rm-sum b{color:var(--gold2);font-weight:600}
-.rm-bar{height:6px;border-radius:3px;background:#2a2316;overflow:hidden;margin-bottom:12px}
+.rm-bar{height:6px;border-radius:3px;background:var(--shade-2a2316,#2a2316);overflow:hidden;margin-bottom:12px}
 .rm-bar i{display:block;height:100%;background:var(--ik,var(--gold));border-radius:3px;transition:width .3s}
 .rm-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:16px}
 .rm-chip{display:flex;flex-direction:column;gap:6px;text-align:left;padding:9px 10px;min-height:48px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);color:var(--muted);font:500 12px 'Inter',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -576,29 +576,29 @@ body.dash-open{overflow:hidden}
 .rm-chip .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rm-chip .ct{font-variant-numeric:tabular-nums;color:var(--muted2);font-size:11px}
 .rm-dot{width:8px;height:8px;border-radius:50%;background:var(--ik);flex-shrink:0}
-.rm-chip .mini{height:3px;border-radius:2px;background:#2a2316;overflow:hidden}
+.rm-chip .mini{height:3px;border-radius:2px;background:var(--shade-2a2316,#2a2316);overflow:hidden}
 .rm-chip .mini i{display:block;height:100%;background:var(--ik)}
 .rm-legend{font-size:11px;color:var(--muted2);line-height:1.6;margin:10px 2px 0}
 
 .rm-wrap{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;--cs:44px}
 .rm-wrap svg{position:absolute;left:0;top:0;pointer-events:none}
-.rm-start{position:absolute;left:50%;top:12px;transform:translateX(-50%) rotate(-3deg);background:var(--gold);color:#1a1409;font:700 14px 'Playfair Display',serif;letter-spacing:.12em;padding:5px 16px;border-radius:6px}
+.rm-start{position:absolute;left:50%;top:12px;transform:translateX(-50%) rotate(-3deg);background:var(--gold);color:var(--on-key,#1a1409);font:700 14px 'Playfair Display',serif;letter-spacing:.12em;padding:5px 16px;border-radius:6px}
 .rm-node{position:absolute;transform:translateX(-50%);background:none;border:0;padding:2px 0;margin:0;cursor:pointer;text-align:center;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
 .rm-med{width:var(--cs);height:var(--cs);border-radius:50%;margin:0 auto 4px;border:2px solid var(--muted2);display:flex;align-items:center;justify-content:center;font-size:calc(var(--cs)*.36);background:var(--bg3);color:var(--muted2);position:relative}
-.rm-node.avail .rm-med{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.14)}
-.rm-node.done .rm-med{background:var(--ik);border-color:var(--ik);color:#0c0a06;font-weight:700}
+.rm-node.avail .rm-med{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 4px rgba(var(--key-rgb,201,162,39),.14)}
+.rm-node.done .rm-med{background:var(--ik);border-color:var(--ik);color:var(--shade-0c0a06,#0c0a06);font-weight:700}
 .rm-med.ring{border:0;background:conic-gradient(var(--ik) var(--p),#3a2f1c 0);color:var(--text);font-size:calc(var(--cs)*.27);font-weight:600}
 .rm-med.ring::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg3)}
 .rm-med.ring span{position:relative}
-.rm-node.done .rm-med.ring{background:var(--ik);color:#0c0a06}
+.rm-node.done .rm-med.ring{background:var(--ik);color:var(--shade-0c0a06,#0c0a06)}
 .rm-node.done .rm-med.ring::before{display:none}
 .rm-lbl{display:inline-block;font-size:10px;line-height:1.25;color:var(--muted);background:var(--bg2);padding:1px 3px;border-radius:3px;position:relative}
 .rm-node.done .rm-lbl,.rm-node.avail .rm-lbl{color:var(--text)}
 .rm-node:focus-visible .rm-med,.rm-goal:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.rm-goal{position:absolute;left:50%;transform:translateX(-50%);width:80%;background:rgba(201,162,39,.08);border:2px solid var(--gold);border-radius:8px;color:var(--gold2);padding:8px 12px;cursor:pointer;text-align:center;font:700 14px 'Playfair Display',serif;letter-spacing:.12em;-webkit-tap-highlight-color:transparent}
+.rm-goal{position:absolute;left:50%;transform:translateX(-50%);width:80%;background:rgba(var(--key-rgb,201,162,39),.08);border:2px solid var(--gold);border-radius:8px;color:var(--gold2);padding:8px 12px;cursor:pointer;text-align:center;font:700 14px 'Playfair Display',serif;letter-spacing:.12em;-webkit-tap-highlight-color:transparent}
 .rm-goal small{display:block;font:500 11px 'Inter',sans-serif;letter-spacing:0;color:var(--text);margin-top:3px}
-.rm-goal.ok{background:var(--gold);color:#1a1409;box-shadow:0 0 0 4px rgba(201,162,39,.2)}
-.rm-goal.ok small{color:#1a1409}
+.rm-goal.ok{background:var(--gold);color:var(--on-key,#1a1409);box-shadow:0 0 0 4px rgba(var(--key-rgb,201,162,39),.2)}
+.rm-goal.ok small{color:var(--on-key,#1a1409)}
 
 .ns-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--text);line-height:1.25;margin:2px 0 8px}
 .ns-desc{font-size:14px;color:var(--text);line-height:1.55;margin:0 0 12px}
@@ -608,12 +608,12 @@ body.dash-open{overflow:hidden}
 .ns-pill.mid{color:var(--q-dubious);border-color:rgba(232,192,64,.4)}
 .ns-pill.ok{color:var(--up);border-color:rgba(111,207,127,.4)}
 .ns-req{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--border);padding:11px 2px;min-height:46px;color:var(--text);font:13px 'Inter',sans-serif;cursor:pointer}
-.ns-req .ck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#0c0a06}
+.ns-req .ck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--shade-0c0a06,#0c0a06)}
 .ns-req.ok .ck{background:var(--ik);border-color:var(--ik)}
 .ns-req small{margin-left:auto;color:var(--muted2);font-size:11px;white-space:nowrap}
 .ns-note{font-size:12px;color:var(--muted);line-height:1.55;margin:10px 0 0}
 .ns-warn{font-size:12px;color:var(--q-dubious);line-height:1.55;margin:12px 0 0}
-.ns-btn{width:100%;min-height:54px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#1a1409;font:700 15px 'Inter',sans-serif;cursor:pointer;margin-top:14px}
+.ns-btn{width:100%;min-height:54px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:var(--on-key,#1a1409);font:700 15px 'Inter',sans-serif;cursor:pointer;margin-top:14px}
 .ns-btn.ghost{background:transparent;color:var(--gold2)}
 .ns-btn:disabled{opacity:.4;cursor:default}
 .ns-count{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 0}
@@ -734,18 +734,18 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 .hm-d{display:block;font-size:11px;color:var(--muted2);margin-top:3px;line-height:1.45}
 .hm-s.ok{color:var(--up)}.hm-s.busy,.hm-s.irr{color:var(--gold2)}.hm-s.stuck{color:var(--down)}.hm-s.done{color:var(--gold2)}
 .hm-link{border:0;background:transparent;color:var(--gold2);font:600 11px 'Inter',sans-serif;cursor:pointer;min-height:32px;padding:0 4px}
-.dgn{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#0c0a06;flex-shrink:0}
+.dgn{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--shade-0c0a06,#0c0a06);flex-shrink:0}
 .dg{display:block;width:100%;height:auto;margin-bottom:6px}
 .dg text{font:10px 'Inter',sans-serif;fill:var(--muted)}
 .dist{margin-bottom:10px}
 .dist-l{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--text);margin-bottom:4px}
 .dist-l small{color:var(--muted2);font-size:11px}
-.dist-b{position:relative;height:8px;border-radius:4px;background:#2a2316}
+.dist-b{position:relative;height:8px;border-radius:4px;background:var(--shade-2a2316,#2a2316)}
 .dist-b i{display:block;height:100%;border-radius:4px;background:var(--gold)}
 .dist-b b{position:absolute;top:-3px;width:2px;height:14px;background:var(--text);opacity:.8;transform:translateX(-1px)}
 
 /* good: hábitos */
-.rm-qb{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0c0a06;border:1.5px solid var(--q-good);color:var(--q-good);font:800 8px 'Inter',sans-serif;font-style:normal;letter-spacing:-.04em;text-shadow:0 0 5px var(--q-good);box-shadow:0 0 7px rgba(92,184,92,.55)}
+.rm-qb{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--shade-0c0a06,#0c0a06);border:1.5px solid var(--q-good);color:var(--q-good);font:800 8px 'Inter',sans-serif;font-style:normal;letter-spacing:-.04em;text-shadow:0 0 5px var(--q-good);box-shadow:0 0 7px rgba(92,184,92,.55)}
 .rm-node.lock .rm-qb{opacity:.35;box-shadow:none;text-shadow:none}
 .rm-node.avail.cnt .rm-med{box-shadow:0 0 0 4px rgba(92,184,92,.16),0 0 12px rgba(92,184,92,.4)}
 .rm-node.cnt:not(.done) .rm-med.ring span:not(.rm-qb){color:var(--q-good)}
@@ -787,7 +787,7 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 .hm-card .ed-f textarea{min-height:64px}
 
 .gd-feats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.gd-feat{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;min-height:84px;padding:11px 11px 10px;border-radius:11px;border:1px solid var(--border2);background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(201,162,39,.02) 70%),var(--bg2);color:var(--text);cursor:pointer;font:inherit}
+.gd-feat{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;min-height:84px;padding:11px 11px 10px;border-radius:11px;border:1px solid var(--border2);background:linear-gradient(160deg,rgba(var(--key-rgb,201,162,39),.10),rgba(var(--key-rgb,201,162,39),.02) 70%),var(--bg2);color:var(--text);cursor:pointer;font:inherit}
 .gd-feat span{font-size:20px;line-height:1}
 .gd-feat b{font:600 13px 'Inter',sans-serif;color:var(--gold2)}
 .gd-feat small{font-size:11.5px;line-height:1.35;color:var(--muted)}
@@ -811,15 +811,15 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
    Nivel 1: títulos de apartado y deporte seleccionado (dorado con resplandor)
    Nivel 2: nombres de ítems y palabras clave (dorado claro)
    Nivel 3: descripciones (apagado) */
-:root{--glow-s:0 0 12px rgba(226,196,90,.16);--hi-bg:linear-gradient(180deg,rgba(226,196,90,.07),rgba(226,196,90,0) 60%)}
-.dash-sheet .dash-h span:first-child{color:var(--gold2);font-weight:700;text-shadow:0 0 12px rgba(226,196,90,.35)}
+:root{--glow-s:0 0 12px rgba(var(--key-rgb,226,196,90),.16);--hi-bg:linear-gradient(180deg,rgba(var(--key-rgb,226,196,90),.07),rgba(var(--key-rgb,226,196,90),0) 60%)}
+.dash-sheet .dash-h span:first-child{color:var(--gold2);font-weight:700;text-shadow:0 0 12px rgba(var(--key-rgb,226,196,90),.35)}
 .dash-sheet .ed-seg button{color:#b79f55}
-.dash-sheet .ed-seg button[aria-pressed="true"]{color:var(--gold2);font-weight:700;text-shadow:0 0 12px rgba(226,196,90,.4);box-shadow:var(--glow-s);background-image:var(--hi-bg)}
+.dash-sheet .ed-seg button[aria-pressed="true"]{color:var(--gold2);font-weight:700;text-shadow:0 0 12px rgba(var(--key-rgb,226,196,90),.4);box-shadow:var(--glow-s);background-image:var(--hi-bg)}
 .dash-sheet .rut-tx b{color:var(--muted);font-weight:800;letter-spacing:.01em}
 .dash-sheet .ns-note b{color:var(--gold2)}
 .gd-sec summary{color:var(--gold2)}
-.gd-sec[open]{border-color:rgba(226,196,90,.55);box-shadow:var(--glow-s)}
-.gd-sec[open] summary{text-shadow:0 0 12px rgba(226,196,90,.35)}
+.gd-sec[open]{border-color:rgba(var(--key-rgb,226,196,90),.55);box-shadow:var(--glow-s)}
+.gd-sec[open] summary{text-shadow:0 0 12px rgba(var(--key-rgb,226,196,90),.35)}
 .gd-body b{color:var(--text);font-weight:700}
 .gd-feat b{color:var(--gold2)}
 .cal-it span{color:var(--text);font-weight:600}
@@ -827,12 +827,12 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 .betaBar,.recent,.days{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .betaBar button,.quickBtn,.days span,#undo-day{border:1px solid var(--border3);background:var(--bg3);color:var(--text);border-radius:12px;padding:10px 12px;font:500 12px Inter,sans-serif;cursor:pointer}
 .betaBar button{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:11px 4px}
-.betaBar button:last-child,#undo-day{color:#201706;background:#e2bf61}
-.days[hidden]{display:none}.days label{flex:1;position:relative}.days input{position:absolute;opacity:0}.days span{display:block;text-align:center;padding:10px 0}.days input:checked+span{background:#e2bf61;color:#201706}.days input:focus-visible+span{outline:2px solid white}
-.quickBtn{margin:6px 5px 0 0;font-size:11px;padding:8px 10px;color:#e8ca83}
+.betaBar button:last-child,#undo-day{color:var(--on-key,#201706);background:var(--accent-e2bf61,#e2bf61)}
+.days[hidden]{display:none}.days label{flex:1;position:relative}.days input{position:absolute;opacity:0}.days span{display:block;text-align:center;padding:10px 0}.days input:checked+span{background:var(--accent-e2bf61,#e2bf61);color:var(--on-key,#201706)}.days input:focus-visible+span{outline:2px solid white}
+.quickBtn{margin:6px 5px 0 0;font-size:11px;padding:8px 10px;color:var(--accent-e8ca83,#e8ca83)}
 #save-error,#undo-day{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99999;width:min(92%,420px)}
 #save-error{top:0;bottom:auto;background:#852621;color:white;padding:12px}
-#node-sheet summary{cursor:pointer;color:#e9ca83;font-size:14px;padding:8px 0}
+#node-sheet summary{cursor:pointer;color:var(--accent-e9ca83,#e9ca83);font-size:14px;padding:8px 0}
 #node-sheet .ed-f{min-width:0}#node-sheet input,#node-sheet select{max-width:100%}
 @media(max-width:639px){
  body{padding:max(12px,env(safe-area-inset-top)) 12px calc(94px + env(safe-area-inset-bottom))}
@@ -861,33 +861,68 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
 .manager button:not(.dash-close),.habitActions button,.backToList{border:1px solid var(--border3);background:var(--bg3);color:var(--text);min-height:44px;cursor:pointer;font:500 13px Inter,sans-serif;line-height:1.3;border-radius:10px;padding:6px}
 .manageTabs button,.habitActions button{flex:1;min-width:0}
 .manager .manageTabs button{font-size:clamp(11px,3.2vw,13px);padding:4px 1px}
-.manager .manageTabs button[aria-pressed=true],.manager #hb-new{background:#e9c975;color:#241905;font-weight:650}
+.manager .manageTabs button[aria-pressed=true],.manager #hb-new{background:var(--accent-e9c975,#e9c975);color:var(--on-key,#241905);font-weight:650}
 .manager #hb-new{padding:7px 12px}
 .manageTools input{min-width:0;flex:1;background:var(--bg);border:1px solid var(--border3);border-radius:10px;color:var(--text);font-size:16px;height:44px;padding:0 12px}
-.manageHelp p,.manageName small,.manageNote{font-size:12px;color:#b9a887;line-height:1.45}
-.manageHelp p{flex:1;margin:0}.manageNote{color:#f3ce78;overflow-wrap:anywhere}
+.manageHelp p,.manageName small,.manageNote{font-size:12px;color:var(--shade-b9a887,#b9a887);line-height:1.45}
+.manageHelp p{flex:1;margin:0}.manageNote{color:var(--accent-f3ce78,#f3ce78);overflow-wrap:anywhere}
 .manageItem{padding:6px 0;border-bottom:1px solid var(--border2)}
 .manager .manageName{width:100%;display:flex;align-items:flex-start;flex-direction:column;gap:3px;border:0;background:none;text-align:left;overflow-wrap:anywhere;font-size:15px}
 .manager .manageName[aria-pressed]{padding-left:38px;position:relative}
 .manageName[aria-pressed]:before{position:absolute;top:13px;left:8px;content:'';width:20px;height:20px;border-radius:6px;border:1px solid var(--border3);text-align:center}
 .manager .manageName[aria-pressed=true]{background:var(--bg4)}
-.manageName[aria-pressed=true]:before{content:'✓';background:#e9c975;color:#211708}
+.manageName[aria-pressed=true]:before{content:'✓';background:var(--accent-e9c975,#e9c975);color:var(--on-key,#211708)}
 .manager .habitActions [data-action=delete],.manager .habitActions [data-action=purge],.habitActions [data-action=delete]{color:#ffa896;border-color:#783f35;background:#341d17}
-.manager .habitActions [data-action=edit]{color:#f3ce78}
+.manager .habitActions [data-action=edit]{color:var(--accent-f3ce78,#f3ce78)}
 #batchActions{position:sticky;bottom:0;padding:8px 0;background:var(--bg2);box-shadow:0 12px 0 12px var(--bg2);font-size:12px}
 #batchActions button:disabled{opacity:.5}
 .inlineOptions[hidden],.ed-f[hidden]{display:none!important}
 .inlineOptions{margin:-2px 0 10px}
 .moreHabit{min-width:44px;letter-spacing:1px}
-.dash-close.backToList{width:auto;flex-shrink:0;padding:0 12px;color:#f3ce78}
+.dash-close.backToList{width:auto;flex-shrink:0;padding:0 12px;color:var(--accent-f3ce78,#f3ce78)}
 #node-sheet .habitActions button{min-height:44px}
 @media(max-width:390px){.quickBtn{padding:6px;margin-right:3px}.moreHabit{min-width:40px}}
-#node-sheet.manager .moreSettings summary{font-size:12px;line-height:1.5;color:#e3c987;padding:9px 0}
+#node-sheet.manager .moreSettings summary{font-size:12px;line-height:1.5;color:var(--accent-e3c987,#e3c987);padding:9px 0}
 .manager .manageTabs{position:sticky;top:53px;z-index:4;background:var(--bg2);padding:4px 0}
 .manageNote:not(:empty){border-left:2px solid var(--gold);padding:6px 9px;background:var(--bg3)}
 .manager .manageHelp button{font-size:12px}
 @media(max-width:365px){.manager .habitActions button{font-size:12px}}
-</style>
+.lookLaunch{display:flex;gap:5px;align-items:center;min-height:44px;margin-bottom:-8px;cursor:pointer;font:500 12px Inter,sans-serif;background:none;border:0;color:var(--text)}
+.lookLaunch i,.lookDots i{width:13px;height:13px;border-radius:50%;background:var(--c-text);box-shadow:0 0 0 1px var(--border3)}
+.lookLaunch i+i,.lookDots i+i{margin-left:-6px;background:var(--a-text)}
+.lookLaunch i:last-of-type{background:var(--gold2);margin-right:4px}
+.lookSample{border:1px solid var(--border3);padding:15px;background:var(--bg);border-radius:13px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.lookSample span,.lookHeading{font:600 11px Inter,sans-serif;color:var(--muted);letter-spacing:.08em}
+.lookSample b{display:block;font:700 24px 'Playfair Display',serif}.lookSample strong{color:var(--gold2);font-size:21px}
+.lookTrack,.lookIds{grid-column:1/-1}.lookTrack{height:6px;background:var(--bg4);border-radius:8px;overflow:hidden}.lookTrack i{display:block;width:75%;background:var(--gold2);height:100%}
+.lookIds{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.lookIds span{letter-spacing:0;overflow-wrap:anywhere}
+.lookHeading{text-transform:uppercase;margin:17px 0 8px}
+.lookOptions,.pickColors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lookOptions button,.pickColors label{border:1px solid var(--border3);border-radius:10px;min-height:48px;padding:9px;display:flex;align-items:center;gap:5px;justify-content:space-between;font:600 13px Inter,sans-serif;cursor:pointer}
+.lookOptions button[aria-pressed=true]{outline:2px solid var(--gold2);outline-offset:1px}
+.lookOptions button[aria-pressed=true] span:first-child:before{content:'✓ '}
+.lookDots{display:flex;gap:3px}.pickColors label{justify-content:flex-start;overflow-wrap:anywhere}
+.pickColors input{width:36px;height:36px;flex-shrink:0;background:transparent;border:0}
+.lookFoot{display:flex;gap:8px;position:sticky;bottom:0;padding:10px 0;background:var(--bg2);box-shadow:0 12px 0 var(--bg2)}
+.lookFoot button{margin:0;flex:1;min-height:46px}
+#looks{margin-bottom:14px}#looks button{padding:6px 2px}
+[data-layout=modern] :is(.title,.ns-title,.rules-title,.section-title,.id-pts,.lookSample b,.hm-name,.gd-h){font-family:Inter,system-ui,sans-serif;letter-spacing:-.035em;font-weight:700}
+[data-layout=modern] :is(.hm-card,.dash-card,.habit-item,.id-card,.lookSample,.gd-sec){border-radius:19px;padding:16px 13px;margin-bottom:11px}
+[data-layout=modern] :is(.betaBar button,.quickBtn,.ns-btn,.ed-add){border-radius:24px}
+[data-layout=compact] :is(.hm-card,.dash-card,.id-card,.habit-item,.lookSample,.gd-sec){padding:8px;border-radius:6px;margin-bottom:5px}
+[data-layout=compact] .lookSample{gap:5px}
+[data-layout=compact] .hm-row{padding:6px 0;min-height:44px}
+[data-layout=compact] .title{font-size:22px}
+[data-layout=compact] .lookSample b{font:600 17px Inter,sans-serif}
+[data-skin=custom] :is(.manager .habitActions [data-action=delete],.manager .habitActions [data-action=purge],.habitActions [data-action=delete],.ed-danger){background:var(--bg2);color:var(--down);border-color:var(--down)}
+[data-skin=custom] :is(.ns-btn,.betaBar button:last-child,#undo-day,.manager #hb-new,.manager .manageTabs button[aria-pressed=true]){background:var(--gold);color:var(--on-key)}
+[data-skin=custom] :is(.hm-card,.dash-card,.dash-h span,.gd-sec summary,.ed-seg button,.tabbar button,.id-card,.title){text-shadow:none!important;box-shadow:none!important}
+#rules-panel,.gd-sec{scroll-margin-top:70px}.gd-body p+p{margin-top:8px}
+#guideFilter{width:100%;min-height:46px;background:var(--bg);color:var(--text);border-radius:10px;border:1px solid var(--border3);padding:10px 12px;font-size:16px;margin-bottom:10px}
+#rules-panel [hidden]{display:none!important}
+@media(max-width:365px){.lookOptions button{font-size:12px;padding:7px 5px}.lookDots i{width:11px;height:11px}.lookLaunch{font-size:11px}}
+[data-skin=custom]{--accent-f3ce78:var(--gold2);--accent-e9c975:var(--gold2);--accent-e2bf61:var(--gold2);--accent-e9ca83:var(--gold2);--accent-e8ca83:var(--gold2);--accent-e3c987:var(--gold2);--shade-b9a887:var(--muted);--shade-2a2316:var(--bg4);--shade-0c0a06:var(--on-key)}
+</style><style id="skinVars"></style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
@@ -908,7 +943,8 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
 <div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.2</div>
+    <button class="lookLaunch" onclick="appearance()"><i></i><i></i><i></i>Apariencia</button>
   </div>
   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
     <div class="date-badge" id="date-badge"></div>
@@ -927,83 +963,47 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
 <div class="rules-panel" id="rules-panel">
   <div class="gd-top"><div class="rules-title">Guía de THE GAME</div><button type="button" class="gd-x" onclick="toggleRules()" aria-label="Cerrar la guía">✕</button></div>
 
-  <div class="gd-hero">
-    <div class="gd-kick">Bienvenido a</div>
-    <div class="gd-h">THE GAME 2.0</div>
-    <p>No es una lista de tareas: es el mapa de <b>quién querés llegar a ser</b> y la prueba, día a día, de que vas en esa dirección.</p>
-    <div class="gd-quote"><span>Los hábitos son los medios.</span><span>Los hitos son las evidencias.</span><span>Los objetivos son la dirección.</span><span>Las identidades son quién querés llegar a ser.</span></div>
-  </div>
-
-  <div class="gd-h2">Empezá en 5 minutos</div>
+  <div class="gd-h2">Primeros pasos</div>
   <div class="gd-day">
-    <div><b>1 · Nombrá tus identidades</b><small>Inicio › Ajustes › Mis identidades: quién querés llegar a ser.</small></div>
-    <div><b>2 · Creá un objetivo</b><small>Road map › ＋ Objetivo: algo concreto y con fecha.</small></div>
-    <div><b>3 · Sumá 3 hitos</b><small>Pasos chicos y verificables. Si se repiten, hacelos contador.</small></div>
-    <div><b>4 · Elegí 1 o 2 hábitos</b><small>Inicio › Ajustes › Hábitos y objetivos. Empezá con poco.</small></div>
+    <div><b>1 · Creá un hábito</b><small>Tocá ＋ Hábito. Elegí nombre, identidad y frecuencia. Podés vincular un objetivo más adelante.</small></div>
+    <div><b>2 · Registrá lo que hiciste</b><small>En Hábitos, tocá la fila para marcar el día o Registro para elegir calidad y agregar una nota.</small></div>
+    <div><b>3 · Revisá tu avance</b><small>Tocá los puntos del hábito para ver su calendario. En Revisión podés planificar la próxima semana.</small></div>
   </div>
-  <div class="gd-h2">El sistema en 4 capas</div>
-  <div class="gd-steps">
-    <div class="gd-step"><span class="gd-n">1</span><div><b>Identidades</b><small>Quién querés ser: tres identidades que vos nombrás. Cada punto que ganás las hace subir de rango. Podés renombrarlas en Inicio › Ajustes.</small></div></div>
-    <div class="gd-step"><span class="gd-n">2</span><div><b>Objetivos</b><small>Hacia dónde vas (Aprender guitarra, Salud y energía, Proyecto personal). Cada uno tiene su road map.</small></div></div>
-    <div class="gd-step"><span class="gd-n">3</span><div><b>Hitos</b><small>Las evidencias: pasos que dependen unos de otros hasta llegar a la meta. Los repetitivos son contadores.</small></div></div>
-    <div class="gd-step"><span class="gd-n">4</span><div><b>Hábitos</b><small>Lo que repetís para sostenerlo todo. Cada contador del road map es también un hábito: marcarlo en un lado lo marca en el otro.</small></div></div>
-  </div>
-
-  <div class="gd-h2">Tu día en 30 segundos</div>
-  <div class="gd-day">
-    <div><b>Mirá Inicio</b><small>Qué toca hoy, tu Calendar y tus siguientes acciones.</small></div>
-    <div><b>Marcá tus hábitos</b><small>Un toque en la pestaña Hábitos (o con el +1 de un contador).</small></div>
-    <div><b>Cerrá hitos</b><small>Cuando terminás un paso, tocalo en el Road map.</small></div>
-    <div><b>Revisá la semana</b><small>Un rato por semana en Revisión: previsión de bloques, notas y reflexión.</small></div>
-  </div>
-  <div class="gd-cta"><button type="button" class="gd-btn" onclick="guideGo('home')">Ir a Inicio</button><button type="button" class="gd-btn" onclick="guideGo('roadmap')">Ir al Road map</button></div>
-
-  <div class="gd-h2">Funciones nuevas</div>
-  <div class="gd-feats">
-    <button type="button" class="gd-feat" onclick="guideOpen('gd-week')"><span>📆</span><b>Previsión semanal</b><small>Elegí qué mover en cada bloque.</small></button>
-    <button type="button" class="gd-feat" onclick="guideOpen('gd-week')"><span>📝</span><b>Notas con enlaces</b><small>Una línea por sesión, con Drive.</small></button>
-    <button type="button" class="gd-feat" onclick="guideOpen('gd-mon')"><span>⏰</span><b>Aviso del lunes</b><small>Te lleva a revisar la semana.</small></button>
-    <button type="button" class="gd-feat" onclick="guideOpen('gd-day')"><span>🗓</span><b>Tu día</b><small>Calendar, tareas y siguientes acciones.</small></button>
-    <button type="button" class="gd-feat" onclick="guideOpen('gd-sync')"><span>☁️</span><b>Sincronización</b><small>Tus datos en todos tus dispositivos.</small></button>
-    <button type="button" class="gd-feat" onclick="guideOpen('gd-app')"><span>📲</span><b>App instalable</b><small>Con su ícono, a pantalla completa.</small></button>
-    <button type="button" class="gd-feat" onclick="guideOpen(&quot;gd-rut&quot;)"><span>💪</span><b>Mi rutina</b><small>Pesas y comidas del día, editables.</small></button><button type="button" class="gd-feat" onclick="guideOpen(&quot;gd-sport&quot;)"><span>🏐</span><b>Tu deporte</b><small>Armá tus sesiones por bloques.</small></button>
-    <button type="button" class="gd-feat" onclick="guideOpen('gd-own')"><span>✏️</span><b>Hacelo tuyo</b><small>Hábitos, identidades y XP editables.</small></button>
-  </div>
-
-  <div class="gd-h2">Todo lo demás, a un toque</div>
-
-  <details class="gd-sec" id="gd-week"><summary><span class="gd-ic">📆</span>Revisión, previsión y notas</summary><div class="gd-body">
-    En la pestaña <b>Revisión</b> cerrás la semana y preparás la que viene:<br><br>
-    <b>Balance:</b> cuántos hitos, repeticiones y días con actividad tuvo cada objetivo.<br>
-    <b>Previsión de la semana:</b> dos listas, <i>Bloque 1</i> y <i>Bloque 2</i> (tus dos bloques de estudio o trabajo del día), sin horarios. Tocá <b>＋ Agregar</b> y elegí hitos o misiones de tu road map, hasta 5 por bloque. Si no sabés por dónde empezar, <b>Sugerir</b> la arma con tus próximas acciones más importantes. Los ítems hechos se tachan.<br>
-    <b>Notas de la semana:</b> una línea sobre qué hiciste o dónde quedaste, con día, bloque y un enlace opcional de Drive (Google Docs, PDF, apuntes).<br>
-    <b>Reflexión:</b> qué funcionó, qué ajustás y el foco de la próxima semana.<br><br>
-    Además, <b>Copiar mi estado</b> arma un resumen de todo esto. Es un resumen listo para copiar: objetivos, hábitos de la semana, tu previsión, reflexión y notas. Pegalo en un chat con tu asistente de IA, o guardalo en tus notas, para retomar tu semana sin perder el hilo.
-  </div></details>
+  <div class="gd-cta"><button class="gd-btn" onclick="rmOpenHabs()">Gestionar hábitos</button><button class="gd-btn" onclick="appearance()">Probar colores</button></div>
+  <div class="gd-h2">Guía rápida · Beta 1.2</div>
+  <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
+  <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
+  <details class="gd-sec" id="gd-own"><summary>Apariencia y colores</summary><div class="gd-body">
+  <p>Tocá <b>Apariencia</b> bajo el título o en Inicio → Ajustes. Probá una de las seis paletas y elegí un estilo. Clásico mantiene la tipografía original, Moderno redondea las tarjetas y Compacto muestra más información.</p>
+  <p>En <b>Elegir mis colores</b> podés cambiar el fondo, el acento y cada identidad. Las señales de calidad y alerta mantienen sus propios colores. La app ajusta el contraste. Tocá <b>Guardar estilo</b> para este perfil o <b>Cancelar</b> para descartar la prueba.</p>
+  <p>Para restablecer todo, tocá <b>Volver al diseño original</b> y guardá.</p></div></details>
+  <details class="gd-sec"><summary>Editar, duplicar y organizar hábitos</summary><div class="gd-body">
+  <p>Entrá en <b>Gestionar</b> o en Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
+  <p>Al cambiar la frecuencia o los días de descanso, elegí desde hoy o desde el próximo lunes. Los días anteriores mantienen su regla. En los hábitos de rutina, desmarcá la frecuencia automática para elegirla a mano.</p>
+  <p>El menú <b>Personalizar identidades, descansos y XP</b> reúne esos ajustes. Volver conserva tu búsqueda. La app recuerda la última pestaña del perfil.</p></div></details>
+  <details class="gd-sec"><summary>Archivar, eliminar y recuperar</summary><div class="gd-body">
+  <p>En <b>Hábitos → •••</b> o en <b>Gestionar</b>, elegí una acción. Para varios hábitos, tocá <b>Seleccionar</b>, marcá los nombres y elegí la acción.</p>
+  <p><b>Archivar</b> conserva puntos e historial. Para retomarlo, abrí Archivados → Reactivar.</p>
+  <p><b>Eliminar</b> lo mueve a la papelera y deja de sumar puntos. <b>Recuperar</b> lo devuelve a su lista anterior. <b>Borrar para siempre</b> elimina su historial del perfil. Los objetivos e hitos se conservan.</p></div></details>
+  <details class="gd-sec"><summary>Cantidades, calidad y correcciones</summary><div class="gd-body">
+  <p>En Editar → <b>Medición y descanso</b>, indicá una meta diaria y una unidad. Si leíste 15 de 20 páginas, tocá el contador y guardá 15. Verás 75 %. Al alcanzar 20, el día suma a tu racha.</p>
+  <p>En <b>Registro</b> o en el contador, elegí Hoy, Ayer u otra fecha. También podés tocar una fecha en el calendario del hábito. Corregí la cantidad, la calidad o la nota, o quitá el registro. Después de guardar tenés unos segundos para <b>Deshacer</b>.</p>
+  <p>Brilliant suma 3 puntos, Great 2 y Good 1. Dubious resta 1 y Mistake resta 2.</p></div></details>
+  <details class="gd-sec"><summary>Perfiles, modos y migración</summary><div class="gd-body">
+  <p>Tocá el nombre del perfil arriba para cambiarlo, renombrarlo o crear otro. Cada perfil tiene sus hábitos y colores. Quien use ese navegador puede acceder a todos los perfiles locales.</p>
+  <p><b>Flexible</b> desactiva penalidades automáticas. <b>Equilibrado</b> las mantiene sin bloqueo. <b>Competitivo</b> bloquea el hábito con tres pendientes. También podés desactivarlas para un solo hábito en Editar → Tipo y penalidades.</p>
+  <p>Usá <b>Descargar mi respaldo</b> antes de cambiar de dispositivo. Para migrar, elegí <b>Importar en un perfil nuevo</b>. Si venís de la versión personal original, seleccioná juntos tu plantilla y el respaldo, o combiná la plantilla con los datos anteriores detectados en ese navegador.</p></div></details>
+  <details class="gd-sec" id="gd-week"><summary><span class="gd-ic">📆</span>Revisión, previsión y notas</summary><div class="gd-body">En <b>Revisión</b>, mirá el balance de hitos y repeticiones. Agregá hitos o misiones a cada bloque de la próxima semana. Escribí notas con enlaces y anotá qué funcionó y qué cambiarías. <b>Copiar mi estado</b> reúne todo en un resumen.</div></details>
 
   <details class="gd-sec" id="gd-mon"><summary><span class="gd-ic">⏰</span>Aviso del lunes</summary><div class="gd-body">
     Los lunes, si todavía no armaste la previsión, aparece una tarjeta en Inicio: <b>“Revisá la semana”</b>. Un toque te lleva directo a Revisión. Se va sola cuando completás la previsión y la podés descartar por hoy con la ✕.
   </div></details>
 
-  <details class="gd-sec" id="gd-day"><summary><span class="gd-ic">🗓</span>Tu día: Calendar, tareas y siguientes acciones</summary><div class="gd-body">
-    Si conectás tu cuenta de Google (mirá “Sincronización”), Inicio muestra la tarjeta <b>Tu día</b> con cuatro pestañas:<br><br>
-    <b>Hoy</b> y <b>Mañana</b>: tus eventos de Google Calendar, en orden por hora, con una lista que se desliza si son muchos. Es solo lectura.<br>
-    <b>Tareas</b>: tus pendientes de Google Tasks, con las atrasadas primero.<br>
-    <b>Siguientes</b>: las próximas acciones de tu road map, por prioridad. Tocás una y se abre ese hito.<br><br>
-    En Ajustes › Google podés <b>elegir qué calendarios leer</b>, incluso los que otras cuentas compartieron con vos. Tocá <b>↻ Actualizar</b> para traer lo último.
-  </div></details>
+  <details class="gd-sec" id="gd-day"><summary><span class="gd-ic">🗓</span>Tu día: Calendar, tareas y siguientes acciones</summary><div class="gd-body">Si conectaste Google, <b>Tu día</b> muestra los eventos de hoy y mañana, tus tareas y las próximas acciones del Road map. Para elegir calendarios, entrá en Ajustes → Google.</div></details>
 
-  <details class="gd-sec" id="gd-sync"><summary><span class="gd-ic">☁️</span>Sincronización con Google Drive</summary><div class="gd-body">
-    Con <b>Inicio › Ajustes › Google</b> guardás una copia de todos tus datos en una carpeta privada de tu Drive, que solo esta app puede ver, y la traés en cualquier otro dispositivo.<br><br>
-    <b>Antes de empezar (una sola vez):</b> necesitás un ID de cliente gratuito de Google Cloud. La misma pantalla trae los pasos, y la conexión sigue siendo tuya: nadie más accede a tus datos. Si preferís no hacerlo, el <b>Respaldo de datos</b> (exportar e importar un archivo) hace lo mismo a mano.<br><br>
-    <b>Cómo se usa:</b> En tu dispositivo principal conectá y tocá <b>Guardar copia</b>. En los demás, conectá con la misma cuenta y tocá <b>Traer la copia de Drive</b>. Podés activar que la copia se guarde sola unos segundos después de cada cambio.<br><br>
-    <b>Cuidado con los dos dispositivos:</b> gana la última copia guardada, no se fusionan. Si Drive tiene una versión más nueva, la app no la pisa sin preguntarte. Y <i>Traer</i> reemplaza lo de ese dispositivo, pero antes guarda una copia de seguridad. Cada hora hay que tocar <b>Conectar</b> de nuevo, porque Google vence la sesión.
-  </div></details>
+  <details class="gd-sec" id="gd-sync"><summary><span class="gd-ic">☁️</span>Sincronización con Google Drive</summary><div class="gd-body">Configurá Google desde <b>Inicio → Ajustes → Google</b> con tu ID de cliente. Guardá la copia del perfil en Drive. Traer una copia reemplaza el progreso local y no fusiona cambios. Para transferir perfiles entre navegadores, usá el respaldo JSON.</div></details>
 
-  <details class="gd-sec" id="gd-app"><summary><span class="gd-ic">📲</span>Instalar como app</summary><div class="gd-body">
-    En el celular, desde Chrome, abrí el menú ⋮ y tocá <b>“Agregar a la pantalla principal”</b> (o “Instalar app”). Queda con su ícono y se abre a pantalla completa, y funciona aunque no tengas conexión. Cuando se publique una versión nueva, la app la trae sola al abrirla con internet; si ves la vieja, cerrala del todo y volvé a abrirla.<br><br>
-    <b>Ojo:</b> la app instalada y el navegador pueden guardar los datos por separado. Si la app aparece vacía, conectá Google y tocá <b>Traer la copia de Drive</b>.
-  </div></details>
+  <details class="gd-sec" id="gd-app"><summary><span class="gd-ic">📲</span>Instalar como app</summary><div class="gd-body">En Chrome para celular, abrí el menú ⋮ y elegí <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>. Si abre un perfil vacío, importá tu respaldo desde el menú del perfil.</div></details>
   
   <details class="gd-sec" id="gd-rut"><summary><span class="gd-ic">💪</span>Mi rutina del día</summary><div class="gd-body">
     Armá tu rutina en Inicio › Ajustes › <b>Mi rutina</b> (o tocando la tarjeta “Mi rutina”): tus sesiones de pesas por día y tu plan de comidas, todo editable. Cada día la tarjeta te muestra qué toca; marcás ejercicios y comidas, anotás el peso que usás y mirás tu progreso.<br><br>
@@ -1014,14 +1014,10 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
     <b>Armá la tuya:</b> tocá <b>✎ Editar</b>. Ahí cambiás el nombre, el <i>foco por semana</i> (una línea por semana, se repite en ciclo), la nota de la sesión y los bloques (nombre, minutos, qué hacés, “va bien si…” y “si cuesta…”). Podés subir y bajar bloques, agregar hasta 12 y tener hasta 8 deportes. Lo que ya marcaste no se pierde al editar.<br>
     <b>Cierre de la semana:</b> cada deporte tiene sus campos para anotar cómo te fue, y salen en “Estado para Claude”.
   </div></details>
-  <details class="gd-sec" id="gd-own"><summary><span class="gd-ic">✏️</span>Hacelo tuyo</summary><div class="gd-body">
-    Casi todo se puede cambiar: en <b>Inicio › Ajustes</b> creás, editás, archivás o borrás hábitos, renombrás tus identidades y ajustás el descanso. En el <b>Road map</b> editás objetivos, hitos, misiones y pesos. Y en la tarjeta de <b>Progress XP</b> podés cambiar cuánto vale cada cosa, incluido el multiplicador de <i>Discipline XP</i>, para equilibrar constancia y resultados a tu manera.
-  </div></details>
-
   <details class="gd-sec"><summary><span class="gd-ic">🧭</span>Las pestañas</summary><div class="gd-body">
     <b>Inicio</b>: la temporada, tu día (Calendar, tareas y siguientes acciones), tus objetivos prioritarios, penalidades pendientes y el diagnóstico.<br>
     <b>Road map</b>: el mapa de cada objetivo; ahí avanzás y registrás.<br>
-    <b>Hábitos</b>: tus hábitos de cada día con un solo botón (aparece solo si tenés hábitos activos).<br>
+    <b>Hábitos</b>: tu registro diario, la edición y el acceso a Archivados y Papelera.<br>
     <b>Estadísticas</b>: tu progreso en números: XP, rachas y evolución en el tiempo.<br>
     <b>Revisión</b>: el balance de la semana, la previsión de bloques, tus notas y la reflexión.
   </div></details>
@@ -1032,14 +1028,13 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
   </div></details>
 
   <details class="gd-sec"><summary><span class="gd-ic">🔥</span>Hábitos, rachas y escudos</summary><div class="gd-body">
-    Cada vez que marcás un hábito sumás <b>1 punto</b>, y cada <b>7 días de racha</b> se suman <b>+3 de bonus</b>. Tu racha también sube el rango del hábito.<br><br>
-    Los hábitos que no son diarios tienen <b>escudos 🛡</b>: absorben los días que no cumplís sin romper la racha. Si te quedás sin escudos y no llegás a la cuota semanal, la racha se corta y aparece un <b>??</b> ese día y el siguiente. Si la racha era de 3 días o más, restás 3 puntos; si era menor, solo se reinicia.
+    Al marcar un hábito se asigna <b>Good (+1)</b> por defecto. Cada siete días de racha suman tres puntos de bonificación. Los días libres y las pausas no cortan la racha.<br><br>
+    En hábitos semanales, los escudos pueden mantener la racha si no alcanzás la cuota. Una semana congelada no suma días a la racha.
   </div></details>
 
   <details class="gd-sec"><summary><span class="gd-ic">⚖</span>Penalidades</summary><div class="gd-body">
-    Son reglas autoimpuestas. Cada <b>corte de racha</b> (de 3 días o más) o <b>baja del balance semanal</b> (los puntos de la semana contra la anterior, se evalúa cada lunes) genera una penalidad <i>temática</i> del hábito, que aparece como to-do.<br><br>
-    El tamaño es proporcional: <b>Nv.1</b> baja de menos de 25%, <b>Nv.2</b> baja de 25–50% o corte de 3–14 días, <b>Nv.3</b> baja de 50% o más, o corte de 15 días o más. Nv.2 es el doble de la penalidad base y Nv.3 el triple. Si en la misma semana hay corte y baja, vale solo la más alta.<br><br>
-    Con <b>3 pendientes</b> el hábito se bloquea 🔒: no se puede marcar hasta saldar alguna. Podés escribir tu propia penalidad al editar cada hábito.
+    Cuando están activadas, podés recibir una penalidad al cortar una racha de tres días o más o al bajar tu balance semanal. Un corte puede restar tres puntos. Revisá las pendientes en Hábitos y marcá las que ya cumpliste.<br><br>
+    Solo el modo Competitivo bloquea un hábito con tres pendientes. Saldá una para volver a registrarlo.
   </div></details>
 
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1058,11 +1053,11 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
   </div></details>
 
   <details class="gd-sec"><summary><span class="gd-ic">🌙</span>Domingos libres, pausas y recuperación</summary><div class="gd-body">
-    Los domingos no cuentan como falta, no cortan la racha ni generan penalidad (si igual hacés el hábito, suma). Podés <b>pausar</b> hábitos en vacaciones o exámenes y retomar con 3 días de gracia desde “Descanso y recuperación”. El bloqueo por 3 penalidades sigue vigente.
+    El domingo libre es opcional. Para elegir otros días, abrí Editar → Medición y descanso → Personalizar días de descanso. Marcá los días libres. En Descanso y recuperación podés pausar uno o todos los hábitos.
   </div></details>
 
   <details class="gd-sec"><summary><span class="gd-ic">🧰</span>Tus datos y respaldos</summary><div class="gd-body">
-    Tus datos viven en este dispositivo: hacé un respaldo seguido desde “Respaldo de datos” (exportás un archivo y lo importás donde quieras), o sincronizalos con Drive. Antes de cualquier importación la app guarda una copia de lo que tenías.
+    Los datos quedan en el navegador. Descargá una copia desde tu perfil antes de borrar datos locales. Si aparece una alerta de guardado, mantené la pestaña abierta y descargá un respaldo. Para conservar el perfil actual, importá en uno nuevo.
   </div></details>
 
   <button type="button" class="gd-close" onclick="toggleRules()">Cerrar guía</button>
@@ -1680,13 +1675,23 @@ function toggleSection(k){collapsed[k]=!collapsed[k];activePicker=null;render();
 function toggleSub(pid){collapsedSub[pid]=!collapsedSub[pid];activePicker=null;render();}
 
 // ── QUALITY PICKER ───────────────────────────────────────
+document.getElementById('guideFilter').oninput=e=>{
+ const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
+ const text=norm(e.target.value)
+ let found=0
+ document.querySelectorAll('#rules-panel details.gd-sec').forEach(d=>{
+   d.hidden=!text.split(/\s+/).every(w=>norm(d.textContent).includes(w))
+   if(!d.hidden)found++
+ })
+ document.getElementById('guideNone').hidden=found!==0
+}
 function toggleRules(){
   const p=document.getElementById('rules-panel'),b=document.getElementById('rules-btn');
   const open=p.classList.toggle('open');
   if(b)b.setAttribute('aria-expanded',String(open));
   if(open)p.scrollIntoView({behavior:'smooth',block:'start'});
 }
-function guideOpen(id){const d=document.getElementById(id);if(!d)return;d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}
+function guideOpen(id){const d=document.getElementById(id);if(!d)return;const search=document.getElementById("guideFilter");search.value="";search.oninput({target:search});d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}
 function guideGo(t){
   toggleRules();
   if(t==='rut'){if(typeof rmOpenRut==='function')rmOpenRut();return;}
@@ -2634,7 +2639,93 @@ function loadGoals(){
   o.pauses=Array.isArray(o.pauses)?o.pauses.filter(x=>x&&x.from):[];o.rec=Array.isArray(o.rec)?o.rec:[];
   return o;
 }
+// Fondo, acento y tres identidades. Las muestras son independientes por perfil.
+const palettes=[
+ ['Clásica','#16110b','#e2c45a','#7eb3e0','#d48aa6','#c9963a'],
+ ['Océano','#091625','#63e0d2','#80bbff','#caa7ff','#ffaf7b'],
+ ['Bosque','#0e1c18','#b5df87','#7cdbcf','#f7b6a1','#efcd75'],
+ ['Órbita','#17132a','#cbb1ff','#8ddcf7','#ff98c6','#e7cf75'],
+ ['Grafito','#131519','#e7e9f0','#97baff','#f3b4a0','#87d9c0'],
+ ['Papel','#f7f4eb','#82421e','#265294','#943759','#21634a']
+]
+const skinStyles=['Clásico','Moderno','Compacto']
+function validSkin(v){
+ const p=palettes.find(a=>a[0]===v?.name)||palettes[0]
+ return {name:p[0],style:skinStyles.includes(v?.style)?v.style:skinStyles[0],colors:p.slice(1).map((c,i)=>/^#[a-f\d]{6}$/i.test(v?.colors?.[i])?v.colors[i]:c)}
+}
+function rgbColor(h){return h.slice(1).match(/../g).map(x=>parseInt(x,16))}
+function tintHex(a,b,p){
+ const dest=rgbColor(b)
+ return '#'+rgbColor(a).map((x,i)=>Math.round(x*(1-p)+dest[i]*p).toString(16).padStart(2,'0')).join('')
+}
+function lumHex(h){return rgbColor(h).reduce((a,x,i)=>{const s=x/255;return a+[.2126,.7152,.0722][i]*(s<=.04045?s/12.92:((s+.055)/1.055)**2.4)},0)}
+function contrastHex(a,b){const x=lumHex(a)+.05,y=lumHex(b)+.05;return Math.max(x/y,y/x)}
+function applySkin(value){
+ const {name,style,colors}=validSkin(value),root=document.documentElement
+ const [base,accent,...ids]=colors
+ const classic=name==='Clásica'&&colors.join()===palettes[0].slice(1).join()
+ root.dataset.skin=classic?'original':'custom'
+ root.dataset.layout=['classic','modern','compact'][skinStyles.indexOf(style)]
+ document.querySelector('meta[name=theme-color]').content=base
+ const target=document.getElementById('skinVars')
+ if(classic){target.textContent='';return false}
+ const light=lumHex(base)>.179,ink=light?'#000000':'#ffffff'
+ const surface=p=>tintHex(base,light?'#ffffff':lumHex(base)>.08?'#000000':ink,p)
+ const panel=surface(.045),soft=surface(.085),raised=surface(.13)
+ let adjusted=false
+ function visible(c,ratio=4.5){
+   for(let i=0;i<=100;i+=2){
+    const x=tintHex(c,ink,i/100)
+    if([base,panel,soft,raised].every(b=>contrastHex(x,b)>=ratio)){if(i)adjusted=true;return x}
+   }
+   adjusted=true;return ink
+ }
+ const key=visible(accent),v={bg:base,bg2:panel,bg3:soft,bg4:raised,text:ink,gold:key,gold2:key,'on-key':light?'#ffffff':'#000000','key-rgb':rgbColor(key).join(','),up:visible(light?'#126535':'#81d792'),down:visible(light?'#ad2635':'#ff9991')}
+ for(const [i,k] of ['c','a','t'].entries()){
+  const x=visible(ids[i])
+  for(const a of ['text','fill','color'])v[k+'-'+a]=x
+  v[k+'-bg']=tintHex(panel,x,.09);v[k+'-border']=tintHex(base,x,.43)
+ }
+ for(const [k,p] of [['border',.15],['border2',.28],['border3',.42],['grid',.18]])v[k]=tintHex(base,key,p)
+ for(const [k,c] of [['muted',.74],['muted2',.63],['text',.93]]){
+  const prior=adjusted;v[k]=visible(tintHex(base,ink,c));adjusted=prior
+ }
+ target.textContent=':root{'+Object.entries(v).map(([k,x])=>'--'+k+':'+x).join(';')+'}'
+ return adjusted
+}
+function appearance(){
+ let draft=validSkin(GSTATE.cfg.appearance)
+ const q=betaPanel('Apariencia',`<div class="lookSample"><div><span>VISTA PREVIA</span><b>Lectura</b></div><strong>15 / 20</strong><div class="lookTrack"><i></i></div><div class="lookIds">${['c','a','t'].map(k=>`<span style="color:var(--${k}-text)">● ${esc(ID_CFG[k].label)}</span>`).join('')}</div></div>
+ <div class="lookHeading">Paleta</div><div class="lookOptions">${palettes.map(([n,b,a,...ids],i)=>`<button data-palette="${i}" style="background:${b};color:${a}"><span>${n}</span><span class="lookDots">${[a,...ids].map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`).join('')}</div>
+ <div class="lookHeading">Estilo</div><div class="ed-seg" id="looks">${skinStyles.map(s=>`<button data-look="${s}">${s}</button>`).join('')}</div>
+ <details class="hm-card"><summary>Elegir mis colores</summary><div class="pickColors">${['Fondo','Acento',...['c','a','t'].map(k=>ID_CFG[k].label)].map((s,i)=>`<label><input type="color" data-pick="${i}" aria-label="${esc(s)}"><span>${esc(s)}</span></label>`).join('')}</div></details>
+ <p class="ns-note" role="status" id="contrastNote"></p><button class="ed-add" id="resetLook">Volver al diseño original</button>
+ <div class="lookFoot"><button class="ed-add" id="cancelLook">Cancelar</button><button class="ns-btn" id="saveLook">Guardar estilo</button></div>`)
+ rmSheet.skin=true
+ const all=s=>document.querySelectorAll('#node-sheet '+s)
+ const draw=()=>{
+   const adjusted=applySkin(draft)
+   all('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',palettes[+b.dataset.palette].slice(1).join()===draft.colors.join()))
+   all('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===draft.style))
+   all('[data-pick]').forEach(b=>b.value=draft.colors[+b.dataset.pick])
+   q('#contrastNote').textContent=adjusted?'Ajustamos el contraste para que puedas leer los textos.':'La vista previa no cambia tu perfil hasta que guardes.'
+ }
+ all('[data-palette]').forEach(b=>b.onclick=()=>{const p=palettes[+b.dataset.palette];draft.name=p[0];draft.colors=p.slice(1);draw()})
+ all('[data-look]').forEach(b=>b.onclick=()=>{draft.style=b.dataset.look;draw()})
+ all('[data-pick]').forEach(b=>b.oninput=()=>{draft.colors[+b.dataset.pick]=b.value;draw()})
+ q('#resetLook').onclick=()=>{draft=validSkin(null);draw()}
+ q('#cancelLook').onclick=rmHide
+ q('#saveLook').onclick=()=>{
+   const prev=GSTATE.cfg.appearance
+   GSTATE.cfg.appearance=draft
+   try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE))}catch{GSTATE.cfg.appearance=prev;return}
+   saveGoals();rmHide();showToast('Apariencia',0,'Estilo guardado en este perfil')
+ }
+ draw()
+}
+
 let GSTATE=loadGoals();
+applySkin(GSTATE.cfg.appearance);
 function applyIds(){const i=GSTATE.cfg.ids||{};['c','a','t'].forEach(k=>{ID_CFG[k].label=(i[k]&&String(i[k]).trim())||ID_DEF[k];});}
 applyIds();
 function saveGoals(){try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE));}catch(e){}xpSync();try{ggDirty();}catch(e){}}
@@ -2885,6 +2976,7 @@ function rmShow(){
   }
 }
 function rmHide(){
+  if(rmSheet?.skin)applySkin(GSTATE.cfg.appearance)
   if(manager&&!rmSheet?.habs){showManager();return}
   const anchor=manager?.anchor
   manager=null
@@ -4273,7 +4365,7 @@ function renderHome(){
   html+=`<div class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+
     items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pts en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
     :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
-  html+=`<div class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">Cambiar los nombres: ${['c','a','t'].map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
+  html+=`<div class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button class="hm-row" onclick="appearance()"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">Cambiar los nombres: ${['c','a','t'].map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
   host.innerHTML=html;
   const q=s=>host.querySelector(s);
   wireHabCard(host);wireRut(host);wireMonday(host);wireCal(host);
