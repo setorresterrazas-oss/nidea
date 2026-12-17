@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.5.4 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.6 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1058,6 +1058,49 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .agendaCard .rm-actions{margin:0}
 .agendaStamp,#driveResults,.gg-st{overflow-wrap:anywhere}
 .agendaCard .agendaStamp{margin:8px 0 0}
+.seasonHub,.dailyHub{overflow-wrap:anywhere}
+.seasonHub{background:linear-gradient(144deg,rgba(var(--key-rgb,201,162,39),.095),transparent 48%),var(--bg3);border-color:var(--border3)}
+.seasonHub [hidden],.dailyHub [hidden]{display:none!important}
+.seasonCover,.dailyRoutine{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:none;border:0;color:var(--text);cursor:pointer;padding:4px 2px;min-height:44px;overflow-wrap:anywhere}
+.seasonCover small{display:block;text-transform:uppercase;font:600 10px Inter,sans-serif;letter-spacing:.13em;color:var(--gold2)}
+.seasonCover b{display:block;font:600 23px/1.16 'Playfair Display',serif;margin:5px 0 7px}
+.seasonCover span span,.dailyRoutine small{display:block;color:var(--muted);font:400 12px/1.5 Inter,sans-serif}
+.seasonDial{border-radius:50%;background:conic-gradient(var(--gold) var(--elapsed),var(--border2) 0);width:71px;height:71px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;isolation:isolate;position:relative;font:500 10px Inter,sans-serif;color:var(--muted)}
+.seasonDial:before{content:'';z-index:-1;position:absolute;inset:4px;border-radius:50%;background:var(--bg3)}
+.seasonDial strong{font-size:17px;color:var(--text)}
+.seasonStats{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:8px 2px 12px}
+.seasonStats b{color:var(--text)}
+.homeSwitch{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--bg2);border:1px solid var(--border);padding:3px;border-radius:14px;margin-bottom:6px}
+.homeSwitch button,.seasonPen{background:none;color:var(--muted);border:0;min-height:44px;cursor:pointer;font:550 13px/1.2 Inter,sans-serif;padding:4px;border-radius:11px}
+.homeSwitch [aria-pressed=true]{background:var(--bg4);color:var(--text);box-shadow:inset 0 0 0 1px var(--border3)}
+.seasonHub .hm-row{margin:0;border:0;background:none;padding:10px 2px;min-width:0}
+.seasonHub .hm-t{font-size:14px;overflow-wrap:anywhere}
+.seasonGoal{display:flex;align-items:center;gap:4px}
+.seasonGoal .hm-t strong{margin-left:auto;font-size:12px}
+.seasonGoal .rm-bar{margin:7px 0 0;height:4px}
+.seasonGoal .hm-s{line-height:1.5}
+.seasonGoal+.seasonGoal,#panel-actions .hm-row+.hm-row{border-top:1px solid var(--border2)}
+.seasonPen{width:44px;flex:none;display:grid;place-items:center}
+.seasonLink,.seasonMore summary{min-height:44px;cursor:pointer;padding:12px 2px;font:500 12px Inter,sans-serif;color:var(--muted)}
+.seasonMore summary{display:flex;align-items:center;justify-content:center;background:var(--bg2);border-radius:10px}
+.seasonMore:not([open]) summary span+span,.seasonMore[open] summary span:first-child{display:none}
+.seasonHub .homeTools{margin:0}
+.dailyHub .agendaCard{padding:0;border:0;margin:0;background:none}
+.dailyHub .agendaCard .dash-h{margin:0}
+.dailyRoutine{padding:11px 4px}
+.dailyRoutine b{display:block;font:600 15px/1.4 Inter,sans-serif}
+.dailyRoutine>span+span{font-size:22px;color:var(--muted)}
+#todayOnly .dailyRoutine{margin:0 0 14px;background:var(--bg3);padding:10px 14px;border-radius:14px}
+#todayOnly h1{overflow-wrap:anywhere;font-size:clamp(23px,6vw,30px);margin-bottom:12px}
+.seasonHub .homeTools{margin-top:6px}
+.seasonCover b{font-size:clamp(18px,5.2vw,23px)}
+.seasonGoal .rm-bar{margin:5px 0 0}
+.seasonHub .hm-row{padding:7px 2px}
+.seasonHub .homeSwitch button{font-size:clamp(11.5px,3.4vw,14px)}
+.seasonHub .homeSwitch{margin-bottom:2px}
+.seasonStats{padding:5px 2px 9px}
+.dailyGoogle{background:none;border:none;min-height:44px;text-align:left;width:100%;padding:4px;cursor:pointer}
+@media(max-width:355px){.dailyHub .agendaTabs button{padding:6px 3px;font-size:11px}}
 </style><style id="skinVars"></style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1079,7 +1122,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.5.4</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.6</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1110,7 +1153,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>4 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.5.4</div>
+  <div class="gd-h2">Guía rápida · Beta 1.6</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1136,11 +1179,11 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     La <b>temporada</b> define el período, cómo repartís tu esfuerzo entre áreas (editable) y qué objetivos forman parte de ese período. Inicio te muestra si el esfuerzo real coincide con lo previsto.<br><br>
     El <b>diagnóstico</b> compara el avance del mapa con la constancia de los últimos 14 días. Cada día con actividad en el mapa o práctica de un hábito activo vinculado cuenta una sola vez. Podés ajustar los umbrales.
   </div></details>
-  <details class="gd-sec"><summary>Objetivos prioritarios en Inicio</summary><div class="gd-body"><p>En Gestionar → Objetivos, elegí un objetivo, marcá Prioridad alta y guardá. Aparece en Inicio aunque todavía no tenga hitos ni fecha.</p><p>Primero ves todos los objetivos activos de prioridad alta. También aparecen los de la temporada vigente, identificados con “En temporada”. Si no hay ninguno de los dos grupos, Inicio muestra hasta tres objetivos por prioridad. Los archivados se ocultan.</p></div></details>
+  <details class="gd-sec"><summary>Temporada, objetivos y próximas acciones</summary><div class="gd-body"><p>En la primera tarjeta de Inicio, tocá el título para editar la temporada o consultar su balance. Alterná entre objetivos y Próximas acciones. El lápiz edita el objetivo y su nombre abre el Road map. Para destacarlo, marcá Prioridad alta y guardá. Aparece en Inicio aunque todavía no tenga hitos ni fecha.</p><p>Primero ves todos los objetivos activos de prioridad alta. También aparecen los de la temporada vigente, identificados con “En temporada”. Si no hay ninguno de los dos grupos, Inicio muestra hasta tres objetivos por prioridad. Los archivados se ocultan.</p></div></details>
   <details class="gd-sec"><summary>Prioridades de la semana</summary><div class="gd-body"><p>En Revisión, elegí hitos o misiones en los bloques 1 y 2. En Editar hito, fijá su prioridad. El peso mide el avance.</p><p>Concentración y Próximas acciones ponen primero los vencimientos de hoy y atrasados. Siguen las reservas de hoy y luego las demás acciones. Dentro de cada grupo priorizan la previsión de esta semana, la prioridad del hito, la del objetivo y la temporada. Desempatan por fecha, peso y pasos que desbloquea. Si falta un requisito, te proponen resolverlo. Sin fecha propia se usa la del objetivo.</p></div></details>
   <details class="gd-sec" id="gd-day"><summary>Tu día · Calendar, Tasks y Road map</summary><div class="gd-body">
-  <p>En <b>Inicio → Tu día</b>, tocá Reservar tiempo para asignar día y hora a un hito, misión o hábito. El horario se guarda en tu plan. Tocá la reserva para cambiarla o quitarla. Si ocultaste la tarjeta, recuperala en Organizar inicio.</p>
-  <p>Hoy incluye vencidos y hábitos de hoy. Mañana y 7 días muestran reservas, eventos y vencimientos. Pendientes incluye tareas sin fecha. Siguientes prioriza el Road map.</p>
+  <p>En <b>Inicio → Tu día</b>, tocá Reservar tiempo para asignar día y hora a un hito, misión o hábito. El horario se guarda en tu plan. Tocá la reserva para cambiarla o quitarla. Tu día se abre por defecto a la derecha. Tocá Tu rutina a la izquierda para ver el entrenamiento, el deporte y las comidas.</p>
+  <p>Hoy incluye vencidos y hábitos de hoy. Mañana y 7 días muestran reservas, eventos y vencimientos. Pendientes incluye tareas sin fecha. Para ver los siguientes pasos del Road map, tocá Próximas acciones en Temporada o en Concentración.</p>
   <p>Conectá Google arriba y tocá Actualizar Google. Tocá una tarea o evento para vincularlo con una misión o hábito. Confirmá el resultado o abrí el registro de hoy. Calendar y Tasks son de solo lectura. Los vínculos son locales y se quitan al desconectar.</p></div></details>
   <details class="gd-sec" id="gd-sync"><summary>Google Drive · Copias y recuperación</summary><div class="gd-body">
   <p>Tocá la nube. Usá el ID de cliente anterior si aparece o seguí los pasos de configuración. Reconectá al abrir de nuevo la app. Revisá la fecha de la última copia y guardá antes de salir. La copia automática necesita una sesión activa y 20 segundos sin cambios.</p>
@@ -1148,8 +1191,8 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p>En caso de conflicto descargá un respaldo local desde Perfiles. Traer la copia reemplaza el perfil actual. Forzar el guardado reemplaza la versión de Drive. Los cambios no se fusionan.</p></div></details>
   <details class="gd-sec"><summary>Novedades · Personalizá tu día</summary><div class="gd-body">
   <p><b>Íconos.</b> Al crear o editar un hábito, abrí Ícono del hábito. Elegí entre 48 opciones, pegá un emoji o tocá Sin ícono. Guardá el hábito.</p>
-  <p><b>Inicio → Organizar inicio.</b> Tocá el nombre de una tarjeta para ocultarla o mostrarla. Movela con las flechas y guardá. Restablecer recupera el orden original y muestra todo lo disponible.</p>
-  <p><b>Inicio → Concentración.</b> Próximas acciones agrupa las misiones pendientes de cada hito por bloque semanal. Tocá un hito para marcarlo o completar sus misiones. Más acciones muestra el resto. En Avances de hoy podés corregir lo que registraste. Los cambios se reflejan en el mapa, Inicio y Revisión. Pasá a Hábitos para marcar uno o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. Los contadores se registran desde sus hábitos o el mapa. También ves tareas de hoy o vencidas, eventos de todo el día y los que están en curso o empiezan en los próximos 60 minutos. Los eventos finalizados siguen en Tu día. Tocá Salir para volver.</p>
+  <p><b>Inicio → Organizar inicio.</b> Las dos primeras tarjetas quedan fijas. Tocá el nombre de cualquier otra para ocultarla o mostrarla. Movela con las flechas y guardá. Restablecer recupera el orden original y muestra todo lo disponible.</p>
+  <p><b>Inicio → Concentración.</b> El título recuerda tu temporada. Tocá la rutina para registrar tu actividad sin salir de Concentración. Próximas acciones agrupa las misiones pendientes de cada hito por bloque semanal. Tocá un hito para marcarlo o completar sus misiones. Más acciones muestra el resto. En Avances de hoy podés corregir lo que registraste. Los cambios se reflejan en el mapa, Inicio y Revisión. Pasá a Hábitos para marcar uno o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. Los contadores se registran desde sus hábitos o el mapa. También ves tareas de hoy o vencidas, eventos de todo el día y los que están en curso o empiezan en los próximos 60 minutos. Los eventos finalizados siguen en Tu día. Tocá Salir para volver.</p>
   <p><b>Paleta de colores → Avatar y emblemas.</b> Elegí tu símbolo y guardá el estilo. Tu récord de Progress XP desbloquea emblemas a los 30, 120, 270 y 480 puntos. Al subir de nivel o rango aparece un aviso breve fuera de Concentración.</p>
   </div></details>
   <details class="gd-sec" id="gd-own"><summary>Apariencia y colores</summary><div class="gd-body">
@@ -1181,16 +1224,16 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <details class="gd-sec" id="gd-app"><summary><span class="gd-ic">📲</span>Instalar como app</summary><div class="gd-body">En Chrome para celular, abrí el menú ⋮ y elegí <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>. Si abre un perfil vacío, importá tu respaldo desde el menú del perfil.</div></details>
   
   <details class="gd-sec" id="gd-rut"><summary><span class="gd-ic">💪</span>Mi rutina del día</summary><div class="gd-body">
-    Armá tu rutina en Inicio › Ajustes › <b>Mi rutina</b> (o tocando la tarjeta “Mi rutina”): tus sesiones de pesas por día y tu plan de comidas, todo editable. Cada día la tarjeta te muestra qué toca; marcás ejercicios y comidas, anotás el peso que usás y mirás tu progreso.<br><br>
+    Armá tu rutina en Inicio › <b>Tu rutina</b> o en Ajustes › Mi rutina. Podés configurar tus sesiones de pesas por día y tu plan de comidas, todo editable. Cada día la tarjeta te muestra qué toca; marcás ejercicios y comidas, anotás el peso que usás y mirás tu progreso.<br><br>
     Completar todos los ejercicios cuenta como una sesión de <i>Entrenar</i>; marcar al menos 2/3 de las comidas cuenta como <i>Plan de alimentación</i>.
   </div></details>
   <details class="gd-sec" id="gd-sport"><summary><span class="gd-ic">🏐</span>Tu deporte</summary><div class="gd-body">
-    Dentro de <b>Mi rutina del día</b> (tarjeta “Hoy · Mi rutina”) encontrás <b>Tu deporte</b>: una sesión por deporte, armada en bloques con su tiempo. Tocá el deporte, marcá cada bloque al hacerlo o usá <b>Marcar sesión completa</b>. Una sesión completa cuenta para el hábito <b>Deporte</b>, que se crea solo la primera vez que guardás un deporte.<br>
+    Dentro de <b>Tu rutina</b> encontrás <b>Tu deporte</b>: una sesión por deporte, armada en bloques con su tiempo. Tocá el deporte, marcá cada bloque al hacerlo o usá <b>Marcar sesión completa</b>. Una sesión completa cuenta para el hábito <b>Deporte</b>, que se crea solo la primera vez que guardás un deporte.<br>
     <b>Armá la tuya:</b> tocá <b>✎ Editar</b>. Ahí cambiás el nombre, el <i>foco por semana</i> (una línea por semana, se repite en ciclo), la nota de la sesión y los bloques (nombre, minutos, qué hacés, “va bien si…” y “si cuesta…”). Podés subir y bajar bloques, agregar hasta 12 y tener hasta 8 deportes. Lo que ya marcaste no se pierde al editar.<br>
     <b>Cierre de la semana:</b> cada deporte tiene sus campos para anotar cómo te fue, y salen en “Estado para Claude”.
   </div></details>
   <details class="gd-sec"><summary><span class="gd-ic">🧭</span>Las pestañas</summary><div class="gd-body">
-    <b>Inicio</b>: la temporada, tu día (Calendar, tareas y siguientes acciones), tus objetivos prioritarios, penalidades pendientes y el diagnóstico.<br>
+    <b>Inicio</b>: la temporada con tus objetivos y próximas acciones, la agenda con tu rutina, penalidades pendientes y el diagnóstico.<br>
     <b>Road map</b>: el mapa de cada objetivo; ahí avanzás y registrás.<br>
     <b>Hábitos</b>: tu registro diario, la edición y el acceso a Archivados y Papelera.<br>
     <b>Estadísticas</b>: tu progreso en números: XP, rachas y evolución en el tiempo.<br>
@@ -1296,7 +1339,7 @@ function wireIconPicker(sheet){
    p.querySelector('summary').focus({preventScroll:true})
  }
 }
-const homeNames={start:'Primeros pasos',goals:'Objetivos prioritarios',calendar:'Tu día',next:'Próximas acciones',habits:'Hábitos',season:'Temporada',monday:'Aviso del lunes',routine:'Mi rutina',debt:'Penalidades',strategy:'Progreso estratégico',discipline:'Disciplina',diagnosis:'Diagnóstico',settings:'Ajustes'}
+const homeNames={start:'Primeros pasos',habits:'Hábitos',monday:'Aviso del lunes',debt:'Penalidades',strategy:'Progreso estratégico',discipline:'Disciplina',diagnosis:'Diagnóstico',settings:'Ajustes'}
 function homePrefs(cfg){
  const keys=Object.keys(homeNames),known=k=>keys.includes(k)
  return {order:[...new Set([...(Array.isArray(cfg?.order)?cfg.order.filter(known):[]),...keys])],hidden:Array.isArray(cfg?.hidden)?cfg.hidden.filter(known):[]}
@@ -1310,12 +1353,10 @@ function arrangeHome(host){
    el.hidden=pref.hidden.includes(id)
    host.appendChild(el)
  }
- host.insertAdjacentHTML('afterbegin','<div class="homeTools"><button onclick="openFocus()">◎ Concentración</button><button onclick="organizeHome()">Organizar inicio</button></div>')
- if(!cards.some(x=>!x.hidden))host.insertAdjacentHTML('beforeend','<p class="ns-desc">No hay tarjetas visibles hoy. Tocá Organizar inicio para elegirlas.</p>')
 }
 function organizeHome(){
  let v=homePrefs(GSTATE.cfg.home)
- const q=betaPanel('Organizar inicio',`<p class="ns-desc">Tocá una tarjeta para mostrarla u ocultarla. Usá las flechas para moverla. Algunas aparecen solo cuando hay datos.</p>
+ const q=betaPanel('Organizar inicio',`<p class="ns-desc">Temporada y Tu rutina / Tu día siempre van primero. Podés ocultar o mover las demás tarjetas. Algunas aparecen solo cuando hay datos.</p>
  <div id="cardRows"></div><button class="ed-add" id="allCards">Restablecer orden y mostrar todo</button>
  <div class="lookFoot"><button class="ed-add" id="homeCancel">Cancelar</button><button class="ns-btn" id="homeSave">Guardar</button></div>`)
  const rows=q('#cardRows')
@@ -1389,7 +1430,8 @@ function drawFocus(){
 
  const expanded=host.querySelector('#doneFocus')?.open,moreOpen=host.querySelector('#morePlan')?.open
  host.innerHTML=`<div class="focusHead"><span>◎ Concentración</span><button id="endFocus">Salir</button></div>
- <p class="focusDate">${esc(fmtD(td))}</p><h1>${map?'Tu Road map':'Tu constancia'}</h1>
+ <p class="focusDate">${esc(fmtD(td))} · Temporada</p><h1>${esc(seasonNow()?.name||'Sin temporada')}</h1>
+ ${dailyRoutine()}
  <div id="focusTabs" role="group" aria-label="Vista de concentración"><button data-pane="map" aria-pressed="${map}">Próximas acciones</button><button data-pane="hab" aria-pressed="${!map}">Hábitos · ${done.length}/${list.length}</button></div>
  ${map?`${focusRanks(ranked)||'<p class="ns-note">Sin hitos pendientes disponibles.</p>'}
  ${GG.conn&&GG.cal?`<h2>Compromisos de Google</h2>${commitments.map(rowMarkup).join('')||'<p class="ns-note">Sin compromisos visibles ahora.</p>'}<button class="ed-add agendaStamp" id="focusGoogle">${esc(dayStamp())} · Google ›</button>`:''}
@@ -1399,6 +1441,7 @@ function drawFocus(){
  ${remaining.map(h=>row(h,false)).join('')}
  ${list.length&&!remaining.length?'<p class="ns-desc">Completaste tus hábitos de hoy.</p>':''}
  ${done.length?`<details id="doneFocus" ${expanded?'open':''}><summary>Completados hoy · ${done.length}</summary>${done.map(h=>row(h,true)).join('')}</details>`:''}`}`
+ wireRut(host)
  host.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{
   focusPane=b.dataset.pane;drawFocus()
   host.querySelector('[aria-pressed=true]').focus({preventScroll:true})
@@ -4967,7 +5010,6 @@ function agendaRows(){
  if(calDay==='hoy'||calDay==='tar')for(const h of focusList(td)){
   if(!D[h.id].hist.includes(td)&&!scheduled(h.id,td))rows.push({k:'h',id:h.id,date:td,title:habitTitle(h),source:'Hábito'})
  }
- if(calDay==='sig')return nextActions(6).map(({m,g,label})=>({k:'m',id:m.id,date:m.due,title:m.title,source:g.name+' · '+label}))
  return rows.filter(x=>calDay==='tar'?x.source!=='Calendar':calDay==='man'?x.date===tom:calDay==='week'?x.date>=td&&x.date<=end:x.date&&(x.date===td||x.date<td&&x.source!=='Calendar')).sort(agendaSort)
 }
 function openAgendaRow(x){
@@ -4986,11 +5028,11 @@ let displayedAgenda=[]
 function calCardHTML(){
  displayedAgenda=agendaRows()
  const active=tokenLive()&&GG.conn&&GG.cal
- return `<section class="hm-card agendaCard"><div class="dash-h"><span>Tu día</span><button class="hm-link" onclick="openGoogle()">Google ›</button></div>
- <div class="agendaTabs">${[['hoy','Hoy'],['man','Mañana'],['week','7 días'],['tar','Pendientes'],['sig','Siguientes']].map(([k,v])=>`<button data-view="${k}" aria-pressed="${calDay===k}">${v}</button>`).join('')}</div>
+ return `<section class="hm-card agendaCard" aria-label="Tu día">
+ <div class="agendaTabs">${[['hoy','Hoy'],['man','Mañana'],['week','7 días'],['tar','Pendientes']].map(([k,v])=>`<button data-view="${k}" aria-pressed="${calDay===k}">${v}</button>`).join('')}</div>
  <div class="agendaList">${displayedAgenda.map(rowMarkup).join('')||'<p class="ns-note">Sin actividades para esta vista.</p>'}</div>
  <div class="rm-actions"><button id="reserveSlot">${agendaOptions(true).length?'＋ Reservar tiempo':'Abrir Road map'}</button><button id="cal-r">${active?'Actualizar Google':'Configurar Google'}</button></div>
- <p class="ns-note agendaStamp">${esc(dayStamp())}</p></section>`
+ <button class="ns-note agendaStamp dailyGoogle" onclick="openGoogle()">${esc(dayStamp())} ›</button></section>`
 }
 function wireCal(host){
  host.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{calDay=b.dataset.view;renderHome()})
@@ -5097,6 +5139,79 @@ function rmRenderGg(sheet){
 
 // ── Pantalla Inicio ──────────────────────────────────────
 function goRoadmap(gid){if(gid)rmPick(gid);setTab('roadmap');}
+const homePanels={season:'goals',daily:'day'}
+const expandedPanels=new Set()
+function homeSwitch(section,label,panels){
+ const active=homePanels[section]
+ return `<div class="homeSwitch" role="group" aria-label="${label}">${panels.map(([key,name])=>`<button type="button" data-switch="${key}" aria-controls="panel-${key}" aria-pressed="${active===key}">${name}</button>`).join('')}</div>`
+}
+function wirePanels(host){
+ host.querySelectorAll('[data-switch]').forEach(btn=>btn.onclick=()=>{
+  const card=btn.closest('[data-home]'),which=btn.dataset.switch
+  homePanels[card.dataset.home]=which
+  card.querySelectorAll('[data-switch]').forEach(b=>{
+   b.setAttribute('aria-pressed',String(b===btn))
+   card.querySelector('#panel-'+b.dataset.switch).hidden=b!==btn
+  })
+ })
+ host.querySelectorAll('[data-more]').forEach(d=>d.ontoggle=()=>{
+   if(!d.isConnected)return
+   if(d.open)expandedPanels.add(d.dataset.more)
+   else expandedPanels.delete(d.dataset.more)
+ })
+ host.querySelectorAll('[data-goal-edit]').forEach(b=>b.onclick=()=>rmOpenEdGoal(b.dataset.goalEdit))
+}
+function seasonList(rows,id,noun){
+ if(rows.length<=2)return rows.join('')
+ return rows.slice(0,2).join('')+`<details class="seasonMore" data-more="${id}" ${expandedPanels.has(id)?'open':''}><summary><span>Ver ${rows.length-2} ${rows.length===3?noun[0]:noun[1]} más</span><span>Mostrar menos</span></summary>${rows.slice(2).join('')}</details>`
+}
+function seasonCard(se,td){
+ const {seasonal,featured,pri}=homeGoalSelection(GSTATE.goals,se,td)
+ const goals=pri.map(g=>{
+   const p=rmAreaProg(g.id),dl=dueLabel(g.due,g.ms.length&&g.ms.every(rmIsDone))
+   return `<div class="seasonGoal"><button class="hm-row" data-g="${esc(g.id)}">
+    <span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}<strong>${p.total?p.pct+'%':''}</strong></span>
+    <span class="hm-s">Prioridad ${['','alta','media','baja'][g.prio||2]}${seasonal.has(g.id)?' · En temporada':''}${!p.total?' · Sin hitos':''}${dl?' · '+dl.txt:''}</span>
+    ${p.total?`<div class="rm-bar ${g.k}"><i style="width:${p.pct}%"></i></div>`:''}</button>
+    <button class="seasonPen" data-goal-edit="${esc(g.id)}" aria-label="Editar objetivo ${esc(g.name)}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></button></div>`
+ })
+ const actions=nextActions(Infinity).map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`)
+ let cover='<button class="seasonCover" id="hm-newseason"><span><small>Temporada</small><b>Crear temporada ＋</b></span></button>'
+ if(se){
+  const total=Math.max(1,daysBetween(se.from,se.to)+1),el=Math.max(0,Math.min(total,daysBetween(se.from,td)+1)),left=Math.max(0,daysBetween(td,se.to))
+  const pct=Math.round(el/total*100),st=seasonStats(se)
+  const timing=td>se.to?'Terminada':td<se.from?'Próxima temporada':'Día '+el+' de '+total+' · '+(left===0?'Último día':left===1?'Falta 1 día':'Faltan '+left+' días')
+  cover=`<button type="button" class="seasonCover" id="hm-season" aria-label="Editar temporada y ver balance de ${esc(se.name)}">
+   <span><small>Temporada · Editar ›</small><b>${esc(se.name)}</b>
+   <span>${fmtShort(se.from)} – ${fmtShort(se.to)}</span><span>${timing}</span></span>
+   <span class="seasonDial" style="--elapsed:${pct}%"><strong>${pct}%</strong>Tiempo</span></button>
+   <div class="seasonStats"><span><b>${st.expDone}/${st.exp}</b> hitos previstos</span><span>Avance <b>${st.gain>=0?'+':''}${st.gain} pts</b></span></div>`
+ }
+ return `<section data-home="season" class="hm-card seasonHub" aria-label="Temporada">
+ ${cover}
+ ${homeSwitch('season','Plan de temporada',[['goals',featured?'Objetivos prioritarios':'Objetivos'],['actions','Próximas acciones']])}
+ <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
+ ${seasonList(goals,'goals',['objetivo','objetivos'])||'<button class="ed-add" onclick="rmOpenEdGoal()">＋ Crear primer objetivo</button>'}
+ </div>
+ <div id="panel-actions" ${homePanels.season==='actions'?'':'hidden'}>
+ ${seasonList(actions,'actions',['acción','acciones'])||'<p class="ns-note">Sin hitos disponibles por ahora.</p>'}
+ <button class="hm-link seasonLink" id="hm-exp">Exportar a Notion ›</button></div>
+ <div class="homeTools"><button onclick="openFocus()">◎ Concentración</button><button onclick="organizeHome()">Organizar inicio</button></div>
+ </section>`
+}
+function dailyCard(){
+ return `<section data-home="daily" class="hm-card dailyHub" aria-label="Agenda y rutina">
+ ${homeSwitch('daily','Vista diaria',[['routine','Tu rutina'],['day','Tu día']])}
+ <div id="panel-routine" ${homePanels.daily==='routine'?'':'hidden'}>${dailyRoutine()}</div>
+ <div id="panel-day" ${homePanels.daily==='day'?'':'hidden'}>${calCardHTML()}</div></section>`
+}
+function dailyRoutine(){
+ const td=today(),s=rutStat(td)
+ const parts=[s.exN?'Ejercicios '+s.exD+'/'+s.exN:'',s.mlN?'Comidas '+s.mlD+'/'+s.mlN:'',...sports().map(x=>x.name+' '+depDoneN(td,x.id)+'/'+x.blocks.length)].filter(Boolean)
+ const title=s.name?'Tu rutina · '+s.name:'Tu rutina'
+ return `<button class="rut-card dailyRoutine"><span><b>${esc(title)}</b><small>${esc(parts.join(' · ')||(Object.keys(RUT.wk).length?'Día de descanso':'Configurar ejercicios, deporte y comidas'))}</small></span><span aria-hidden="true">›</span></button>`
+}
+
 function homeGoalSelection(goals,se,td){
   const seasonal=new Set(se&&se.from<=td&&td<=se.to?se.pri:[])
   const ordered=goals.filter(g=>!g.archived).sort((a,b)=>
@@ -5110,26 +5225,8 @@ function renderHome(){
   const host=document.getElementById('tab-home'),td=today(),se=seasonNow();
   let html='';
   if(!GSTATE.goals.length&&!HABITS.length)html+=`<div data-home="start" class="hm-card"><div class="dash-h"><span>Cómo empezar</span></div><p class="ns-note" style="margin:0 0 8px">Empezá tu Road map con un objetivo. Elegí un hito que demuestre tu avance y un hábito que lo sostenga.</p><button type="button" class="ns-btn" id="em-goal">＋ Crear objetivo</button><button type="button" class="ed-add" id="em-hab">＋ Crear hábito</button><button type="button" class="ed-add" id="em-ex">Cargar un ejemplo</button></div>`;
-  if(se){
-    const total=daysBetween(se.from,se.to)+1,el=Math.max(0,Math.min(total,daysBetween(se.from,td)+1)),left=Math.max(0,daysBetween(td,se.to));
-    const st=seasonStats(se);
-    html+=`<button type="button" data-home="season" class="hm-card hm-season" id="hm-season"><small>Temporada actual</small><b>${esc(se.name)}</b>
-      <span>${fmtShort(se.from)} → ${fmtShort(se.to)} · ${td>se.to?'terminada':td<se.from?'empieza pronto':'día '+el+' de '+total+' · faltan '+left+' d'}</span>
-      <div class="rm-bar" style="--ik:var(--muted2);margin:8px 0 4px"><i style="width:${Math.round(el/total*100)}%"></i></div>
-      <span>Tiempo ${Math.round(el/total*100)}% · avance del plan en la temporada ${st.gain>=0?'+':''}${st.gain} pts</span></button>`;
-  }else html+=`<div data-home="season" class="hm-card"><small>Temporada actual</small><b>Sin temporada</b><button type="button" class="ns-btn" id="hm-newseason" style="margin-top:8px">Crear temporada</button></div>`;
+  html=seasonCard(se,td)+dailyCard()+html
   html+=mondayHTML().replace('class="hm-card','data-home="monday" class="hm-card');
-  html+=calCardHTML().replace('class="hm-card','data-home="calendar" class="hm-card');
-  html+=rutCardHTML().replace('class="hm-card','data-home="routine" class="hm-card');
-  // objetivos prioritarios
-  const {seasonal,featured,pri}=homeGoalSelection(GSTATE.goals,se,td)
-  html+=`<div data-home="goals" class="hm-card"><div class="dash-h"><span>${featured?'Objetivos prioritarios':'Objetivos'}</span><button class="hm-link" onclick="goRoadmap()">Road map ›</button></div>`+(pri.length?pri.map(g=>{
-    const p=rmAreaProg(g.id),dl=dueLabel(g.due,g.ms.length&&g.ms.every(rmIsDone));
-    return `<button type="button" class="hm-row" data-g="${esc(g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}</span><span class="hm-s">Prioridad ${['','alta','media','baja'][g.prio||2]}${seasonal.has(g.id)?' · En temporada':''} · ${p.total?p.pct+'%':'Definir primer hito'}${dl?' · '+dl.txt:''}</span><div class="rm-bar ${g.k}" style="margin:6px 0 0"><i style="width:${p.pct}%"></i></div></button>`;
-  }).join(''):'<p class="ns-note">Creá un objetivo en el Road map para ver su avance acá.</p>')+`</div>`;
-  // siguientes acciones
-  const nx=frontActions(nextActions(Infinity));
-  html+=`<div data-home="next" class="hm-card"><div class="dash-h"><span>Próximas acciones</span><button type="button" class="hm-link" id="hm-exp">Exportar a Notion</button></div>`+(nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles por ahora.</p>')+`<button class="ed-add" onclick="openFocus()">Ver en Concentración ›</button></div>`;
   const linkedCard=habCardHTML(activeMs().filter(m=>m.count&&!m.locked&&!rmIsDone(m)&&rmStatus(m)!=='lock').slice(0,8),'Hábitos');
   const pendD=pendingDebts();
   if(pendD.length)html+=`<div data-home="debt" class="hm-card"><div class="dash-h"><span>⚖ Penalidades pendientes</span><span>${pendD.length}</span></div><div id="hm-debts">${pendD.map(x=>debtRowHTML(x,true,'')).join('')}</div><p class="ns-note">Tocá una para marcarla como saldada.</p></div>`;
@@ -5160,7 +5257,7 @@ function renderHome(){
  const m=habMeta(h.id),d=D[h.id],v=d?.entries?.[td]?.amount||0
  return `<button class="hm-row" data-local="${esc(h.id)}"><span class="hm-t">${esc(habitTitle(h))}</span><span>${d?.hist.includes(td)?'✓':isOff(h.id,td)?'Descanso':m.target?esc(v+' / '+m.target):'Registro'}</span></button>`
  }).join('')+'</div>':'')+'</div>'
-  host.innerHTML=html;arrangeHome(host)
+  host.innerHTML=html;arrangeHome(host);wirePanels(host)
   host.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>logDay(b.dataset.local))
   const q=s=>host.querySelector(s);
   wireHabCard(host);wireRut(host);wireMonday(host);wireCal(host);
