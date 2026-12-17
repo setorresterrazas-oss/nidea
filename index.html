@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.8 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.8.1 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1128,15 +1128,29 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .xpBreakdown button{flex:1;min-height:44px;cursor:pointer;padding:5px;font:500 12px/1.45 Inter,sans-serif;border:1px solid var(--border2);background:var(--bg3);border-radius:12px;color:var(--text)}
 .xpBreakdown button[aria-pressed=true]{border-color:var(--it);color:var(--it)}
 .xpBreakdown b{display:block;font-size:15px}
-</style><style id="skinVars">.identityEdit,.identityInput button{background:transparent;color:var(--text);font:600 13px Inter,sans-serif;border:none;cursor:pointer;min-height:44px;padding:0}
-.identityEdit{width:100%;display:flex;align-items:center;justify-content:space-between}
-.identityEdit span,.identityInput button{color:var(--muted);font:500 12px Inter,sans-serif}
-.identityInput{display:flex;align-items:end;gap:10px;margin:10px 0}
-.identityInput .ed-f{flex:1;min-width:0;margin:0}
+</style><style>.allIdentityXP .xpLegend{margin:0 0 5px;justify-content:center;gap:3px 8px;position:relative;min-height:44px;padding-right:42px}
+.identityEdit{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;background:none;border:none;color:var(--muted);cursor:pointer;padding:0;border-radius:50%}
+.identityEdit svg{width:17px;height:17px}
+.identityEdit:is(:hover,:focus-visible,:active){color:var(--text);background:var(--bg3)}
+.manager .hubTabs{grid-template-columns:1fr .76fr 1.1fr 1.28fr}
+.manager .hubTabs button[data-hub]{font-size:clamp(11px,3.25vw,14px);min-width:0;overflow-wrap:anywhere}
+#idForm .identityInput{display:flex;align-items:center;gap:4px;margin:10px 0;border:1px solid var(--border2);border-radius:14px;background:var(--bg3);padding:10px 6px 7px 12px}
+#idForm .identityInput:focus-within{border-color:var(--identity)}
+#idForm .ed-f{flex:1;min-width:0;margin:0}
+#idForm .ed-f span{display:flex;align-items:center;gap:6px;font:600 12px Inter,sans-serif;color:var(--identity);letter-spacing:0;text-transform:none;margin:0}
+#idForm .ed-f span:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+#idForm .ed-f small{margin-left:auto;font-weight:500;font-size:11px;color:var(--muted)}
+#idForm .ed-f input{padding:5px 0;border:0;outline:none;background:none;min-height:44px;font-size:16px}
+#idForm [data-remove],#id-def{border:0;background:none;min-width:44px;min-height:44px;color:var(--muted);font:500 12px Inter,sans-serif;cursor:pointer}
+#idForm [data-remove]{font-size:22px}
+#idForm #idAdd{background:none;border:1px dashed var(--border3);min-height:46px;width:100%;font-size:14px;color:var(--text)}
 #idForm .ed-msg:empty{display:none}
-#idForm .ns-btn{margin-top:10px}
-#rules-panel .gd-cta{flex-wrap:wrap}
-</style>
+#idForm .ns-btn{margin-top:12px;background:var(--gold);color:var(--on-key,#1a1409);min-height:50px;font:600 15px Inter,sans-serif}
+#id-def{display:block;margin:auto}
+.idIntro{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0;font-size:15px;color:var(--text)}
+.idIntro small{white-space:nowrap;color:var(--muted);font-size:12px}
+@media(max-width:360px){.allIdentityXP .xpLegend{font-size:10px;gap:3px 6px}}
+</style><style id="skinVars"></style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
@@ -1157,7 +1171,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.8</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.8.1</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1182,14 +1196,14 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 
   <div class="gd-h2">De tu identidad al Road map</div>
   <div class="gd-day">
-    <div><b>1 · ¿En quién querés convertirte?</b><small>Definí de una a tres identidades. Con una alcanza para empezar. Por ejemplo, «Docente creativo». Tu identidad trasciende las temporadas. Podés sumar otra o cambiar su nombre en Inicio → Identidades.</small></div>
+    <div><b>1 · ¿En quién querés convertirte?</b><small>Definí de una a tres identidades. Con una alcanza para empezar. Por ejemplo, «Docente creativo». Tu identidad trasciende las temporadas. Podés sumar otra o cambiar su nombre en Gestionar → Identidades o con el lápiz junto a la leyenda de XP en Inicio.</small></div>
     <div><b>2 · Elegí adónde querés llegar</b><small>En Road map → ＋ Objetivo, escribí qué querés lograr y cómo vas a reconocerlo. Por ejemplo, dar tu primera clase de inglés.</small></div>
     <div><b>3 · Definí qué va a demostrar tu avance</b><small>Tocá ＋ Primer hito. Podés empezar por «Tener lista una clase de prueba». Dividí el trabajo en misiones, como preparar una actividad y ensayarla.</small></div>
     <div><b>4 · Elegí cómo sostener el cambio</b><small>En ese objetivo, tocá ＋ Hábito o vinculá uno que todavía no tenga objetivo. Por ejemplo, practicar la explicación 15 minutos tres veces por semana. Registrá cada práctica y marcá el hito cuando la clase esté lista.</small></div>
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.8</div>
+  <div class="gd-h2">Guía rápida · Beta 1.8.1</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1208,7 +1222,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p>Para cambiar la asociación de un hábito independiente, abrí Hábitos → Editar → Objetivo asociado. Conservás el historial.</p></div></details>
   <details class="gd-sec"><summary><span class="gd-ic">⚡</span>Dos tipos de XP</summary><div class="gd-body">
     <b>Progress XP</b> premia <i>resultados</i>: misión chica +5, importante +15, hito +50 (× su peso) y objetivo completo +100, una sola vez cada uno. Los valores se editan tocando la tarjeta.<br><br>
-    <p><b>Discipline XP</b> mide la constancia. Incluye registros, calidad, bonos de racha y penalidades. Cada repetición independiente suma la base de XP. Si el contador está vinculado a un hábito, cuenta el hábito una sola vez. Ajustá los valores en Gestionar → Hábitos → Personalizar identidades, descansos y XP.</p>
+    <p><b>Discipline XP</b> mide la constancia. Incluye registros, calidad, bonos de racha y penalidades. Cada repetición independiente suma la base de XP. Si el contador está vinculado a un hábito, cuenta el hábito una sola vez. Ajustá los valores en Gestionar → Hábitos → Descansos y XP.</p>
     <p><b>Identidades.</b> En Inicio, cada color identifica una de tus identidades. La línea continua representa Progress XP y la discontinua Discipline XP. Tocá una tarjeta para explorar los últimos 7 o 30 días o todo el historial. Hábitos muestra solo Discipline XP.</p>
     <p><b>Rangos.</b> Se suman ambas XP de la identidad a lo largo de todas las temporadas. Aprendiz empieza en 125 XP, Practicante en 400, Comprometido en 1.000, Disciplinado en 2.100, Maestro en 3.750 y Ascendido en 6.000. Cada hábito tiene su propio rango por Discipline XP. El nivel del Road map y los emblemas siguen ligados a Progress XP.</p>
     <p><b>Revisión.</b> Ves el cambio neto de cada identidad durante la semana y el acumulado hasta la fecha. Los porcentajes y su variación en puntos porcentuales (pp) miden avance del plan.</p>
@@ -1239,9 +1253,9 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p>En <b>Elegir mis colores</b> podés cambiar el fondo, el acento y cada identidad. Las señales de calidad y alerta mantienen sus propios colores. La app ajusta el contraste. Tocá <b>Guardar estilo</b> para este perfil o <b>Cancelar</b> para descartar la prueba.</p>
   <p>Para restablecer todo, tocá <b>Volver al diseño original</b> y guardá.</p></div></details>
   <details class="gd-sec"><summary>Editar, duplicar y organizar hábitos</summary><div class="gd-body">
-  <p>En <b>Gestionar</b>, elegí Hábitos, Hitos u Objetivos. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>Para los hábitos también podés entrar desde Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
+  <p>En <b>Gestionar</b>, elegí Hábitos, Hitos, Objetivos o Identidades. En Identidades, tocá un nombre para editarlo y guardá los cambios. El signo − permite quitar una identidad sin actividad. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>Para los hábitos también podés entrar desde Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
   <p>Al cambiar la frecuencia o los días de descanso, elegí desde hoy o desde el próximo lunes. Los días anteriores mantienen su regla. En los hábitos de rutina, desmarcá la frecuencia automática para elegirla a mano.</p>
-  <p>El menú <b>Personalizar identidades, descansos y XP</b> reúne esos ajustes. Volver conserva tu búsqueda. La app recuerda la última pestaña del perfil.</p></div></details>
+  <p>El menú <b>Descansos y XP</b> reúne esos ajustes. Volver conserva tu búsqueda. La app recuerda la última pestaña del perfil.</p></div></details>
   <details class="gd-sec"><summary>Archivar, eliminar y recuperar</summary><div class="gd-body">
   <p>En <b>Hábitos → •••</b> o en <b>Gestionar</b>, elegí una acción. Para varios hábitos, tocá <b>Seleccionar</b>, marcá los nombres y elegí la acción.</p>
   <p><b>Archivar</b> conserva XP e historial. Para retomarlo, abrí Archivados → Reactivar.</p>
@@ -3741,7 +3755,7 @@ function identityCards(only=false){
     ${only?'':`<span class="xpPair"><span>${v.p}</span><span>${v.d}</span></span>`}
   </button>`
  }).join('')
- return `<div class="xpStrip" style="grid-template-columns:repeat(${activeKeys().length},minmax(0,1fr))">${cards}</div><div class="xpLegend">${only?'Discipline XP':`<span>Progress XP</span><span>Discipline XP</span>`} · 14 días</div>`
+ return `<div class="xpStrip" style="grid-template-columns:repeat(${activeKeys().length},minmax(0,1fr))">${cards}</div><div class="xpLegend">${only?'Discipline XP':`<span>Progress XP</span><span>Discipline XP</span>`} · 14 días${only?'':`<button type="button" class="identityEdit" aria-label="Editar identidades" title="Editar identidades" onclick="rmOpenIds()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4M4 20l4.8-1L21 6.8a2.83 2.83 0 0 0-4-4L4.9 15z"/></svg></button>`}</div>`
 }
 function balanceHTML(end,start){
  const read=xpReader(),period=xpBalance(read,end,start),all=start?xpBalance(read,end):period
@@ -3909,7 +3923,7 @@ const hiddenHabits=()=>GSTATE.hiddenHabits??=[]
 function suppressed(id){
  return !!GSTATE.habitBin?.some(x=>x.c.id===id)||!!GSTATE.hiddenHabits?.some(x=>x.id===id)
 }
-const hubNames={habits:'Hábitos',steps:'Hitos',goals:'Objetivos'}
+const hubNames={habits:'Hábitos',steps:'Hitos',goals:'Objetivos',ids:'Identidades'}
 function hubHeader(){
  return `<div class="dash-top hubTop"><div class="ns-title" id="ns-title">Gestionar</div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button>
  <div class="hubTabs" role="group" aria-label="Qué querés gestionar">${Object.entries(hubNames).map(([key,title])=>`<button type="button" data-hub="${key}" aria-pressed="${manager.page===key}">${title}</button>`).join('')}</div></div>`
@@ -3976,8 +3990,8 @@ function hubRoad(sheet){
  sheet.onscroll=()=>{if(rmSheet?.habs&&manager===state)state.scroll=sheet.scrollTop}
 }
 
-function rmOpenHabs(event){
- manager={page:'habits',positions:{},steps:{goalId:'',search:''},goals:{archived:false,search:''},anchor:event?.currentTarget?.id==='hm-habs'?{y:event.currentTarget.getBoundingClientRect().top}:null,view:'active',search:'',scroll:0,selected:new Set(),notice:'',multi:false}
+function rmOpenHabs(event,page='habits'){
+ manager={page,positions:{},steps:{goalId:'',search:''},goals:{archived:false,search:''},anchor:event?.currentTarget?.id==='hm-habs'?{y:event.currentTarget.getBoundingClientRect().top}:null,view:'active',search:'',scroll:0,selected:new Set(),notice:'',multi:false}
  showManager()
 }
 function showManager(){
@@ -4061,6 +4075,7 @@ function refreshBackLabel(sheet){
 function rmRenderHabs(sheet){
  const state=manager
  sheet.className='dash-sheet manager'
+ if(state.page==='ids')return rmRenderIds(sheet)
  if(state.page!=='habits')return hubRoad(sheet)
  const lists={active:activeHabits(),arch:HABITS.filter(h=>isArch(h.id)),bin:habitBin().map(x=>x.c)}
  const labels={active:'Activos',arch:'Archivados',bin:'Papelera'}
@@ -4070,7 +4085,7 @@ function rmRenderHabs(sheet){
  sheet.innerHTML=hubHeader()+`
  <div class="manageTabs">${Object.keys(lists).map(k=>`<button data-list="${k}" aria-pressed="${k===state.view}">${labels[k]} <small>${lists[k].length}</small></button>`).join('')}</div>
  <div class="manageTools"><input id="filterHab" aria-label="Buscar hábito" type="search" placeholder="Buscar hábito" value="${esc(state.search)}"><button id="hb-new">＋ Nuevo</button></div>
- <details class="moreSettings"><summary>Personalizar identidades, descansos y XP</summary><div class="habitActions"><button id="goIds">Identidades</button><button id="goRest">Descansos</button><button id="goXp">Valores de XP</button></div></details>
+ <details class="moreSettings"><summary>Descansos y XP</summary><div class="habitActions"><button id="goRest">Descansos</button><button id="goXp">Valores de XP</button></div></details>
  <div class="manageHelp"><p>${help[state.view]}</p><button id="selectHab">${state.multi?'Cancelar':'Seleccionar'}</button></div>
  <div role="status" class="manageNote">${esc(state.notice)}</div>
  <div id="manageRows"></div>
@@ -4095,7 +4110,7 @@ function rmRenderHabs(sheet){
  rows()
  sheet.onscroll=()=>{if(rmSheet?.habs&&manager===state)state.scroll=sheet.scrollTop}
  q('#filterHab').oninput=e=>{state.search=e.target.value;rows()}
- q('#goIds').onclick=rmOpenIds
+
  q('#goRest').onclick=rmOpenRest
  q('#goXp').onclick=rmOpenXp
  q('.moreSettings').open=!!state.options
@@ -4273,7 +4288,7 @@ function rmRenderEdHab(sheet){
   }
   sheet.scrollTop=0;
 }
-function rmOpenIds(){rmSheet={ids:true};rmRenderSheet();rmShow()}
+function rmOpenIds(){rmOpenHabs(null,'ids')}
 let pendingIdentity=false, identityDraft=null
 function startIdentities(){
  pendingIdentity=true
@@ -4283,24 +4298,25 @@ function startIdentities(){
 }
 function rmRenderWelcome(sheet){rmRenderIds(sheet,true)}
 function rmRenderIds(sheet,first=false){
- const draft=first?(identityDraft??={c:''}):Object.fromEntries(activeKeys().map(k=>[k,ID_CFG[k].label]))
+ const draft=first?(identityDraft??={c:''}):(manager.idDraft??=Object.fromEntries(activeKeys().map(k=>[k,ID_CFG[k].label])))
  const used=new Set([...GSTATE.goals,...GSTATE.cust,...habitBin().map(x=>x.c),...Object.values(PSTATE.xp)].map(x=>x.k))
  const examples={c:'Lector curioso',a:'Docente creativo',t:'Deportista constante'}
  const keys=()=>xpKeys.filter(k=>Object.hasOwn(draft,k))
- sheet.className='dash-sheet'
- sheet.innerHTML=`<div class="dash-top"><div><div class="dash-kicker">${first?'BIENVENIDO A THE GAME':'TUS IDENTIDADES'}</div><div class="ns-title" tabindex="-1" id="ns-title">¿En quién querés convertirte?</div></div>
- ${first?'':'<button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button>'}</div>
- ${first?document.querySelector('#rules-panel .gamePromise').outerHTML:''}
- <p class="ns-desc">Empezá con una identidad. Podés tener hasta tres y sumar otra más adelante. Tus identidades te acompañan de una temporada a otra.</p>
+ const read=first?null:xpReader()
+ sheet.className=first?'dash-sheet':'dash-sheet manager'
+ sheet.innerHTML=(first?`<div class="dash-top"><div><div class="dash-kicker">BIENVENIDO A THE GAME</div><div class="ns-title" tabindex="-1" id="ns-title">¿En quién querés convertirte?</div></div></div>
+ ${document.querySelector('#rules-panel .gamePromise').outerHTML}
+ <p class="ns-desc">Empezá con una identidad. Podés tener hasta tres y sumar otra más adelante. Tus identidades te acompañan de una temporada a otra.</p>`:hubHeader()+`<div class="idIntro"><b>¿En quién querés convertirte?</b><small id="idCount"></small></div>`)+`
  <form id="idForm"><div id="idFields"></div>
  <button type="button" class="ed-add" id="idAdd">＋ Agregar otra identidad</button>
  <p class="ed-msg" role="alert" id="idError"></p>
  <button type="submit" class="ns-btn">${first?'Continuar al Road map':'Guardar identidades'}</button></form>
- ${first?`<button class="ed-add" id="recoverProfile">Abrir otro perfil o importar respaldo</button><p class="ns-note">Tus datos se guardan en este navegador. Hacé una copia desde Mi perfil. ${nativeStore.getItem('the_game_v6')?'Detectamos tu versión anterior. Podés combinar tu plantilla y progreso al importar.':''}</p>`:`<p class="ns-note">Podés quitar identidades sin actividad. Las que tienen objetivos, hábitos o XP conservan su historial aunque cambies su nombre.</p><button type="button" class="ed-danger" id="id-def">Restaurar nombres originales</button>`}`
+ ${first?`<button class="ed-add" id="recoverProfile">Abrir otro perfil o importar respaldo</button><p class="ns-note">Tus datos se guardan en este navegador. Hacé una copia desde Mi perfil. ${nativeStore.getItem('the_game_v6')?'Detectamos tu versión anterior. Podés combinar tu plantilla y progreso al importar.':''}</p>`:`<p class="ns-note">Tocá un nombre para editarlo. Tu XP se conserva. Solo podés quitar identidades sin objetivos, hábitos ni historial.</p><button type="button" id="id-def">Restaurar nombres originales</button>`}`
  const q=s=>sheet.querySelector(s)
  function paint(focus){
   const list=keys()
-  q('#idFields').innerHTML=list.map((k,i)=>`<div class="identityInput"><label class="ed-f"><span style="color:var(--${k}-text)">● Identidad ${i+1}</span><input data-id="${k}" required maxlength="22" autocomplete="off" value="${esc(draft[k])}" placeholder="Ej. ${examples[k]}"></label>${list.length>1&&!used.has(k)?`<button type="button" aria-label="Quitar identidad ${i+1}" data-remove="${k}">Quitar</button>`:''}</div>`).join('')
+  if(!first)q('#idCount').textContent=list.length+' de 3'
+  q('#idFields').innerHTML=list.map((k,i)=>`<div class="identityInput" style="--identity:var(--${k}-text)"><label class="ed-f"><span>Identidad ${i+1}${first?'':`<small aria-hidden="true">${read(k).total} XP</small>`}</span><input data-id="${k}" required maxlength="22" autocomplete="off" value="${esc(draft[k])}" placeholder="Ej. ${examples[k]}"></label>${list.length>1&&!used.has(k)?`<button type="button" aria-label="Quitar identidad ${i+1}" data-remove="${k}" title="Quitar identidad">−</button>`:''}</div>`).join('')
   q('#idAdd').style.display=list.length===3?'none':''
   q('#idError').textContent=''
   sheet.querySelectorAll('[data-id]').forEach(el=>el.oninput=()=>{draft[el.dataset.id]=el.value;q('#idError').textContent=''})
@@ -4325,8 +4341,13 @@ function rmRenderIds(sheet,first=false){
    names.add(value);ids[k]=name
   }
   GSTATE.cfg.ids=ids;GSTATE.cfg.activeIds=keys();GSTATE.onboarded=true
+  if(!first){manager.idDraft=null;manager.scroll=0}
   pendingIdentity=false;identityDraft=null
   applyIds();saveGoals();finishHabitChange()
+  if(!first){
+   const notice=document.querySelector('#idForm .ns-btn')
+   if(notice){notice.textContent='✓ Guardado';setTimeout(()=>notice.textContent='Guardar identidades',1500)}
+  }
   if(first){
    goRoadmap()
    const next=betaPanel('Tu primer objetivo',`<p class="ns-desc">¿Qué querés lograr como <b>${esc(ids[keys()[0]])}</b>? Elegí un objetivo, definí un hito que demuestre tu avance y sumá un hábito para sostenerlo.</p><button class="ns-btn" id="w-start">Crear mi primer objetivo</button><button class="ed-add" id="w-ex">Cargar un ejemplo para explorar</button>`)
@@ -5364,7 +5385,7 @@ function renderHome(){
   const host=document.getElementById('tab-home'),td=today(),se=seasonNow();
   let html='';
   if(!GSTATE.goals.length&&!HABITS.length)html+=`<div data-home="start" class="hm-card"><div class="dash-h"><span>Cómo empezar</span></div><p class="ns-note" style="margin:0 0 8px">Elegí un objetivo que te acerque a quien querés ser. Elegí un hito que demuestre tu avance y un hábito que lo sostenga.</p><button type="button" class="ns-btn" id="em-goal">＋ Crear objetivo</button><button type="button" class="ed-add" id="em-hab">＋ Crear hábito</button><button type="button" class="ed-add" id="em-ex">Cargar un ejemplo</button></div>`;
-  html='<section aria-label="Identidades" class="allIdentityXP"><button type="button" class="identityEdit" onclick="rmOpenIds()">Identidades <span>Editar ›</span></button>'+identityCards()+'</section>'+seasonCard(se,td)+dailyCard()+html
+  html='<section aria-label="Identidades" class="allIdentityXP">'+identityCards()+'</section>'+seasonCard(se,td)+dailyCard()+html
   html+=mondayHTML().replace('class="hm-card','data-home="monday" class="hm-card');
   const linkedCard=habCardHTML(activeMs().filter(m=>m.count&&!m.locked&&!rmIsDone(m)&&rmStatus(m)!=='lock').slice(0,8),'Hábitos');
   const pendD=pendingDebts();
@@ -5389,7 +5410,7 @@ function renderHome(){
   html+=`<div data-home="diagnosis" class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+
     items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pp en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
     :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
-  html+=`<div data-home="settings" class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button class="hm-row" onclick="appearance()"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">Cambiar los nombres: ${activeKeys().map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
+  html+=`<div data-home="settings" class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button class="hm-row" onclick="appearance()"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">${activeKeys().map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
 
  const singles=activeHabits().filter(h=>!habChain(h.id)?.length)
  if(linkedCard||singles.length)html+='<div data-home="habits">'+linkedCard+(singles.length?'<div class="hm-card"><div class="dash-h"><span>Hábitos diarios y semanales</span></div>'+singles.map(h=>{
