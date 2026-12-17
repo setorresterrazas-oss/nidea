@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.5 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.5.1 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1055,7 +1055,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.5</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.5.1</div>
     <button class="lookLaunch" onclick="appearance()"><i></i><i></i><i></i>Apariencia</button>
   </div>
   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
@@ -1086,7 +1086,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>4 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.5</div>
+  <div class="gd-h2">Guía rápida · Beta 1.5.1</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1124,7 +1124,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <details class="gd-sec"><summary>Novedades · Personalizá tu día</summary><div class="gd-body">
   <p><b>Íconos.</b> Al crear o editar un hábito, abrí Ícono del hábito. Elegí entre 48 opciones, pegá un emoji o tocá Sin ícono. Guardá el hábito.</p>
   <p><b>Inicio → Organizar inicio.</b> Tocá el nombre de una tarjeta para ocultarla o mostrarla. Movela con las flechas y guardá. Restablecer recupera el orden original y muestra todo lo disponible.</p>
-  <p><b>Inicio → Concentración.</b> En Próximas acciones, tocá un hito para marcarlo o completar sus misiones. Más acciones muestra el resto. En Avances de hoy podés corregir lo que registraste. Los cambios se reflejan en el mapa, Inicio y Revisión. Pasá a Hábitos para marcar uno o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. Los contadores se registran desde sus hábitos o el mapa. También ves tareas de hoy o vencidas, eventos de todo el día y los que empiezan dentro de una hora o ya empezaron. Tocá Salir para volver.</p>
+  <p><b>Inicio → Concentración.</b> Próximas acciones agrupa las misiones pendientes de cada hito por bloque semanal. Tocá un hito para marcarlo o completar sus misiones. Más acciones muestra el resto. En Avances de hoy podés corregir lo que registraste. Los cambios se reflejan en el mapa, Inicio y Revisión. Pasá a Hábitos para marcar uno o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. Los contadores se registran desde sus hábitos o el mapa. También ves tareas de hoy o vencidas, eventos de todo el día y los que están en curso o empiezan en los próximos 60 minutos. Los eventos finalizados siguen en Tu día. Tocá Salir para volver.</p>
   <p><b>Apariencia → Avatar y emblemas.</b> Elegí tu símbolo y guardá el estilo. Tu récord de Progress XP desbloquea emblemas a los 30, 120, 270 y 480 puntos. Al subir de nivel o rango aparece un aviso breve fuera de Concentración.</p>
   </div></details>
   <details class="gd-sec" id="gd-own"><summary>Apariencia y colores</summary><div class="gd-body">
@@ -1320,7 +1320,7 @@ function organizeHome(){
  }
 }
 let inFocus=false,focusScroll=0
-let focusPane='map'
+let focusPane='map',focusEvents=''
 function openFocus(){
  if(inFocus)return
  focusPane='map';focusScroll=window.scrollY;inFocus=true
@@ -1354,6 +1354,7 @@ function drawFocus(){
   return `<button class="focusRow" data-do="${esc(h.id)}"><span class="focusCheck" aria-hidden="true">${checked?'✓':''}</span><span>${esc(habitTitle(h))}<small>${slot?esc(slot.time)+' · ':''}${goal&&!goal.archived?esc(goal.name)+' · ':''}${isLocked(h.id)?'Bloqueado · ver penalidades':m.target?esc(v+' / '+m.target+' '+m.unit):checked?'Completado · tocar para revisar':esc(ID_CFG[h.k].label)}</small></span></button>`
  }
  const commitments=focusCommitments()
+ focusEvents=JSON.stringify(commitments.map(x=>x.key))
  const map=focusPane==='map',wasOpen=host.querySelector('#finishedMap')?.open
  const completed=activeMs().filter(m=>!m.locked&&((rmIsDone(m)&&(m.count?PSTATE.count[m.id]?.includes(td):PSTATE.done[planKey(m)]?.d===td))||m.missions.some(x=>PSTATE.mis[x.id]===td)))
  const history=completed.map(m=>{
@@ -3139,7 +3140,12 @@ function nextActions(n,_x,mon=weekMonday(today())){
    }
    const prior=weekly.get(m.id)
    const hint={block,priority:target.m.pri||2,part:m===target.m?(it.k==='x'?r.title:''):'Para desbloquear '+target.m.title}
-   if(!prior||prior.priority>hint.priority)weekly.set(m.id,hint)
+   const item=prior||{block,priority:hint.priority,blocks:new Map()}
+   item.priority=Math.min(item.priority,hint.priority)
+   const parts=item.blocks.get(block)||new Set()
+   if(hint.part)parts.add(hint.part)
+   item.blocks.set(block,parts)
+   weekly.set(m.id,item)
   }
   add(target.m)
  }
@@ -3157,7 +3163,7 @@ function nextActions(n,_x,mon=weekMonday(today())){
   const pri=m.pri||2,priority=Math.min(pri,plan?.priority||pri)
   const unlock=list.filter(x=>!rmIsDone(x.m)&&x.m.req.includes(m.id)).length
   const score=[urgent?0:scheduled?1:2,plan?0:1,priority,g.prio||2,se?.pri.includes(g.id)?0:1,due||'9999',-(m.w||1),-unlock,plan?.block||3]
-  const label=[scheduled?.join(' · '),'Prioridad '+['','alta','media','baja'][pri],plan?'Bloque '+plan.block:'',plan?.part,priority<pri?'Desbloquea prioridad '+['','alta','media','baja'][priority]:'',due?(m.due?'':'Objetivo · ')+(due<td?'Vencido · ':due===td?'Hoy':'')+(due===td?'':fmtShort(due)):'',m.count?rmCount(m)+'/'+m.count:''].filter(Boolean).join(' · ')
+  const label=[scheduled?.join(' · '),'Prioridad '+['','alta','media','baja'][pri],plan?[...plan.blocks].map(([b,parts])=>['Bloque '+b,...parts].join(' · ')).join(' · '):'',priority<pri?'Desbloquea prioridad '+['','alta','media','baja'][priority]:'',due?(m.due?'':'Objetivo · ')+(due<td?'Vencido · ':due===td?'Hoy':'')+(due===td?'':fmtShort(due)):'',m.count?rmCount(m)+'/'+m.count:''].filter(Boolean).join(' · ')
   out.push({g,m,plan,urgent,scheduled,label,score})
  }
  return out.sort((a,b)=>{
@@ -4704,7 +4710,7 @@ async function ggCal(generation){
     const until=e.end?.dateTime?localStr(new Date(Date.parse(e.end.dateTime)-1)):e.end?.date?addDays(e.end.date,-1):start
     for(let i=0;i<7;i++){
      const date=addDays(td,i)
-     if(date>=start&&date<=(until<start?start:until))items.push({key:JSON.stringify(['e',id,e.id]),date,time:dt&&date===start?hm(dt):'',title:e.summary||'Sin título',source:'Calendar',end:Date.parse(e.end?.dateTime||'')||0})
+     if(date>=start&&date<=(until<start?start:until))items.push({key:JSON.stringify(['e',id,e.id]),date,startAt:dt?.getTime()||0,time:dt&&date===start?hm(dt):'',title:e.summary||'Sin título',source:'Calendar',end:Date.parse(e.end?.dateTime||'')||0})
     }
    }
   }catch(e){errors.push('Calendar · '+e.message)}
@@ -4901,7 +4907,7 @@ function wireCal(host){
 }
 function focusCommitments(){
  const now=Date.now()
- return googleRows().filter(x=>x.source==='Tasks'?x.date&&x.date<=today():x.date===today()&&(!x.time||Date.parse(x.date+'T'+x.time)<=now+3600000)).sort(agendaSort)
+ return googleRows().filter(x=>x.source==='Tasks'?x.date&&x.date<=today():x.date===today()&&(!x.end||x.end>now)&&(!x.time||(x.startAt||Date.parse(x.date+'T'+x.time))<=now+3600000)).sort(agendaSort)
 }
 
 function rmRenderGg(sheet){
@@ -5666,7 +5672,15 @@ let agendaDate=today()
 setInterval(()=>{
  syncPaint()
  if(agendaDate!==today()){agendaDate=today();lastAttempt=0;rmRefresh()}
- if(inFocus&&!rmSheet&&!document.hidden&&!document.getElementById('todayOnly').contains(document.activeElement))drawFocus()
+ if(inFocus&&!rmSheet&&!document.hidden&&focusPane==='map'&&focusEvents!==JSON.stringify(focusCommitments().map(x=>x.key))){
+  const host=document.getElementById('todayOnly'),current=document.activeElement
+  const inside=host.contains(current),key=current.dataset?.task
+  drawFocus()
+  if(inside){
+   const target=key?[...host.querySelectorAll('[data-task]')].find(b=>b.dataset.task===key):current.id?document.getElementById(current.id):null
+   ;(target||host.querySelector('[aria-pressed=true]')).focus({preventScroll:true})
+  }
+ }
  if(!document.hidden&&(inFocus||curTab==='home')&&Date.now()-lastAttempt>600000)refreshAgenda()
 },60000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncPaint();if(agendaDate!==today()){agendaDate=today();lastAttempt=0;rmRefresh()}else if(curTab==='home'||inFocus)repaintAgenda()}})
