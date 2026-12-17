@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.4 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.5 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -973,6 +973,9 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .focusHead button{padding:0 20px}.focusHead span{font-size:14px;font-weight:600}
 .focusDate{color:var(--muted);margin:32px 0 6px;font-size:14px}
 #todayOnly h1{letter-spacing:-.035em;font:600 32px/1.2 Inter,sans-serif;margin-bottom:18px}
+#focusTabs{display:flex;padding:4px;background:var(--bg3);border-radius:15px;gap:4px}
+#focusTabs button{flex:1 1 auto;min-height:46px;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:12px;font:600 14px/1.3 Inter,sans-serif;cursor:pointer}
+#focusTabs [aria-pressed=true]{background:var(--bg);color:var(--text);border-color:var(--brass)}
 .focusBar{height:5px;background:var(--bg4);border-radius:8px;overflow:hidden}
 .focusBar i{display:block;height:100%;background:var(--up)}
 #todayOnly summary,#todayOnly h2{font:500 14px Inter,sans-serif;color:var(--muted);margin:20px 0 4px;padding:12px 0}
@@ -1017,6 +1020,20 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 :root[data-skin=original] .rm-bar{background:#110e09}
 :root[data-skin=original] #rules-panel{--border:#fff1da1c;--border2:#fff1da2b;--border3:#fff1da40}
 :root[data-skin=original] #rules-panel .gd-sec[open] summary:after{color:var(--muted)}
+
+#cloudBadge{display:block;max-width:100%;margin:-5px 0 3px auto;padding:7px 12px;min-height:44px;border:1px solid var(--border2);border-radius:14px;background:var(--bg2);font:500 12px Inter,sans-serif;color:var(--text);cursor:pointer}
+#cloudBadge[data-warn=true]{color:var(--down)}
+.inFocus #cloudBadge{display:none}
+.agendaTabs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.agendaTabs button,.agendaRow{font:500 13px/1.4 Inter,sans-serif;min-height:44px;padding:7px 8px;border-radius:10px;color:var(--text);background:var(--bg2);border:1px solid var(--border);cursor:pointer}
+.agendaTabs button{flex:auto;font-size:12px}
+.agendaTabs button[aria-pressed=true]{color:var(--on-key,#201406);background:var(--gold)}
+.agendaList{max-height:42dvh;overflow:auto;margin-bottom:10px}
+.agendaRow{display:block;width:100%;border:0;border-bottom:1px solid var(--border2);border-radius:0;background:none;text-align:left;overflow-wrap:anywhere;padding:11px 3px;font-size:15px}
+.agendaRow small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.agendaCard .rm-actions{margin:0}
+.agendaStamp,#driveResults,.gg-st{overflow-wrap:anywhere}
+.agendaCard .agendaStamp{margin:8px 0 0}
 </style><style id="skinVars"></style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1038,7 +1055,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.4</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.5</div>
     <button class="lookLaunch" onclick="appearance()"><i></i><i></i><i></i>Apariencia</button>
   </div>
   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
@@ -1047,7 +1064,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   </div>
 </div>
 
-<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button><button onclick="rmOpenHabs()">Gestionar</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
+<button id="cloudBadge" onclick="openGoogle()">☁ Google</button><div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button><button onclick="rmOpenHabs()">Gestionar</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
   <button type="button" role="tab" id="tb-home" data-tab="home" aria-selected="true" aria-controls="tab-home">Inicio</button>
   <button type="button" role="tab" id="tb-roadmap" data-tab="roadmap" aria-selected="false" aria-controls="tab-roadmap" tabindex="-1">Road map</button>
   <button type="button" role="tab" id="tb-habits" data-tab="habits" aria-selected="false" aria-controls="tab-habits" tabindex="-1">Hábitos</button>
@@ -1069,7 +1086,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>4 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.4</div>
+  <div class="gd-h2">Guía rápida · Beta 1.5</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1095,10 +1112,19 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     La <b>temporada</b> define el período, cómo repartís tu esfuerzo entre áreas (editable) y qué objetivos son prioritarios. Inicio te muestra si el esfuerzo real coincide con lo previsto.<br><br>
     El <b>diagnóstico</b> compara el avance del mapa con la constancia de los últimos 14 días. Cada día con actividad en el mapa o práctica de un hábito activo vinculado cuenta una sola vez. Podés ajustar los umbrales.
   </div></details>
+  <details class="gd-sec"><summary>Prioridades de la semana</summary><div class="gd-body"><p>En Revisión, elegí hitos o misiones en los bloques 1 y 2. En Editar hito, fijá su prioridad. El peso mide el avance.</p><p>Concentración y Próximas acciones ponen primero los vencimientos de hoy y atrasados. Siguen las reservas de hoy y luego las demás acciones. Dentro de cada grupo priorizan la previsión de esta semana, la prioridad del hito, la del objetivo y la temporada. Desempatan por fecha, peso y pasos que desbloquea. Si falta un requisito, te proponen resolverlo. Sin fecha propia se usa la del objetivo.</p></div></details>
+  <details class="gd-sec" id="gd-day"><summary>Tu día · Calendar, Tasks y Road map</summary><div class="gd-body">
+  <p>En <b>Inicio → Tu día</b>, tocá Reservar tiempo para asignar día y hora a un hito, misión o hábito. El horario se guarda en tu plan. Tocá la reserva para cambiarla o quitarla. Si ocultaste la tarjeta, recuperala en Organizar inicio.</p>
+  <p>Hoy incluye vencidos y hábitos de hoy. Mañana y 7 días muestran reservas, eventos y vencimientos. Pendientes incluye tareas sin fecha. Siguientes prioriza el Road map.</p>
+  <p>Conectá Google arriba y tocá Actualizar Google. Tocá una tarea o evento para vincularlo con una misión o hábito. Confirmá el resultado o abrí el registro de hoy. Calendar y Tasks son de solo lectura. Los vínculos son locales y se quitan al desconectar.</p></div></details>
+  <details class="gd-sec" id="gd-sync"><summary>Google Drive · Copias y recuperación</summary><div class="gd-body">
+  <p>Tocá la nube. Usá el ID de cliente anterior si aparece o seguí los pasos de configuración. Reconectá al abrir de nuevo la app. Revisá la fecha de la última copia y guardá antes de salir. La copia automática necesita una sesión activa y 20 segundos sin cambios.</p>
+  <p>Para rescatar versiones anteriores, usá el mismo proyecto y cuenta de Google. Elegí <b>Recuperar copias en otro perfil</b>. La versión personal requiere Perfil_personal.json. Las copias beta recuperadas siguen vinculadas al mismo archivo al reconectar.</p>
+  <p>En caso de conflicto descargá un respaldo local desde Perfiles. Traer la copia reemplaza el perfil actual. Forzar el guardado reemplaza la versión de Drive. Los cambios no se fusionan.</p></div></details>
   <details class="gd-sec"><summary>Novedades · Personalizá tu día</summary><div class="gd-body">
   <p><b>Íconos.</b> Al crear o editar un hábito, abrí Ícono del hábito. Elegí entre 48 opciones, pegá un emoji o tocá Sin ícono. Guardá el hábito.</p>
   <p><b>Inicio → Organizar inicio.</b> Tocá el nombre de una tarjeta para ocultarla o mostrarla. Movela con las flechas y guardá. Restablecer recupera el orden original y muestra todo lo disponible.</p>
-  <p><b>Inicio → Concentración.</b> Primero aparecen los hitos que vencen hoy o están atrasados. Si no hay ninguno, podés adelantar el siguiente hito simple disponible. Después, tocá un hábito para marcarlo o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. Los contadores se registran desde sus hábitos o el mapa. Las tareas de Google quedan en Inicio. Tocá Salir para volver.</p>
+  <p><b>Inicio → Concentración.</b> En Próximas acciones, tocá un hito para marcarlo o completar sus misiones. Más acciones muestra el resto. En Avances de hoy podés corregir lo que registraste. Los cambios se reflejan en el mapa, Inicio y Revisión. Pasá a Hábitos para marcar uno o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. Los contadores se registran desde sus hábitos o el mapa. También ves tareas de hoy o vencidas, eventos de todo el día y los que empiezan dentro de una hora o ya empezaron. Tocá Salir para volver.</p>
   <p><b>Apariencia → Avatar y emblemas.</b> Elegí tu símbolo y guardá el estilo. Tu récord de Progress XP desbloquea emblemas a los 30, 120, 270 y 480 puntos. Al subir de nivel o rango aparece un aviso breve fuera de Concentración.</p>
   </div></details>
   <details class="gd-sec" id="gd-own"><summary>Apariencia y colores</summary><div class="gd-body">
@@ -1126,10 +1152,6 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <details class="gd-sec" id="gd-mon"><summary><span class="gd-ic">⏰</span>Aviso del lunes</summary><div class="gd-body">
     Los lunes, si todavía no armaste la previsión, aparece una tarjeta en Inicio: <b>“Revisá la semana”</b>. Un toque te lleva directo a Revisión. Se va sola cuando completás la previsión y la podés descartar por hoy con la ✕.
   </div></details>
-
-  <details class="gd-sec" id="gd-day"><summary><span class="gd-ic">🗓</span>Tu día: Calendar, tareas y siguientes acciones</summary><div class="gd-body">Si conectaste Google, <b>Tu día</b> muestra los eventos de hoy y mañana, tus tareas y las próximas acciones del Road map. Para elegir calendarios, entrá en Ajustes → Google.</div></details>
-
-  <details class="gd-sec" id="gd-sync"><summary><span class="gd-ic">☁️</span>Sincronización con Google Drive</summary><div class="gd-body">Configurá Google desde <b>Inicio → Ajustes → Google</b> con tu ID de cliente. Guardá la copia del perfil en Drive. Traer una copia reemplaza el progreso local y no fusiona cambios. Para transferir perfiles entre navegadores, usá el respaldo JSON.</div></details>
 
   <details class="gd-sec" id="gd-app"><summary><span class="gd-ic">📲</span>Instalar como app</summary><div class="gd-body">En Chrome para celular, abrí el menú ⋮ y elegí <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>. Si abre un perfil vacío, importá tu respaldo desde el menú del perfil.</div></details>
   
@@ -1249,7 +1271,7 @@ function wireIconPicker(sheet){
    p.querySelector('summary').focus({preventScroll:true})
  }
 }
-const homeNames={start:'Primeros pasos',goals:'Objetivos prioritarios',next:'Siguientes acciones',habits:'Hábitos',season:'Temporada',monday:'Aviso del lunes',calendar:'Tu día · Google',routine:'Mi rutina',debt:'Penalidades',strategy:'Progreso estratégico',discipline:'Disciplina',diagnosis:'Diagnóstico',settings:'Ajustes'}
+const homeNames={start:'Primeros pasos',goals:'Objetivos prioritarios',calendar:'Tu día',next:'Próximas acciones',habits:'Hábitos',season:'Temporada',monday:'Aviso del lunes',routine:'Mi rutina',debt:'Penalidades',strategy:'Progreso estratégico',discipline:'Disciplina',diagnosis:'Diagnóstico',settings:'Ajustes'}
 function homePrefs(cfg){
  const keys=Object.keys(homeNames),known=k=>keys.includes(k)
  return {order:[...new Set([...(Array.isArray(cfg?.order)?cfg.order.filter(known):[]),...keys])],hidden:Array.isArray(cfg?.hidden)?cfg.hidden.filter(known):[]}
@@ -1298,11 +1320,12 @@ function organizeHome(){
  }
 }
 let inFocus=false,focusScroll=0
+let focusPane='map'
 function openFocus(){
  if(inFocus)return
- focusScroll=window.scrollY;inFocus=true
+ focusPane='map';focusScroll=window.scrollY;inFocus=true
  document.body.classList.add('inFocus')
- document.getElementById('todayOnly').hidden=false
+ document.getElementById('todayOnly').hidden=false; if(Date.now()-lastAttempt>600000)refreshAgenda()
  drawFocus();window.scrollTo(0,0);document.getElementById('endFocus').focus({preventScroll:true})
 }
 function leaveFocus(){
@@ -1324,25 +1347,41 @@ function focusList(td){
 function drawFocus(){
  if(!inFocus)return
  const td=today(),list=focusList(td),done=list.filter(h=>D[h.id].hist.includes(td)),remaining=list.filter(h=>!D[h.id].hist.includes(td))
- const tasks=activeMs().filter(m=>!m.locked&&!m.count&&m.due&&m.due<=td&&rmStatus(m)==='avail').sort((a,b)=>a.due.localeCompare(b.due))
- const suggestion=tasks.length?null:nextAction()
+ const ranked=nextActions(Infinity)
  const host=document.getElementById('todayOnly')
  const row=(h,checked)=>{
-  const m=habMeta(h.id),goal=areaOf(m.goal),v=D[h.id].entries?.[td]?.amount??(checked?m.target:0)
-  return `<button class="focusRow" data-do="${esc(h.id)}"><span class="focusCheck" aria-hidden="true">${checked?'✓':''}</span><span>${esc(habitTitle(h))}<small>${goal&&!goal.archived?esc(goal.name)+' · ':''}${isLocked(h.id)?'Bloqueado · ver penalidades':m.target?esc(v+' / '+m.target+' '+m.unit):checked?'Completado · tocar para revisar':esc(ID_CFG[h.k].label)}</small></span></button>`
+  const m=habMeta(h.id),goal=areaOf(m.goal),slot=GSTATE.cfg.slots?.find(x=>x.id===h.id&&x.date===td),v=D[h.id].entries?.[td]?.amount??(checked?m.target:0)
+  return `<button class="focusRow" data-do="${esc(h.id)}"><span class="focusCheck" aria-hidden="true">${checked?'✓':''}</span><span>${esc(habitTitle(h))}<small>${slot?esc(slot.time)+' · ':''}${goal&&!goal.archived?esc(goal.name)+' · ':''}${isLocked(h.id)?'Bloqueado · ver penalidades':m.target?esc(v+' / '+m.target+' '+m.unit):checked?'Completado · tocar para revisar':esc(ID_CFG[h.k].label)}</small></span></button>`
  }
- const n=remaining.length+tasks.length,expanded=host.querySelector('details')?.open
+ const commitments=focusCommitments()
+ const map=focusPane==='map',wasOpen=host.querySelector('#finishedMap')?.open
+ const completed=activeMs().filter(m=>!m.locked&&((rmIsDone(m)&&(m.count?PSTATE.count[m.id]?.includes(td):PSTATE.done[planKey(m)]?.d===td))||m.missions.some(x=>PSTATE.mis[x.id]===td)))
+ const history=completed.map(m=>{
+  const names=m.missions.filter(x=>PSTATE.mis[x.id]===td).map(x=>x.t)
+  return `<button class="focusRow" data-task="${esc(m.id)}"><span>✓</span><span>${esc(m.title)}<small>${esc([areaOf(m.area).name,rmIsDone(m)?'Hito completado':'Misiones de hoy',...names].join(' · '))}</small></span></button>`
+ }).join('')
+
+ const expanded=host.querySelector('#doneFocus')?.open,moreOpen=host.querySelector('#morePlan')?.open
  host.innerHTML=`<div class="focusHead"><span>◎ Concentración</span><button id="endFocus">Salir</button></div>
- <p class="focusDate">${esc(fmtD(td))}</p><h1>${n===0?'Todo al día':n===1?'1 pendiente':n+' pendientes'}</h1>
- ${tasks.length?'<h2>Hitos con fecha</h2>':''}
- ${tasks.map(m=>`<button class="focusRow" data-task="${esc(m.id)}"><span aria-hidden="true">◇</span><span>${esc(m.title)}<small>${esc(areaOf(m.area)?.name)} · ${m.due===td?'Hoy':'Vencido · '+fmtShort(m.due)}</small></span></button>`).join('')}
- ${suggestion?`<button class="rm-next" data-task="${esc(suggestion.m.id)}"><small>Podés adelantar este hito</small>${esc(suggestion.m.title)}<span>${esc(suggestion.g.name)}</span></button>`:''}
- ${list.length?'<h2>Constancia de hoy</h2>':''}
+ <p class="focusDate">${esc(fmtD(td))}</p><h1>${map?'Tu Road map':'Tu constancia'}</h1>
+ <div id="focusTabs" role="group" aria-label="Vista de concentración"><button data-pane="map" aria-pressed="${map}">Próximas acciones</button><button data-pane="hab" aria-pressed="${!map}">Hábitos · ${done.length}/${list.length}</button></div>
+ ${map?`${focusRanks(ranked)||'<p class="ns-note">Sin hitos pendientes disponibles.</p>'}
+ ${GG.conn&&GG.cal?`<h2>Compromisos de Google</h2>${commitments.map(rowMarkup).join('')||'<p class="ns-note">Sin compromisos visibles ahora.</p>'}<button class="ed-add agendaStamp" id="focusGoogle">${esc(dayStamp())} · Google ›</button>`:''}
+ ${history?`<details id="finishedMap" ${wasOpen?'open':''}><summary>Avances de hoy · ${completed.length}</summary>${history}</details>`:''}`:`
+ ${list.length?'<h2>Constancia de hoy</h2>':'<p class="ns-note">Hoy no tenés hábitos programados.</p>'}
  ${list.length?`<div class="focusBar"><i style="width:${100*done.length/list.length}%"></i></div><p class="ns-note">${done.length} de ${list.length} hábitos completados</p>`:''}
  ${remaining.map(h=>row(h,false)).join('')}
- ${!n?'<p class="ns-desc">No quedan hábitos programados ni hitos disponibles con vencimiento hasta hoy.</p>':''}
- ${done.length?`<details ${expanded?'open':''}><summary>Completados hoy · ${done.length}</summary>${done.map(h=>row(h,true)).join('')}</details>`:''}`
+ ${list.length&&!remaining.length?'<p class="ns-desc">Completaste tus hábitos de hoy.</p>':''}
+ ${done.length?`<details id="doneFocus" ${expanded?'open':''}><summary>Completados hoy · ${done.length}</summary>${done.map(h=>row(h,true)).join('')}</details>`:''}`}`
+ host.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{
+  focusPane=b.dataset.pane;drawFocus()
+  host.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+ })
+ if(moreOpen&&host.querySelector('#morePlan'))host.querySelector('#morePlan').open=true
  host.querySelector('#endFocus').onclick=leaveFocus
+ if(host.querySelector('#focusGoogle'))host.querySelector('#focusGoogle').onclick=openGoogle
+ host.querySelectorAll('[data-agenda]').forEach(b=>b.onclick=()=>openCommitment(commitments[+b.dataset.agenda]))
+
  host.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{
    const id=b.dataset.do
    if(isLocked(id)&&!D[id].hist.includes(td))return openHabitDash(id)
@@ -3083,14 +3122,58 @@ function dependsOn(c,m,seen){
   seen=seen||{};if(seen[c.id])return false;seen[c.id]=1;
   return c.req.some(r=>r===m.id||(PTASK[r]&&dependsOn(PTASK[r],m,seen)));
 }
-// Siguiente acción: entre los pasos disponibles, prioriza objetivo importante, fecha cercana y lo que más desbloquea
-function nextActions(n,_x){
-  const c=[],se=seasonNow(),inS=g=>se&&se.pri.includes(g.id)?0:1;
-  activeGoals().forEach(g=>g.ms.forEach(m=>{if(rmStatus(m)==='avail'&&!m.count)c.push({m,g});}));
-  const unl=m=>activeMs().filter(x=>!rmIsDone(x)&&x.req.includes(m.id)).length;
-  const dd=x=>x.m.due||x.g.due||'9999';
-  c.sort((p,q)=>(inS(p.g)-inS(q.g))||(p.g.prio-q.g.prio)||(dd(p)<dd(q)?-1:dd(p)>dd(q)?1:0)||(unl(q.m)-unl(p.m))||(p.m.pri-q.m.pri));
-  return c.slice(0,n);
+// Orden estable para Inicio, Concentración, Road map y Revisión.
+function nextActions(n,_x,mon=weekMonday(today())){
+ const td=today(),se=seasonNow(),pl=plGet(mon),weekly=new Map(),goals=activeGoals()
+ const list=goals.flatMap(g=>g.ms.map(m=>({m,g}))),byId=new Map(list.map(x=>[x.m.id,x]))
+ for(const block of [1,2])for(const it of pl['b'+block]){
+  const r=plResolve(it),target=byId.get(r?.hid)
+  if(!target||r.done||rmIsDone(target.m))continue
+  const seen=new Set()
+  function add(m){
+   if(seen.has(m.id)||rmIsDone(m))return
+   seen.add(m.id)
+   if(rmStatus(m)==='lock'){
+    for(const id of m.req)if(byId.has(id))add(byId.get(id).m)
+    return
+   }
+   const prior=weekly.get(m.id)
+   const hint={block,priority:target.m.pri||2,part:m===target.m?(it.k==='x'?r.title:''):'Para desbloquear '+target.m.title}
+   if(!prior||prior.priority>hint.priority)weekly.set(m.id,hint)
+  }
+  add(target.m)
+ }
+ const times=new Map()
+ if(mon===weekMonday(td))for(const slot of localSchedule().filter(x=>x.k!=='h'&&x.date===td).sort(agendaSort)){
+  const id=plResolve(slot).hid
+  if(!times.has(id))times.set(id,[])
+  times.get(id).push(slot.time+(slot.k==='x'?' '+slot.title:''))
+ }
+ const out=[]
+ for(const {g,m} of list){
+  const scheduled=times.get(m.id)
+  const plan=weekly.get(m.id),due=m.due||g.due||'',urgent=!!due&&due<=td
+  if(rmStatus(m)!=='avail'||m.count&&!plan&&!urgent&&!scheduled&&m.pri!==1)continue
+  const pri=m.pri||2,priority=Math.min(pri,plan?.priority||pri)
+  const unlock=list.filter(x=>!rmIsDone(x.m)&&x.m.req.includes(m.id)).length
+  const score=[urgent?0:scheduled?1:2,plan?0:1,priority,g.prio||2,se?.pri.includes(g.id)?0:1,due||'9999',-(m.w||1),-unlock,plan?.block||3]
+  const label=[scheduled?.join(' · '),'Prioridad '+['','alta','media','baja'][pri],plan?'Bloque '+plan.block:'',plan?.part,priority<pri?'Desbloquea prioridad '+['','alta','media','baja'][priority]:'',due?(m.due?'':'Objetivo · ')+(due<td?'Vencido · ':due===td?'Hoy':'')+(due===td?'':fmtShort(due)):'',m.count?rmCount(m)+'/'+m.count:''].filter(Boolean).join(' · ')
+  out.push({g,m,plan,urgent,scheduled,label,score})
+ }
+ return out.sort((a,b)=>{
+  for(let i=0;i<a.score.length;i++)if(a.score[i]!==b.score[i])return a.score[i]<b.score[i]?-1:1
+  return 0
+ }).slice(0,n)
+}
+function frontActions(rows){
+ const topPlan=rows.filter(x=>x.plan&&!x.urgent).slice(0,3)
+ return rows.filter((x,i)=>x.urgent||x.scheduled||i<3||topPlan.includes(x))
+}
+function focusRanks(rows){
+ const front=frontActions(rows)
+ const extra=rows.filter(x=>!front.includes(x))
+ const button=x=>`<button class="focusRow" data-task="${esc(x.m.id)}"><span aria-hidden="true">◇</span><span>${esc(x.m.title)}<small>${esc(x.g.name)} · ${esc(x.label)}</small></span></button>`
+ return (front.length?'<h2>Prioridades del Road map</h2>':'')+front.map(button).join('')+(extra.length?`<details id="morePlan"><summary>Más acciones · ${extra.length}</summary>${extra.map(button).join('')}</details>`:'')
 }
 function nextAction(){return nextActions(1)[0]||null;}
 
@@ -3187,7 +3270,7 @@ function renderRoadmap(){
     `;
   const head=`<div class="rm-sum"><span>Avance del plan</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
     <div class="rm-bar" style="--ik:var(--gold)"><i style="width:${tot}%"></i></div>
-    ${nx?`<button type="button" class="rm-next" data-open="${esc(nx.m.id)}"><small>Siguiente acción</small>${esc(nx.m.title)}<span>${esc(nx.g.name)}${nx.m.min?' · ~'+nx.m.min+' min':''}</span></button>`:''}
+    ${nx?`<button type="button" class="rm-next" data-open="${esc(nx.m.id)}"><small>Siguiente acción</small>${esc(nx.m.title)}<span>${esc(nx.g.name)} · ${esc(nx.label)}${nx.m.min?' · ~'+nx.m.min+' min':''}</span></button>`:''}
     <div class="rm-chips" role="group" aria-label="Objetivos" ${goals.length?'':'style="display:none"'}>
       ${goals.map(x=>{const p=rmAreaProg(x.id);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}
 
@@ -3322,8 +3405,8 @@ function rmOpenSheet(id){rmSheet={id};rmRenderSheet();rmShow();}
 function rmOpenGoal(){rmSheet={goal:true};rmRenderSheet();rmShow();}
 function rmOpenEdGoal(id){rmSheet={edGoal:true,id};rmRenderSheet();rmShow();}
 function rmOpenEdMs(id){rmSheet={edMs:true,id};rmRenderSheet();rmShow();}
-function rmRefresh(){drawFocus();
-  syncCustomHabits();
+function rmRefresh(){
+  syncCustomHabits();drawFocus();
   syncTabs();
 
   if(curTab==='stats')renderStats();
@@ -3434,7 +3517,7 @@ function rmRenderSheet(){
       <button class="ns-btn ghost" id="ns-edit" style="margin-top:10px">Editar hito</button>`;
     sheet.querySelector('#ns-edit').onclick=()=>rmOpenEdMs(t.id);
     sheet.querySelector('#ns-evid').oninput=e=>{const v=e.target.value.trim();if(v)PSTATE.ev[t.id]=v;else delete PSTATE.ev[t.id];savePlan();};
-    sheet.querySelectorAll('[data-mis]').forEach(b=>b.onclick=()=>{const id=b.dataset.mis;if(PSTATE.mis[id])delete PSTATE.mis[id];else PSTATE.mis[id]=today();savePlan();rmRenderSheet();});
+    sheet.querySelectorAll('[data-mis]').forEach(b=>b.onclick=()=>{const id=b.dataset.mis;if(PSTATE.mis[id])delete PSTATE.mis[id];else PSTATE.mis[id]=today();savePlan();rmRefresh();});
   }
   sheet.querySelector('#ns-close').onclick=rmHide;
   sheet.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
@@ -4366,7 +4449,7 @@ function plBlockHTML(pl,b,label){
 function plHTML(mon){
   const pl=plGet(mon),empty=!pl.b1.length&&!pl.b2.length;
   return `<div class="dash-h" style="margin-top:14px"><span>Previsión de la semana</span>${empty?'<button type="button" class="hm-link" id="pl-sug">Sugerir</button>':''}</div>
-    <p class="ns-note" style="margin-top:0">Qué querés mover en cada bloque de estudio. Sin horarios: el tiempo lo ordena el Calendar.</p>
+    <p class="ns-note" style="margin-top:0">Elegí hitos o misiones para cada bloque. Aparecerán en Concentración y Próximas acciones durante esa semana.</p>
     ${plBlockHTML(pl,1,'Bloque 1')}${plBlockHTML(pl,2,'Bloque 2')}`;
 }
 function snHTML(mon){
@@ -4378,7 +4461,7 @@ function wirePl(host,mon){
   host.querySelectorAll('[data-pl-add]').forEach(b=>b.onclick=()=>{rmSheet={pl:true,b:+b.dataset.plAdd,mon};rmRenderSheet();rmShow();});
   host.querySelectorAll('[data-pl-rm]').forEach(b=>b.onclick=()=>{const[x,i]=b.dataset.plRm.split(':');plSet(mon)['b'+x].splice(+i,1);saveGoals();renderWeek();});
   host.querySelectorAll('[data-pl-open]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.plOpen];if(m){rmPick(m.area);setTab('roadmap');rmOpenSheet(m.id);}});
-  const sg=host.querySelector('#pl-sug');if(sg)sg.onclick=()=>{const pl=plSet(mon),a=nextActions(6,false);a.slice(0,3).forEach(x=>pl.b1.push({k:'m',id:x.m.id}));a.slice(3,6).forEach(x=>pl.b2.push({k:'m',id:x.m.id}));saveGoals();renderWeek();};
+  const sg=host.querySelector('#pl-sug');if(sg)sg.onclick=()=>{const pl=plSet(mon),a=nextActions(Infinity,false,mon).filter(x=>!x.m.count).slice(0,6);a.slice(0,3).forEach(x=>pl.b1.push({k:'m',id:x.m.id}));a.slice(3,6).forEach(x=>pl.b2.push({k:'m',id:x.m.id}));saveGoals();renderWeek();};
   const sa=host.querySelector('#sn-add');if(sa)sa.onclick=()=>{rmSheet={sn:true,id:'',mon};rmRenderSheet();rmShow();};
   host.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{rmSheet={sn:true,id:b.dataset.sn,mon};rmRenderSheet();rmShow();});
   const cs=host.querySelector('#rv-cs');if(cs)cs.onclick=()=>{rmSheet={cs:true};rmRenderSheet();rmShow();};
@@ -4469,168 +4552,429 @@ function wireMonday(host){
 
 
 // ── Google: Drive (copia), Calendar (lectura) y app instalable (v47) ──
-const GG_KEY='tgc_gcfg',GG_FILE='tg_beta_'+pid+'.json',CAL_KEY='tgc_cal';
+const GG_KEY='tgc_gcfg',CAL_KEY='tgc_cal';
 const GG_SCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/tasks.readonly';
 let GG=(function(){const d={cid:'',auto:false,cal:true,calIds:['primary'],lastRemote:'',lastSync:'',conn:false};try{return Object.assign(d,JSON.parse(db.getItem(GG_KEY)||'{}'));}catch(e){return d;}})();
+const GG_FILE=/^tg_beta_[a-zA-Z0-9_-]+[.]json$/.test(GG.remoteName)?GG.remoteName:'tg_beta_'+pid+'.json'
 let CAL=(function(){try{return JSON.parse(db.getItem(CAL_KEY)||'null');}catch(e){return null;}})();
 let ggTok=null,ggTimer=null,ggConflict=false,ggInst=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ggInst=e;});
-function ggSave(){try{db.setItem(GG_KEY,JSON.stringify(GG));}catch(e){}}
+function ggSave(){try{db.setItem(GG_KEY,JSON.stringify(GG));}catch(e){}syncPaint()}
 function ggLoadGIS(){return new Promise((res,rej)=>{
   if(window.google&&google.accounts&&google.accounts.oauth2)return res();
   const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';
   sc.onload=()=>res();sc.onerror=()=>rej(new Error('No se pudo cargar Google. ¿Hay conexión?'));document.head.appendChild(sc);});}
 function ggToken(){
+  const nonce=serial
   if(ggTok&&ggTok.exp>Date.now()+60000)return Promise.resolve(ggTok.t);
   if(!GG.cid)return Promise.reject(new Error('Falta el ID de cliente.'));
   return ggLoadGIS().then(()=>new Promise((res,rej)=>{
     const tc=google.accounts.oauth2.initTokenClient({client_id:GG.cid,scope:GG_SCOPE,
-      callback:r=>{if(r&&r.access_token){ggTok={t:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1000};GG.conn=true;ggSave();res(ggTok.t);}else rej(new Error('Google no dio permiso'+(r&&r.error?' ('+r.error+')':'')+'.'));},
+      callback:r=>{if(nonce!==serial)return rej(Error('La conexión cambió.'));if(r&&r.access_token){ggTok={t:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1000};GG.conn=true;ggSave();res(ggTok.t);}else rej(new Error('Google no dio permiso'+(r&&r.error?' ('+r.error+')':'')+'.'));},
       error_callback:e=>rej(new Error('No se pudo abrir el permiso de Google'+(e&&e.type?' ('+e.type+')':'')+'. Tocá Conectar de nuevo.'))});
     tc.requestAccessToken({prompt:GG.conn?'':'consent'});
   }));
 }
 async function ggFetch(url,opt){
-  const t=await ggToken();
+  if(!tokenLive())throw Error('Tocá Reconectar con Google.');const t=ggTok.t;
   const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+t},(opt&&opt.headers)||{})}));
-  if(r.status===401){ggTok=null;throw new Error('La sesión de Google venció. Tocá Conectar.');}
+  if(r.status===401){if(ggTok?.t===t)ggTok=null;syncPaint();throw new Error('La sesión de Google venció. Tocá Conectar.');}
   if(r.status===403)throw new Error('Google negó el permiso (¿está activada la API en tu proyecto?).');
   if(!r.ok)throw new Error('Google respondió '+r.status+'.');
   return r;
 }
 async function ggFind(){
-  const r=await ggFetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields='+encodeURIComponent('files(id,modifiedTime)')+'&q='+encodeURIComponent("name='"+GG_FILE+"'"));
-  const j=await r.json();return (j.files&&j.files[0])||null;
+  const r=await ggFetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields='+encodeURIComponent('files(id,modifiedTime)')+'&q='+encodeURIComponent("trashed=false and name='"+GG_FILE+"'"));
+  const j=await r.json();if(j.files?.length>1)throw Error('Hay varias copias con el mismo nombre. Abrí Recuperar copias.');return j.files?.[0]||null;
 }
-async function ggPush(force){
+async function writeDrive(force,generation){
   const f=await ggFind();
-  if(f&&!force&&(!GG.lastRemote||f.modifiedTime>GG.lastRemote)){ggConflict=true;throw new Error(GG.lastRemote?'Hay una copia más nueva en Drive (de otro dispositivo). Traela o reemplazala a propósito.':'Ya hay una copia en Drive y este dispositivo nunca se sincronizó. Elegí si traerla o reemplazarla.');}
-  const body=buildBackup();let r;
+  if(generation!==serial)throw Error('La conexión cambió.')
+  if(f&&(!force&&(!GG.lastRemote||f.modifiedTime!==GG.lastRemote||GG.remoteId&&GG.remoteId!==f.id)||force&&GG.reviewed!==f.id+'|'+f.modifiedTime)){ggConflict=true;GG.reviewed=f.id+'|'+f.modifiedTime;throw new Error(GG.lastRemote?'Hay una copia más nueva en Drive (de otro dispositivo). Traela o reemplazala a propósito.':'Ya hay una copia en Drive y este dispositivo nunca se sincronizó. Elegí si traerla o reemplazarla.');}
+  const body=JSON.stringify({app:'THE GAME',version:'beta-2',exportedAt:new Date().toISOString(),data:{tgc_data:D,tgc_goals:GSTATE,tgc_plan:PSTATE}});let r;
   if(f)r=await ggFetch('https://www.googleapis.com/upload/drive/v3/files/'+f.id+'?uploadType=media&fields=id,modifiedTime',{method:'PATCH',headers:{'Content-Type':'application/json'},body});
   else{const b='tgb'+Date.now();r=await ggFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:'--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:GG_FILE,parents:['appDataFolder']})+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+b+'--'});}
-  const j=await r.json();GG.lastRemote=j.modifiedTime;GG.lastSync=new Date().toISOString();ggConflict=false;ggSave();
+  const j=await r.json();if(generation!==serial)return;GG.remoteId=j.id;GG.lastRemote=j.modifiedTime;GG.lastSync=new Date().toISOString();ggConflict=false;ggSave();
 }
 async function ggPull(){
-  const f=await ggFind();if(!f)throw new Error('Todavía no hay copia en Drive.');
+  const generation=serial,version=changeSeq;const f=await ggFind();if(!f)throw new Error('Todavía no hay copia en Drive.');
   const r=await ggFetch('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media');
   let obj;try{obj=JSON.parse(await r.text());}catch(e){throw new Error('La copia de Drive no es válida.');}
   if(!(obj&&obj.app==='THE GAME'&&obj.data&&obj.data.tgc_data))throw new Error('La copia de Drive no parece de THE GAME.');
+  if(serial!==generation||changeSeq!==version||!rmSheet?.gg)throw Error('Cambió el perfil o cerraste el panel. Volvé a elegir la copia.')
   return{obj,f};
 }
 function ggApply(o){
+  if(cloudBusy)throw Error('Hay una copia en curso.')
+  if(!Array.isArray(o.obj.data.tgc_goals?.goals)||!o.obj.data.tgc_plan)throw Error('Respaldo incompleto.')
   db.setItem('tgc_before_import',buildBackup());
+  clearTimeout(ggTimer);readyCloud=false
+  GG.pending=false;GG.conflict=false;GG.remoteId=o.f.id;ggConflict=false
   BACKUP_KEYS.forEach(k=>{if(o.obj.data[k]!=null)db.setItem(k,JSON.stringify(o.obj.data[k]));});
   GG.lastRemote=o.f.modifiedTime;GG.lastSync=new Date().toISOString();ggSave();
   setTimeout(()=>location.reload(),400);
 }
-function ggDirty(){
-  if(!GG||!GG.auto||!GG.conn||ggConflict||!ggTok)return;
-  clearTimeout(ggTimer);ggTimer=setTimeout(()=>{ggPush(false).catch(()=>{});},20000);
+let cloudBusy=false,cloudErr='',reading=false,agendaErr='',serial=0,changeSeq=0,readyCloud=false,calDay='hoy',lastAttempt=0
+const tokenLive=()=>!!ggTok&&ggTok.exp>Date.now()+60000
+function openGoogle(){rmSheet={gg:true};rmRenderSheet();rmShow()}
+function syncLabel(){
+ if(failed)return 'Error local'
+ if(cloudBusy)return 'Guardando…'
+ if(ggConflict||GG.conflict)return 'Conflicto en Drive'
+ if(cloudErr)return 'Error en Drive'
+ if(!GG.conn)return 'Conectar Google'
+ if(!tokenLive())return GG.pending?'Pendiente · reconectar':'Reconectar Google'
+ if(GG.pending)return 'Cambios pendientes'
+ if(!GG.lastSync)return 'Sin copia'
+ return 'Copia guardada'
 }
-async function ggCal(){
-  const d0=today(),from=new Date(d0+'T00:00:00'),to=new Date(addDays(d0,2)+'T00:00:00');
-  const ids=(Array.isArray(GG.calIds)&&GG.calIds.length)?GG.calIds:['primary'];
-  const hm=x=>new Date(x).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});
-  let okN=0,lastErr=null,items=[];
-  for(const id of ids){
-    try{
-      const r=await ggFetch('https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(id)+'/events?singleEvents=true&orderBy=startTime&maxResults=50&timeMin='+encodeURIComponent(from.toISOString())+'&timeMax='+encodeURIComponent(to.toISOString())+'&fields='+encodeURIComponent('items(id,summary,start)'));
-      const j=await r.json();okN++;
-      (j.items||[]).forEach(e=>{const dt=e.start&&e.start.dateTime;items.push({date:dt?localStr(new Date(dt)):(e.start&&e.start.date)||d0,time:dt?hm(dt):'',title:String(e.summary||'(sin título)')});});
-    }catch(e){lastErr=e;}
-  }
-  if(!okN)throw lastErr||new Error('No se pudo leer el Calendar.');
-  items.sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'00:00').localeCompare(b.time||'00:00'));
-  let tasks=[],tErr='';
+function clock15(t){return t?new Date(t).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'nunca'}
+function syncPaint(){
+ const b=document.getElementById('cloudBadge')
+ if(!b)return
+ b.textContent='☁ '+syncLabel()
+ b.dataset.warn=String(!!(failed||cloudErr||ggConflict||GG.conflict))
+ const el=document.getElementById('syncDetail')
+ if(el)el.textContent=syncLabel()+' · Última copia '+clock15(GG.lastSync)+(cloudErr?' · '+cloudErr:'')
+}
+function cloudFail(e){
+ cloudErr=e.message||'No se pudo contactar con Drive.'
+ GG.conflict=ggConflict||!!GG.conflict;ggSave();syncPaint()
+}
+function scheduleCloud(){
+ clearTimeout(ggTimer)
+ if(GG.pending&&GG.auto&&GG.conn&&tokenLive()&&!ggConflict&&!GG.conflict&&!cloudBusy&&!failed)
+ ggTimer=setTimeout(()=>ggPush(false).catch(()=>{}),20000)
+}
+function ggDirty(){
+ if(!readyCloud||!GG.cid)return
+ changeSeq++
+ if(!GG.pending){GG.pending=true;ggSave()}
+ syncPaint();scheduleCloud()
+}
+async function ggPush(force){
+ if(cloudBusy||failed)throw Error('Revisá el estado del guardado antes de continuar.')
+ if(!tokenLive())throw Error('Tocá Reconectar con Google.')
+ clearTimeout(ggTimer)
+ const generation=serial,rev=changeSeq
+ cloudBusy=true;cloudErr='';syncPaint()
+ try{
+  await writeDrive(force,generation)
+  if(generation!==serial)return
+  GG.pending=changeSeq!==rev;GG.conflict=false;ggSave()
+ }catch(e){if(generation===serial)cloudFail(e);throw e}
+ finally{cloudBusy=false;syncPaint();if(!cloudErr)scheduleCloud()}
+}
+function clearAgenda(){
+ serial++;CAL=null;reading=false;lastAttempt=0;agendaErr='';db.removeItem(CAL_KEY)
+}
+function repaintAgenda(){
+ if(curTab==='home')renderHome()
+ if(inFocus)drawFocus()
+ syncPaint()
+}
+async function refreshAgenda(){
+ if(reading||!GG.conn||!GG.cal||!tokenLive())return
+ const generation=serial
+ reading=true;lastAttempt=Date.now();agendaErr=''
+ document.querySelectorAll('.agendaStamp').forEach(e=>e.textContent='Actualizando Google…')
+ try{await ggCal(generation)}catch(e){if(generation===serial)agendaErr=e.message}
+ finally{if(generation===serial){reading=false;repaintAgenda()}}
+}
+async function googlePages(url,field='items'){
+ let token='',rows=[]
+ do{
+  const page=await (await ggFetch(url+(token?'&pageToken='+encodeURIComponent(token):''))).json()
+  rows.push(...(page[field]||[]));token=page.nextPageToken
+ }while(token)
+ return rows
+}
+async function ggCal(generation){
+ const td=today(),from=new Date(td+'T00:00:00'),to=new Date(addDays(td,7)+'T00:00:00')
+ const items=[],tasks=[],errors=[],ids=GG.calIds?.length?GG.calIds:['primary']
+ const hm=d=>d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})
+ for(const id of ids){
+  if(generation!==serial)return
   try{
-    const lr=await (await ggFetch('https://tasks.googleapis.com/tasks/v1/users/@me/lists?maxResults=20&fields='+encodeURIComponent('items(id,title)'))).json();
-    for(const l of (lr.items||[])){
-      const tr=await (await ggFetch('https://tasks.googleapis.com/tasks/v1/lists/'+encodeURIComponent(l.id)+'/tasks?showCompleted=false&showHidden=false&maxResults=100&fields='+encodeURIComponent('items(id,title,due,status)'))).json();
-      (tr.items||[]).forEach(t=>{if(t.title&&t.status!=='completed')tasks.push({list:l.title||'',title:String(t.title),due:t.due?String(t.due).slice(0,10):''});});
+   const url='https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(id)+'/events?'+new URLSearchParams({singleEvents:true,orderBy:'startTime',maxResults:250,timeMin:from.toISOString(),timeMax:to.toISOString(),fields:'nextPageToken,items(id,start,end,summary,status)'})
+   for(const e of await googlePages(url)){
+    if(!e.start||e.status==='cancelled')continue
+    const dt=e.start.dateTime?new Date(e.start.dateTime):null
+    const start=dt?localStr(dt):e.start.date
+    const until=e.end?.dateTime?localStr(new Date(Date.parse(e.end.dateTime)-1)):e.end?.date?addDays(e.end.date,-1):start
+    for(let i=0;i<7;i++){
+     const date=addDays(td,i)
+     if(date>=start&&date<=(until<start?start:until))items.push({key:JSON.stringify(['e',id,e.id]),date,time:dt&&date===start?hm(dt):'',title:e.summary||'Sin título',source:'Calendar',end:Date.parse(e.end?.dateTime||'')||0})
     }
-    tasks.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
-  }catch(e){tErr=e.message||'No se pudieron leer las tareas.';}
-  CAL={d:d0,at:Date.now(),items,tasks,tErr};
-  try{db.setItem(CAL_KEY,JSON.stringify(CAL));}catch(e){}
+   }
+  }catch(e){errors.push('Calendar · '+e.message)}
+ }
+ try{
+  const base='https://tasks.googleapis.com/tasks/v1/'
+  const lists=await googlePages(base+'users/@me/lists?maxResults=100&fields=nextPageToken,items(id,title)')
+  for(const l of lists){
+   if(generation!==serial)return
+   try{
+    const url=base+'lists/'+encodeURIComponent(l.id)+'/tasks?showCompleted=false&showHidden=false&maxResults=100&fields=nextPageToken,items(id,title,status,due)'
+    const open=await googlePages(url)
+    for(const t of open)if(t.title&&t.status!=='completed')tasks.push({key:JSON.stringify(['t',l.id,t.id]),date:t.due?.slice(0,10)||'',title:t.title,source:'Tasks',list:l.title})
+    for(const key of Object.keys(GG.links||{})){
+     const [type,list,id]=JSON.parse(key)
+     if(type!=='t'||list!==l.id||open.some(t=>t.id===id))continue
+     const ref=GG.links[key]
+     if(ref.k!=='x'||PSTATE.mis[ref.id]||!linkedLabel(ref))continue
+     const r=await ggFetch(base+'lists/'+encodeURIComponent(list)+'/tasks/'+encodeURIComponent(id))
+     const t=await r.json()
+     if(!t.deleted&&t.status==='completed'&&t.title&&ref.k==='x'&&linkedLabel(ref))tasks.push({key,date:td,title:t.title,source:'Tasks',list:l.title,confirmed:true})
+    }
+   }catch(e){errors.push('Tasks · '+e.message)}
+  }
+ }catch(e){errors.push('Tasks · '+e.message)}
+ if(generation!==serial)return
+ CAL={v:15,d:td,at:Date.now(),items,tasks,tErr:[...new Set(errors)].join(' · ')}
+ db.setItem(CAL_KEY,JSON.stringify(CAL))
 }
 async function ggCalList(){
-  const r=await ggFetch('https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=reader&fields='+encodeURIComponent('items(id,summary,primary)'));
-  const j=await r.json();return j.items||[];
+ return googlePages('https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=reader&fields=nextPageToken,items(id,summary,primary)')
 }
-let calDay='hoy';
-function calCardHTML(){
-  if(!GG.conn||!GG.cal)return '';
-  const td=today(),ok=CAL&&CAL.d===td,tm=addDays(td,1);
-  const nT=ok?CAL.items.filter(x=>x.date===td).length:0,nM=ok?CAL.items.filter(x=>x.date===tm).length:0;
-  const tk=ok&&CAL.tasks?CAL.tasks:[],nx=nextActions(6,false);
-  const seg=[['hoy','Hoy'+(ok?' · '+nT:'')],['man','Mañana'+(ok?' · '+nM:'')],['tar','Tareas'+(ok&&CAL.tasks?' · '+tk.length:'')],['sig','Siguientes']];
-  let body='';
-  if(calDay==='sig'){
-    body=nx.length?`<div class="cal-list">${nx.map(x=>`<button type="button" class="hm-row" data-nx="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join('')}</div>`:'<p class="ns-note" style="margin:0">No hay hitos disponibles.</p>';
-  }else if(!ok){
-    body='<p class="ns-note" style="margin:0">Tocá actualizar para traer tu día.</p>';
-  }else if(calDay==='tar'){
-    if(CAL.tErr)body=`<p class="ns-note" style="margin:0;color:var(--down)">${esc(CAL.tErr)} Activá la Google Tasks API en tu proyecto y tocá Conectar de nuevo para dar el permiso.</p>`;
-    else body=tk.length?`<div class="cal-list">${tk.map(t=>{const lb=!t.due?'':t.due<td?'<span style="color:var(--down)">Atrasada · '+fmtShort(t.due)+'</span>':t.due===td?'Hoy':fmtShort(t.due);return `<div class="cal-it"><b>${lb||'Sin fecha'}</b><span>${esc(t.title)}${t.list?' <small style="color:var(--muted)">· '+esc(t.list)+'</small>':''}</span></div>`;}).join('')}</div>`:'<p class="ns-note" style="margin:0">No tenés tareas pendientes en Google Tasks.</p>';
-  }else{
-    const day=calDay==='man'?tm:td,L=CAL.items.filter(x=>x.date===day);
-    body=L.length?`<div class="cal-list" tabindex="0" aria-label="Eventos, deslizá para ver todos">`+L.map(x=>`<div class="cal-it"><b>${x.time||'Todo el día'}</b><span>${esc(x.title)}</span></div>`).join('')+`</div>`+(L.length>6?`<p class="ns-note" style="margin:6px 0 0">Deslizá para ver los ${L.length} eventos.</p>`:''):`<p class="ns-note" style="margin:0">Sin eventos ${calDay==='man'?'mañana':'hoy'}.</p>`;
+function legacyGoogle(){
+ const out=[]
+ for(const [k,label] of [['the_game_gcfg','personal'],['tgc_gcfg','general']]){
+  try{const x=JSON.parse(nativeStore.getItem(k));if(x?.cid&&x.cid!==GG.cid)out.push({label,cid:x.cid,ids:x.calIds})}catch{}
+ }
+ return out
+}
+async function listBackups(box){
+ box.textContent='Buscando copias…'
+ const url='https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=trashed%3Dfalse&orderBy=modifiedTime%20desc&fields=nextPageToken,files(id,name,modifiedTime)'
+ const files=(await googlePages(url,'files')).filter(f=>['the_game_backup.json','the_game_clean_backup.json'].includes(f.name)||/^tg_beta_[a-zA-Z0-9_-]+\.json$/.test(f.name))
+ box.innerHTML=files.length?'<p class="ns-note">Se abre una copia en otro perfil local. Tu perfil actual se conserva. Para la versión personal, seleccioná también Perfil_personal.json.</p><label class="ed-f">Plantilla personal opcional<input type="file" accept=".json" id="oldTemplate"></label>':'No encontramos copias en este proyecto de Google.'
+ files.forEach(f=>{
+  const b=document.createElement('button');b.className='ed-add'
+  b.textContent=(f.name===GG_FILE?'Este perfil':f.name==='the_game_backup.json'?'Original personal':f.name==='the_game_clean_backup.json'?'Original general':f.name)+' · '+clock15(f.modifiedTime)
+  box.appendChild(b)
+  b.onclick=async()=>{
+   b.disabled=true
+   try{
+    const generation=serial,input=box.querySelector('#oldTemplate').files[0]
+    const obj=await (await ggFetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(f.id)+'?alt=media')).json()
+    const data=convert(f.name==='the_game_backup.json'&&input?[obj,JSON.parse(await input.text())]:[obj])
+    if(!data.tgc_data||!Array.isArray(data.tgc_goals?.goals))throw Error('Copia incompleta')
+    if(serial!==generation||!box.isConnected) return
+    const id=uid('p'),profiles=readProfiles()
+    for(const [k,v] of Object.entries(data))nativeStore.setItem(profileKey+id+':'+k,JSON.stringify(v))
+    if(f.name.startsWith('tg_beta_'))nativeStore.setItem(profileKey+id+':'+GG_KEY,JSON.stringify({cid:GG.cid,remoteName:f.name,lastRemote:f.modifiedTime,remoteId:f.id,lastSync:f.modifiedTime,auto:false,conn:false}))
+    profiles[id]='Recuperado · '+clock15(f.modifiedTime)
+    nativeStore.setItem(listKey,JSON.stringify(profiles));enterProfile(id)
+   }catch(e){b.disabled=false;box.querySelector('[role=status]')?.remove();const note=document.createElement('p');note.setAttribute('role','status');note.textContent=e.message;box.prepend(note)}
   }
-  return `<div class="hm-card"><div class="dash-h"><span>Tu día</span><button type="button" class="hm-link" id="cal-r">↻ Actualizar</button></div>
-    <div class="ed-seg" id="cal-seg" style="margin-bottom:8px">${seg.map(x=>`<button type="button" data-d="${x[0]}" aria-pressed="${calDay===x[0]}">${x[1]}</button>`).join('')}</div>${body}<p class="ns-note" id="cal-m" role="status"></p></div>`;
+ })
+}
+function googleRows(){
+ if(!GG.conn||!GG.cal||CAL?.v!==15||CAL.d!==today())return []
+ return [...CAL.items,...CAL.tasks].filter(x=>!x.confirmed||GG.links?.[x.key]&&!linkDone(GG.links[x.key]))
+}
+function linkDone(ref){
+ return ref?.k==='x'?!!PSTATE.mis[ref.id]:ref?.k==='h'?D[ref.id]?.hist.includes(today()):false
+}
+function linkedLabel(ref){
+ if(!ref)return ''
+ if(ref.k==='h'){const h=activeHabits().find(h=>h.id===ref.id);return h?habitTitle(h):''}
+ const x=plResolve(ref)
+ return x&&!x.g.archived?x.title:''
+}
+function agendaOptions(includeHitos=false){
+ const opts=[]
+ for(const g of activeGoals())for(const m of g.ms){
+  if(rmStatus(m)!=='avail')continue
+  if(includeHitos)opts.push({k:'m',id:m.id,title:g.name+' · '+m.title})
+  for(const x of m.missions)if(!PSTATE.mis[x.id])opts.push({k:'x',id:x.id,title:g.name+' · '+x.t})
+ }
+ for(const h of activeHabits())opts.push({k:'h',id:h.id,title:'Hábito · '+habitTitle(h)})
+ return opts
+}
+function openCommitment(x){
+ const old=GG.links?.[x.key],name=linkedLabel(old),opts=agendaOptions()
+ const q=betaPanel(x.title,`<p class="ns-desc">${esc(x.source)} · Solo lectura. Los vínculos quedan en este navegador. Registrar acá no modifica Google.</p>
+ ${name?`<p class="ns-desc">${esc(name)}${linkDone(old)?' · Registrado':''}</p>`:''}
+ ${name&&!linkDone(old)&&(!x.date||x.date<=today())?`<button id="confirmPractice" class="ns-btn">${old.k==='h'?'Abrir registro de hoy':'Confirmar misión realizada'}</button>`:''}
+ <label class="ed-f"><span>Vincular a una misión o hábito</span><select id="refChoice"><option value="">Elegí una opción</option>${opts.map((o,i)=>`<option value="${i}">${esc(o.title)}</option>`).join('')}</select></label>
+ ${opts.length?'<button id="saveRef" class="ed-add">Guardar vínculo</button>':'<p class="ns-note">Agregá un hábito o una misión disponible en el Road map.</p>'}
+ ${old?'<button id="unlinkRef" class="ed-add">Quitar vínculo</button>':''}`)
+ const save=o=>{
+  GG.links??={}
+  if(o)GG.links[x.key]={k:o.k,id:o.id};else delete GG.links[x.key]
+  ggSave();repaintAgenda()
+  if(o)openCommitment(x);else rmHide()
+ }
+ if(q('#saveRef'))q('#saveRef').onclick=()=>{const v=q('#refChoice').value;if(v!=='')save(opts[+v]);else q('#refChoice').focus()}
+ if(q('#unlinkRef'))q('#unlinkRef').onclick=()=>save(null)
+ if(q('#confirmPractice'))q('#confirmPractice').onclick=()=>{
+  if(old.k==='h')return logDay(old.id)
+  const m=plResolve(old)
+  if(!m||m.done||rmStatus(PTASK[m.hid])!=='avail')return rmOpenSheet(m?.hid)
+  PSTATE.mis[old.id]=today();savePlan();rmHide();rmRefresh()
+ }
+}
+function dayStamp(){
+ if(!GG.conn)return 'Google opcional · conectá Calendar y Tasks'
+ if(!GG.cal)return 'Agenda de Google oculta'
+ if(reading)return 'Actualizando Google…'
+ if(agendaErr)return agendaErr
+ const cache=CAL?.v===15&&CAL.d===today()
+ return [tokenLive()?'':'Reconectá para actualizar',cache?'Google · '+clock15(CAL.at):'Sin datos de Google para hoy',cache?CAL.tErr:''].filter(Boolean).join(' · ')
+}
+function rowMarkup(x,i){
+ const ref=x.key&&GG.links?.[x.key],label=linkedLabel(ref)
+ const when=x.date?(x.date<today()?'Vencido · ':'')+(x.date===today()?'Hoy':fmtShort(x.date)):'Sin fecha'
+ return `<button type="button" class="agendaRow" data-agenda="${i}"><span>${esc(x.title)}</span><small>${esc([when,x.time,x.source,x.list,x.confirmed?'Completada en Google':'',label?('↗ '+label+(linkDone(ref)?' ✓':'')):''].filter(Boolean).join(' · '))}</small></button>`
+}
+function agendaSort(a,b){return ((a.date||'9999')+(a.time||'99:99')).localeCompare((b.date||'9999')+(b.time||'99:99'))}
+function localSchedule(){
+ const td=today(),rows=[]
+ for(const slot of GSTATE.cfg.slots||[]){
+  const title=linkedLabel(slot)
+  if(!title||slot.date<td||slot.k==='h'&&D[slot.id]?.hist.includes(slot.date)||slot.k!=='h'&&(plResolve(slot).done||rmStatus(PTASK[plResolve(slot).hid])!=='avail'))continue
+  rows.push({...slot,title,source:'Mi plan'})
+ }
+ return rows
+}
+function planSlot(slot){
+ const choices=agendaOptions(true)
+ if(!choices.length)return goRoadmap()
+ const q=betaPanel('Reservar tiempo',`<p class="ns-note">Se guarda en THE GAME. Tus fechas límite y Google quedan intactos.</p>
+ <label class="ed-f">Actividad<select id="slotRef">${choices.map((o,i)=>`<option value="${i}" ${slot?.id===o.id?'selected':''}>${esc(o.title)}</option>`).join('')}</select></label>
+ <div class="ed-row"><label class="ed-f">Día<input type="date" min="${today()}" id="slotDay" required value="${esc(slot?.date||addDays(today(),calDay==='man'?1:0))}"></label><label class="ed-f">Hora<input id="slotAt" required type="time" value="${esc(slot?.time||'09:00')}"></label></div>
+ <button class="ns-btn" id="slotSave">Guardar horario</button>${slot?'<button class="ed-add" id="unslot">Quitar horario</button>':''}`)
+ function commit(add){
+  const a=choices[+q('#slotRef').value],date=q('#slotDay').value,time=q('#slotAt').value
+  if(add&&(!q('#slotDay').reportValidity()||!q('#slotAt').reportValidity()))return
+  const list=(GSTATE.cfg.slots||[]).filter(x=>x!==slot&&x.uid!==slot?.uid&&x.date>=today()&&!(add&&a.id===x.id&&date===x.date))
+  if(add)list.push({uid:uid('s'),k:a.k,id:a.id,date,time})
+  GSTATE.cfg.slots=list;saveGoals();rmHide();repaintAgenda()
+ }
+ q('#slotSave').onclick=()=>commit(true)
+ if(slot)q('#unslot').onclick=()=>commit(false)
+}
+function agendaRows(){
+ const td=today(),tom=addDays(td,1),end=addDays(td,6),slots=localSchedule()
+ const rows=[...googleRows(),...slots]
+ const scheduled=(id,date)=>slots.some(x=>x.id===id&&x.date===date)
+ for(const m of activeMs()){
+  if(!m.due||rmStatus(m)!=='avail'||scheduled(m.id,m.due))continue
+  rows.push({k:'m',id:m.id,date:m.due,title:m.title,source:'Hito · '+areaOf(m.area).name})
+ }
+ if(calDay==='hoy'||calDay==='tar')for(const h of focusList(td)){
+  if(!D[h.id].hist.includes(td)&&!scheduled(h.id,td))rows.push({k:'h',id:h.id,date:td,title:habitTitle(h),source:'Hábito'})
+ }
+ if(calDay==='sig')return nextActions(6).map(({m,g,label})=>({k:'m',id:m.id,date:m.due,title:m.title,source:g.name+' · '+label}))
+ return rows.filter(x=>calDay==='tar'?x.source!=='Calendar':calDay==='man'?x.date===tom:calDay==='week'?x.date>=td&&x.date<=end:x.date&&(x.date===td||x.date<td&&x.source!=='Calendar')).sort(agendaSort)
+}
+function openAgendaRow(x){
+ if(!x)return
+ if(x.key)return openCommitment(x)
+ if(x.uid){
+  const q=betaPanel(x.title,`<p class="ns-desc">${esc(fmtShort(x.date))} · ${esc(x.time)}</p><button id="slotOpen" class="ns-btn">${x.k==='h'?'Ver hábito':'Abrir hito'}</button><button id="slotEdit" class="ed-add">Modificar horario</button>`)
+  q('#slotEdit').onclick=()=>planSlot(x)
+  q('#slotOpen').onclick=()=>{rmHide();if(x.k==='h'&&x.date>today())return openHabitDash(x.id);openAgendaRow({...x,uid:null})}
+  return
+ }
+ if(x.k==='h')return logDay(x.id)
+ const m=plResolve(x);if(m){rmPick(m.g.id);rmOpenSheet(m.hid)}
+}
+let displayedAgenda=[]
+function calCardHTML(){
+ displayedAgenda=agendaRows()
+ const active=tokenLive()&&GG.conn&&GG.cal
+ return `<section class="hm-card agendaCard"><div class="dash-h"><span>Tu día</span><button class="hm-link" onclick="openGoogle()">Google ›</button></div>
+ <div class="agendaTabs">${[['hoy','Hoy'],['man','Mañana'],['week','7 días'],['tar','Pendientes'],['sig','Siguientes']].map(([k,v])=>`<button data-view="${k}" aria-pressed="${calDay===k}">${v}</button>`).join('')}</div>
+ <div class="agendaList">${displayedAgenda.map(rowMarkup).join('')||'<p class="ns-note">Sin actividades para esta vista.</p>'}</div>
+ <div class="rm-actions"><button id="reserveSlot">${agendaOptions(true).length?'＋ Reservar tiempo':'Abrir Road map'}</button><button id="cal-r">${active?'Actualizar Google':'Configurar Google'}</button></div>
+ <p class="ns-note agendaStamp">${esc(dayStamp())}</p></section>`
 }
 function wireCal(host){
-  host.querySelectorAll('#cal-seg button').forEach(x=>x.onclick=()=>{calDay=x.dataset.d;renderHome();});
-  host.querySelectorAll('[data-nx]').forEach(x=>x.onclick=()=>{const m=PTASK[x.dataset.nx];if(m){rmPick(m.area);setTab('roadmap');rmOpenSheet(m.id);}});
-  const b=host.querySelector('#cal-r');if(!b)return;
-  b.onclick=()=>{const m=host.querySelector('#cal-m');if(m)m.textContent='Actualizando…';ggCal().then(()=>renderHome()).catch(e=>{const mm=document.getElementById('cal-m');if(mm)mm.textContent=e.message;});};
-  if(GG.cal&&ggTok&&(!CAL||CAL.d!==today()||Date.now()-CAL.at>600000))ggCal().then(()=>{if(curTab==='home')renderHome();}).catch(()=>{});
+ host.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{calDay=b.dataset.view;renderHome()})
+ host.querySelectorAll('[data-agenda]').forEach(b=>b.onclick=()=>openAgendaRow(displayedAgenda[+b.dataset.agenda]))
+ host.querySelector('#reserveSlot').onclick=()=>planSlot()
+ host.querySelector('#cal-r').onclick=()=>GG.conn&&GG.cal&&tokenLive()?refreshAgenda():openGoogle()
+ if(Date.now()-lastAttempt>600000)refreshAgenda()
 }
+function focusCommitments(){
+ const now=Date.now()
+ return googleRows().filter(x=>x.source==='Tasks'?x.date&&x.date<=today():x.date===today()&&(!x.time||Date.parse(x.date+'T'+x.time)<=now+3600000)).sort(agendaSort)
+}
+
 function rmRenderGg(sheet){
-  const fmt=x=>x?new Date(x).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'nunca';
+  const legacy=legacyGoogle()
   sheet.className='dash-sheet';
   sheet.innerHTML=`<div class="dash-top"><div><div class="dash-kicker">AJUSTES</div><div class="ns-title" id="ns-title">Google y app</div></div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
-    <p class="ns-desc">Tus datos se guardan en una carpeta privada de tu Drive que solo esta app puede ver, para usar THE GAME en varios dispositivos. Opcionalmente muestra tu Calendar (solo lectura).</p>
+    <p class="ns-desc">Calendar y Tasks se leen sin modificar Google. Drive guarda una copia por perfil. Al traerla se reemplaza el perfil actual, sin fusionar cambios.</p><p class="ns-note" id="syncDetail" role="status">${esc(syncLabel())} · Última copia ${clock15(GG.lastSync)}</p>
     <details class="gd-sec"><summary><span class="gd-ic">🔑</span>Cómo conseguir tu ID de cliente (una vez)</summary><div class="gd-body"><ol class="gg-steps">
       <li>Entrá a console.cloud.google.com y creá un proyecto.</li>
-      <li>En “APIs y servicios › Biblioteca” activá <b>Google Drive API</b> y <b>Google Calendar API</b>.</li>
+      <li>En “APIs y servicios › Biblioteca” activá <b>Google Drive API</b>, <b>Google Calendar API</b> y <b>Google Tasks API</b>.</li>
       <li>En “Pantalla de consentimiento” elegí <b>Externo</b>, completá lo mínimo y agregá tu mail como <b>usuario de prueba</b>.</li>
       <li>En “Credenciales › Crear credenciales › ID de cliente de OAuth” elegí <b>Aplicación web</b>.</li>
-      <li>En “Orígenes autorizados de JavaScript” poné la dirección de tu app sin ruta (ej. <b>https://tuusuario.github.io</b>).</li>
+      <li>En “Orígenes autorizados de JavaScript” poné la dirección de tu app sin ruta (ej. <b>https://setorresterrazas-oss.github.io</b>).</li>
       <li>Copiá el ID (termina en <b>.apps.googleusercontent.com</b>) y pegalo abajo.</li></ol></div></details>
     <label class="ed-f" style="margin-top:12px"><span>ID de cliente de Google</span><input id="gg-cid" value="${esc(GG.cid)}" placeholder="…apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    ${legacy.map((x,i)=>`<button class="ed-add" data-oldcid="${i}">Usar configuración ${x.label} anterior</button>`).join('')}
     <button class="ns-btn" id="gg-conn">${GG.conn?'Reconectar con Google':'Conectar con Google'}</button>
-    <div class="gg-st" id="gg-st" role="status">${GG.conn?'Conectado · última copia: '+fmt(GG.lastSync):'Sin conectar.'}</div>
-    ${GG.conn?`<button class="ns-btn ghost" id="gg-up">Guardar copia en Drive ahora</button>
+    <div class="gg-st" id="gg-st" role="status">${esc(cloudErr||(!GG.cid?'Ingresá tu ID o recuperá una configuración anterior.':''))}</div>
+    ${GG.conn?`<button class="ed-add" id="driveList">Recuperar copias en otro perfil</button><div id="driveResults"></div>
+    <button class="ns-btn ghost" id="gg-up">Guardar copia en Drive ahora</button>
     <button type="button" class="ed-danger" id="gg-down">Traer la copia de Drive (reemplaza lo de este dispositivo)</button>
-    <label class="ed-chk"><input type="checkbox" id="gg-auto" ${GG.auto?'checked':''}> Guardar copia sola unos segundos después de cada cambio</label>
-    <label class="ed-chk"><input type="checkbox" id="gg-cal" ${GG.cal?'checked':''}> Mostrar mi Calendar de hoy en Inicio</label>
+    <label class="ed-chk"><input type="checkbox" id="gg-auto" ${GG.auto?'checked':''}> Guardar tras 20 s sin cambios con la app abierta y Google conectado</label>
+    <label class="ed-chk"><input type="checkbox" id="gg-cal" ${GG.cal?'checked':''}> Mostrar Calendar y Tasks en Tu día y Concentración</label>
     <button type="button" class="ns-btn ghost" id="gg-cals" style="margin-top:8px">Elegir qué calendarios leer</button>
     <div id="gg-callist"></div>
     <button type="button" class="ed-danger" id="gg-off">Desconectar</button>`:''}
     <div class="dash-h" style="margin-top:18px"><span>Instalar como app</span></div>
     <p class="ns-note" style="margin-top:0">En el celular se instala como una app con su ícono y abre sin la barra del navegador. En Chrome: menú ⋮ › “Agregar a la pantalla principal” (o “Instalar app”).</p>
     ${ggInst?'<button class="ns-btn ghost" id="gg-inst">Instalar ahora</button>':''}`;
-  const q=x=>sheet.querySelector(x),st=(t,c)=>{const e=q('#gg-st');e.textContent=t;e.className='gg-st'+(c?' '+c:'');};
+  const q=x=>sheet.querySelector(x),st=(t,c)=>{const e=q('#gg-st');if(!e)return;e.textContent=t;e.className='gg-st'+(c?' '+c:'');};
   q('#ns-close').onclick=rmHide;
-  q('#gg-conn').onclick=()=>{
-    const v=q('#gg-cid').value.trim();
-    if(!/\.apps\.googleusercontent\.com$/.test(v)){st('Pegá el ID de cliente completo (termina en .apps.googleusercontent.com).','err');return;}
-    if(v!==GG.cid){GG.cid=v;GG.conn=false;ggTok=null;GG.lastRemote='';ggSave();}
-    ggConflict=false;
-    st('Abriendo Google…');
-    ggToken().then(()=>{GG.conn=true;ggSave();return ggFind();}).then(f=>{
-      rmRenderGg(sheet);
-      q('#gg-st').textContent=f?'Conectado. Ya hay una copia en Drive: elegí si traerla o reemplazarla.':'Conectado. Todavía no hay copia: tocá “Guardar copia”.';q('#gg-st').className='gg-st ok';
-    }).catch(e=>st(e.message,'err'));
-  };
+  let prior=null
+  sheet.querySelectorAll('[data-oldcid]').forEach(b=>b.onclick=()=>{
+   prior=legacy[+b.dataset.oldcid];q('#gg-cid').value=prior.cid;st('Revisá el ID y conectá tu cuenta. No se copiaron credenciales.')
+  })
+  const list=q('#driveList')
+  if(list)list.onclick=()=>{const box=q('#driveResults');listBackups(box).catch(e=>box.textContent=e.message)}
+  q('#gg-conn').onclick=async()=>{
+    const v=q('#gg-cid').value.trim()
+    if(!/^[a-zA-Z0-9_-]+[.]apps[.]googleusercontent[.]com$/.test(v))return st('Pegá el ID de cliente completo.','err')
+    if(cloudBusy)return st('Esperá a que termine la copia.','err')
+    if(v!==GG.cid){
+     Object.assign(GG,{cid:v,conn:false,auto:false,calIds:prior?.cid===v&&prior.ids?.length?prior.ids:['primary'],links:{},lastSync:'',lastRemote:'',remoteId:'',conflict:false})
+    }
+    clearTimeout(ggTimer);clearAgenda();ggTok=null;cloudErr='';ggSave();repaintAgenda()
+    const attempt=serial
+    st('Abriendo Google…');q('#gg-conn').disabled=true
+    try{
+     await ggToken()
+     if(serial!==attempt)return
+     refreshAgenda()
+     const f=await ggFind()
+     if(serial!==attempt)return
+     ggConflict=!!(f&&(!GG.lastRemote||GG.lastRemote!==f.modifiedTime||GG.remoteId&&GG.remoteId!==f.id))
+     GG.conflict=ggConflict
+     if(!f){GG.lastSync='';GG.lastRemote='';GG.pending=true;GG.auto=false}
+     ggSave();scheduleCloud()
+     if(!rmSheet?.gg)return
+     rmRenderGg(sheet)
+     st(ggConflict?'Drive tiene otra versión. Revisala antes de guardar.':f?'Copia localizada en Drive.':'Todavía no hay copia. Tocá Guardar copia.')
+    }catch(e){
+     if(serial!==attempt)return
+     cloudFail(e)
+     if(rmSheet?.gg){rmRenderGg(sheet);st(e.message,'err')}
+    }
+  }
   const up=q('#gg-up');if(up)up.onclick=()=>{st('Guardando…');
-    ggPush(false).then(()=>{rmRenderGg(sheet);q('#gg-st').textContent='Copia guardada en Drive.';q('#gg-st').className='gg-st ok';}).catch(e=>{st(e.message,'err');
-      if(ggConflict&&!q('#gg-force')){const b=document.createElement('button');b.type='button';b.className='ed-danger';b.id='gg-force';b.textContent='Reemplazar la copia de Drive por la de este dispositivo';up.after(b);armBtn(b,'Tocar de nuevo: se reemplaza la de Drive',()=>{st('Reemplazando…');ggPush(true).then(()=>{rmRenderGg(sheet);q('#gg-st').textContent='Copia reemplazada.';q('#gg-st').className='gg-st ok';}).catch(er=>st(er.message,'err'));});}
+    ggPush(false).then(()=>{if(!rmSheet?.gg)return;rmRenderGg(sheet);q('#gg-st').textContent='Copia guardada en Drive.';q('#gg-st').className='gg-st ok';}).catch(e=>{st(e.message,'err');
+      if(rmSheet?.gg&&ggConflict&&!q('#gg-force')){const b=document.createElement('button');b.type='button';b.className='ed-danger';b.id='gg-force';b.textContent='Reemplazar la copia de Drive por la de este dispositivo';up.after(b);armBtn(b,'Tocar de nuevo: se reemplaza la de Drive',()=>{st('Reemplazando…');ggPush(true).then(()=>{if(!rmSheet?.gg)return;rmRenderGg(sheet);q('#gg-st').textContent='Copia reemplazada.';q('#gg-st').className='gg-st ok';}).catch(er=>st(er.message,'err'));});}
     });};
   const dn=q('#gg-down');if(dn)armBtn(dn,'Tocar de nuevo: se reemplaza todo lo de acá',()=>{st('Descargando…');ggPull().then(o=>{st('Listo. Recargando…','ok');ggApply(o);}).catch(e=>st(e.message,'err'));});
-  const au=q('#gg-auto');if(au)au.onchange=()=>{GG.auto=au.checked;ggSave();};
-  const ca=q('#gg-cal');if(ca)ca.onchange=()=>{GG.cal=ca.checked;ggSave();renderHome();};
+  const au=q('#gg-auto');if(au)au.onchange=()=>{GG.auto=au.checked;ggSave();scheduleCloud();};
+  const ca=q('#gg-cal');if(ca)ca.onchange=()=>{GG.cal=ca.checked;clearAgenda();ggSave();repaintAgenda();if(GG.cal)refreshAgenda()};
   const cb=q('#gg-cals');if(cb)cb.onclick=()=>{
     const box=q('#gg-callist');box.innerHTML='<p class="ns-note">Cargando…</p>';
     ggCalList().then(L=>{
@@ -4640,13 +4984,13 @@ function rmRenderGg(sheet){
         const ids=[...box.querySelectorAll('[data-cid]:checked')].map(x=>x.dataset.cid);
         const pr=L.find(c=>c.primary);GG.calIds=ids.map(x=>(pr&&x===pr.id)?'primary':x);
         if(!GG.calIds.length)GG.calIds=['primary'];
-        ggSave();CAL=null;try{db.removeItem(CAL_KEY);}catch(e){}
+        clearAgenda();ggSave();repaintAgenda();
       });
     }).catch(e=>{box.innerHTML='<p class="ns-note" style="color:var(--down)">'+esc(e.message)+'</p>';});
   };
   const of=q('#gg-off');if(of)armBtn(of,'Tocar de nuevo: se desconecta',()=>{
     const t=ggTok&&ggTok.t;if(t&&window.google&&google.accounts&&google.accounts.oauth2)try{google.accounts.oauth2.revoke(t,()=>{});}catch(e){}
-    ggTok=null;GG.conn=false;GG.auto=false;GG.lastRemote='';ggSave();rmRenderGg(sheet);renderHome();});
+    clearTimeout(ggTimer);clearAgenda();ggTok=null;GG.conn=false;GG.auto=false;GG.links={};GG.conflict=false;ggConflict=false;cloudErr='';ggSave();rmRenderGg(sheet);repaintAgenda();});
   const ib=q('#gg-inst');if(ib)ib.onclick=()=>{ggInst.prompt();ggInst=null;ib.remove();};
 }
 
@@ -4676,8 +5020,8 @@ function renderHome(){
     return `<button type="button" class="hm-row" data-g="${esc(g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}</span><span class="hm-s">${p.total?p.pct+'%':'Definir primer hito'}${dl?' · '+dl.txt:''}</span><div class="rm-bar ${g.k}" style="margin:6px 0 0"><i style="width:${p.pct}%"></i></div></button>`;
   }).join(''):'<p class="ns-note">Creá un objetivo en el Road map para ver su avance acá.</p>')+`</div>`;
   // siguientes acciones
-  const nx=nextActions(3);
-  html+=`<div data-home="next" class="hm-card"><div class="dash-h"><span>Siguientes acciones</span><button type="button" class="hm-link" id="hm-exp">Exportar a Notion</button></div>`+(nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles por ahora.</p>')+`</div>`;
+  const nx=frontActions(nextActions(Infinity));
+  html+=`<div data-home="next" class="hm-card"><div class="dash-h"><span>Próximas acciones</span><button type="button" class="hm-link" id="hm-exp">Exportar a Notion</button></div>`+(nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles por ahora.</p>')+`<button class="ed-add" onclick="openFocus()">Ver en Concentración ›</button></div>`;
   const linkedCard=habCardHTML(activeMs().filter(m=>m.count&&!m.locked&&!rmIsDone(m)&&rmStatus(m)!=='lock').slice(0,8),'Hábitos');
   const pendD=pendingDebts();
   if(pendD.length)html+=`<div data-home="debt" class="hm-card"><div class="dash-h"><span>⚖ Penalidades pendientes</span><span>${pendD.length}</span></div><div id="hm-debts">${pendD.map(x=>debtRowHTML(x,true,'')).join('')}</div><p class="ns-note">Tocá una para marcarla como saldada.</p></div>`;
@@ -5036,7 +5380,7 @@ function reviewHTML(mon){
   const rv=(GSTATE.reviews[mon])||{};
   const rows=activeGoals().filter(g=>g.ms.length||goalSupport(g).length).map(g=>{const s=weekGoalStats(g,mon,end);return {g,s};});
   const still=rows.filter(x=>se&&se.pri.includes(x.g.id)&&!x.s.h&&!x.s.r&&!x.s.days&&!x.s.practice).map(x=>x.g.name);
-  const nx=nextActions(5,false);
+  const nx=nextActions(5,false,mon);
   return `<div class="hm-card"><div class="dash-h"><span>Revisión de la semana</span></div>
     ${rows.map(x=>`<button type="button" class="hm-row" data-g="${esc(x.g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${x.g.k}-fill)"></span>${esc(x.g.name)}</span><span class="hm-s">${x.s.h?'Hitos logrados':x.s.r||x.s.days?'En marcha':x.s.practice?'Práctica registrada':'Sin registro'}</span><span class="hm-d">${x.s.h} hito${x.s.h===1?'':'s'} · ${x.s.r} ${x.s.r===1?'repetición':'repeticiones'} · ${x.s.days} d en el mapa${goalSupport(x.g).length?' · '+x.s.practice+' d de práctica':''}</span></button>`).join('')||'<p class="ns-note">Agregá un hito o vinculá un hábito para revisar tu avance.</p>'}
     ${still.length?`<p class="ns-warn" style="margin-top:10px">Prioritarios sin movimiento esta semana: ${still.map(esc).join(', ')}. ¿Cambia la estrategia o falta constancia?</p>`:''}
@@ -5047,7 +5391,7 @@ function reviewHTML(mon){
     <label class="ed-f"><span>¿Qué ajusto?</span><textarea class="ns-evid rv" data-f="adj" maxlength="600">${esc(rv.adj||'')}</textarea></label>
     <label class="ed-f"><span>Próximo hito y hábito que voy a sostener</span><textarea class="ns-evid rv" data-f="focus" maxlength="600">${esc(rv.focus||'')}</textarea></label>
     <div class="dash-h" style="margin-top:14px"><span>Próximas acciones</span><span style="display:flex;gap:12px;justify-content:flex-end"><button type="button" class="hm-link" id="rv-cs">Copiar mi estado</button><button type="button" class="hm-link" id="rv-exp">Notion</button></span></div>
-    ${nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles.</p>'}</div>`;
+    ${nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles.</p>'}</div>`;
 }
 
 // ── Editor de objetivo ───────────────────────────────────
@@ -5115,6 +5459,7 @@ function rmRenderEdMs(sheet){
     <div class="dash-top"><div><div class="dash-kicker">${isNew?'NUEVO HITO':'EDITAR HITO'} · ${esc(g.name.toUpperCase())}</div><div class="ns-title" id="ns-title">${isNew?'Hito':esc(m.title)}</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
     <label class="ed-f"><span>Título</span><input id="ms-title" maxlength="100" value="${esc(m.title)}" placeholder="Ej. Conseguir el primer alumno"></label>
+    <label class="ed-f"><span>Prioridad del hito</span><select id="ms-pri">${[1,2,3].map(v=>`<option value="${v}" ${v===(m.pri||2)?'selected':''}>${['','Alta','Media','Baja'][v]}</option>`).join('')}</select></label>
     <label class="ed-f"><span>Nombre corto (para el mapa)</span><input id="ms-label" maxlength="22" value="${esc(isNew?'':m.label)}" placeholder="Ej. Primer alumno"></label>
     <label class="ed-f"><span>Descripción (opcional)</span><textarea id="ms-desc" maxlength="400">${esc(m.desc)}</textarea></label>
     <div class="ed-row">
@@ -5153,7 +5498,7 @@ function rmRenderEdMs(sheet){
     if(type==='count'){cnt=Math.round(+q('#ms-count').value);if(!(cnt>=1&&cnt<=99)){q('#ed-msg').textContent='La cantidad tiene que estar entre 1 y 99.';return;}}
     const o=isNew?{id:uid('m'),pri:2,min:0,linked:''}:t;
     o.title=title;o.label=q('#ms-label').value.trim()||title.slice(0,18);o.desc=q('#ms-desc').value.trim();
-    o.w=+q('#ms-w').value;o.due=q('#ms-due').value||'';
+    o.pri=+q('#ms-pri').value;o.w=+q('#ms-w').value;o.due=q('#ms-due').value||'';
     o.count=cnt;o.unit=cnt?[(q('#ms-u1').value.trim()||'vez'),(q('#ms-u2').value.trim()||'veces')]:null;
     o.locked=type==='simple'&&q('#ms-locked').checked;
     o.req=[...sheet.querySelectorAll('.ms-req:checked')].map(c=>c.value).concat(cross);
@@ -5259,10 +5604,7 @@ function renderWeek(){
 // ── RESPALDO: exportar / importar ────────────────────────
 const BACKUP_KEYS=['tgc_data','tgc_plan','tgc_goals'];
 function buildBackup(){
-  try{saveData(D);}catch(e){}
-  try{savePlan();saveGoals();}catch(e){}
-  const data={};
-  BACKUP_KEYS.forEach(k=>{try{const r=db.getItem(k);data[k]=r?JSON.parse(r):null;}catch(e){data[k]=null;}});
+  const data={tgc_data:D,tgc_plan:PSTATE,tgc_goals:GSTATE};
   return JSON.stringify({app:'THE GAME',version:'clean-4',exportedAt:new Date().toISOString(),data},null,1);
 }
 function bkMsg(t){document.getElementById('bk-msg').textContent=t;}
@@ -5318,6 +5660,16 @@ function initBackup(){
   };
 }
 
+ggConflict=!!GG.conflict
+syncPaint()
+let agendaDate=today()
+setInterval(()=>{
+ syncPaint()
+ if(agendaDate!==today()){agendaDate=today();lastAttempt=0;rmRefresh()}
+ if(inFocus&&!rmSheet&&!document.hidden&&!document.getElementById('todayOnly').contains(document.activeElement))drawFocus()
+ if(!document.hidden&&(inFocus||curTab==='home')&&Date.now()-lastAttempt>600000)refreshAgenda()
+},60000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncPaint();if(agendaDate!==today()){agendaDate=today();lastAttempt=0;rmRefresh()}else if(curTab==='home'||inFocus)repaintAgenda()}})
 showPlayer()
 ensureSeason();
 syncCustomHabits();
@@ -5328,6 +5680,7 @@ initBackup();
 document.getElementById('hab-open').onclick=rmOpenHabs;
 document.getElementById('rest-open').onclick=rmOpenRest;
 initTabs();
+readyCloud=true
 if(!GSTATE.onboarded){GSTATE.onboarded=true;saveGoals();if(!GSTATE.goals.length&&!HABITS.length){rmSheet={welcome:true};rmRenderSheet();rmShow();}}
 let _rw=window.innerWidth;
 window.addEventListener('resize',()=>{
