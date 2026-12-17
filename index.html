@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.5.2 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.5.3 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -872,7 +872,16 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
 #node-sheet .habitActions button{min-height:44px}
 @media(max-width:390px){.quickBtn{padding:6px;margin-right:3px}.moreHabit{min-width:40px}}
 #node-sheet.manager .moreSettings summary{font-size:12px;line-height:1.5;color:var(--accent-e3c987,#e3c987);padding:9px 0}
-.manager .manageTabs{position:sticky;top:53px;z-index:4;background:var(--bg2);padding:4px 0}
+.manager .manageTabs{padding:4px 0}
+.manager .hubTop{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding-bottom:6px}
+.hubTabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--border2)}
+.manager .hubTabs button[data-hub]{border:0;background:none;color:var(--muted);border-radius:0;padding:4px 0;font-size:clamp(12px,3.6vw,14px)}
+.manager .hubTabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--gold);color:var(--text);font-weight:650}
+.manager .hubItem{display:flex;align-items:center;gap:6px}
+.manager .hubItem .manageName{flex:1;min-width:0;padding:10px 4px}
+.manager .hubItem .manageName span{font-size:12px;color:var(--gold2)}
+.manager .hubItem .hubSteps{flex:none}
+.manager #hubGoal{width:100%;min-width:0;font-size:16px;min-height:44px}
 .manageNote:not(:empty){border-left:2px solid var(--gold);padding:6px 9px;background:var(--bg3)}
 .manager .manageHelp button{font-size:12px}
 @media(max-width:365px){.manager .habitActions button{font-size:12px}}
@@ -1070,7 +1079,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.5.2</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.5.3</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1101,7 +1110,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>4 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.5.2</div>
+  <div class="gd-h2">Guía rápida · Beta 1.5.3</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1147,7 +1156,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p>En <b>Elegir mis colores</b> podés cambiar el fondo, el acento y cada identidad. Las señales de calidad y alerta mantienen sus propios colores. La app ajusta el contraste. Tocá <b>Guardar estilo</b> para este perfil o <b>Cancelar</b> para descartar la prueba.</p>
   <p>Para restablecer todo, tocá <b>Volver al diseño original</b> y guardá.</p></div></details>
   <details class="gd-sec"><summary>Editar, duplicar y organizar hábitos</summary><div class="gd-body">
-  <p>Entrá en <b>Gestionar</b> o en Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
+  <p>En <b>Gestionar</b>, elegí Hábitos, Hitos u Objetivos. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>Para los hábitos también podés entrar desde Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
   <p>Al cambiar la frecuencia o los días de descanso, elegí desde hoy o desde el próximo lunes. Los días anteriores mantienen su regla. En los hábitos de rutina, desmarcá la frecuencia automática para elegirla a mano.</p>
   <p>El menú <b>Personalizar identidades, descansos y XP</b> reúne esos ajustes. Volver conserva tu búsqueda. La app recuerda la última pestaña del perfil.</p></div></details>
   <details class="gd-sec"><summary>Archivar, eliminar y recuperar</summary><div class="gd-body">
@@ -3425,7 +3434,7 @@ function rmHide(){drawFocus();
 function rmOpenSheet(id){rmSheet={id};rmRenderSheet();rmShow();}
 function rmOpenGoal(){rmSheet={goal:true};rmRenderSheet();rmShow();}
 function rmOpenEdGoal(id){rmSheet={edGoal:true,id};rmRenderSheet();rmShow();}
-function rmOpenEdMs(id){rmSheet={edMs:true,id};rmRenderSheet();rmShow();}
+function rmOpenEdMs(id,goalId){rmSheet={edMs:true,id,goalId};rmRenderSheet();rmShow();}
 function rmRefresh(){
   syncCustomHabits();drawFocus();
   syncTabs();
@@ -3753,13 +3762,81 @@ const hiddenHabits=()=>GSTATE.hiddenHabits??=[]
 function suppressed(id){
  return !!GSTATE.habitBin?.some(x=>x.c.id===id)||!!GSTATE.hiddenHabits?.some(x=>x.id===id)
 }
+const hubNames={habits:'Hábitos',steps:'Hitos',goals:'Objetivos'}
+function hubHeader(){
+ return `<div class="dash-top hubTop"><div class="ns-title" id="ns-title">Gestionar</div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button>
+ <div class="hubTabs" role="group" aria-label="Qué querés gestionar">${Object.entries(hubNames).map(([key,title])=>`<button type="button" data-hub="${key}" aria-pressed="${manager.page===key}">${title}</button>`).join('')}</div></div>`
+}
+function hubSwitch(page,goalId){
+ const m=manager
+ if(m.page===page&&!goalId)return
+ m.positions[m.page]=m.scroll
+ m.page=page;m.scroll=m.positions[page]||0;m.multi=false;m.selected.clear();m.notice=''
+ if(goalId){m.steps={goalId,search:''};m.scroll=0}
+ showManager()
+}
+function hubRoad(sheet){
+ const state=manager,steps=state.page==='steps',filters=state[state.page],all=GSTATE.goals
+ const label=steps?'hito':'objetivo',goals=activeGoals()
+ if(filters.goalId&&!goals.some(g=>g.id===filters.goalId))filters.goalId=''
+ const group=()=>steps?goals.filter(g=>!filters.goalId||g.id===filters.goalId):all.filter(g=>!!g.archived===filters.archived)
+ const tab=(a,title)=>`<button data-archive="${a}" aria-pressed="${filters.archived===a}">${title} <small>${all.filter(g=>!!g.archived===a).length}</small></button>`
+ const options=goals.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')
+ sheet.innerHTML=hubHeader()+(steps?(goals.length?`<label class="ed-f"><span>Objetivo</span><select id="hubGoal"><option value="">Todos los objetivos activos</option>${options}</select></label>`:''):`<div class="manageTabs">${tab(false,'Activos')}${tab(true,'Archivados')}</div>`)+`
+ <div class="manageTools"><input id="hubSearch" type="search" aria-label="Buscar ${label}" placeholder="Buscar ${label}" value="${esc(filters.search)}"><button id="hb-new">＋ ${steps&&goals.length?'Hito':'Objetivo'}</button></div>
+ <div role="status" class="manageNote">${esc(state.notice)}</div><div id="hubRows"></div>`
+ const q=s=>sheet.querySelector(s)
+ const norm=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ function draw(){
+  const query=norm(filters.search.trim())
+  let html=''
+  for(const g of group()){
+   const rows=steps?g.ms:[g]
+   for(const item of rows){
+    const title=steps?item.title:g.name
+    if(!norm(title+' '+g.name).includes(query))continue
+    const progress=rmAreaProg(g.id)
+    const priority=['','Alta','Media','Baja'][(steps?item.pri:g.prio)||2]
+    const status=steps?(rmIsDone(item)?'Hecho':rmStatus(item)==='lock'?'Bloqueado':'Pendiente'):progress.done+'/'+progress.total+' hitos'
+    const info=[steps?g.name:ID_CFG[g.k].label,status,'Prioridad '+priority.toLowerCase(),item.due?fmtShort(item.due):''].filter(Boolean).join(' · ')
+    html+=`<section class="manageItem hubItem"><button class="manageName" data-edit="${esc(item.id)}"><b>${esc(title)}</b><small>${esc(info)}</small><span>Editar ›</span></button>${!steps&&!g.archived?`<button class="hubSteps" data-steps="${esc(g.id)}" aria-label="Ver hitos de ${esc(title)}">Hitos ›</button>`:''}</section>`
+   }
+  }
+  q('#hubRows').innerHTML=html||`<p class="ns-desc">${query?'Sin coincidencias.':steps?goals.length?'Todavía no hay hitos. Tocá ＋ Hito para crear uno.':'Para crear un hito, primero creá un objetivo o restaurá uno archivado desde Objetivos.':filters.archived?'No hay objetivos archivados.':'Todavía no hay objetivos activos.'}</p>`
+ }
+ q('#ns-close').onclick=rmHide
+ q('#hubSearch').oninput=e=>{filters.search=e.target.value;draw()}
+ if(q('#hubGoal')){
+  q('#hubGoal').value=filters.goalId
+  q('#hubGoal').onchange=e=>{filters.goalId=e.target.value;draw()}
+ }
+ sheet.querySelectorAll('[data-archive]').forEach(b=>b.onclick=()=>{filters.archived=b.dataset.archive==='true';filters.search='';state.scroll=0;showManager()})
+ q('#hubRows').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return
+  state.scroll=sheet.scrollTop
+  if(b.dataset.steps)return hubSwitch('steps',b.dataset.steps)
+  if(steps)rmOpenEdMs(b.dataset.edit)
+  else rmOpenEdGoal(b.dataset.edit)
+ }
+ q('#hb-new').onclick=()=>{
+  state.scroll=sheet.scrollTop
+  if(!steps||!goals.length)return rmOpenEdGoal()
+  if(filters.goalId||goals.length===1)return rmOpenEdMs('',filters.goalId||goals[0].id)
+  const pick=betaPanel('¿Para qué objetivo?',`<label class="ed-f"><span>Objetivo</span><select id="pickGoal">${options}</select></label><button id="nextStep" class="ns-btn">Continuar</button>`)
+  pick('#nextStep').onclick=()=>rmOpenEdMs('',pick('#pickGoal').value)
+ }
+ draw()
+ sheet.onscroll=()=>{if(rmSheet?.habs&&manager===state)state.scroll=sheet.scrollTop}
+}
+
 function rmOpenHabs(event){
- manager={anchor:event?.currentTarget?.id==='hm-habs'?{y:event.currentTarget.getBoundingClientRect().top}:null,view:'active',search:'',scroll:0,selected:new Set(),notice:'',multi:false}
+ manager={page:'habits',positions:{},steps:{goalId:'',search:''},goals:{archived:false,search:''},anchor:event?.currentTarget?.id==='hm-habs'?{y:event.currentTarget.getBoundingClientRect().top}:null,view:'active',search:'',scroll:0,selected:new Set(),notice:'',multi:false}
  showManager()
 }
 function showManager(){
  rmSheet={habs:true}
  rmRenderSheet()
+ document.querySelectorAll('#node-sheet [data-hub]').forEach(b=>b.onclick=()=>hubSwitch(b.dataset.hub))
  rmShow()
  document.getElementById('node-sheet').scrollTop=manager.scroll
 }
@@ -3832,17 +3909,18 @@ function manageHabit(action,ids){
 }
 function refreshBackLabel(sheet){
  const b=sheet.querySelector('#ns-close')
- if(manager&&b&&!rmSheet?.habs){b.textContent='‹ Volver';b.classList.add('backToList');b.setAttribute('aria-label','Volver a gestionar hábitos')}
+ if(manager&&b&&!rmSheet?.habs){b.textContent='‹ Volver';b.classList.add('backToList');b.setAttribute('aria-label','Volver a '+hubNames[manager.page])}
 }
 function rmRenderHabs(sheet){
  const state=manager
  sheet.className='dash-sheet manager'
+ if(state.page!=='habits')return hubRoad(sheet)
  const lists={active:activeHabits(),arch:HABITS.filter(h=>isArch(h.id)),bin:habitBin().map(x=>x.c)}
  const labels={active:'Activos',arch:'Archivados',bin:'Papelera'}
  const actions={active:[['edit','Editar'],['archive','Archivar'],['delete','Eliminar']],arch:[['restore','Reactivar'],['delete','Eliminar']],bin:[['recover','Recuperar'],['purge','Borrar para siempre']]}
  const buttons=multi=>actions[state.view].filter(([a])=>!multi||a!=='edit').map(([a,label])=>`<button type="button" data-action="${a}">${label}</button>`).join('')
  const help={active:'Archivar conserva tus puntos. Eliminar mueve el hábito a la papelera.',arch:'Los hábitos archivados conservan sus puntos y dejan de generar penalidades.',bin:'Los hábitos en la papelera no suman puntos. Podés recuperarlos hasta que los borres definitivamente.'}
- sheet.innerHTML=`<div class="dash-top"><div><div class="dash-kicker">AJUSTES</div><div class="ns-title" id="ns-title">Gestionar hábitos</div></div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
+ sheet.innerHTML=hubHeader()+`
  <div class="manageTabs">${Object.keys(lists).map(k=>`<button data-list="${k}" aria-pressed="${k===state.view}">${labels[k]} <small>${lists[k].length}</small></button>`).join('')}</div>
  <div class="manageTools"><input id="filterHab" aria-label="Buscar hábito" type="search" placeholder="Buscar hábito" value="${esc(state.search)}"><button id="hb-new">＋ Nuevo</button></div>
  <details class="moreSettings"><summary>Personalizar identidades, descansos y XP</summary><div class="habitActions"><button id="goIds">Identidades</button><button id="goRest">Descansos</button><button id="goXp">Puntos XP</button></div></details>
@@ -5447,7 +5525,12 @@ function rmRenderEdGoal(sheet){
     o.name=name;o.k=k;o.goal=sheet.querySelector('#ed-goal').value.trim();o.ctx=sheet.querySelector('#ed-ctx').value.trim();
     o.cat=sheet.querySelector('#ed-cat').value;o.prio=+sheet.querySelector('#ed-prio').value;o.due=sheet.querySelector('#ed-due').value||'';
     if(isNew){GSTATE.goals.push(o);const se=seasonNow();if(se&&se.pri.length<3)se.pri.push(o.id);}
-    saveGoals();reindex();rmPick(o.id);rmHide();rmRefresh();
+    saveGoals();reindex();
+    if(manager){
+     if(isNew){manager.goals.archived=false;manager.goals.search='';manager.scroll=0}
+     if(manager.page==='steps')manager.steps.goalId=o.id
+    }else rmPick(o.id);
+    rmHide();rmRefresh();
     showToast(name,0,isNew?'Objetivo creado':'Cambios guardados');
   };
   const ar=sheet.querySelector('#ed-arch');
@@ -5467,7 +5550,7 @@ function rmRenderEdMs(sheet){
   const isNew=!rmSheet.id;
   const t=isNew?null:PTASK[rmSheet.id];
   if(!isNew&&!t){rmHide();return;}
-  const g=isNew?areaOf(rmArea):areaOf(t.area);
+  const g=isNew?areaOf(rmSheet.goalId||rmArea):areaOf(t.area);
   if(!g){rmHide();return;}
   const m=t||{title:'',label:'',desc:'',w:1,due:'',req:[],count:0,unit:['vez','veces'],locked:false,missions:[],min:0};
   let type=m.count?'count':'simple';
@@ -5526,6 +5609,10 @@ function rmRenderEdMs(sheet){
     o.missions=[...sheet.querySelectorAll('.ed-m')].map(i=>({id:i.dataset.id||uid('mi'),t:i.value.trim(),big:i.dataset.big==='1'})).filter(x=>x.t);
     if(isNew)g.ms.push(o);
     saveGoals();reindex();
+    if(manager){
+      if(isNew){manager.steps.search='';manager.scroll=0}
+      rmHide();rmRefresh();showToast(title,0,isNew?'Hito creado':'Cambios guardados');return
+    }
     rmSheet={id:o.id};rmRefresh();rmRenderSheet();
     document.getElementById('node-sheet').scrollTop=0;
   };
