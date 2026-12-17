@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.6.1 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.7 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1101,6 +1101,33 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .seasonStats{padding:5px 2px 9px}
 .dailyGoogle{background:none;border:none;min-height:44px;text-align:left;width:100%;padding:4px;cursor:pointer}
 @media(max-width:355px){.dailyHub .agendaTabs button{padding:6px 3px;font-size:11px}}
+.xpStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.xpMini{appearance:none;color:var(--idColor);border:1px solid var(--idBorder);border-radius:14px;background:var(--idBg);padding:9px 6px 7px;display:flex;flex-direction:column;align-items:center;cursor:pointer;gap:2px;min-width:0;font:500 11px/1.25 Inter,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.xpName{font-size:clamp(11px,3.25vw,14px);font-weight:650;max-width:100%;margin-bottom:auto}
+.xpMini strong{font:650 clamp(17px,5vw,23px)/1.25 Inter,sans-serif;max-width:100%}
+.xpMini small{font:600 10px Inter,sans-serif}
+.xpRank{font-size:clamp(10px,2.8vw,12px);color:var(--text);max-width:100%}
+.xpLines{width:100%;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.8}
+.xpLines path{vector-effect:non-scaling-stroke}
+.xpLines .xpGap{stroke:var(--idBg);stroke-width:3;stroke-dasharray:4 3}
+.xpLines .xpDashed{stroke-dasharray:4 3;stroke:var(--text);opacity:.86}
+.xpLegend,.xpPair{display:flex;align-items:center;justify-content:center;font:500 11px/1.4 Inter,sans-serif;gap:10px}
+.xpPair{flex-wrap:wrap;gap:2px 7px;font-weight:650;max-width:100%}
+.xpLegend{margin:6px 0 11px;color:var(--muted);flex-wrap:wrap;gap:3px 10px}
+.xpPair span+span{color:var(--text)}
+:is(.xpPair,.xpLegend) span:before{content:'';display:inline-block;width:10px;border-top:2px solid currentColor;vertical-align:middle;margin-right:3px}
+:is(.xpPair,.xpLegend) span+span:before{border-top-style:dashed}
+#identity-grid{display:block;margin-bottom:14px}
+.xpSummary table{width:100%;font:500 clamp(11px,3vw,14px) Inter,sans-serif;border-collapse:collapse;table-layout:fixed;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.xpSummary :is(th,td){text-align:right;padding:9px 0;border-bottom:1px solid var(--border2)}
+.xpSummary th:first-child{text-align:left;width:31%}
+.xpSummary tfoot{font-weight:700}
+.xpSummary thead{color:var(--muted)}
+.xpSummary .ns-note{margin-bottom:0}
+.xpBreakdown{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.xpBreakdown button{flex:1;min-height:44px;cursor:pointer;padding:5px;font:500 12px/1.45 Inter,sans-serif;border:1px solid var(--border2);background:var(--bg3);border-radius:12px;color:var(--text)}
+.xpBreakdown button[aria-pressed=true]{border-color:var(--it);color:var(--it)}
+.xpBreakdown b{display:block;font-size:15px}
 </style><style id="skinVars"></style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1122,7 +1149,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.6.1</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.7</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1153,7 +1180,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>4 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.6.1</div>
+  <div class="gd-h2">Guía rápida · Beta 1.7</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1172,14 +1199,17 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p>Para cambiar la asociación de un hábito independiente, abrí Hábitos → Editar → Objetivo asociado. Conservás el historial.</p></div></details>
   <details class="gd-sec"><summary><span class="gd-ic">⚡</span>Dos tipos de XP</summary><div class="gd-body">
     <b>Progress XP</b> premia <i>resultados</i>: misión chica +5, importante +15, hito +50 (× su peso) y objetivo completo +100, una sola vez cada uno. Los valores se editan tocando la tarjeta.<br><br>
-    <b>Discipline XP</b> premia la <i>constancia</i>: son los puntos de tus hábitos más +1 por cada repetición que registrás en un contador, multiplicados por un factor que también podés editar. Mide si aparecés, no cuánto avanzás.
+    <p><b>Discipline XP</b> mide la constancia. Incluye registros, calidad, bonos de racha y penalidades. Cada repetición independiente suma la base de XP. Si el contador está vinculado a un hábito, cuenta el hábito una sola vez. Ajustá los valores en Gestionar → Hábitos → Personalizar identidades, descansos y XP.</p>
+    <p><b>Identidades.</b> En Inicio, cada color identifica una de tus tres identidades. La línea continua representa Progress XP y la discontinua Discipline XP. Tocá una tarjeta para explorar los últimos 7 o 30 días o todo el historial. Hábitos muestra solo Discipline XP.</p>
+    <p><b>Rangos.</b> Se suman ambas XP de la identidad a lo largo de todas las temporadas. Aprendiz empieza en 125 XP, Practicante en 400, Comprometido en 1.000, Disciplinado en 2.100, Maestro en 3.750 y Ascendido en 6.000. Cada hábito tiene su propio rango por Discipline XP. El nivel del Road map y los emblemas siguen ligados a Progress XP.</p>
+    <p><b>Revisión.</b> Ves el cambio neto de cada identidad durante la semana y el acumulado hasta la fecha. Los porcentajes y su variación en puntos porcentuales (pp) miden avance del plan.</p>
   </div></details>
   <details class="gd-sec" id="gd-week"><summary><span class="gd-ic">📆</span>Revisión, previsión y notas</summary><div class="gd-body">En <b>Revisión</b>, compará hitos, repeticiones y días de práctica de los hábitos actualmente vinculados. Un día puede aparecer en ambos registros si practicaste y avanzaste en el mapa. Agregá hitos o misiones a cada bloque de la próxima semana. Escribí notas con enlaces y anotá qué funcionó y qué cambiarías. <b>Copiar mi estado</b> reúne todo en un resumen.</div></details>
   <details class="gd-sec"><summary><span class="gd-ic">📅</span>Temporadas y diagnóstico</summary><div class="gd-body">
     La <b>temporada</b> define el período, cómo repartís tu esfuerzo entre áreas (editable) y qué objetivos forman parte de ese período. Inicio te muestra si el esfuerzo real coincide con lo previsto.<br><br>
     El <b>diagnóstico</b> compara el avance del mapa con la constancia de los últimos 14 días. Cada día con actividad en el mapa o práctica de un hábito activo vinculado cuenta una sola vez. Podés ajustar los umbrales.
   </div></details>
-  <details class="gd-sec"><summary>Temporada, objetivos y próximas acciones</summary><div class="gd-body"><p>En la primera tarjeta de Inicio, tocá el título para editar la temporada o consultar su balance. Alterná entre objetivos y Próximas acciones. El lápiz edita el objetivo y su nombre abre el Road map. Para destacarlo, marcá Prioridad alta y guardá. Aparece en Inicio aunque todavía no tenga hitos ni fecha.</p><p>Primero ves todos los objetivos activos de prioridad alta. También aparecen los de la temporada vigente, identificados con “En temporada”. Si no hay ninguno de los dos grupos, Inicio muestra hasta tres objetivos por prioridad. Los archivados se ocultan.</p></div></details>
+  <details class="gd-sec"><summary>Temporada, objetivos y próximas acciones</summary><div class="gd-body"><p>En Inicio, debajo de tus identidades, tocá el título de la temporada para editar la temporada o consultar su balance. Alterná entre objetivos y Próximas acciones. El lápiz edita el objetivo y su nombre abre el Road map. Para destacarlo, marcá Prioridad alta y guardá. Aparece en Inicio aunque todavía no tenga hitos ni fecha.</p><p>Primero ves todos los objetivos activos de prioridad alta. También aparecen los de la temporada vigente, identificados con “En temporada”. Si no hay ninguno de los dos grupos, Inicio muestra hasta tres objetivos por prioridad. Los archivados se ocultan.</p></div></details>
   <details class="gd-sec"><summary>Prioridades de la semana</summary><div class="gd-body"><p>En Revisión, elegí hitos o misiones en los bloques 1 y 2. En Editar hito, fijá su prioridad. El peso mide el avance.</p><p>Concentración y Próximas acciones ponen primero los vencimientos de hoy y atrasados. Siguen las reservas de hoy y luego las demás acciones. Dentro de cada grupo priorizan la previsión de esta semana, la prioridad del hito, la del objetivo y la temporada. Desempatan por fecha, peso y pasos que desbloquea. Si falta un requisito, te proponen resolverlo. Sin fecha propia se usa la del objetivo.</p></div></details>
   <details class="gd-sec" id="gd-day"><summary>Tu día · Calendar, Tasks y Road map</summary><div class="gd-body">
   <p>En <b>Inicio → Tu día</b>, tocá Reservar tiempo para asignar día y hora a un hito, misión o hábito. El horario se guarda en tu plan. Tocá la reserva para cambiarla o quitarla. Tu día se abre por defecto a la izquierda. Tocá Tu rutina a la derecha para ver el entrenamiento, el deporte y las comidas.</p>
@@ -1191,9 +1221,9 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p>En caso de conflicto descargá un respaldo local desde Perfiles. Traer la copia reemplaza el perfil actual. Forzar el guardado reemplaza la versión de Drive. Los cambios no se fusionan.</p></div></details>
   <details class="gd-sec"><summary>Novedades · Personalizá tu día</summary><div class="gd-body">
   <p><b>Íconos.</b> Al crear o editar un hábito, abrí Ícono del hábito. Elegí entre 48 opciones, pegá un emoji o tocá Sin ícono. Guardá el hábito.</p>
-  <p><b>Inicio → Organizar inicio.</b> Las dos primeras tarjetas quedan fijas. Tocá el nombre de cualquier otra para ocultarla o mostrarla. Movela con las flechas y guardá. Restablecer recupera el orden original y muestra todo lo disponible.</p>
+  <p><b>Inicio → Organizar inicio.</b> Las tres primeras secciones quedan fijas. Tocá el nombre de cualquier otra para ocultarla o mostrarla. Movela con las flechas y guardá. Restablecer recupera el orden original y muestra todo lo disponible.</p>
   <p><b>Inicio → Concentración.</b> El título recuerda tu temporada. Tocá la rutina para registrar tu actividad sin salir de Concentración. Próximas acciones agrupa las misiones pendientes de cada hito por bloque semanal. Tocá un hito para marcarlo o completar sus misiones. Más acciones muestra el resto. En Avances de hoy podés corregir lo que registraste. Los cambios se reflejan en el mapa, Inicio y Revisión. Pasá a Hábitos para marcar uno o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. Los contadores se registran desde sus hábitos o el mapa. También ves tareas de hoy o vencidas, eventos de todo el día y los que están en curso o empiezan en los próximos 60 minutos. Los eventos finalizados siguen en Tu día. Tocá Salir para volver.</p>
-  <p><b>Paleta de colores → Avatar y emblemas.</b> Elegí tu símbolo y guardá el estilo. Tu récord de Progress XP desbloquea emblemas a los 30, 120, 270 y 480 puntos. Al subir de nivel o rango aparece un aviso breve fuera de Concentración.</p>
+  <p><b>Paleta de colores → Avatar y emblemas.</b> Elegí tu símbolo y guardá el estilo. Tu récord de Progress XP desbloquea emblemas a los 30, 120, 270 y 480 XP. Al subir de nivel o rango aparece un aviso breve fuera de Concentración.</p>
   </div></details>
   <details class="gd-sec" id="gd-own"><summary>Apariencia y colores</summary><div class="gd-body">
   <p>Tocá los <b>tres círculos de color</b> bajo el título o en Inicio → Ajustes. Hay seis paletas iniciales. Aurora se abre con 30 Progress XP y Coral con 120. Elegí también un estilo. Clásico mantiene la tipografía original, Moderno redondea las tarjetas y Compacto muestra más información.</p>
@@ -1205,12 +1235,12 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p>El menú <b>Personalizar identidades, descansos y XP</b> reúne esos ajustes. Volver conserva tu búsqueda. La app recuerda la última pestaña del perfil.</p></div></details>
   <details class="gd-sec"><summary>Archivar, eliminar y recuperar</summary><div class="gd-body">
   <p>En <b>Hábitos → •••</b> o en <b>Gestionar</b>, elegí una acción. Para varios hábitos, tocá <b>Seleccionar</b>, marcá los nombres y elegí la acción.</p>
-  <p><b>Archivar</b> conserva puntos e historial. Para retomarlo, abrí Archivados → Reactivar.</p>
-  <p><b>Eliminar</b> lo mueve a la papelera y deja de sumar puntos. <b>Recuperar</b> lo devuelve a su lista anterior. <b>Borrar para siempre</b> elimina su historial del perfil. Los objetivos e hitos se conservan.</p></div></details>
+  <p><b>Archivar</b> conserva XP e historial. Para retomarlo, abrí Archivados → Reactivar.</p>
+  <p><b>Eliminar</b> lo mueve a la papelera y deja de sumar XP. <b>Recuperar</b> lo devuelve a su lista anterior. <b>Borrar para siempre</b> elimina su historial del perfil. Los objetivos e hitos se conservan.</p></div></details>
   <details class="gd-sec"><summary>Cantidades, calidad y correcciones</summary><div class="gd-body">
   <p>En Editar → <b>Medición y descanso</b>, indicá una meta diaria y una unidad. Si leíste 15 de 20 páginas, tocá el contador y guardá 15. Verás 75 %. Al alcanzar 20, el día suma a tu racha.</p>
   <p>En <b>Registro</b> o en el contador, elegí Hoy, Ayer u otra fecha. También podés tocar una fecha en el calendario del hábito. Corregí la cantidad, la calidad o la nota, o quitá el registro. Después de guardar tenés unos segundos para <b>Deshacer</b>.</p>
-  <p>Brilliant suma 3 puntos, Great 2 y Good 1. Dubious resta 1 y Mistake resta 2.</p></div></details>
+  <p>Con la base inicial, Brilliant suma 15 XP, Great 10 y Good 5. Dubious resta 5 y Mistake resta 10.</p></div></details>
   <details class="gd-sec"><summary>Perfiles, modos y migración</summary><div class="gd-body">
   <p>Tocá el nombre del perfil arriba para cambiarlo, renombrarlo o crear otro. Cada perfil tiene sus hábitos y colores. Quien use ese navegador puede acceder a todos los perfiles locales.</p>
   <p><b>Flexible</b> desactiva penalidades automáticas. <b>Equilibrado</b> las mantiene sin bloqueo. <b>Competitivo</b> bloquea el hábito con tres pendientes. También podés desactivarlas para un solo hábito en Editar → Tipo y penalidades.</p>
@@ -1243,12 +1273,12 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 
 
   <details class="gd-sec"><summary><span class="gd-ic">🔥</span>Hábitos, rachas y escudos</summary><div class="gd-body">
-    Al marcar un hábito se asigna <b>Good (+1)</b> por defecto. Cada siete días de racha suman tres puntos de bonificación. Los días libres y las pausas no cortan la racha.<br><br>
+    Al marcar un hábito se asigna <b>Good (+5 XP con los valores iniciales)</b> por defecto. Cada siete días de racha aportan un bono de 15 XP con la configuración inicial. El bono depende de la racha vigente. Los días libres y las pausas no cortan la racha.<br><br>
     En hábitos semanales, los escudos pueden mantener la racha si no alcanzás la cuota. Una semana congelada no suma días a la racha.
   </div></details>
 
   <details class="gd-sec"><summary><span class="gd-ic">⚖</span>Penalidades</summary><div class="gd-body">
-    Cuando están activadas, podés recibir una penalidad al cortar una racha de tres días o más o al bajar tu balance semanal. Un corte puede restar tres puntos. Revisá las pendientes en Hábitos y marcá las que ya cumpliste.<br><br>
+    Cuando están activadas, podés recibir una penalidad al cortar una racha de tres días o más o al bajar tu balance semanal. Un corte puede restar 15 XP con los valores iniciales. Revisá las pendientes en Hábitos y marcá las que ya cumpliste.<br><br>
     Solo el modo Competitivo bloquea un hábito con tres pendientes. Saldá una para volver a registrarlo.
   </div></details>
 
@@ -1274,7 +1304,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div class="rest-banner" id="rest-banner" hidden></div>
 <div class="identity-grid" id="identity-grid"></div>
 <div class="id-hint" id="hab-audit" role="status"></div>
-<div class="id-hint">Discipline XP · Tocá una identidad, o los puntos de un hábito (›), para ver su evolución</div>
+<div class="id-hint">Tocá una identidad o la XP de un hábito para ver su evolución.</div>
 
 <div class="daily-bar">
   <div class="daily-header">
@@ -1356,7 +1386,7 @@ function arrangeHome(host){
 }
 function organizeHome(){
  let v=homePrefs(GSTATE.cfg.home)
- const q=betaPanel('Organizar inicio',`<p class="ns-desc">Temporada y Tu día / Tu rutina siempre van primero. Podés ocultar o mover las demás tarjetas. Algunas aparecen solo cuando hay datos.</p>
+ const q=betaPanel('Organizar inicio',`<p class="ns-desc">Identidades, Temporada y Tu día / Tu rutina siempre van primero. Podés ocultar o mover las demás tarjetas. Algunas aparecen solo cuando hay datos.</p>
  <div id="cardRows"></div><button class="ed-add" id="allCards">Restablecer orden y mostrar todo</button>
  <div class="lookFoot"><button class="ed-add" id="homeCancel">Cancelar</button><button class="ns-btn" id="homeSave">Guardar</button></div>`)
  const rows=q('#cardRows')
@@ -1593,7 +1623,7 @@ function logDay(id,ds=today()){
  <div class="ed-row"><button id="yday" class="ed-add">Ayer</button><button id="now" class="ed-add">Hoy</button></div>
  <p class="ns-note">${done?'Completado':'Sin completar'} · ${esc(rulesAt(id,ds)?.f||h.f)}</p>
  ${m.target?`<label class="ed-f"><span>Cantidad · meta de ${m.target} ${esc(m.unit)}</span><input id="amount" type="number" min="0" step="any" value="${entry.amount??(done?m.target:0)}"></label><p id="percent" class="ns-note"></p>`:''}
- <label class="ed-f"><span>Calidad</span><select id="qual">${QUALITIES.filter(x=>!x.autoOnly).map(x=>`<option value="${x.id}" ${(d.qualityLog[ds]||'good')===x.id?'selected':''}>${x.label} · ${x.delta} pts</option>`).join('')}</select></label>
+ <label class="ed-f"><span>Calidad</span><select id="qual">${QUALITIES.filter(x=>!x.autoOnly).map(x=>`<option value="${x.id}" ${(d.qualityLog[ds]||'good')===x.id?'selected':''}>${x.label} · ${x.delta*dMult()} XP</option>`).join('')}</select></label>
  <label class="ed-f"><span>Nota del día</span><input id="note" maxlength="220" value="${esc(entry.note)}"></label>
  <button class="ns-btn" id="record">Guardar registro</button>
  ${done||d.entries?.[ds]?'<button class="ed-danger" id="clearDay">Quitar registro de este día</button>':''}
@@ -1609,7 +1639,7 @@ function logDay(id,ds=today()){
  if(amt&&!clear&&(!amt.value||!amt.checkValidity())){amt.required=true;amt.reportValidity();return}
  const on=!clear&&(!amt||+amt.value>=m.target)
  if(!done&&on&&isLocked(id))return showToast(h.name,0,'Saldá una penalidad para continuar')
- const prev=JSON.stringify([D,PSTATE]),oldRankStreak=calcStreak(d.hist,h.f)
+ const prev=JSON.stringify([D,PSTATE]),oldRankXP=habitXP(h)
  d.entries??={}
  if(clear)delete d.entries[ds];else d.entries[ds]={amount:amt?+amt.value:null,note:q('#note').value.trim(),target:m.target||0}
  d.hist=d.hist.filter(x=>x!==ds)
@@ -1621,7 +1651,7 @@ function logDay(id,ds=today()){
  for(const date of Object.keys(d.blunderLog||{}))if(date>=ds&&calcStreak(d.hist,rulesAt(id,date)?.f||h.f,date,id,true)>0){
  delete d.blunderLog[date];D._debts=(D._debts||[]).filter(x=>x.hid!==id||x.kind!=='break'||x.date!==date||x.paid)
  }
- saveData(D);savePlan();finishHabitChange();if(ds===today())celebrateHabit(id,oldRankStreak,d.prevStreak)
+ saveData(D);savePlan();finishHabitChange();if(ds===today())celebrateHabit(id,oldRankXP,habitXP(h))
  if(!failed){
  const undo=document.getElementById('undo-day')
  clearTimeout(undo.timer);undo.hidden=false;undo.onclick=()=>{[D,PSTATE]=JSON.parse(prev);saveData(D);savePlan();undo.hidden=true;finishHabitChange()}
@@ -1671,7 +1701,7 @@ if(pid==='base'&&!db.getItem('tgc_goals')&&nativeStore.getItem('tgc_goals')){
 }
 const RUT_HABS=(()=>{try{return JSON.parse(db.getItem('tgc_goals')||'{}')?.personal}catch{return false}})()?['move','let_him_cook']:['rut_train','rut_meals'];
 
-HABITS._weights={c:1,a:1,t:1};
+
 
 const PARENTS={};
 
@@ -1679,16 +1709,16 @@ const ID_CFG={c:{label:'Mente'},a:{label:'Creatividad'},t:{label:'Cuerpo'}};
 const ID_DEF={c:'Mente',a:'Creatividad',t:'Cuerpo'};
 
 const HABIT_RANKS=[
-  {n:'Inicio',m:0},{n:'Primera victoria',m:7},{n:'En proceso',m:15},
-  {n:'Habito formado',m:33},{n:'Consistencia real',m:66},
-  {n:'Mentalidad fuerte',m:100},{n:'Disciplina solida',m:150},
-  {n:'Trascendencia',m:250},{n:'Ascendido',m:380},
+  {n:'Inicio',m:0},{n:'Primera victoria',m:35},{n:'En proceso',m:75},
+  {n:'Habito formado',m:165},{n:'Consistencia real',m:330},
+  {n:'Mentalidad fuerte',m:500},{n:'Disciplina solida',m:750},
+  {n:'Trascendencia',m:1250},{n:'Ascendido',m:1900},
 ];
 
 const ID_RANKS=[
-  {n:'Iniciado',m:0},{n:'Aprendiz',m:25},{n:'Practicante',m:80},
-  {n:'Comprometido',m:200},{n:'Disciplinado',m:420},
-  {n:'Maestro',m:750},{n:'Ascendido',m:1200},
+  {n:'Iniciado',m:0},{n:'Aprendiz',m:125},{n:'Practicante',m:400},
+  {n:'Comprometido',m:1000},{n:'Disciplinado',m:2100},
+  {n:'Maestro',m:3750},{n:'Ascendido',m:6000},
 ];
 
 // ── QUALITY SYSTEM ───────────────────────────────────────
@@ -1801,11 +1831,11 @@ function getShields(hist,freqStr){
 // ── RANK HELPERS ─────────────────────────────────────────
 function getRank(v,arr){let r=arr[0];for(const x of arr)if(v>=x.m)r=x;return r;}
 function getNext(v,arr){for(const x of arr)if(v<x.m)return x;return null;}
-function progress(v,cur,nxt){if(!nxt)return 100;return Math.min(100,Math.round(((v-cur.m)/(nxt.m-cur.m))*100));}
+function progress(v,cur,nxt){if(!nxt)return 100;return Math.max(0,Math.min(100,Math.round(((v-cur.m)/(nxt.m-cur.m))*100)));}
 
 // ── POINTS ───────────────────────────────────────────────
 // Fuente única de verdad: qualityLog. Cada día completado aporta su delta.
-// Si no hay calidad registrada → Good (+1) por defecto.
+// Si no hay calidad registrada → Good (+5 XP con los valores iniciales) por defecto.
 // blunderPts es EXCLUSIVO para penalizaciones automáticas de blunder.
 // ptsAt reconstruye los puntos de un hábito a cualquier fecha `ref` (por defecto hoy).
 // Base de las tendencias (hoy vs hace 7 días) y del dashboard de evolución.
@@ -1825,19 +1855,12 @@ function ptsAt(d,freqStr,ref){
 }
 function calcPoints(d,freqStr){return ptsAt(d,freqStr);}
 
-// Puntos de una identidad (ponderados) a una fecha
-function identityPtsAt(k,ref){
-  const W=HABITS._weights;
-  let sum=0;
-  HABITS.forEach(h=>{if(h.k===k)sum+=hptsAt(h,ref)*W[k];});
-  return Math.round(sum);
-}
 function habitPtsAt(id,ref){
   const h=HABITS.find(x=>x.id===id);
-  return hptsAt(h,ref);
+  return habitXP(h,ref);
 }
 function parentPtsAt(pid,ref){
-  return HABITS.filter(h=>h.parent===pid).reduce((s,h)=>s+hptsAt(h,ref),0);
+  return HABITS.filter(h=>h.parent===pid).reduce((s,h)=>s+habitXP(h,ref),0);
 }
 // Tendencia: puntos hoy − puntos hace `days` días
 const TREND_DAYS=7;
@@ -1959,7 +1982,7 @@ function checkWeeklyDrops(){
         // corte de racha esa misma semana: vale solo la más alta
         const ex=(D._debts||[]).find(x=>x.hid===h.id&&x.kind==='break'&&x.date>=w&&x.date<=addDays(w,6));
         if(ex){if(!ex.paid&&ex.level<lv)ex.level=lv;return;}
-        addDebt(h.id,lv,'drop',`Balance semanal ${a} → ${b} pts (−${Math.round(drop*100)}%)`,w);
+        addDebt(h.id,lv,'drop',`Balance semanal ${a*dMult()} → ${b*dMult()} XP (−${Math.round(drop*100)}%)`,w);
       });
     }
     D._wkChecked=w;w=addDays(w,7);
@@ -2039,7 +2062,7 @@ function toggle(id){
 function applyQuality(id,qualityId){
   const td=today(),d=D[id],h=HABITS.find(x=>x.id===id);
   if(isLocked(id))return;
-  const oldRankStreak=calcStreak(d.hist,h.f);
+  const oldRankXP=habitXP(h);
   if(!d.hist.includes(td)){
     d.hist.push(td);d.completedAt=Date.now();
     // sin recorte de 150 días: el dashboard necesita todo el historial
@@ -2052,10 +2075,10 @@ function applyQuality(id,qualityId){
   activePicker=null;
   saveData(D);
   const q=getQuality(qualityId);
-  const ns=calcStreak(d.hist,h.f);celebrateHabit(id,oldRankStreak,ns);
-  const sign=q.delta>0?'+':'';
+  const ns=calcStreak(d.hist,h.f);celebrateHabit(id,oldRankXP,habitXP(h));
+
   showToast(h.name+' — '+q.symbol+' '+q.label, ns,
-    getRank(ns,HABIT_RANKS).n+(q.delta!==0?` (${sign}${q.delta} pts)`:''));
+    getRank(habitXP(h),HABIT_RANKS).n+' ('+sgn(habitXP(h)-oldRankXP)+' XP)');
   render();
 }
 
@@ -2102,7 +2125,7 @@ function buildQualityPicker(id){
   QUALITIES.filter(q=>!q.autoOnly).forEach(q=>{
     const btn=document.createElement('div');
     btn.className=`q-opt q-opt-${q.id}`;
-    btn.title=`${q.label} (${q.delta>0?'+':''}${q.delta} pts)`;
+    btn.title=`${q.label} (${q.delta>0?'+':''}${q.delta*dMult()} XP)`;
     btn.textContent=q.symbol;
     btn.onclick=e=>{e.stopPropagation();applyQuality(id,q.id);};
     wrap.appendChild(btn);
@@ -2133,11 +2156,11 @@ function habitRow(h,td,k,indented){
   const d=D[h.id]||{hist:[],best:0,tot:0,bonusPts:0,qualityLog:{}};
   const isDone=d.hist.includes(td);
   const s=calcStreak(d.hist,h.f);
-  const pts=calcPoints(d,h.f);
-  const tr=trendOf(r=>ptsAt(d,h.f,r));
-  const rk=getRank(s,HABIT_RANKS);
-  const nxt=getNext(s,HABIT_RANKS);
-  const pr=progress(s,rk,nxt);
+  const pts=habitXP(h);
+  const tr=trendOf(r=>habitXP(h,r));
+  const rk=getRank(pts,HABIT_RANKS);
+  const nxt=getNext(pts,HABIT_RANKS);
+  const pr=progress(pts,rk,nxt);
   const sh=getShields(d.hist,h.f);
   const todayQ=isDone?d.qualityLog?.[td]:null;
   const showPicker=activePicker===h.id&&!isDone;
@@ -2165,7 +2188,7 @@ function habitRow(h,td,k,indented){
     const prevS=d.lastAutoBlunderPrev||0;
     const hadPenalty=d.lastAutoBlunderPenalty;
     const whenLabel=blunderDate===td?'hoy al abrir':'ayer';
-    const penaltyLabel=hadPenalty?` · −3 pts`:'';
+    const penaltyLabel=hadPenalty?` · −${3*dMult()} XP`:'';
     blunderHTML=`<div style="
       display:flex;align-items:center;gap:5px;margin-top:4px;
       padding:4px 8px;border-radius:4px;
@@ -2201,10 +2224,10 @@ function habitRow(h,td,k,indented){
       ${debtHTML}
     </div>
     <div class="habit-right" role="button" tabindex="0" aria-label="Ver dashboard de ${esc(habitTitle(h))}">
-      <div class="habit-pts ${k}">${pts}<span class="chev">›</span></div>
+      <div class="habit-pts ${k}">${pts} <small>XP</small><span class="chev">›</span></div>
       ${trendBadge(tr,true)}
       ${s>0?`<div class="habit-streak">${s}d</div>`:''}
-      ${s>0&&nxt?`<div class="habit-streak-bar"><div class="habit-streak-fill streak-fill-${k}" style="width:${pr}%"></div></div>`:''}
+      ${pts>0&&nxt?`<div class="habit-streak-bar"><div class="habit-streak-fill streak-fill-${k}" style="width:${pr}%"></div></div>`:''}
     </div>
   `;
   // Insert name row at top of habit-info
@@ -2259,11 +2282,11 @@ function renderParentBlock(parentId,k,td){
                .sort((a,b)=>(D[b.id]?.completedAt||0)-(D[a.id]?.completedAt||0)),
   ];
   const ps=parentStreak(parentId);
-  const ppts=parentPoints(parentId);
+  const ppts=parentPtsAt(parentId);
   const ptr=trendOf(r=>parentPtsAt(parentId,r));
-  const prk=getRank(ps,HABIT_RANKS);
-  const pnxt=getNext(ps,HABIT_RANKS);
-  const ppr=progress(ps,prk,pnxt);
+  const prk=getRank(ppts,HABIT_RANKS);
+  const pnxt=getNext(ppts,HABIT_RANKS);
+  const ppr=progress(ppts,prk,pnxt);
   const dnKids=children.filter(h=>D[h.id]?.hist?.includes(td)).length;
   const isColl=collapsedSub[parentId];
 
@@ -2296,14 +2319,14 @@ function renderParentBlock(parentId,k,td){
           background:var(--c-bg);color:var(--c-text);border:1px solid var(--c-border)">
           ${prk.n}
         </span>
-        ${ps>0&&pnxt?`<div style="flex:1;max-width:60px;height:2px;
+        ${ppts>0&&pnxt?`<div style="flex:1;max-width:60px;height:2px;
           background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden">
           <div style="width:${ppr}%;height:100%;background:var(--c-fill)"></div></div>`:''}
       </div>
     </div>
     <div class="p-right" role="button" tabindex="0" aria-label="Ver dashboard de ${esc(par.name)}" style="text-align:right;flex-shrink:0">
       <div style="font-family:'Playfair Display',serif;font-size:14px;
-        font-weight:600;color:var(--c-text)">${ppts}<span class="chev">›</span></div>
+        font-weight:600;color:var(--c-text)">${ppts} <small>XP</small><span class="chev">›</span></div>
       ${trendBadge(ptr,true)}
       ${ps>0?`<div style="font-size:11px;color:var(--gold)">${ps}d</div>`:''}
     </div>
@@ -2361,7 +2384,7 @@ function dashDates(){
   return dateRange(addDays(td,-(dash.range==='30'?30:7)),td);
 }
 
-function openDash(k){dash.type='id';dash.id=null;dash.k=k;dash.prev=null;showDash();}
+function openDash(k,only=false){dash.only=only;dash.metric=only?"d":"total";dash.type='id';dash.id=null;dash.k=k;dash.prev=null;showDash();}
 function openParentDash(pid){dash.type='parent';dash.id=pid;dash.k=PARENTS[pid].k;dash.prev=null;showDash();}
 function openHabitDash(id,fromDash){
   const h=HABITS.find(x=>x.id===id);if(!h)return;
@@ -2394,7 +2417,11 @@ function renderDash(){
   const k=dash.k,isP=dash.type==='parent';
   const td=today(),cfg=ID_CFG[k];
   const title=isP?PARENTS[dash.id].name:cfg.label;
-  const valAt=isP?(ds=>parentPtsAt(dash.id,ds)):(ds=>identityPtsAt(k,ds));
+  const read=xpReader(),whole=!isP&&!dash.only,metric=whole?dash.metric:'d'
+  const label={p:'Progress XP',d:'Discipline XP',total:'XP total'}[metric]
+  const valAt=isP?(ds=>parentPtsAt(dash.id,ds)):(ds=>read(k,ds)[metric])
+  const summary=read(k,td)
+
   const sheet=document.getElementById('dash-sheet');
   sheet.className='dash-sheet '+k;
   const keepScroll=sheet.scrollTop;
@@ -2404,7 +2431,7 @@ function renderDash(){
   const cur=vals[vals.length-1],delta=cur-vals[0];
   const hl=isP?HABITS.filter(h=>h.parent===dash.id):HABITS.filter(h=>h.k===k);
   const pS=isP?parentStreak(dash.id):0;
-  const scale=isP?HABIT_RANKS:ID_RANKS,base=isP?pS:cur;
+  const scale=isP?HABIT_RANKS:ID_RANKS,base=whole?summary.total:cur;
   const rk=getRank(base,scale),nxt=getNext(base,scale),pr=progress(base,rk,nxt);
   const rangeLbl=dash.range==='7'?'7 días':dash.range==='30'?'30 días':'desde el inicio';
 
@@ -2425,31 +2452,31 @@ function renderDash(){
   const rows=hl.map(h=>{
     const d=D[h.id];
     const ar=isArch(h.id);
-    return{h:ar?Object.assign({},h,{name:h.name+' (archivado)'}):h,pts:hptsAt(h,td),chg:hptsAt(h,td)-hptsAt(h,dates[0]),s:ar?0:calcStreak(d.hist,h.f)};
+    return{h:ar?Object.assign({},h,{name:h.name+' (archivado)'}):h,pts:habitXP(h,td),chg:habitXP(h,td)-habitXP(h,dates[0]),s:ar?0:calcStreak(d.hist,h.f)};
   }).sort((a,b)=>b.pts-a.pts||a.h.name.localeCompare(b.h.name));
   const maxPts=Math.max(1,...rows.map(r=>r.pts));
 
   const barDays=days.slice(-30);
-  const fewData=days.length<3||(activeDays===0);
+  const fewData=days.length<3||vals.every(v=>v===0);
 
   const rankLine=nxt
-    ?`<span>${rk.n} → ${nxt.n}</span><span>faltan ${nxt.m-base} ${isP?'días de racha':'pts'}</span>`
+    ?`<span>${rk.n} → ${nxt.n}</span><span>faltan ${nxt.m-base} XP</span>`
     :`<span>${rk.n}</span><span>rango máximo</span>`;
 
   sheet.innerHTML=`
     <div class="dash-top">
       <div>${isP?'<div class="dash-kicker">SUBGRUPO · '+cfg.label.toUpperCase()+'</div>':''}
-        <div class="dash-eyebrow">${title.toUpperCase()}</div>
-        <div class="dash-hero">${cur}</div>
-        <div class="dash-sub"><span>${rk.n}</span>${trendBadge(trendOf(valAt))}<span>vs hace ${TREND_DAYS} días</span></div>
+        <div class="dash-eyebrow">${esc(title.toUpperCase())}</div>
+        <div class="dash-hero">${cur}<span class="dash-unit"> ${label}</span></div>
+        <div class="dash-sub">${whole||isP?'<span>'+rk.n+'</span>':''}${trendBadge(trendOf(valAt))}<span>vs hace ${TREND_DAYS} días</span></div>
       </div>
       <button class="dash-close" id="dash-close" aria-label="Cerrar dashboard">✕</button>
     </div>
-    <div class="dash-meter">
+    ${whole||isP?`<div class="dash-meter">
       <div class="dash-meter-row">${rankLine}</div>
       <div class="dash-meter-track"><div class="dash-meter-fill" style="width:${pr}%"></div></div>
-    </div>
-
+    </div>`:''}
+    ${whole?`<div class="xpBreakdown" role="group" aria-label="Tipo de XP">${[['total','Total'],['p','Progress'],['d','Discipline']].map(([id,name])=>`<button data-xp-view="${id}" aria-pressed="${metric===id}">${name}<b>${summary[id]} XP</b></button>`).join('')}</div><p class="ns-note">Tu rango usa la XP total de esta identidad en todas las temporadas.</p>`:''}
     <div class="dash-range" role="group" aria-label="Rango de tiempo">
       <button data-r="7" aria-pressed="${dash.range==='7'}">7 días</button>
       <button data-r="30" aria-pressed="${dash.range==='30'}">30 días</button>
@@ -2472,9 +2499,9 @@ function renderDash(){
     </div>
 
     <div class="dash-card">
-      <div class="dash-h"><span>Evolución de puntos</span></div>
+      <div class="dash-h"><span>Evolución · ${label}</span></div>
       <div class="chart-host" id="ch-line" tabindex="0" role="img"
-        aria-label="Evolución de puntos de ${esc(title)}: de ${vals[0]} a ${cur} puntos en ${rangeLbl}. Usá las flechas para recorrer los días."></div>
+        aria-label="Evolución de ${label} de ${esc(title)}: de ${vals[0]} a ${cur} XP en ${rangeLbl}. Usá las flechas para recorrer los días."></div>
       ${fewData?`<div class="dash-note">Todavía hay pocos datos: el gráfico se va armando a medida que pasan los días.</div>`:''}
     </div>
 
@@ -2485,7 +2512,7 @@ function renderDash(){
     </div>
 
     <div class="dash-card">
-      <div class="dash-h"><span>Hábitos</span><span style="text-transform:none;letter-spacing:0">cambio en ${rangeLbl}</span></div>
+      <div class="dash-h"><span>Discipline XP por hábito</span><span style="text-transform:none;letter-spacing:0">cambio en ${rangeLbl}</span></div>
       ${rows.map(r=>`<div class="dh-row link" role="button" tabindex="0" data-hid="${r.h.id}" aria-label="Ver dashboard de ${esc(r.h.name)}">
         <div class="dh-name">${esc(r.h.name)}</div>
         <div class="dh-meter"><i style="width:${Math.max(0,Math.round(r.pts/maxPts*100))}%"></i></div>
@@ -2507,8 +2534,8 @@ function renderDash(){
       <button class="dash-link" id="dash-tbl" aria-expanded="${dash.table}">${dash.table?'Ocultar tabla':'Ver como tabla'}</button>
     </div>
     ${dash.table?`<div class="dash-tablewrap"><table class="dash-table">
-      <caption class="sr-only">Puntos de ${esc(title)} por día</caption>
-      <thead><tr><th>Fecha</th><th>Puntos</th><th>Cambio</th><th>Hábitos</th></tr></thead>
+      <caption class="sr-only">XP de ${esc(title)} por día</caption>
+      <thead><tr><th>Fecha</th><th>${label}</th><th>Cambio</th><th>Hábitos</th></tr></thead>
       <tbody>${dates.map((ds,i)=>`<tr><td>${fmtShort(ds)}</td><td>${vals[i]}</td><td>${i?sgn(vals[i]-vals[i-1]):'inicio'}</td><td>${i?doneOn(ds)+' / '+hl.length:'—'}</td></tr>`).reverse().join('')}</tbody>
     </table></div>`:''}
   `;
@@ -2516,6 +2543,7 @@ function renderDash(){
   // eventos
   sheet.querySelector('#dash-close').onclick=closeDash;
   sheet.querySelectorAll('.dash-range button').forEach(b=>b.onclick=()=>{dash.range=b.dataset.r;renderDash();});
+  sheet.querySelectorAll('[data-xp-view]').forEach(b=>b.onclick=()=>{dash.metric=b.dataset.xpView;renderDash()})
   sheet.querySelector('#dash-tbl').onclick=()=>{dash.table=!dash.table;renderDash();};
 
   sheet.querySelectorAll('.dh-row[data-hid]').forEach(el=>{
@@ -2524,7 +2552,7 @@ function renderDash(){
   });
   drawLine(sheet.querySelector('#ch-line'),dates,vals,
     i=>i===0?'punto de partida':`${sgn(vals[i]-vals[i-1])} vs día anterior · ${counts[i-1]}/${hl.length} hábitos`,
-    isP?null:nxt,' pts');
+    whole&&metric==='total'?nxt:null,' XP');
   drawBars(sheet.querySelector('#ch-bars'),barDays,counts.slice(-30),hl.length);
   sheet.scrollTop=keepScroll;
 }
@@ -2563,7 +2591,7 @@ function drawSigned(host,dates,earned){
     if(i!==null&&earned[i])key.style.background=earned[i].q.color;else key.style.background='';
   },i=>({
     date:fmtD(dates[i]),
-    value:earned[i]?sgn(earned[i].v)+' pts':'sin registro',
+    value:earned[i]?sgn(earned[i].v)+' XP':'sin registro',
     sub:earned[i]?earned[i].q.symbol+' '+earned[i].q.label:'no cumplido'
   }),L,pw);
 }
@@ -2584,10 +2612,10 @@ function renderHabitDash(){
   const keepScroll=sheet.scrollTop;
 
   const dates=dashDates(),days=dates.slice(1);
-  const pts=dates.map(ds=>ptsAt(d,h.f,ds));
+  const pts=dates.map(ds=>habitXP(h,ds));
   const strk=dates.map(ds=>calcStreak(d.hist,h.f,ds));
   const cur=pts[pts.length-1],delta=cur-pts[0],s=strk[strk.length-1];
-  const rk=getRank(s,HABIT_RANKS),nxt=getNext(s,HABIT_RANKS),pr=progress(s,rk,nxt);
+  const rk=getRank(cur,HABIT_RANKS),nxt=getNext(cur,HABIT_RANKS),pr=progress(cur,rk,nxt);
   const rangeLbl=dash.range==='7'?'7 días':dash.range==='30'?'30 días':'desde el inicio';
   const parent=h.parent?PARENTS[h.parent].name:null;
 
@@ -2597,12 +2625,15 @@ function renderHabitDash(){
     if(d.blunderLog[ds])return{v:d.blunderLog[ds],q:getQuality('blunder')};
     return null;
   };
-  const earned=days.map(earnedAt);
+  const earned=days.map((ds,i)=>{
+    const raw=earnedAt(ds),v=pts[i+1]-pts[i]
+    return raw||v?{v,q:raw?.q||{color:'var(--muted)',label:'Ajuste de racha',symbol:'·'}}:null
+  });
   const comp=days.filter(ds=>set.has(ds)).length;
   const expected=Math.max(1,Math.round(days.length*freq/7));
   const pct=Math.min(100,Math.round(comp/expected*100));
   const qsum=days.reduce((a,ds)=>set.has(ds)?a+getQuality(d.qualityLog[ds]||'good').delta:a,0);
-  const avg=comp?(Math.round(qsum/comp*10)/10):null;
+  const avg=comp?(Math.round(qsum*dMult()/comp*10)/10):null;
 
   // mejor racha histórica
   let bestS=0;
@@ -2633,7 +2664,7 @@ function renderHabitDash(){
       <div class="dash-h"><span>Semanas · cuota ${freq}x</span><span style="text-transform:none;letter-spacing:0">escudos ${sh?sh.remaining+'/'+sh.total:''}</span></div>
       <div style="display:flex;gap:3px;margin-bottom:6px">${icons}</div>
       ${rowsW}
-      <div class="dash-note">Los escudos congelan la racha una semana sin cuota completa, pero no suman días ni puntos.</div>
+      <div class="dash-note">Los escudos congelan la racha una semana sin cuota completa, pero no suman días ni XP.</div>
     </div>`;
   }
 
@@ -2648,7 +2679,7 @@ function renderHabitDash(){
       <div class="debt-scale">${[1,2,3].map(l=>`<div><span class="debt-lv l${l}">NV.${l}</span><span>${esc(penText(h.id,l))}</span></div>`).join('')}</div>
     </div>`;
   const fewData=comp===0;
-  const rankLine=nxt?`<span>${rk.n} → ${nxt.n}</span><span>faltan ${nxt.m-s} días de racha</span>`:`<span>${rk.n}</span><span>rango máximo</span>`;
+  const rankLine=nxt?`<span>${rk.n} → ${nxt.n}</span><span>faltan ${nxt.m-cur} XP</span>`:`<span>${rk.n}</span><span>rango máximo</span>`;
   const hist=dates.map((ds,i)=>({ds,i})).reverse();
 
   sheet.innerHTML=`
@@ -2657,8 +2688,8 @@ function renderHabitDash(){
         ${dash.prev?'<button class="dash-back" id="dash-back">‹ Volver</button>':''}
         <div class="dash-kicker">${esc(ID_CFG[k].label.toUpperCase())}${parent?' · '+parent.toUpperCase():''} · ${h.f.toUpperCase()}</div>
         <div class="dash-eyebrow">${esc(habitTitle(h))}</div>
-        <div class="dash-hero">${cur}<span class="dash-unit"> pts</span></div>
-        <div class="dash-sub"><span>${rk.n}</span>${trendBadge(trendOf(r=>ptsAt(d,h.f,r)))}<span>vs hace ${TREND_DAYS} días</span></div>
+        <div class="dash-hero">${cur}<span class="dash-unit"> XP</span></div>
+        <div class="dash-sub"><span>${rk.n}</span>${trendBadge(trendOf(r=>habitXP(h,r)))}<span>vs hace ${TREND_DAYS} días</span></div>
       </div>
       <button class="dash-close" id="dash-close" aria-label="Cerrar dashboard">✕</button>
     </div>
@@ -2687,13 +2718,13 @@ function renderHabitDash(){
         <div class="tile-s">mejor: ${Math.max(bestS,s)}d</div></div>
       <div class="tile"><div class="tile-l">Calidad media</div>
         <div class="tile-v">${avg===null?'—':sgn(avg)}</div>
-        <div class="tile-s">pts por cumplimiento</div></div>
+        <div class="tile-s">XP por cumplimiento</div></div>
     </div>
 
     <div class="dash-card">
-      <div class="dash-h"><span>Evolución de puntos</span></div>
+      <div class="dash-h"><span>Evolución de Discipline XP</span></div>
       <div class="chart-host" id="ch-pts" tabindex="0" role="img"
-        aria-label="Evolución de puntos de ${esc(habitTitle(h))}: de ${pts[0]} a ${cur} en ${rangeLbl}. Usá las flechas para recorrer los días."></div>
+        aria-label="Evolución de Discipline XP de ${esc(habitTitle(h))}: de ${pts[0]} a ${cur} en ${rangeLbl}. Usá las flechas para recorrer los días."></div>
       ${fewData?`<div class="dash-note">Todavía no hay cumplimientos en este período: el gráfico se arma a medida que lo completás.</div>`:''}
     </div>
 
@@ -2704,9 +2735,9 @@ function renderHabitDash(){
     </div>
 
     <div class="dash-card">
-      <div class="dash-h"><span>Puntos ganados por día</span><span style="text-transform:none;letter-spacing:0">${days.length} días</span></div>
+      <div class="dash-h"><span>Cambio diario de XP</span><span style="text-transform:none;letter-spacing:0">${days.length} días</span></div>
       <div class="chart-host" id="ch-earn" tabindex="0" role="img"
-        aria-label="Puntos ganados por día en ${esc(habitTitle(h))}, coloreados por calidad. Usá las flechas para recorrer los días."></div>
+        aria-label="Cambio diario de XP en ${esc(habitTitle(h))}, coloreados por calidad. Usá las flechas para recorrer los días."></div>
       <div class="dq" style="margin-top:10px">
         ${QUALITIES.filter(q=>!q.autoOnly).map(q=>`<div class="dq-i${qc[q.id]?'':' zero'}"><span class="q-badge ${q.cls}">${q.symbol}</span>${qc[q.id]}</div>`).join('')}
         <div class="dq-i${blunders?'':' zero'}" title="Blunders automáticos"><span class="q-badge q-blunder">??</span>${blunders}</div>
@@ -2726,14 +2757,15 @@ function renderHabitDash(){
     </div>
     ${dash.table?`<div class="dash-tablewrap"><table class="dash-table">
       <caption class="sr-only">Historial diario de ${esc(habitTitle(h))}</caption>
-      <thead><tr><th>Fecha</th><th>Calidad</th><th>Pts día</th><th>Racha</th><th>Total</th></tr></thead>
-      <tbody>${hist.map(({ds,i})=>{const e=i?earnedAt(ds):null;return `<tr><td>${fmtShort(ds)}</td><td>${e?e.q.symbol:'—'}</td><td>${i?(e?sgn(e.v):'0'):'inicio'}</td><td>${strk[i]}d</td><td>${pts[i]}</td></tr>`;}).join('')}</tbody>
+      <thead><tr><th>Fecha</th><th>Calidad</th><th>XP día</th><th>Racha</th><th>Total</th></tr></thead>
+      <tbody>${hist.map(({ds,i})=>{const e=i?earned[i-1]:null;return `<tr><td>${fmtShort(ds)}</td><td>${e?e.q.symbol:'—'}</td><td>${i?(e?sgn(e.v):'0'):'inicio'}</td><td>${strk[i]}d</td><td>${pts[i]}</td></tr>`;}).join('')}</tbody>
     </table></div>`:''}
   `;
 
   sheet.querySelector('#dash-close').onclick=closeDash;
   const bk=sheet.querySelector('#dash-back');if(bk)bk.onclick=dashBack;
   sheet.querySelectorAll('.dash-range button').forEach(b=>b.onclick=()=>{dash.range=b.dataset.r;renderDash();});
+  sheet.querySelectorAll('[data-xp-view]').forEach(b=>b.onclick=()=>{dash.metric=b.dataset.xpView;renderDash()})
   sheet.querySelector('#dash-tbl').onclick=()=>{dash.table=!dash.table;renderDash();};
   wireDebtRows(sheet);
 
@@ -2744,10 +2776,10 @@ function renderHabitDash(){
     const e=earnedAt(dates[i]),diff=pts[i]-pts[i-1];
     return sgn(diff)+' vs día anterior · '+(e?e.q.symbol+' '+e.q.label:'no cumplido');
   };
-  drawLine(sheet.querySelector('#ch-pts'),dates,pts,subPts,null,' pts');
+  drawLine(sheet.querySelector('#ch-pts'),dates,pts,subPts,nxt,' XP');
   drawLine(sheet.querySelector('#ch-strk'),dates,strk,
     i=>i===0?'punto de partida':(strk[i]>strk[i-1]?'+'+(strk[i]-strk[i-1])+' · suma':strk[i]<strk[i-1]?'racha rota':'sin cambio'),
-    nxt,'d',nxt?nxt.n+' · '+nxt.m+'d':null);
+    null,'d',null);
   drawSigned(sheet.querySelector('#ch-earn'),days,earned);
   sheet.scrollTop=keepScroll;
 }
@@ -2903,34 +2935,7 @@ function render(){drawFocus();
   const fmt=new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
   document.getElementById('date-badge').textContent=fmt.charAt(0).toUpperCase()+fmt.slice(1);
 
-  // Identity points (weighted) + tendencia + sparkline
-  const td0=td;
-  const sparkDates=dateRange(addDays(td0,-14),td0);
-  // Identity cards
-  const grid=document.getElementById('identity-grid');
-  grid.innerHTML='';
-  ['c','a','t'].forEach(k=>{
-    const pts=identityPtsAt(k),rk=getRank(pts,ID_RANKS),nxt=getNext(pts,ID_RANKS),pr=progress(pts,rk,nxt);
-    const tr=trendOf(r=>identityPtsAt(k,r));
-    const spark=sparkSVG(sparkDates.map(ds=>identityPtsAt(k,ds)));
-    const hl=activeHabits().filter(h=>h.k===k),dn=hl.filter(h=>D[h.id]?.hist?.includes(td)).length;
-    const card=document.createElement('div');
-    card.className='id-card '+k;
-    card.tabIndex=0;card.setAttribute('role','button');
-    card.setAttribute('aria-label',`${esc(ID_CFG[k].label)}: ${pts} puntos, ${rk.n}. Abrir dashboard de evolución`);
-    card.innerHTML=`
-      <div class="id-label">${esc(ID_CFG[k].label)}</div>
-      <div class="id-ptsrow"><div class="id-pts">${pts}</div>${trendBadge(tr)}</div>
-      <div class="id-rank">${rk.n}</div>
-      ${spark}
-      <div class="pb"><div class="pf ${k}" style="width:${pr}%"></div></div>
-      <div class="id-footer">${dn}/${hl.length} hoy${nxt?' · '+nxt.n:' · MAX'}</div>
-    `;
-    card.addEventListener('click',()=>openDash(k));
-    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDash(k);}});
-    grid.appendChild(card);
-  });
-
+  document.getElementById('identity-grid').innerHTML=identityCards(true)
   renderDebtPanel();renderRestBanner();
 
   // Daily progress
@@ -3530,7 +3535,7 @@ function rmRenderSheet(){
       <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
       ${a.ctx?`<p class="ns-desc">${esc(a.ctx)}</p>`:''}
       <div class="ns-meta"><span class="ns-pill${reached?' ok':''}">${reached?'<span class="q-badge q-brilliant">!!</span> Meta alcanzada':ap.done+' de '+ap.total+' hitos'}</span><span class="ns-pill">${ap.pct}% del camino</span>${dl?`<span class="ns-pill${dl.late?' late':''}">${dl.txt}</span>`:''}<span class="ns-pill">Progress XP ${xpSum(e=>e.g===a.id)}</span></div>
-      ${lw.length?`<div class="dash-h" style="margin-top:14px"><span>Hábitos que lo sostienen</span><span style="text-transform:none;letter-spacing:0">Discipline ${lw.reduce((s,x)=>s+x.w.pts,0)>=0?'+':''}${lw.reduce((s,x)=>s+x.w.pts,0)} esta semana</span></div>`+lw.map(x=>`<div class="ns-hist"><span>${esc(habitTitle(x.h))}</span><span>${x.w.n}/${x.w.of} esta semana</span></div>`).join(''):''}
+      ${lw.length?`<div class="dash-h" style="margin-top:14px"><span>Hábitos que lo sostienen</span><span style="text-transform:none;letter-spacing:0">Discipline XP ${lw.reduce((s,x)=>s+x.w.pts,0)>=0?'+':''}${lw.reduce((s,x)=>s+x.w.pts,0)} esta semana</span></div>`+lw.map(x=>`<div class="ns-hist"><span>${esc(habitTitle(x.h))}</span><span>${x.w.n}/${x.w.of} esta semana</span></div>`).join(''):''}
       ${pend.length?`<div class="dash-h" style="margin-top:14px"><span>Lo que falta</span></div>`+pend.map(t=>`<button type="button" class="ns-req" data-open="${esc(t.id)}"><span class="ck"></span><span>${esc(t.title)}</span><small>${rmStatus(t)==='avail'?'disponible':'bloqueado'}</small></button>`).join(''):''}
       ${hist.length?`<div class="dash-h" style="margin-top:14px"><span>Historial de avances</span></div>`+hist.map(t=>`<div class="ns-hist"><span>${esc(t.title)}</span><span>${fmtShort(PSTATE.done[planKey(t)].d)}</span></div>`).join(''):''}
       <button class="ns-btn ghost" id="ns-editgoal">Editar objetivo</button>`;
@@ -3647,7 +3652,89 @@ function xpSync(){
 function xpSum(f){return Object.values(PSTATE.xp).reduce((s,e)=>(!f||f(e))?s+xpAmt(e):s,0);}
 function xpLevel(x){const n=Math.floor(Math.sqrt(x/30))+1;return{n,next:30*n*n};}
 function repsUpTo(ref,unlinked){const r=ref||today(),sk=unlinked?linkedCounterIds():null;let n=0;Object.keys(PSTATE.count).forEach(id=>{if(sk&&sk.has(id))return;PSTATE.count[id].forEach(d=>{if(d<=r)n++;});});return n;}
-function disciplineTotal(ref){return (['c','a','t'].reduce((s,k)=>s+identityPtsAt(k,ref),0)+repsUpTo(ref,true))*dMult();}
+// Reconstrucción histórica. No se escribe un segundo saldo en el perfil.
+const xpKeys=['c','a','t']
+function habitXP(h,ref){return hptsAt(h,ref)*dMult()}
+function xpReader(){
+ const linked=new Set()
+ for(const id of Object.keys(HAB_CHAIN)){
+  for(const root of habRootsAny(id)){
+   linked.add(root.id)
+   chainOf(root).forEach(m=>linked.add(m.id))
+  }
+  if(id.startsWith('cx_'))linked.add(id.slice(3))
+ }
+ for(const c of [...habitBin().map(x=>x.c),...hiddenHabits()]){
+  for(const id of c.roots||[]){
+   linked.add(id)
+   if(PTASK[id])chainOf(PTASK[id]).forEach(m=>linked.add(m.id))
+  }
+ }
+ const reps=Object.entries(PSTATE.count).filter(([id])=>!linked.has(id))
+ const events=Object.values(PSTATE.xp),unit=dMult()
+ const byKey=xpKeys.map(k=>HABITS.filter(h=>h.k===k))
+ const cache=new Map()
+ return function read(k,ref=today()){
+  const key=k+ref
+  if(cache.has(key))return cache.get(key)
+  const match=id=>k==='other'?!xpKeys.includes(id):id===k
+  let p=0,d=0
+  for(const e of events)if(match(e.k)&&(!e.d||e.d<=ref))p+=xpAmt(e)
+  for(const h of byKey[xpKeys.indexOf(k)]||[])d+=habitXP(h,ref)
+  for(const [id,dates] of reps){
+   const identity=areaOf(PTASK[id]?.area)?.k||PSTATE.xp['ms:'+id]?.k
+   if(match(identity))for(const date of dates)if(date<=ref)d+=unit
+  }
+  const value={p,d,total:p+d}
+  cache.set(key,value);return value
+ }
+}
+function xpBalance(read,end,start){
+ const rows=[]
+ for(const k of [...xpKeys,'other']){
+  const now=read(k,end),prev=start?read(k,addDays(start,-1)):{p:0,d:0}
+  const p=now.p-prev.p,d=now.d-prev.d
+  if(k==='other'&&!p&&!d)continue
+  rows.push({k,name:k==='other'?'Sin asignar':ID_CFG[k].label,p,d,total:p+d})
+ }
+ const p=rows.reduce((sum,r)=>sum+r.p,0),d=rows.reduce((sum,r)=>sum+r.d,0)
+ return {rows,p,d,total:p+d}
+}
+function disciplineTotal(ref){return xpBalance(xpReader(),ref||today()).d}
+function identityGraph(points,only){
+ const values=points.flatMap(v=>only?[v.d]:[v.p,v.d])
+ const lo=Math.min(...values),hi=Math.max(...values)
+ const shape=key=>points.map((v,i)=>(i?'L':'M')+(2+i*96/(points.length-1)).toFixed(1)+','+(hi===lo?14:25-22*(v[key]-lo)/(hi-lo)).toFixed(1)).join(' ')
+ return `<svg class="xpLines" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+ ${only?'':`<path d="${shape('p')}"/><path class="xpGap" d="${shape('d')}"/>`}
+ <path class="${only?'':'xpDashed'}" d="${shape('d')}"/></svg>`
+}
+function identityCards(only=false){
+ const td=today(),read=xpReader(),dates=dateRange(addDays(td,-14),td)
+ const cards=xpKeys.map(k=>{
+  const points=dates.map(ds=>read(k,ds)),v=read(k,td),name=esc(ID_CFG[k].label)
+  const rank=getRank(v.total,ID_RANKS).n
+  const num=only?v.d:v.total
+  const habits=activeHabits().filter(h=>h.k===k)
+  const done=habits.filter(h=>D[h.id]?.hist?.includes(td)).length
+  const label=only?v.d+' Discipline XP':rank+', '+v.p+' Progress XP y '+v.d+' Discipline XP'
+  return `<button type="button" class="xpMini" style="--idColor:var(--${k}-text);--idBg:var(--${k}-bg);--idBorder:var(--${k}-border)" onclick="openDash('${k}',${only})" aria-label="${name}, ${label}. Ver evolución">
+    <span class="xpName">${name}</span><strong>${num} <small>XP</small></strong>
+    <span class="xpRank">${only?done+'/'+habits.length+' hoy':rank}</span>
+    ${identityGraph(points,only)}
+    ${only?'':`<span class="xpPair"><span>${v.p}</span><span>${v.d}</span></span>`}
+  </button>`
+ }).join('')
+ return `<div class="xpStrip">${cards}</div><div class="xpLegend">${only?'Discipline XP':`<span>Progress XP</span><span>Discipline XP</span>`} · 14 días</div>`
+}
+function balanceHTML(end,start){
+ const read=xpReader(),period=xpBalance(read,end,start),all=start?xpBalance(read,end):period
+ const format=n=>start?sgn(n):n
+ const row=r=>`<tr><th scope="row" style="color:${xpKeys.includes(r.k)?'var(--'+r.k+'-text)':'var(--text)'}">${esc(r.name)}</th><td>${format(r.p)}</td><td>${format(r.d)}</td><td>${format(r.total)}</td></tr>`
+ return `<section class="hm-card xpSummary"><div class="dash-h"><span>${start?'XP de la semana':'XP por identidad'}</span><span>${format(period.total)} XP</span></div>
+ <table><thead><tr><th>Identidad</th><th>Progress</th><th>Discipline</th><th>Total</th></tr></thead><tbody>${period.rows.map(row).join('')}</tbody><tfoot>${row({...period,name:'Total'})}</tfoot></table>
+ ${start?`<p class="ns-note">Acumulado al ${fmtShort(end)} · ${all.p} Progress + ${all.d} Discipline = <b>${all.total} XP</b></p>`:''}</section>`
+}
 function xpLabel(key){
   const id=key.slice(key.indexOf(':')+1);
   if(key.startsWith('ms:'))return PTASK[id]?PTASK[id].title:'Hito eliminado';
@@ -3664,7 +3751,7 @@ function habMeta(hid){return GSTATE.hab[hid]||(GSTATE.hab[hid]={goal:'',kind:HAB
 function habWeek(h){
   const d=D[h.id]||{hist:[],qualityLog:{},blunderLog:{}},mon=weekMonday(today());
   const n=datesInWeek(mon).filter(x=>d.hist.includes(x)).length;
-  return{n,of:FREQ_NUM[h.f]||7,pts:weekPtsOf({hist:d.hist||[],qualityLog:d.qualityLog||{},blunderLog:d.blunderLog||{}},mon)};
+  return{n,of:FREQ_NUM[h.f]||7,pts:habitXP(h,today())-habitXP(h,addDays(mon,-1))};
 }
 
 function rmOpenXp(){rmSheet={xp:true};rmRenderSheet();rmShow();}
@@ -3684,8 +3771,8 @@ function rmRenderXp(sheet){
     <div class="dash-h" style="margin-top:14px"><span>Valores (editables)</span></div>
     <div class="ed-row">${f('xp-mi','Misión chica',c.mission)}${f('xp-big','Misión importante',c.big)}</div>
     <div class="ed-row">${f('xp-ms','Hito (× peso)',c.milestone)}${f('xp-goal','Objetivo completo',c.goal)}</div>
-    <div class="ed-row">${f('xp-disc','Discipline XP por punto de hábito',c.disc)}</div>
-    <p class="ns-note">Cada día de hábito vale 1 punto (y +3 por cada 7 días de racha). Este factor los pasa a Discipline XP para que pese como el Progress XP. Con 1 queda como antes; no cambia tus rangos.</p>
+    <div class="ed-row">${f('xp-disc','Discipline XP por registro Good o repetición independiente',c.disc)}</div>
+    <p class="ns-note">El valor base se multiplica por la calidad. Cada siete días de racha aportan tres veces la base. Al cambiar estos valores se recalculan el historial de XP y los rangos.</p>
     <div class="ed-msg" id="ed-msg" role="status"></div>
     <button class="ns-btn" id="xp-save">Guardar valores</button>
     <button type="button" class="ed-danger" id="xp-reset">Volver a los valores iniciales</button>`;
@@ -3898,7 +3985,7 @@ function manageHabit(action,ids){
  if(!valid.length)return
  const names=valid.map(id=>(GSTATE.cust.find(c=>c.id===id)||bin.find(x=>x.c.id===id).c).name)
  const subject=valid.length===1?'«'+names[0]+'»':valid.length+' hábitos'
- if(action==='delete'&&!confirm('¿Mover '+subject+' a la papelera?\nDejará de sumar puntos. Podés restaurarlo con su historial. Los objetivos, rutinas e hitos se conservan.'))return
+ if(action==='delete'&&!confirm('¿Mover '+subject+' a la papelera?\nDejará de sumar XP. Podés restaurarlo con su historial. Los objetivos, rutinas e hitos se conservan.'))return
  if(action==='purge'&&!confirm('¿Borrar definitivamente '+subject+' y su historial de este perfil? No se puede deshacer. Los hitos y sus registros se conservan.'))return
  const before=JSON.stringify(GSTATE)
  const dataBefore=action==='purge'?JSON.stringify(D):null
@@ -3963,11 +4050,11 @@ function rmRenderHabs(sheet){
  const labels={active:'Activos',arch:'Archivados',bin:'Papelera'}
  const actions={active:[['edit','Editar'],['archive','Archivar'],['delete','Eliminar']],arch:[['restore','Reactivar'],['delete','Eliminar']],bin:[['recover','Recuperar'],['purge','Borrar para siempre']]}
  const buttons=multi=>actions[state.view].filter(([a])=>!multi||a!=='edit').map(([a,label])=>`<button type="button" data-action="${a}">${label}</button>`).join('')
- const help={active:'Archivar conserva tus puntos. Eliminar mueve el hábito a la papelera.',arch:'Los hábitos archivados conservan sus puntos y dejan de generar penalidades.',bin:'Los hábitos en la papelera no suman puntos. Podés recuperarlos hasta que los borres definitivamente.'}
+ const help={active:'Archivar conserva tu XP. Eliminar mueve el hábito a la papelera.',arch:'Los hábitos archivados conservan su XP y dejan de generar penalidades.',bin:'Los hábitos en la papelera no suman XP. Podés recuperarlos hasta que los borres definitivamente.'}
  sheet.innerHTML=hubHeader()+`
  <div class="manageTabs">${Object.keys(lists).map(k=>`<button data-list="${k}" aria-pressed="${k===state.view}">${labels[k]} <small>${lists[k].length}</small></button>`).join('')}</div>
  <div class="manageTools"><input id="filterHab" aria-label="Buscar hábito" type="search" placeholder="Buscar hábito" value="${esc(state.search)}"><button id="hb-new">＋ Nuevo</button></div>
- <details class="moreSettings"><summary>Personalizar identidades, descansos y XP</summary><div class="habitActions"><button id="goIds">Identidades</button><button id="goRest">Descansos</button><button id="goXp">Puntos XP</button></div></details>
+ <details class="moreSettings"><summary>Personalizar identidades, descansos y XP</summary><div class="habitActions"><button id="goIds">Identidades</button><button id="goRest">Descansos</button><button id="goXp">Valores de XP</button></div></details>
  <div class="manageHelp"><p>${help[state.view]}</p><button id="selectHab">${state.multi?'Cancelar':'Seleccionar'}</button></div>
  <div role="status" class="manageNote">${esc(state.notice)}</div>
  <div id="manageRows"></div>
@@ -3984,7 +4071,7 @@ function rmRenderHabs(sheet){
    const results=lists[state.view].filter(h=>norm(h.name).includes(norm(state.search.trim())))
    q('#manageRows').innerHTML=results.map(h=>{
      const meta=habMeta(h.id)
-     const desc=state.view==='arch'?hptsAt(h,today())+' puntos conservados':state.view==='bin'?(meta.arch?'Vuelve a Archivados':'Vuelve a Activos'):ID_CFG[h.k].label+' · '+h.f
+     const desc=state.view==='arch'?habitXP(h,today())+' XP conservada':state.view==='bin'?(meta.arch?'Vuelve a Archivados':'Vuelve a Activos'):ID_CFG[h.k].label+' · '+h.f
      return `<section class="manageItem" data-id="${esc(h.id)}"><button class="manageName" data-action="${state.multi?'pick':state.view==='active'?'log':'none'}" ${state.multi?'aria-pressed="'+state.selected.has(h.id)+'"':state.view==='active'?'':'disabled'}><b>${esc(habitTitle(h))}</b><small>${esc(desc)}</small></button>${state.multi?'':'<div class="habitActions">'+buttons(false)+'</div>'}</section>`
    }).join('')||`<p class="ns-desc">${state.search?'Sin coincidencias.':({active:'No tenés hábitos activos. Creá uno o reactivá uno archivado.',arch:'No hay hábitos archivados.',bin:'La papelera está vacía.'})[state.view]}</p>`
    count()
@@ -4097,7 +4184,7 @@ function diagOf(g){
     const left=daysBetween(td,g.due);
     if(left<0)pace='Venció el '+fmtShort(g.due)+' con '+Math.round(pct)+'% de avance.';
     else{const wk=Math.max(left,1)/7,need=(100-pct)/wk,cur=delta/(DIAG_DAYS/7);
-      pace='Vas a '+(Math.round(cur*10)/10)+' pts/sem; para llegar al '+fmtShort(g.due)+' necesitás '+(Math.round(need*10)/10)+' pts/sem.';}
+      pace='Vas a '+(Math.round(cur*10)/10)+' pp/sem; para llegar al '+fmtShort(g.due)+' necesitás '+(Math.round(need*10)/10)+' pp/sem.';}
   }
   return{g,pct:Math.round(pct),delta:Math.round(delta*10)/10,days,st,pace};
 }
@@ -4113,7 +4200,7 @@ function diagSVG(items){
   s+=`<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="none" style="stroke:var(--border)"/>`;
   s+=`<text x="${L+pw-4}" y="${T+12}" text-anchor="end">Sostenible</text><text x="${L+4}" y="${T+12}">Irregular</text><text x="${L+pw-4}" y="${T+ph-5}" text-anchor="end">Ocupado, estancado</text><text x="${L+4}" y="${T+ph-5}">Estancado</text>`;
   s+=`<text x="${L+pw/2}" y="${Hd-6}" text-anchor="middle">Disciplina: días con actividad (últimos ${DIAG_DAYS})</text>`;
-  s+=`<text x="10" y="${T+ph/2}" text-anchor="middle" transform="rotate(-90 10 ${T+ph/2})">Progreso (pts)</text>`;
+  s+=`<text x="10" y="${T+ph/2}" text-anchor="middle" transform="rotate(-90 10 ${T+ph/2})">Progreso (pp)</text>`;
   items.forEach(i=>{
     const cx=X(i.days),cy=Y(i.delta);
     s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" style="fill:${colr[i.g.k]};stroke:var(--bg)" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy+3.5).toFixed(1)}" text-anchor="middle" style="fill:#0c0a06;font-weight:700">${i.n}</text>`;
@@ -4654,6 +4741,8 @@ function rmRenderSn(sheet){
 function claudeState(){
   const td=today(),mon=weekMonday(td),se=seasonNow(),o=[];
   o.push('# Estado de THE GAME · '+td+' (semana del '+mon+')');
+  const xpWeek=xpBalance(xpReader(),td,mon)
+  o.push('XP de la semana · '+sgn(xpWeek.total)+' XP',...xpWeek.rows.map(r=>r.name+' · Progress '+sgn(r.p)+' · Discipline '+sgn(r.d)+' · Total '+sgn(r.total)))
   if(se)o.push('Temporada: '+se.name+' ('+se.from+' → '+se.to+')');
   o.push('\n## Objetivos');
   activeGoals().forEach(g=>{
@@ -5185,7 +5274,7 @@ function seasonCard(se,td){
    <span><small>Temporada · Editar ›</small><b>${esc(se.name)}</b>
    <span>${fmtShort(se.from)} – ${fmtShort(se.to)}</span><span>${timing}</span></span>
    <span class="seasonDial" style="--elapsed:${pct}%"><strong>${pct}%</strong>Tiempo</span></button>
-   <div class="seasonStats"><span><b>${st.expDone}/${st.exp}</b> hitos previstos</span><span>Avance <b>${st.gain>=0?'+':''}${st.gain} pts</b></span></div>`
+   <div class="seasonStats"><span><b>${st.expDone}/${st.exp}</b> hitos previstos</span><span>XP <b>${sgn(st.xpTot+st.disc)}</b></span></div>`
  }
  return `<section data-home="season" class="hm-card seasonHub" aria-label="Temporada">
  ${cover}
@@ -5225,7 +5314,7 @@ function renderHome(){
   const host=document.getElementById('tab-home'),td=today(),se=seasonNow();
   let html='';
   if(!GSTATE.goals.length&&!HABITS.length)html+=`<div data-home="start" class="hm-card"><div class="dash-h"><span>Cómo empezar</span></div><p class="ns-note" style="margin:0 0 8px">Empezá tu Road map con un objetivo. Elegí un hito que demuestre tu avance y un hábito que lo sostenga.</p><button type="button" class="ns-btn" id="em-goal">＋ Crear objetivo</button><button type="button" class="ed-add" id="em-hab">＋ Crear hábito</button><button type="button" class="ed-add" id="em-ex">Cargar un ejemplo</button></div>`;
-  html=seasonCard(se,td)+dailyCard()+html
+  html='<section aria-label="Identidades" class="allIdentityXP">'+identityCards()+'</section>'+seasonCard(se,td)+dailyCard()+html
   html+=mondayHTML().replace('class="hm-card','data-home="monday" class="hm-card');
   const linkedCard=habCardHTML(activeMs().filter(m=>m.count&&!m.locked&&!rmIsDone(m)&&rmStatus(m)!=='lock').slice(0,8),'Hábitos');
   const pendD=pendingDebts();
@@ -5248,7 +5337,7 @@ function renderHome(){
   // diagnóstico
   const items=activeGoals().filter(g=>g.ms.length).map(diagOf).map((d,i)=>Object.assign(d,{n:i+1}));
   html+=`<div data-home="diagnosis" class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+
-    items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pts en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
+    items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pp en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
     :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
   html+=`<div data-home="settings" class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button class="hm-row" onclick="appearance()"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">Cambiar los nombres: ${['c','a','t'].map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
 
@@ -5284,7 +5373,7 @@ function rmRenderThr(sheet){
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
     <p class="ns-desc">La matriz mira los últimos ${DIAG_DAYS} días de cada objetivo. Disciplina es alta si hubo actividad (repetición, misión o hito) en al menos este número de días; progreso es alto si el avance del objetivo llegó a estos puntos porcentuales.</p>
     <div class="ed-row"><label class="ed-f"><span>Días con actividad</span><input id="th-d" type="number" inputmode="numeric" min="1" max="14" value="${c.dis}"></label>
-    <label class="ed-f"><span>Avance (puntos)</span><input id="th-p" type="number" inputmode="numeric" min="1" max="100" value="${c.prog}"></label></div>
+    <label class="ed-f"><span>Avance (puntos porcentuales)</span><input id="th-p" type="number" inputmode="numeric" min="1" max="100" value="${c.prog}"></label></div>
     <button class="ns-btn" id="th-save">Guardar</button>`;
   sheet.querySelector('#ns-close').onclick=rmHide;
   sheet.querySelector('#th-save').onclick=()=>{
@@ -5308,10 +5397,10 @@ function rmRenderSeason(sheet){
       ${CAT_KEYS.map(c=>{const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);return `<div class="dist"><div class="dist-l"><span>${CATS[c][1]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;}).join('')}
       <div class="ns-hist"><span>Hitos esperados completados</span><b>${st.expDone}/${st.exp}</b></div>
       <div class="ns-hist"><span>Hitos completados en la temporada</span><b>${st.msWin}</b></div>
-      <div class="ns-hist"><span>Avance del plan</span><b>${st.gain>=0?'+':''}${st.gain} pts</b></div>
+      <div class="ns-hist"><span>Avance del plan</span><b>${st.gain>=0?'+':''}${st.gain} pp</b></div>
       <div class="ns-hist"><span>Progress XP · repeticiones</span><b>${st.xpTot} · ${st.repsTot}</b></div>
       <div class="ns-hist"><span>Discipline XP</span><b>${st.disc>=0?'+':''}${st.disc}</b></div>
-      ${others.length?`<div class="dash-h" style="margin-top:14px"><span>Comparación con otras temporadas</span></div>`+others.map(o=>{const s2=seasonStats(o);return `<button type="button" class="hm-row" data-s="${esc(o.id)}"><span class="hm-t">${esc(o.name)}</span><span class="hm-s">${s2.xpTot} XP · ${s2.repsTot} rep. · ${s2.msWin} hitos · ${s2.gain>=0?'+':''}${s2.gain} pts</span></button>`;}).join(''):''}`;
+      ${others.length?`<div class="dash-h" style="margin-top:14px"><span>Comparación con otras temporadas</span></div>`+others.map(o=>{const s2=seasonStats(o);return `<button type="button" class="hm-row" data-s="${esc(o.id)}"><span class="hm-t">${esc(o.name)}</span><span class="hm-s">${s2.xpTot} XP · ${s2.repsTot} rep. · ${s2.msWin} hitos · ${s2.gain>=0?'+':''}${s2.gain} pp</span></button>`;}).join(''):''}`;
   }
   sheet.className='dash-sheet';
   sheet.innerHTML=`
@@ -5545,8 +5634,8 @@ function renderStats(){
       <div class="qrow"><span class="q-badge q-great">!</span><span>Great · hitos completados</span><b>${qc.great}</b></div>
       <div class="qrow"><span class="q-badge q-good">!?</span><span>Good · repeticiones de hábitos</span><b>${qc.good}</b></div></div>
     <div class="hm-card"><div class="dash-h"><span>Esfuerzo acumulado</span><span style="text-transform:none;letter-spacing:0">últimos 60 días</span></div>
-      <div class="chart-host" id="st-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Esfuerzo acumulado: Progress XP más repeticiones."></div>
-      <div class="dash-note">Progress XP + repeticiones acumulados día a día.</div></div>`;
+      <div class="chart-host" id="st-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Esfuerzo acumulado: Progress XP más Discipline XP."></div>
+      <div class="dash-note">Progress XP + Discipline XP acumuladas día a día.</div></div>`;
   // semanas
   const mon=weekMonday(td),wk=[];
   for(let i=7;i>=0;i--){const f=addDays(mon,-7*i),t=addDays(f,6);
@@ -5566,14 +5655,14 @@ function renderStats(){
   // temporada
   const se=seasonNow();
   if(se){const st=seasonStats(se),sh=seasonShares(se);
-    html+=`<div class="hm-card"><div class="dash-h"><span>${esc(se.name)}</span><button type="button" class="hm-link" id="st-season">Detalle</button></div>`+CAT_KEYS.map(c=>{const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);return `<div class="dist"><div class="dist-l"><span>${CATS[c][1]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;}).join('')+`<div class="ns-hist"><span>Hitos completados en la temporada</span><b>${st.msWin}</b></div><div class="ns-hist"><span>Avance del plan</span><b>${st.gain>=0?'+':''}${st.gain} pts</b></div></div>`;}
+    html+=`<div class="hm-card"><div class="dash-h"><span>${esc(se.name)}</span><button type="button" class="hm-link" id="st-season">Detalle</button></div>`+CAT_KEYS.map(c=>{const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);return `<div class="dist"><div class="dist-l"><span>${CATS[c][1]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;}).join('')+`<div class="ns-hist"><span>Hitos completados en la temporada</span><b>${st.msWin}</b></div><div class="ns-hist"><span>Avance del plan</span><b>${st.gain>=0?'+':''}${st.gain} pp</b></div></div>`;}
   // identidades
-  html+=`<div class="hm-card"><div class="dash-h"><span>Identidades · Discipline XP</span></div>`+['c','a','t'].map(k=>`<div class="ns-hist"><span>${esc(ID_CFG[k].label)}</span><b>${identityPtsAt(k)*dMult()}</b></div>`).join('')+`<div class="dash-note">Puntos históricos de hábitos archivados + repeticiones del road map (${reps}).</div></div>`;
+  html+=balanceHTML(td)
   host.innerHTML=html;
   host.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>goRoadmap(b.dataset.g));
   const ss=host.querySelector('#st-season');if(ss)ss.onclick=()=>rmOpenSeason(se.id);
-  const dates=dateRange(addDays(td,-59),td),vals=dates.map(d=>{let x=0;Object.keys(PSTATE.xp).forEach(k=>{const e=PSTATE.xp[k];if(e.d<=d)x+=xpAmt(e);});return x+repsUpTo(d);});
-  drawLine(host.querySelector('#st-chart'),dates,vals,i=>i===0?'inicio de la ventana':(vals[i]-vals[i-1]>0?'+'+(vals[i]-vals[i-1])+' ese día':'sin cambios'),null,'');
+  const readStats=xpReader(),dates=dateRange(addDays(td,-59),td),vals=dates.map(d=>xpBalance(readStats,d).total)
+  drawLine(host.querySelector('#st-chart'),dates,vals,i=>i===0?'inicio de la ventana':sgn(vals[i]-vals[i-1])+' XP ese día',null,' XP');
 }
 // ── Revisión semanal ─────────────────────────────────────
 function weekGoalStats(g,f,t){
@@ -5781,6 +5870,7 @@ function renderWeek(){
       <strong>${label}</strong>
       <button type="button" id="wk-next" aria-label="Semana siguiente" ${isCur?'disabled':''}>›</button>
     </div>
+    ${balanceHTML(isCur?td:days[6],mon)}
     <div class="dash-tiles">
       <div class="tile"><div class="tile-l">Pasos del plan</div><div class="tile-v">${tk}</div><div class="tile-s">${trendBadge(tk-tkp,true)} vs semana anterior</div></div>
       <div class="tile"><div class="tile-l">Hábitos y repeticiones</div><div class="tile-v">${hb}</div><div class="tile-s">${trendBadge(hb-hbp,true)} vs semana anterior</div></div>
@@ -5812,7 +5902,7 @@ function renderWeek(){
   drawLine(document.getElementById('wk-chart'),dates,vals,i=>{
     if(i===0)return 'punto de partida';
     const df=Math.round((vals[i]-vals[i-1])*10)/10;
-    return df>0?'+'+df+' pts de avance ese día':'sin avance ese día';
+    return df>0?'+'+df+' pp de avance ese día':'sin avance ese día';
   },null,'%');
 }
 
