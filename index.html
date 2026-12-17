@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.5.1 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.5.2 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1021,7 +1021,22 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 :root[data-skin=original] #rules-panel{--border:#fff1da1c;--border2:#fff1da2b;--border3:#fff1da40}
 :root[data-skin=original] #rules-panel .gd-sec[open] summary:after{color:var(--muted)}
 
-#cloudBadge{display:block;max-width:100%;margin:-5px 0 3px auto;padding:7px 12px;min-height:44px;border:1px solid var(--border2);border-radius:14px;background:var(--bg2);font:500 12px Inter,sans-serif;color:var(--text);cursor:pointer}
+.header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 10px;padding-bottom:14px;margin-bottom:14px}
+.header .date-badge{max-width:12em;line-height:1.45}
+.headerTools{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;align-items:stretch}
+.headerTools :is(.lookLaunch,#cloudBadge,.rules-btn){display:flex;justify-content:center;align-items:center;min-width:0;min-height:44px;margin:0;padding:6px;border:1px solid var(--border2);border-radius:14px;background:var(--bg2);color:var(--text);font:500 12px/1.3 Inter,sans-serif;text-transform:none;letter-spacing:normal;cursor:pointer;touch-action:manipulation}
+.headerTools button:is(:hover,:focus-visible,:active),.headerTools #rules-btn[aria-expanded=true]{border-color:var(--gold);background:var(--bg3)}
+.headerTools .lookLaunch i{width:16px;height:16px;box-shadow:0 0 0 1.5px var(--bg2)}
+.headerTools .lookLaunch i+i{margin-left:-9px}
+.headerTools .lookLaunch i:last-of-type{margin-right:1px}
+.headerTools .lookLaunch svg{color:var(--muted)}
+#cloudBadge{gap:6px}
+#cloudBadge svg{flex:none}
+.headerTools .rb-ic{margin-right:5px;color:var(--gold2)}
+.headerTools .fullGuide{white-space:pre}
+@media(max-width:420px){.headerTools .fullGuide{display:none}.header .date-badge{max-width:9em}.header .subtitle{letter-spacing:.06em;line-height:1.4}}
+@media(max-width:380px){.headerTools{gap:6px;grid-template-columns:1fr 1.9fr 1fr}.headerTools #cloudBadge{font-size:11px;gap:4px;padding-inline:3px}.headerTools .lookLaunch{padding-inline:2px}.header .date-badge{max-width:8em}}
+@media(min-width:640px){.headerTools{grid-template-columns:auto auto auto;justify-content:center;gap:12px}.headerTools button{min-width:130px!important}.headerTools #cloudBadge{min-width:180px!important}}
 #cloudBadge[data-warn=true]{color:var(--down)}
 .inFocus #cloudBadge{display:none}
 .agendaTabs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
@@ -1055,16 +1070,16 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.5.1</div>
-    <button class="lookLaunch" onclick="appearance()"><i></i><i></i><i></i>Apariencia</button>
+    <div class="subtitle">Sistema de Identidad · Beta 1.5.2</div>
   </div>
-  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
-    <div class="date-badge" id="date-badge"></div>
-    <button class="rules-btn" id="rules-btn" aria-expanded="false" aria-controls="rules-panel" onclick="toggleRules()"><span class="rb-ic">✦</span> Guía y reglas</button>
+  <div class="date-badge" id="date-badge"></div>
+  <div class="headerTools">
+    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button>
+    <button type="button" id="cloudBadge" aria-haspopup="dialog" onclick="openGoogle()"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.6 9a5 5 0 0 1-.6 10Z"/></svg><span>Google</span></button>
+    <button class="rules-btn" id="rules-btn" aria-label="Guía y reglas" aria-expanded="false" aria-controls="rules-panel" onclick="toggleRules()"><span class="rb-ic" aria-hidden="true">✦</span> Guía<span class="fullGuide"> y reglas</span></button>
   </div>
 </div>
-
-<button id="cloudBadge" onclick="openGoogle()">☁ Google</button><div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button><button onclick="rmOpenHabs()">Gestionar</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
+<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button><button onclick="rmOpenHabs()">Gestionar</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
   <button type="button" role="tab" id="tb-home" data-tab="home" aria-selected="true" aria-controls="tab-home">Inicio</button>
   <button type="button" role="tab" id="tb-roadmap" data-tab="roadmap" aria-selected="false" aria-controls="tab-roadmap" tabindex="-1">Road map</button>
   <button type="button" role="tab" id="tb-habits" data-tab="habits" aria-selected="false" aria-controls="tab-habits" tabindex="-1">Hábitos</button>
@@ -1086,7 +1101,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>4 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.5.1</div>
+  <div class="gd-h2">Guía rápida · Beta 1.5.2</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1125,10 +1140,10 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p><b>Íconos.</b> Al crear o editar un hábito, abrí Ícono del hábito. Elegí entre 48 opciones, pegá un emoji o tocá Sin ícono. Guardá el hábito.</p>
   <p><b>Inicio → Organizar inicio.</b> Tocá el nombre de una tarjeta para ocultarla o mostrarla. Movela con las flechas y guardá. Restablecer recupera el orden original y muestra todo lo disponible.</p>
   <p><b>Inicio → Concentración.</b> Próximas acciones agrupa las misiones pendientes de cada hito por bloque semanal. Tocá un hito para marcarlo o completar sus misiones. Más acciones muestra el resto. En Avances de hoy podés corregir lo que registraste. Los cambios se reflejan en el mapa, Inicio y Revisión. Pasá a Hábitos para marcar uno o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. Los contadores se registran desde sus hábitos o el mapa. También ves tareas de hoy o vencidas, eventos de todo el día y los que están en curso o empiezan en los próximos 60 minutos. Los eventos finalizados siguen en Tu día. Tocá Salir para volver.</p>
-  <p><b>Apariencia → Avatar y emblemas.</b> Elegí tu símbolo y guardá el estilo. Tu récord de Progress XP desbloquea emblemas a los 30, 120, 270 y 480 puntos. Al subir de nivel o rango aparece un aviso breve fuera de Concentración.</p>
+  <p><b>Paleta de colores → Avatar y emblemas.</b> Elegí tu símbolo y guardá el estilo. Tu récord de Progress XP desbloquea emblemas a los 30, 120, 270 y 480 puntos. Al subir de nivel o rango aparece un aviso breve fuera de Concentración.</p>
   </div></details>
   <details class="gd-sec" id="gd-own"><summary>Apariencia y colores</summary><div class="gd-body">
-  <p>Tocá <b>Apariencia</b> bajo el título o en Inicio → Ajustes. Hay seis paletas iniciales. Aurora se abre con 30 Progress XP y Coral con 120. Elegí también un estilo. Clásico mantiene la tipografía original, Moderno redondea las tarjetas y Compacto muestra más información.</p>
+  <p>Tocá los <b>tres círculos de color</b> bajo el título o en Inicio → Ajustes. Hay seis paletas iniciales. Aurora se abre con 30 Progress XP y Coral con 120. Elegí también un estilo. Clásico mantiene la tipografía original, Moderno redondea las tarjetas y Compacto muestra más información.</p>
   <p>En <b>Elegir mis colores</b> podés cambiar el fondo, el acento y cada identidad. Las señales de calidad y alerta mantienen sus propios colores. La app ajusta el contraste. Tocá <b>Guardar estilo</b> para este perfil o <b>Cancelar</b> para descartar la prueba.</p>
   <p>Para restablecer todo, tocá <b>Volver al diseño original</b> y guardá.</p></div></details>
   <details class="gd-sec"><summary>Editar, duplicar y organizar hábitos</summary><div class="gd-body">
@@ -4638,7 +4653,7 @@ function clock15(t){return t?new Date(t).toLocaleString('es-AR',{day:'numeric',m
 function syncPaint(){
  const b=document.getElementById('cloudBadge')
  if(!b)return
- b.textContent='☁ '+syncLabel()
+ b.querySelector('span').textContent=syncLabel()
  b.dataset.warn=String(!!(failed||cloudErr||ggConflict||GG.conflict))
  const el=document.getElementById('syncDetail')
  if(el)el.textContent=syncLabel()+' · Última copia '+clock15(GG.lastSync)+(cloudErr?' · '+cloudErr:'')
