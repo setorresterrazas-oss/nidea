@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.6 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.6.1 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1122,7 +1122,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.6</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.6.1</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1153,7 +1153,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>4 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.6</div>
+  <div class="gd-h2">Guía rápida · Beta 1.6.1</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1182,7 +1182,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <details class="gd-sec"><summary>Temporada, objetivos y próximas acciones</summary><div class="gd-body"><p>En la primera tarjeta de Inicio, tocá el título para editar la temporada o consultar su balance. Alterná entre objetivos y Próximas acciones. El lápiz edita el objetivo y su nombre abre el Road map. Para destacarlo, marcá Prioridad alta y guardá. Aparece en Inicio aunque todavía no tenga hitos ni fecha.</p><p>Primero ves todos los objetivos activos de prioridad alta. También aparecen los de la temporada vigente, identificados con “En temporada”. Si no hay ninguno de los dos grupos, Inicio muestra hasta tres objetivos por prioridad. Los archivados se ocultan.</p></div></details>
   <details class="gd-sec"><summary>Prioridades de la semana</summary><div class="gd-body"><p>En Revisión, elegí hitos o misiones en los bloques 1 y 2. En Editar hito, fijá su prioridad. El peso mide el avance.</p><p>Concentración y Próximas acciones ponen primero los vencimientos de hoy y atrasados. Siguen las reservas de hoy y luego las demás acciones. Dentro de cada grupo priorizan la previsión de esta semana, la prioridad del hito, la del objetivo y la temporada. Desempatan por fecha, peso y pasos que desbloquea. Si falta un requisito, te proponen resolverlo. Sin fecha propia se usa la del objetivo.</p></div></details>
   <details class="gd-sec" id="gd-day"><summary>Tu día · Calendar, Tasks y Road map</summary><div class="gd-body">
-  <p>En <b>Inicio → Tu día</b>, tocá Reservar tiempo para asignar día y hora a un hito, misión o hábito. El horario se guarda en tu plan. Tocá la reserva para cambiarla o quitarla. Tu día se abre por defecto a la derecha. Tocá Tu rutina a la izquierda para ver el entrenamiento, el deporte y las comidas.</p>
+  <p>En <b>Inicio → Tu día</b>, tocá Reservar tiempo para asignar día y hora a un hito, misión o hábito. El horario se guarda en tu plan. Tocá la reserva para cambiarla o quitarla. Tu día se abre por defecto a la izquierda. Tocá Tu rutina a la derecha para ver el entrenamiento, el deporte y las comidas.</p>
   <p>Hoy incluye vencidos y hábitos de hoy. Mañana y 7 días muestran reservas, eventos y vencimientos. Pendientes incluye tareas sin fecha. Para ver los siguientes pasos del Road map, tocá Próximas acciones en Temporada o en Concentración.</p>
   <p>Conectá Google arriba y tocá Actualizar Google. Tocá una tarea o evento para vincularlo con una misión o hábito. Confirmá el resultado o abrí el registro de hoy. Calendar y Tasks son de solo lectura. Los vínculos son locales y se quitan al desconectar.</p></div></details>
   <details class="gd-sec" id="gd-sync"><summary>Google Drive · Copias y recuperación</summary><div class="gd-body">
@@ -1356,7 +1356,7 @@ function arrangeHome(host){
 }
 function organizeHome(){
  let v=homePrefs(GSTATE.cfg.home)
- const q=betaPanel('Organizar inicio',`<p class="ns-desc">Temporada y Tu rutina / Tu día siempre van primero. Podés ocultar o mover las demás tarjetas. Algunas aparecen solo cuando hay datos.</p>
+ const q=betaPanel('Organizar inicio',`<p class="ns-desc">Temporada y Tu día / Tu rutina siempre van primero. Podés ocultar o mover las demás tarjetas. Algunas aparecen solo cuando hay datos.</p>
  <div id="cardRows"></div><button class="ed-add" id="allCards">Restablecer orden y mostrar todo</button>
  <div class="lookFoot"><button class="ed-add" id="homeCancel">Cancelar</button><button class="ns-btn" id="homeSave">Guardar</button></div>`)
  const rows=q('#cardRows')
@@ -5201,7 +5201,7 @@ function seasonCard(se,td){
 }
 function dailyCard(){
  return `<section data-home="daily" class="hm-card dailyHub" aria-label="Agenda y rutina">
- ${homeSwitch('daily','Vista diaria',[['routine','Tu rutina'],['day','Tu día']])}
+ ${homeSwitch('daily','Vista diaria',[['day','Tu día'],['routine','Tu rutina']])}
  <div id="panel-routine" ${homePanels.daily==='routine'?'':'hidden'}>${dailyRoutine()}</div>
  <div id="panel-day" ${homePanels.daily==='day'?'':'hidden'}>${calCardHTML()}</div></section>`
 }
