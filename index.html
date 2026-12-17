@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.8.1 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.8.2 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1132,7 +1132,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .identityEdit{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;background:none;border:none;color:var(--muted);cursor:pointer;padding:0;border-radius:50%}
 .identityEdit svg{width:17px;height:17px}
 .identityEdit:is(:hover,:focus-visible,:active){color:var(--text);background:var(--bg3)}
-.manager .hubTabs{grid-template-columns:1fr .76fr 1.1fr 1.28fr}
+.manager .hubTabs{grid-template-columns:1.28fr 1fr .76fr 1.1fr}
 .manager .hubTabs button[data-hub]{font-size:clamp(11px,3.25vw,14px);min-width:0;overflow-wrap:anywhere}
 #idForm .identityInput{display:flex;align-items:center;gap:4px;margin:10px 0;border:1px solid var(--border2);border-radius:14px;background:var(--bg3);padding:10px 6px 7px 12px}
 #idForm .identityInput:focus-within{border-color:var(--identity)}
@@ -1171,7 +1171,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.8.1</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.8.2</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1180,7 +1180,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <button class="rules-btn" id="rules-btn" aria-label="Guía y reglas" aria-expanded="false" aria-controls="rules-panel" onclick="toggleRules()"><span class="rb-ic" aria-hidden="true">✦</span> Guía<span class="fullGuide"> y reglas</span></button>
   </div>
 </div>
-<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button><button onclick="rmOpenHabs()">Gestionar</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
+<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button><button onclick="rmOpenIds()">Gestionar</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
   <button type="button" role="tab" id="tb-home" data-tab="home" aria-selected="true" aria-controls="tab-home">Inicio</button>
   <button type="button" role="tab" id="tb-roadmap" data-tab="roadmap" aria-selected="false" aria-controls="tab-roadmap" tabindex="-1">Road map</button>
   <button type="button" role="tab" id="tb-habits" data-tab="habits" aria-selected="false" aria-controls="tab-habits" tabindex="-1">Hábitos</button>
@@ -1203,7 +1203,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.8.1</div>
+  <div class="gd-h2">Guía rápida · Beta 1.8.2</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1253,7 +1253,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p>En <b>Elegir mis colores</b> podés cambiar el fondo, el acento y cada identidad. Las señales de calidad y alerta mantienen sus propios colores. La app ajusta el contraste. Tocá <b>Guardar estilo</b> para este perfil o <b>Cancelar</b> para descartar la prueba.</p>
   <p>Para restablecer todo, tocá <b>Volver al diseño original</b> y guardá.</p></div></details>
   <details class="gd-sec"><summary>Editar, duplicar y organizar hábitos</summary><div class="gd-body">
-  <p>En <b>Gestionar</b>, elegí Hábitos, Hitos, Objetivos o Identidades. En Identidades, tocá un nombre para editarlo y guardá los cambios. El signo − permite quitar una identidad sin actividad. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>Para los hábitos también podés entrar desde Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
+  <p><b>Gestionar</b> abre Identidades. A la derecha están Hábitos, Hitos y Objetivos. En Identidades, tocá un nombre para editarlo y guardá los cambios. El signo − permite quitar una identidad sin actividad. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>Para los hábitos también podés entrar desde Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
   <p>Al cambiar la frecuencia o los días de descanso, elegí desde hoy o desde el próximo lunes. Los días anteriores mantienen su regla. En los hábitos de rutina, desmarcá la frecuencia automática para elegirla a mano.</p>
   <p>El menú <b>Descansos y XP</b> reúne esos ajustes. Volver conserva tu búsqueda. La app recuerda la última pestaña del perfil.</p></div></details>
   <details class="gd-sec"><summary>Archivar, eliminar y recuperar</summary><div class="gd-body">
@@ -3923,7 +3923,7 @@ const hiddenHabits=()=>GSTATE.hiddenHabits??=[]
 function suppressed(id){
  return !!GSTATE.habitBin?.some(x=>x.c.id===id)||!!GSTATE.hiddenHabits?.some(x=>x.id===id)
 }
-const hubNames={habits:'Hábitos',steps:'Hitos',goals:'Objetivos',ids:'Identidades'}
+const hubNames={ids:'Identidades',habits:'Hábitos',steps:'Hitos',goals:'Objetivos'}
 function hubHeader(){
  return `<div class="dash-top hubTop"><div class="ns-title" id="ns-title">Gestionar</div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button>
  <div class="hubTabs" role="group" aria-label="Qué querés gestionar">${Object.entries(hubNames).map(([key,title])=>`<button type="button" data-hub="${key}" aria-pressed="${manager.page===key}">${title}</button>`).join('')}</div></div>`
