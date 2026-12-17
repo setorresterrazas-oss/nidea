@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.3 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.4 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -985,6 +985,14 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .gamePromise p{font:500 clamp(18px,5vw,22px)/1.42 'Playfair Display',Georgia,serif;color:var(--text);margin:0 0 13px;text-wrap:pretty}
 .gamePromise p b{color:inherit;font-weight:700}
 .gamePrinciples{display:grid;gap:3px;border-left:2px solid var(--gold);padding-left:12px;font:400 13px/1.5 Inter,system-ui,sans-serif;color:var(--muted);text-wrap:pretty}
+
+#rm-newms,.supportCard .rm-actions button:first-child{background:var(--text);color:var(--bg)}
+.mapTarget{font-size:14px;line-height:1.5;color:var(--text);margin:10px 0 14px;overflow-wrap:anywhere}
+.supportCard .rm-actions{margin:12px 0 0}
+.supportCard .hm-row,.goalJump{min-height:44px;overflow-wrap:anywhere}
+.goalJump{display:block;width:100%;text-align:left;border:0;background:none;color:var(--muted);font:500 12px/1.4 Inter,sans-serif;cursor:pointer;padding:6px 0}
+#tab-roadmap :is(.rm-sum,.rm-next,.hm-t),#todayOnly .rm-next{overflow-wrap:anywhere;min-width:0}
+#todayOnly .rm-next{margin-top:16px}
 </style><style id="skinVars"></style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1006,7 +1014,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.3</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.4</div>
     <button class="lookLaunch" onclick="appearance()"><i></i><i></i><i></i>Apariencia</button>
   </div>
   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
@@ -1015,7 +1023,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   </div>
 </div>
 
-<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button><button onclick="rmOpenHabs()">Gestionar</button><button onclick="rmOpenEdHab('')">＋ Hábito</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
+<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button><button onclick="rmOpenHabs()">Gestionar</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
   <button type="button" role="tab" id="tb-home" data-tab="home" aria-selected="true" aria-controls="tab-home">Inicio</button>
   <button type="button" role="tab" id="tb-roadmap" data-tab="roadmap" aria-selected="false" aria-controls="tab-roadmap" tabindex="-1">Road map</button>
   <button type="button" role="tab" id="tb-habits" data-tab="habits" aria-selected="false" aria-controls="tab-habits" tabindex="-1">Hábitos</button>
@@ -1029,20 +1037,44 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <div class="gamePromise"><p>No es una lista de tareas: es el mapa de <b>quién querés llegar a ser</b> y la prueba, día a día, de que vas en esa dirección.</p>
     <div class="gamePrinciples"><span>Los hábitos son los medios.</span><span>Los hitos son las evidencias.</span><span>Los objetivos son la dirección.</span><span>Las identidades son quién querés llegar a ser.</span></div></div>
 
-  <div class="gd-h2">Primeros pasos</div>
+  <div class="gd-h2">Primeros pasos en el Road map</div>
   <div class="gd-day">
-    <div><b>1 · Creá un hábito</b><small>Tocá ＋ Hábito. Elegí nombre, identidad y frecuencia. Podés vincular un objetivo más adelante.</small></div>
-    <div><b>2 · Registrá lo que hiciste</b><small>En Hábitos, tocá la fila para marcar el día o Registro para elegir calidad y agregar una nota.</small></div>
-    <div><b>3 · Revisá tu avance</b><small>Tocá los puntos del hábito para ver su calendario. En Revisión podés planificar la próxima semana.</small></div>
+    <div><b>1 · Elegí adónde querés llegar</b><small>En Road map → ＋ Objetivo, escribí qué querés lograr y cómo vas a reconocerlo. Por ejemplo, dar tu primera clase de inglés.</small></div>
+    <div><b>2 · Definí qué va a demostrar tu avance</b><small>Tocá ＋ Primer hito. Podés empezar por «Tener lista una clase de prueba». Dividí el trabajo en misiones, como preparar una actividad y ensayarla.</small></div>
+    <div><b>3 · Elegí cómo sostener el cambio</b><small>En ese objetivo, tocá ＋ Hábito o vinculá uno que todavía no tenga objetivo. Por ejemplo, practicar la explicación 15 minutos tres veces por semana. Registrá cada práctica y marcá el hito cuando la clase esté lista.</small></div>
+    <div><b>4 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
-  <div class="gd-cta"><button class="gd-btn" onclick="rmOpenHabs()">Gestionar hábitos</button><button class="gd-btn" onclick="appearance()">Probar colores</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.3</div>
+  <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
+  <div class="gd-h2">Guía rápida · Beta 1.4</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
+  <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
+    Podés definir qué hitos requieren completar otros antes de avanzar. Tocá un hito para ver el detalle y registrarlo; con <b>＋ Objetivo</b>, <b>＋ Hito</b> y <b>Editar</b> armás los tuyos, con pesos, fechas, requisitos y misiones. “Siguiente acción” te sugiere qué conviene hacer ahora.<br><br>
+    <span class="gd-key"><i class="k-av">▶</i> dorado: disponible</span>
+    <span class="gd-key"><i class="k-great">!</i> azul: hito hecho</span>
+    <span class="gd-key"><i class="k-bri">!!</i> turquesa: hito cercano a la meta</span>
+    <span class="gd-key"><i class="k-good">!?</i> verde: hábito / contador</span>
+    <span class="gd-key"><i class="k-off">·</i> apagado: falta algo antes</span><br>
+    Un <b>!! enorme</b> marca la meta alcanzada.
+  </div></details>
+  <details class="gd-sec"><summary>Cómo se conectan los hábitos y los hitos</summary><div class="gd-body">
+  <p>El porcentaje del objetivo depende del peso y el avance de sus hitos. Si un hito pesa el doble, cuenta el doble. Las misiones dan Progress XP y te ayudan a prepararlo.</p>
+  <p><b>Hábito asociado.</b> Cada registro muestra tu constancia. El hito simple se completa por separado, cuando conseguís el resultado.</p>
+  <p><b>Hito de tipo Contador.</b> Si el resultado es completar 10 prácticas, cada repetición mueve el mapa. Registrala una sola vez, desde el contador o su hábito vinculado.</p>
+  <p>Para cambiar la asociación de un hábito independiente, abrí Hábitos → Editar → Objetivo asociado. Conservás el historial.</p></div></details>
+  <details class="gd-sec"><summary><span class="gd-ic">⚡</span>Dos tipos de XP</summary><div class="gd-body">
+    <b>Progress XP</b> premia <i>resultados</i>: misión chica +5, importante +15, hito +50 (× su peso) y objetivo completo +100, una sola vez cada uno. Los valores se editan tocando la tarjeta.<br><br>
+    <b>Discipline XP</b> premia la <i>constancia</i>: son los puntos de tus hábitos más +1 por cada repetición que registrás en un contador, multiplicados por un factor que también podés editar. Mide si aparecés, no cuánto avanzás.
+  </div></details>
+  <details class="gd-sec" id="gd-week"><summary><span class="gd-ic">📆</span>Revisión, previsión y notas</summary><div class="gd-body">En <b>Revisión</b>, compará hitos, repeticiones y días de práctica de los hábitos actualmente vinculados. Un día puede aparecer en ambos registros si practicaste y avanzaste en el mapa. Agregá hitos o misiones a cada bloque de la próxima semana. Escribí notas con enlaces y anotá qué funcionó y qué cambiarías. <b>Copiar mi estado</b> reúne todo en un resumen.</div></details>
+  <details class="gd-sec"><summary><span class="gd-ic">📅</span>Temporadas y diagnóstico</summary><div class="gd-body">
+    La <b>temporada</b> define el período, cómo repartís tu esfuerzo entre áreas (editable) y qué objetivos son prioritarios. Inicio te muestra si el esfuerzo real coincide con lo previsto.<br><br>
+    El <b>diagnóstico</b> compara el avance del mapa con la constancia de los últimos 14 días. Cada día con actividad en el mapa o práctica de un hábito activo vinculado cuenta una sola vez. Podés ajustar los umbrales.
+  </div></details>
   <details class="gd-sec"><summary>Novedades · Personalizá tu día</summary><div class="gd-body">
   <p><b>Íconos.</b> Al crear o editar un hábito, abrí Ícono del hábito. Elegí entre 48 opciones, pegá un emoji o tocá Sin ícono. Guardá el hábito.</p>
   <p><b>Inicio → Organizar inicio.</b> Tocá el nombre de una tarjeta para ocultarla o mostrarla. Movela con las flechas y guardá. Restablecer recupera el orden original y muestra todo lo disponible.</p>
-  <p><b>Inicio → Concentración.</b> Tocá un hábito para marcarlo o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. También aparecen hitos disponibles con vencimiento hoy o anterior, sin contadores ni tareas de Google. Tocá Salir para volver.</p>
+  <p><b>Inicio → Concentración.</b> Primero aparecen los hitos que vencen hoy o están atrasados. Si no hay ninguno, podés adelantar el siguiente hito simple disponible. Después, tocá un hábito para marcarlo o registrar una cantidad. Revisá Completados hoy para corregirlo. Se omiten descansos, pausas y cuotas semanales cubiertas. Los contadores se registran desde sus hábitos o el mapa. Las tareas de Google quedan en Inicio. Tocá Salir para volver.</p>
   <p><b>Apariencia → Avatar y emblemas.</b> Elegí tu símbolo y guardá el estilo. Tu récord de Progress XP desbloquea emblemas a los 30, 120, 270 y 480 puntos. Al subir de nivel o rango aparece un aviso breve fuera de Concentración.</p>
   </div></details>
   <details class="gd-sec" id="gd-own"><summary>Apariencia y colores</summary><div class="gd-body">
@@ -1065,7 +1097,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p>Tocá el nombre del perfil arriba para cambiarlo, renombrarlo o crear otro. Cada perfil tiene sus hábitos y colores. Quien use ese navegador puede acceder a todos los perfiles locales.</p>
   <p><b>Flexible</b> desactiva penalidades automáticas. <b>Equilibrado</b> las mantiene sin bloqueo. <b>Competitivo</b> bloquea el hábito con tres pendientes. También podés desactivarlas para un solo hábito en Editar → Tipo y penalidades.</p>
   <p>Usá <b>Descargar mi respaldo</b> antes de cambiar de dispositivo. Para migrar, elegí <b>Importar en un perfil nuevo</b>. Si venís de la versión personal original, seleccioná juntos tu plantilla y el respaldo, o combiná la plantilla con los datos anteriores detectados en ese navegador.</p></div></details>
-  <details class="gd-sec" id="gd-week"><summary><span class="gd-ic">📆</span>Revisión, previsión y notas</summary><div class="gd-body">En <b>Revisión</b>, mirá el balance de hitos y repeticiones. Agregá hitos o misiones a cada bloque de la próxima semana. Escribí notas con enlaces y anotá qué funcionó y qué cambiarías. <b>Copiar mi estado</b> reúne todo en un resumen.</div></details>
+
 
   <details class="gd-sec" id="gd-mon"><summary><span class="gd-ic">⏰</span>Aviso del lunes</summary><div class="gd-body">
     Los lunes, si todavía no armaste la previsión, aparece una tarjeta en Inicio: <b>“Revisá la semana”</b>. Un toque te lleva directo a Revisión. Se va sola cuando completás la previsión y la podés descartar por hoy con la ✕.
@@ -1094,10 +1126,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <b>Revisión</b>: el balance de la semana, la previsión de bloques, tus notas y la reflexión.
   </div></details>
 
-  <details class="gd-sec"><summary><span class="gd-ic">⚡</span>Dos tipos de XP</summary><div class="gd-body">
-    <b>Progress XP</b> premia <i>resultados</i>: misión chica +5, importante +15, hito +50 (× su peso) y objetivo completo +100, una sola vez cada uno. Los valores se editan tocando la tarjeta.<br><br>
-    <b>Discipline XP</b> premia la <i>constancia</i>: son los puntos de tus hábitos más +1 por cada repetición que registrás en un contador, multiplicados por un factor que también podés editar. Mide si aparecés, no cuánto avanzás.
-  </div></details>
+
 
   <details class="gd-sec"><summary><span class="gd-ic">🔥</span>Hábitos, rachas y escudos</summary><div class="gd-body">
     Al marcar un hábito se asigna <b>Good (+1)</b> por defecto. Cada siete días de racha suman tres puntos de bonificación. Los días libres y las pausas no cortan la racha.<br><br>
@@ -1109,20 +1138,9 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     Solo el modo Competitivo bloquea un hábito con tres pendientes. Saldá una para volver a registrarlo.
   </div></details>
 
-  <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
-    Cada paso depende de otros y todos llevan a la meta. Tocá un hito para ver el detalle y registrarlo; con <b>＋ Objetivo</b>, <b>＋ Hito</b> y <b>Editar</b> armás los tuyos, con pesos, fechas, requisitos y misiones. “Siguiente acción” te sugiere qué conviene hacer ahora.<br><br>
-    <span class="gd-key"><i class="k-av">▶</i> dorado: disponible</span>
-    <span class="gd-key"><i class="k-great">!</i> azul: hito hecho</span>
-    <span class="gd-key"><i class="k-bri">!!</i> turquesa: hito cercano a la meta</span>
-    <span class="gd-key"><i class="k-good">!?</i> verde: hábito / contador</span>
-    <span class="gd-key"><i class="k-off">·</i> apagado: falta algo antes</span><br>
-    Un <b>!! enorme</b> marca la meta alcanzada.
-  </div></details>
 
-  <details class="gd-sec"><summary><span class="gd-ic">📅</span>Temporadas y diagnóstico</summary><div class="gd-body">
-    La <b>temporada</b> define el período, cómo repartís tu esfuerzo entre áreas (editable) y qué objetivos son prioritarios. Inicio te muestra si el esfuerzo real coincide con lo previsto.<br><br>
-    El <b>diagnóstico</b> cruza disciplina (días con actividad) y progreso real de cada objetivo en los últimos 14 días, y lo clasifica: sostenible, ocupado pero estancado, avance irregular o estancamiento. Los umbrales se ajustan.
-  </div></details>
+
+
 
   <details class="gd-sec"><summary><span class="gd-ic">🌙</span>Domingos libres, pausas y recuperación</summary><div class="gd-body">
     El domingo libre es opcional. Para elegir otros días, abrí Editar → Medición y descanso → Personalizar días de descanso. Marcá los días libres. En Descanso y recuperación podés pausar uno o todos los hábitos.
@@ -1207,7 +1225,7 @@ function wireIconPicker(sheet){
    p.querySelector('summary').focus({preventScroll:true})
  }
 }
-const homeNames={start:'Primeros pasos',season:'Temporada',monday:'Aviso del lunes',calendar:'Tu día · Google',routine:'Mi rutina',goals:'Objetivos prioritarios',next:'Siguientes acciones',habits:'Hábitos',debt:'Penalidades',strategy:'Progreso estratégico',discipline:'Disciplina',diagnosis:'Diagnóstico',settings:'Ajustes'}
+const homeNames={start:'Primeros pasos',goals:'Objetivos prioritarios',next:'Siguientes acciones',habits:'Hábitos',season:'Temporada',monday:'Aviso del lunes',calendar:'Tu día · Google',routine:'Mi rutina',debt:'Penalidades',strategy:'Progreso estratégico',discipline:'Disciplina',diagnosis:'Diagnóstico',settings:'Ajustes'}
 function homePrefs(cfg){
  const keys=Object.keys(homeNames),known=k=>keys.includes(k)
  return {order:[...new Set([...(Array.isArray(cfg?.order)?cfg.order.filter(known):[]),...keys])],hidden:Array.isArray(cfg?.hidden)?cfg.hidden.filter(known):[]}
@@ -1283,18 +1301,21 @@ function drawFocus(){
  if(!inFocus)return
  const td=today(),list=focusList(td),done=list.filter(h=>D[h.id].hist.includes(td)),remaining=list.filter(h=>!D[h.id].hist.includes(td))
  const tasks=activeMs().filter(m=>!m.locked&&!m.count&&m.due&&m.due<=td&&rmStatus(m)==='avail').sort((a,b)=>a.due.localeCompare(b.due))
+ const suggestion=tasks.length?null:nextAction()
  const host=document.getElementById('todayOnly')
  const row=(h,checked)=>{
-  const m=habMeta(h.id),v=D[h.id].entries?.[td]?.amount??(checked?m.target:0)
-  return `<button class="focusRow" data-do="${esc(h.id)}"><span class="focusCheck" aria-hidden="true">${checked?'✓':''}</span><span>${esc(habitTitle(h))}<small>${isLocked(h.id)?'Bloqueado · ver penalidades':m.target?esc(v+' / '+m.target+' '+m.unit):checked?'Completado · tocar para revisar':esc(ID_CFG[h.k].label)}</small></span></button>`
+  const m=habMeta(h.id),goal=areaOf(m.goal),v=D[h.id].entries?.[td]?.amount??(checked?m.target:0)
+  return `<button class="focusRow" data-do="${esc(h.id)}"><span class="focusCheck" aria-hidden="true">${checked?'✓':''}</span><span>${esc(habitTitle(h))}<small>${goal&&!goal.archived?esc(goal.name)+' · ':''}${isLocked(h.id)?'Bloqueado · ver penalidades':m.target?esc(v+' / '+m.target+' '+m.unit):checked?'Completado · tocar para revisar':esc(ID_CFG[h.k].label)}</small></span></button>`
  }
  const n=remaining.length+tasks.length,expanded=host.querySelector('details')?.open
  host.innerHTML=`<div class="focusHead"><span>◎ Concentración</span><button id="endFocus">Salir</button></div>
  <p class="focusDate">${esc(fmtD(td))}</p><h1>${n===0?'Todo al día':n===1?'1 pendiente':n+' pendientes'}</h1>
+ ${tasks.length?'<h2>Hitos con fecha</h2>':''}
+ ${tasks.map(m=>`<button class="focusRow" data-task="${esc(m.id)}"><span aria-hidden="true">◇</span><span>${esc(m.title)}<small>${esc(areaOf(m.area)?.name)} · ${m.due===td?'Hoy':'Vencido · '+fmtShort(m.due)}</small></span></button>`).join('')}
+ ${suggestion?`<button class="rm-next" data-task="${esc(suggestion.m.id)}"><small>Podés adelantar este hito</small>${esc(suggestion.m.title)}<span>${esc(suggestion.g.name)}</span></button>`:''}
+ ${list.length?'<h2>Constancia de hoy</h2>':''}
  ${list.length?`<div class="focusBar"><i style="width:${100*done.length/list.length}%"></i></div><p class="ns-note">${done.length} de ${list.length} hábitos completados</p>`:''}
  ${remaining.map(h=>row(h,false)).join('')}
- ${tasks.length?'<h2>Hitos con fecha</h2>':''}
- ${tasks.map(m=>`<button class="focusRow" data-task="${esc(m.id)}"><span aria-hidden="true">◇</span><span>${esc(m.title)}<small>${m.due===td?'Hoy':'Vencido · '+fmtShort(m.due)}</small></span></button>`).join('')}
  ${!n?'<p class="ns-desc">No quedan hábitos programados ni hitos disponibles con vencimiento hasta hoy.</p>':''}
  ${done.length?`<details ${expanded?'open':''}><summary>Completados hoy · ${done.length}</summary>${done.map(h=>row(h,true)).join('')}</details>`:''}`
  host.querySelector('#endFocus').onclick=leaveFocus
@@ -1479,7 +1500,7 @@ function logDay(id,ds=today()){
  if(q('#clearDay'))q('#clearDay').onclick=()=>commit(true)
 }
 function editFields(c,isNew){
- const m=GSTATE.hab[c.id]||{},rule=m.rules?.at(-1)
+ const m=isNew?{goal:rmSheet.goalId||""}:GSTATE.hab[c.id]||{},rule=m.rules?.at(-1)
  return `${!isNew?`<label class="ed-f"><span>Aplicar nueva frecuencia y descansos</span><select id="when"><option value="next">Desde el próximo lunes · ${fmtShort(addDays(weekMonday(today()),7))}</option><option value="today">Desde hoy</option></select></label>`:''}
  <label class="ed-f"><span>Objetivo asociado</span><select id="assoc"><option value="">Sin objetivo</option>${GSTATE.goals.filter(x=>!x.archived||x.id===m.goal).map(x=>`<option value="${esc(x.id)}" ${x.id===m.goal?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
  <details class="hm-card"><summary>Medición y descanso</summary>
@@ -2058,6 +2079,13 @@ function habitRow(h,td,k,indented){
   const info=item.querySelector('.habit-info');
   info.insertBefore(nameRow,info.firstChild);
   const meta=habMeta(h.id),amount=d.entries?.[today()]?.amount
+  const goal=areaOf(meta.goal)
+  if(goal&&!goal.archived){
+    const jump=document.createElement('button')
+    jump.className='goalJump';jump.textContent='↗ '+goal.name
+    jump.onclick=e=>{e.stopPropagation();goRoadmap(goal.id)}
+    info.appendChild(jump)
+  }
   for(const [label,fn] of [[meta.target?((amount??(isDone?meta.target:0))+'/'+meta.target+' '+meta.unit):'Registro',logDay],['Editar',rmOpenEdHab]]){
     const b=document.createElement('button');b.className='quickBtn';b.textContent=label
     b.onclick=e=>{e.stopPropagation();fn(h.id)};info.appendChild(b)
@@ -3048,6 +3076,10 @@ const TAB_IDS=['home','roadmap','habits','stats','week'];
 function syncTabs(){document.getElementById('tb-habits').hidden=false}
 function tabOrder(){return TAB_IDS.filter(t=>!document.getElementById('tb-'+t).hidden);}
 function setTab(name,noScroll){
+  const quick=document.getElementById("quickCreate")
+  const planning=name==='home'||name==='roadmap'
+  quick.textContent=planning?'＋ Objetivo':'＋ Hábito'
+  quick.onclick=()=>{if(planning){goRoadmap();rmOpenEdGoal()}else rmOpenEdHab('')}
   syncCustomHabits();
   syncTabs();
   if(!tabOrder().includes(name))name='home';
@@ -3069,7 +3101,7 @@ function initTabs(){
       e.preventDefault();setTab(order[i]);document.getElementById('tb-'+order[i]).focus();
     };
   });
-  setTab(db.getItem('lastTab')||'home',true);
+  setTab(db.getItem('lastTab')||'roadmap',true);
 }
 
 // ── Road map: pantalla ───────────────────────────────────
@@ -3081,47 +3113,83 @@ function dueLabel(ds,done){
   const n=daysLeft(ds);
   return {txt:'vence '+fmtShort(ds)+(done?'':n<0?' · vencido':n===0?' · hoy':' · '+n+' d'),late:!done&&n<0};
 }
+function goalSupport(g){
+ return activeHabits().filter(h=>GSTATE.hab[h.id]?.goal===g.id)
+}
+function practiceDates(g,from,to){
+ const days=new Set()
+ for(const h of goalSupport(g))for(const d of D[h.id]?.hist||[])if(d>=from&&d<=to)days.add(d)
+ return days
+}
+function practiceDays(g,from,to){return practiceDates(g,from,to).size}
+function supportCard(g){
+ const habits=goalSupport(g)
+ const free=activeHabits().filter(h=>!GSTATE.hab[h.id]?.goal&&!habChain(h.id)?.length)
+ return `<section class="hm-card supportCard"><div class="dash-h"><span>Hábitos que sostienen tu objetivo</span></div>
+ ${habits.map(h=>{
+ const w=habWeek(h)
+ return `<button class="hm-row" data-practice="${esc(h.id)}"><span class="hm-t">${esc(habitTitle(h))}</span><span class="hm-s">${w.n} d esta semana ›</span><span class="hm-d">${esc(h.f)}${isOff(h.id,today())?' · descanso o pausa':D[h.id]?.hist.includes(today())?' · hecho hoy':' · registrar'}</span></button>`
+ }).join('')||'<p class="ns-note">¿Qué práctica te acercaría al próximo hito? Podés elegirla ahora o más adelante.</p>'}
+ <div class="rm-actions"><button id="supportNew">＋ Hábito</button>${free.length?'<button id="supportLink">Vincular existente</button>':''}</div>
+ <div id="linkList" hidden><p class="ns-note">Elegí un hábito sin objetivo. Conservás su historial.</p>${free.map(h=>`<button class="hm-row" data-attach="${esc(h.id)}">${esc(habitTitle(h))}</button>`).join('')}</div></section>`
+}
+function wireSupport(host,g){
+ host.querySelector('#supportNew').onclick=()=>rmOpenEdHab('',g.id)
+ host.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>logDay(b.dataset.practice))
+ const link=host.querySelector('#supportLink'),list=host.querySelector('#linkList')
+ if(link)link.onclick=()=>{list.hidden=!list.hidden;link.setAttribute('aria-expanded',String(!list.hidden))}
+ list.querySelectorAll('[data-attach]').forEach(b=>b.onclick=()=>{
+  const m=habMeta(b.dataset.attach)
+  if(m.goal)return
+  m.goal=g.id
+  try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE))}catch{m.goal='';return}
+  saveGoals();renderRoadmap()
+ })
+}
 function renderRoadmap(){
   const host=document.getElementById('tab-roadmap');
   const goals=activeGoals();
   if(!goals.find(g=>g.id===rmArea)&&goals.length)rmPick(goals[0].id);
   const a=goals.find(g=>g.id===rmArea);
   const tot=rmTotalPct(),avail=activeMs().filter(t=>rmStatus(t)==='avail').length;
-  const nx=nextAction(),arch=GSTATE.goals.filter(g=>g.archived);
+  const nx=nextActions(activeMs().length).find(x=>x.g.id===a?.id),arch=GSTATE.goals.filter(g=>g.archived);
   const xp=xpSum(),lv=xpLevel(xp),td0=today(),mon0=weekMonday(td0),wkx=xpSum(e=>e.d>=mon0&&e.d<=td0);
   const dis=disciplineTotal(),disW=dis-disciplineTotal(addDays(mon0,-1));
-  const head=`
+  const points=`
     <div class="xp-cards">
       <button type="button" class="xp-card" id="xp-open" aria-label="Progress XP: ${xp}. Ver detalle y valores"><small>Progress XP · resultados</small><b>${xp}</b><span>Nv ${lv.n} · +${wkx} esta semana</span></button>
       <div class="xp-card"><small>Discipline XP · constancia</small><b>${dis}</b><span>${disW>=0?'+':''}${disW} esta semana</span></div>
     </div>
-    <div class="rm-sum"><span>Avance del plan</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
+    `;
+  const head=`<div class="rm-sum"><span>Avance del plan</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
     <div class="rm-bar" style="--ik:var(--gold)"><i style="width:${tot}%"></i></div>
     ${nx?`<button type="button" class="rm-next" data-open="${esc(nx.m.id)}"><small>Siguiente acción</small>${esc(nx.m.title)}<span>${esc(nx.g.name)}${nx.m.min?' · ~'+nx.m.min+' min':''}</span></button>`:''}
-    <div class="rm-chips" role="group" aria-label="Objetivos">
+    <div class="rm-chips" role="group" aria-label="Objetivos" ${goals.length?'':'style="display:none"'}>
       ${goals.map(x=>{const p=rmAreaProg(x.id);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}
-      <button type="button" class="rm-chip new" id="rm-newgoal">＋ Objetivo</button>
+
     </div>`;
   let body='';
   if(!a){
-    body=`<div class="rm-empty">No hay objetivos activos. Creá uno con “＋ Objetivo”.</div>`;
+    body=`<div class="rm-empty">¿Qué cambio querés conseguir? Tocá ＋ Objetivo para empezar tu mapa.</div>`;
   }else{
     const ap=rmAreaProg(a.id),dl=dueLabel(a.due,a.ms.length&&a.ms.every(rmIsDone));
     body=`
     <div class="rm-sum"><span>${esc(a.name)} · ${esc(ID_CFG[a.k].label)}</span><span><b>${ap.pct}%</b> · ${ap.done}/${ap.total} hitos</span></div>
     <div class="rm-bar ${a.k}"><i style="width:${ap.pct}%"></i></div>
     ${dl?`<div class="rm-sum" style="margin-top:-6px"><span class="${dl.late?'':''}" style="${dl.late?'color:var(--down)':''}">${dl.txt}</span><span>Prioridad ${['','alta','media','baja'][a.prio]}</span></div>`:''}
-    <div class="rm-actions"><button type="button" id="rm-editgoal">Editar objetivo</button><button type="button" id="rm-newms">＋ Hito</button></div>
+    ${a.goal?`<p class="mapTarget">Meta · ${esc(a.goal)}</p>`:''}
+    <div class="rm-actions"><button type="button" id="rm-newms">${a.ms.length?'＋ Hito':'＋ Primer hito'}</button><button type="button" id="rm-editgoal">Editar objetivo</button></div>
     ${a.ms.length?`<div class="rm-wrap ${a.k}" id="rm-graph"></div>
-    <p class="rm-legend">Azul ! = hito hecho (Great) · turquesa !! = hito cercano a la meta (Brilliant) · !! enorme = meta alcanzada · verde !? = hábito (Good) · dorado ▶ = disponible · apagado = falta algo antes. Tocá un hito para ver el detalle y registrarlo; podés marcarlo aunque falte algo previo.</p>`
-    :`<div class="rm-empty">Este objetivo todavía no tiene hitos.<br>Agregá el primero con “＋ Hito”.</div>`}`;
+    <p class="rm-legend">Tocá un hito para ver sus misiones y registrar el resultado. ▶ indica que ya podés avanzar.</p>`
+    :`<div class="rm-empty">¿Qué resultado concreto te indicaría que avanzaste? Tocá ＋ Primer hito.</div>`}`;
   }
   const archHTML=arch.length?`<div class="rm-arch"><button type="button" id="rm-archtg" aria-expanded="${rmShowArch}">Archivados (${arch.length}) ${rmShowArch?'▴':'▾'}</button>${rmShowArch?arch.map(g=>`<button type="button" class="row" data-arch="${esc(g.id)}"><span>${esc(g.name)}</span><small>${rmAreaProg(g.id).pct}%</small></button>`).join(''):''}</div>`:'';
-  host.innerHTML=head+body+(a?habCardHTML(a.ms.filter(m=>m.count&&!m.locked),'Hábitos'):'')+archHTML;
+  host.innerHTML=head+body+(a?habCardHTML(a.ms.filter(m=>m.count&&!m.locked),'Hitos con contador')+supportCard(a):'')+points+archHTML;
+  if(a)wireSupport(host,a)
   wireHabCard(host);
   host.querySelectorAll('.rm-chip[data-area]').forEach(b=>b.onclick=()=>{rmPick(b.dataset.area);renderRoadmap();});
   const nxb=host.querySelector('.rm-next');if(nxb)nxb.onclick=()=>rmOpenSheet(nxb.dataset.open);
-  host.querySelector('#rm-newgoal').onclick=()=>rmOpenEdGoal(null);
+
   host.querySelector('#xp-open').onclick=rmOpenXp;
   const eg=host.querySelector('#rm-editgoal');if(eg)eg.onclick=()=>rmOpenEdGoal(a.id);
   const nm=host.querySelector('#rm-newms');if(nm)nm.onclick=()=>rmOpenEdMs(null);
@@ -3274,14 +3342,14 @@ function rmRenderSheet(){
     const pend=L.filter(t=>!rmIsDone(t)).sort((p,q)=>(rmStatus(p)==='avail'?0:1)-(rmStatus(q)==='avail'?0:1));
     const hist=L.filter(t=>!t.locked&&!t.count&&PSTATE.done[planKey(t)]).sort((p,q)=>PSTATE.done[planKey(q)].t-PSTATE.done[planKey(p)].t).slice(0,8);
     const dl=dueLabel(a.due,reached);
-    const lh=HABITS.filter(h=>habMeta(h.id).goal===a.id),lw=lh.map(h=>({h,w:habWeek(h)}));
+    const lh=goalSupport(a),lw=lh.map(h=>({h,w:habWeek(h)}));
     sheet.className='dash-sheet '+a.k;
     sheet.innerHTML=`
       <div class="dash-top"><div><div class="dash-kicker">META · ${esc(a.name.toUpperCase())}</div><div class="ns-title" id="ns-title">${esc(a.goal||a.name)}</div></div>
       <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
       ${a.ctx?`<p class="ns-desc">${esc(a.ctx)}</p>`:''}
       <div class="ns-meta"><span class="ns-pill${reached?' ok':''}">${reached?'<span class="q-badge q-brilliant">!!</span> Meta alcanzada':ap.done+' de '+ap.total+' hitos'}</span><span class="ns-pill">${ap.pct}% del camino</span>${dl?`<span class="ns-pill${dl.late?' late':''}">${dl.txt}</span>`:''}<span class="ns-pill">Progress XP ${xpSum(e=>e.g===a.id)}</span></div>
-      ${lw.length?`<div class="dash-h" style="margin-top:14px"><span>Hábitos que lo sostienen</span><span style="text-transform:none;letter-spacing:0">Discipline ${lw.reduce((s,x)=>s+x.w.pts,0)>=0?'+':''}${lw.reduce((s,x)=>s+x.w.pts,0)} esta semana</span></div>`+lw.map(x=>`<div class="ns-hist"><span>${esc(x.h.name)}</span><span>${x.w.n}/${x.w.of} esta semana</span></div>`).join(''):''}
+      ${lw.length?`<div class="dash-h" style="margin-top:14px"><span>Hábitos que lo sostienen</span><span style="text-transform:none;letter-spacing:0">Discipline ${lw.reduce((s,x)=>s+x.w.pts,0)>=0?'+':''}${lw.reduce((s,x)=>s+x.w.pts,0)} esta semana</span></div>`+lw.map(x=>`<div class="ns-hist"><span>${esc(habitTitle(x.h))}</span><span>${x.w.n}/${x.w.of} esta semana</span></div>`).join(''):''}
       ${pend.length?`<div class="dash-h" style="margin-top:14px"><span>Lo que falta</span></div>`+pend.map(t=>`<button type="button" class="ns-req" data-open="${esc(t.id)}"><span class="ck"></span><span>${esc(t.title)}</span><small>${rmStatus(t)==='avail'?'disponible':'bloqueado'}</small></button>`).join(''):''}
       ${hist.length?`<div class="dash-h" style="margin-top:14px"><span>Historial de avances</span></div>`+hist.map(t=>`<div class="ns-hist"><span>${esc(t.title)}</span><span>${fmtShort(PSTATE.done[planKey(t)].d)}</span></div>`).join(''):''}
       <button class="ns-btn ghost" id="ns-editgoal">Editar objetivo</button>`;
@@ -3751,8 +3819,8 @@ function goalPctAt(g,ds){
   const W=g.ms.reduce((s,t)=>s+t.w,0);
   return W?g.ms.reduce((s,t)=>s+msFracAt(t,ds)*t.w,0)/W*100:0;
 }
-function goalActiveDays(g,from,to){
-  const set=new Set();
+function goalActiveDays(g,from,to,includePractice=false){
+  const set=includePractice?practiceDates(g,from,to):new Set();
   g.ms.forEach(m=>{
     (PSTATE.count[m.id]||[]).forEach(d=>set.add(d));
     if(!m.linked&&!m.locked&&!m.count){const v=PSTATE.done[m.id];if(v&&v.d)set.add(v.d);}
@@ -3763,16 +3831,17 @@ function goalActiveDays(g,from,to){
 const DIAG_DAYS=14;
 const DIAG={
   ok:['Progreso sostenible','Constancia y avance al mismo tiempo. Seguí así.'],
-  busy:['Ocupado, pero estancado','Hay actividad sin avance real: cambiá de estrategia o revisá los hitos.'],
+  busy:['Constancia sostenida','Hay constancia. Revisá qué falta para demostrar el próximo avance.'],
   irr:['Avance irregular','Avanzás, pero sin constancia: asegurá un ritmo mínimo semanal.'],
-  stuck:['Estancamiento','Sin actividad ni avance: retomalo o decidí si sigue siendo prioridad.'],
+  building:['En marcha','Ya registraste actividad. Elegí el próximo paso que puedas repetir.'],
+  stuck:['Sin actividad','Elegí un paso pequeño para retomar este objetivo.'],
   done:['Completado','Meta alcanzada.']
 };
 function diagOf(g){
   const td=today(),from=addDays(td,-(DIAG_DAYS-1)),cfg=GSTATE.cfg.matrix;
-  const pct=goalPctAt(g,td),delta=pct-goalPctAt(g,addDays(from,-1)),days=goalActiveDays(g,from,td);
+  const pct=goalPctAt(g,td),delta=pct-goalPctAt(g,addDays(from,-1)),days=goalActiveDays(g,from,td,true);
   const hiD=days>=cfg.dis,hiP=delta>=cfg.prog;
-  const st=g.ms.length&&g.ms.every(rmIsDone)?'done':hiD&&hiP?'ok':hiD?'busy':hiP?'irr':'stuck';
+  const st=g.ms.length&&g.ms.every(rmIsDone)?'done':hiD&&hiP?'ok':hiD?'busy':hiP?'irr':days||delta>0?'building':'stuck';
   let pace='';
   if(st!=='done'&&g.due){
     const left=daysBetween(td,g.due);
@@ -3802,10 +3871,10 @@ function diagSVG(items){
   return s+'</svg>';
 }
 // ── Versión personalizable: hábitos propios, identidades, ejemplo, reinicio ──
-function rmOpenEdHab(id){if(manager?.multi){manager.multi=false;manager.selected.clear()}rmSheet={edHab:true,id:id||''};rmRenderSheet();rmShow();}
+function rmOpenEdHab(id,goalId=""){if(manager?.multi){manager.multi=false;manager.selected.clear()}rmSheet={edHab:true,id:id||'',goalId};rmRenderSheet();rmShow();}
 function rmRenderEdHab(sheet){
   const isNew=!rmSheet.id;
-  const c=isNew?{name:'',k:'c',f:'Diario',pen:'',roots:[]}:GSTATE.cust.find(x=>x.id===rmSheet.id);
+  const c=isNew?{name:'',k:areaOf(rmSheet.goalId)?.k||'c',f:'Diario',pen:'',roots:[]}:GSTATE.cust.find(x=>x.id===rmSheet.id);
   if(!c){rmHide();return;}
   let k=c.k;sheet.className='dash-sheet '+k;
   sheet.innerHTML=`
@@ -3842,7 +3911,7 @@ function rmRenderEdHab(sheet){
     o.name=name;o.k=k;o.pen=sheet.querySelector('#eh-pen').value.trim();
     if(isNew)GSTATE.cust.push(o);
     regHabit(o);saveData(D);saveGoals();if(manager){manager.notice=isNew?'Hábito creado · '+name:'Cambios guardados · '+name;finishHabitChange()}
-    else{rmHide();render();rmRefresh();if(isNew)setTab('habits')}
+    else{rmHide();render();rmRefresh();if(isNew&&curTab!=='roadmap')setTab('habits')}
     if(!manager)showToast(name,0,isNew?'Hábito creado':'Cambios guardados');
   };
   if(!isNew){
@@ -3896,13 +3965,13 @@ function rmRenderWelcome(sheet){
     <div class="dash-top"><div><div class="dash-kicker">BIENVENIDO</div><div class="ns-title" id="ns-title">THE GAME</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
     ${document.querySelector('#rules-panel .gamePromise').outerHTML}
-    <div class="hm-card" style="margin-top:10px"><p class="ns-note" style="margin:0">1. Creá un <b>objetivo</b> y sus <b>hitos</b> en el Road map.<br>2. Sumá <b>hábitos</b> para sostenerlo (o dejá que un contador cree el suyo).<br>3. Marcá cada día: ganás XP, armás rachas y ves tu avance.<br>4. Todo es tuyo: nombres, identidades, frecuencias y penalidades se editan.</p></div>
-    <button class="ns-btn" id="w-start">Empezar desde cero</button>
+    <p class="ns-desc">Empezá por tu <b>Road map</b>. Elegí un objetivo y definí el primer hito que demuestre tu avance. Después sumá un hábito que te ayude a sostenerlo.</p>
+    <button class="ns-btn" id="w-start">Crear mi primer objetivo</button>
     <button type="button" class="ed-add" id="w-ex">Cargar un ejemplo para explorar</button><button class="ed-add" onclick="profiles()">Importar respaldo o plantilla</button>
     <p class="ns-note"> ${nativeStore.getItem('the_game_v6')?'Detectamos tu versión personal anterior. Abrí Importar, elegí tu plantilla privada y marcá la casilla para combinar tu progreso. ':''}Tus datos se guardan solo en este navegador. Hacé un respaldo desde “Respaldo de datos” para no perderlos.</p>`;
   sheet.querySelector('#ns-close').onclick=rmHide;
-  sheet.querySelector('#w-start').onclick=()=>{rmHide();afterBulk();};
-  sheet.querySelector('#w-ex').onclick=()=>{loadExample();rmHide();afterBulk();};
+  sheet.querySelector('#w-start').onclick=()=>{rmHide();goRoadmap();rmOpenEdGoal()};
+  sheet.querySelector('#w-ex').onclick=()=>{loadExample();rmHide();afterBulk();goRoadmap();};
   sheet.scrollTop=0;
 }
 function resetAll(){
@@ -4563,7 +4632,7 @@ function goRoadmap(gid){if(gid)rmPick(gid);setTab('roadmap');}
 function renderHome(){
   const host=document.getElementById('tab-home'),td=today(),se=seasonNow();
   let html='';
-  if(!GSTATE.goals.length&&!HABITS.length)html+=`<div data-home="start" class="hm-card"><div class="dash-h"><span>Cómo empezar</span></div><p class="ns-note" style="margin:0 0 8px">Todavía está vacío. Creá tu primer objetivo, sumá un hábito o cargá un ejemplo para explorar.</p><button type="button" class="ns-btn" id="em-goal">＋ Crear objetivo</button><button type="button" class="ed-add" id="em-hab">＋ Crear hábito</button><button type="button" class="ed-add" id="em-ex">Cargar un ejemplo</button></div>`;
+  if(!GSTATE.goals.length&&!HABITS.length)html+=`<div data-home="start" class="hm-card"><div class="dash-h"><span>Cómo empezar</span></div><p class="ns-note" style="margin:0 0 8px">Empezá tu Road map con un objetivo. Elegí un hito que demuestre tu avance y un hábito que lo sostenga.</p><button type="button" class="ns-btn" id="em-goal">＋ Crear objetivo</button><button type="button" class="ed-add" id="em-hab">＋ Crear hábito</button><button type="button" class="ed-add" id="em-ex">Cargar un ejemplo</button></div>`;
   if(se){
     const total=daysBetween(se.from,se.to)+1,el=Math.max(0,Math.min(total,daysBetween(se.from,td)+1)),left=Math.max(0,daysBetween(td,se.to));
     const st=seasonStats(se);
@@ -4576,11 +4645,12 @@ function renderHome(){
   html+=calCardHTML().replace('class="hm-card','data-home="calendar" class="hm-card');
   html+=rutCardHTML().replace('class="hm-card','data-home="routine" class="hm-card');
   // objetivos prioritarios
-  const pri=se?activeGoals().filter(g=>se.pri.includes(g.id)):[];
-  html+=`<div data-home="goals" class="hm-card"><div class="dash-h"><span>Objetivos prioritarios</span></div>`+(pri.length?pri.map(g=>{
+  const chosen=se?activeGoals().filter(g=>se.pri.includes(g.id)):[]
+  const pri=chosen.length?chosen:activeGoals().slice(0,3)
+  html+=`<div data-home="goals" class="hm-card"><div class="dash-h"><span>${chosen.length?'Objetivos prioritarios':'Objetivos'}</span><button class="hm-link" onclick="goRoadmap()">Road map ›</button></div>`+(pri.length?pri.map(g=>{
     const p=rmAreaProg(g.id),dl=dueLabel(g.due,g.ms.length&&g.ms.every(rmIsDone));
-    return `<button type="button" class="hm-row" data-g="${esc(g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}</span><span class="hm-s">${p.pct}%${dl?' · '+dl.txt:''}</span><div class="rm-bar ${g.k}" style="margin:6px 0 0"><i style="width:${p.pct}%"></i></div></button>`;
-  }).join(''):'<p class="ns-note">Elegí los objetivos prioritarios en la temporada.</p>')+`</div>`;
+    return `<button type="button" class="hm-row" data-g="${esc(g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}</span><span class="hm-s">${p.total?p.pct+'%':'Definir primer hito'}${dl?' · '+dl.txt:''}</span><div class="rm-bar ${g.k}" style="margin:6px 0 0"><i style="width:${p.pct}%"></i></div></button>`;
+  }).join(''):'<p class="ns-note">Creá un objetivo en el Road map para ver su avance acá.</p>')+`</div>`;
   // siguientes acciones
   const nx=nextActions(3);
   html+=`<div data-home="next" class="hm-card"><div class="dash-h"><span>Siguientes acciones</span><button type="button" class="hm-link" id="hm-exp">Exportar a Notion</button></div>`+(nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles por ahora.</p>')+`</div>`;
@@ -4623,7 +4693,7 @@ function renderHome(){
   q('#hm-habs').onclick=rmOpenHabs;q('#hm-rest').onclick=rmOpenRest;q('#hm-ids').onclick=rmOpenIds;q('#hm-gg').onclick=()=>{rmSheet={gg:true};rmRenderSheet();rmShow();};q('#hm-rut').onclick=rmOpenRut;
   q('#hm-ex').onclick=()=>{loadExample();afterBulk();};
   armBtn(q('#hm-reset'),'Tocar de nuevo: se borra todo',resetAll);
-  const eg=q('#em-goal');if(eg)eg.onclick=()=>rmOpenEdGoal();
+  const eg=q('#em-goal');if(eg)eg.onclick=()=>{goRoadmap();rmOpenEdGoal()};
   const eh=q('#em-hab');if(eh)eh.onclick=()=>rmOpenEdHab('');
   const ee=q('#em-ex');if(ee)ee.onclick=()=>{loadExample();afterBulk();};
   const hs=q('#hm-season');if(hs)hs.onclick=()=>rmOpenSeason(se.id);
@@ -4935,23 +5005,23 @@ function renderStats(){
 // ── Revisión semanal ─────────────────────────────────────
 function weekGoalStats(g,f,t){
   let h=0,r=0;g.ms.forEach(m=>{const dd=doneDateOf(m);if(dd&&dd>=f&&dd<=t&&!m.linked&&!m.count)h++;(PSTATE.count[m.id]||[]).forEach(d=>{if(d>=f&&d<=t)r++;});});
-  return{h,r,days:goalActiveDays(g,f,t)};
+  return{h,r,days:goalActiveDays(g,f,t),practice:practiceDays(g,f,t)};
 }
 function reviewHTML(mon){
   const sun=addDays(mon,6),td=today(),end=sun<td?sun:td,se=seasonNow();
   const rv=(GSTATE.reviews[mon])||{};
-  const rows=activeGoals().filter(g=>g.ms.length).map(g=>{const s=weekGoalStats(g,mon,end),i=diagOf(g);return {g,s,i};});
-  const still=rows.filter(x=>se&&se.pri.includes(x.g.id)&&!x.s.h&&!x.s.r&&!x.s.days).map(x=>x.g.name);
+  const rows=activeGoals().filter(g=>g.ms.length||goalSupport(g).length).map(g=>{const s=weekGoalStats(g,mon,end);return {g,s};});
+  const still=rows.filter(x=>se&&se.pri.includes(x.g.id)&&!x.s.h&&!x.s.r&&!x.s.days&&!x.s.practice).map(x=>x.g.name);
   const nx=nextActions(5,false);
   return `<div class="hm-card"><div class="dash-h"><span>Revisión de la semana</span></div>
-    ${rows.map(x=>`<button type="button" class="hm-row" data-g="${esc(x.g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${x.g.k}-fill)"></span>${esc(x.g.name)}</span><span class="hm-s ${x.i.st}">${DIAG[x.i.st][0]}</span><span class="hm-d">${x.s.h} hito${x.s.h===1?'':'s'} · ${x.s.r} repetición${x.s.r===1?'':'es'} · ${x.s.days} día${x.s.days===1?'':'s'} con actividad</span></button>`).join('')||'<p class="ns-note">Sin objetivos con hitos.</p>'}
+    ${rows.map(x=>`<button type="button" class="hm-row" data-g="${esc(x.g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${x.g.k}-fill)"></span>${esc(x.g.name)}</span><span class="hm-s">${x.s.h?'Hitos logrados':x.s.r||x.s.days?'En marcha':x.s.practice?'Práctica registrada':'Sin registro'}</span><span class="hm-d">${x.s.h} hito${x.s.h===1?'':'s'} · ${x.s.r} ${x.s.r===1?'repetición':'repeticiones'} · ${x.s.days} d en el mapa${goalSupport(x.g).length?' · '+x.s.practice+' d de práctica':''}</span></button>`).join('')||'<p class="ns-note">Agregá un hito o vinculá un hábito para revisar tu avance.</p>'}
     ${still.length?`<p class="ns-warn" style="margin-top:10px">Prioritarios sin movimiento esta semana: ${still.map(esc).join(', ')}. ¿Cambia la estrategia o falta constancia?</p>`:''}
     ${plHTML(mon)}
     ${snHTML(mon)}
     <div class="dash-h" style="margin-top:14px"><span>Reflexión</span></div>
-    <label class="ed-f"><span>¿Qué funcionó?</span><textarea class="ns-evid rv" data-f="won" maxlength="600">${esc(rv.won||'')}</textarea></label>
+    <label class="ed-f"><span>¿Qué resultado logré y qué hábito me ayudó?</span><textarea class="ns-evid rv" data-f="won" maxlength="600">${esc(rv.won||'')}</textarea></label>
     <label class="ed-f"><span>¿Qué ajusto?</span><textarea class="ns-evid rv" data-f="adj" maxlength="600">${esc(rv.adj||'')}</textarea></label>
-    <label class="ed-f"><span>Foco de la próxima semana</span><textarea class="ns-evid rv" data-f="focus" maxlength="600">${esc(rv.focus||'')}</textarea></label>
+    <label class="ed-f"><span>Próximo hito y hábito que voy a sostener</span><textarea class="ns-evid rv" data-f="focus" maxlength="600">${esc(rv.focus||'')}</textarea></label>
     <div class="dash-h" style="margin-top:14px"><span>Próximas acciones</span><span style="display:flex;gap:12px;justify-content:flex-end"><button type="button" class="hm-link" id="rv-cs">Copiar mi estado</button><button type="button" class="hm-link" id="rv-exp">Notion</button></span></div>
     ${nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles.</p>'}</div>`;
 }
