@@ -912,7 +912,16 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
 @media(max-width:365px){.lookOptions button{font-size:12px;padding:7px 5px}.lookDots i{width:11px;height:11px}.lookLaunch{font-size:11px}}
 [data-skin=custom]{--accent-f3ce78:var(--gold2);--accent-e9c975:var(--gold2);--accent-e2bf61:var(--gold2);--accent-e9ca83:var(--gold2);--accent-e8ca83:var(--gold2);--accent-e3c987:var(--gold2);--shade-b9a887:var(--muted);--shade-2a2316:var(--bg4);--shade-0c0a06:var(--on-key)}
 /* Contraste de lectura y acentos discretos */
-:root[data-skin=original]{--bg:#171513;--bg2:#201e1b;--bg3:#282522;--bg4:#35302b;--text:#f1ede7;--muted:#bcb5ac;--muted2:#aaa197;--gold:#cfaf79;--gold2:#e4c99d;--border:#ffffff16;--border2:#ffffff25;--border3:#ffffff3a;--accent-e2bf61:#ddc398;--accent-e9c975:#ddc398;--accent-f3ce78:var(--text);--accent-e8ca83:var(--text);--accent-e9ca83:var(--text);--accent-e3c987:var(--muted);--shade-b9a887:var(--muted)}
+:root[data-skin=original]{
+ --bg:#16110b;--bg2:#201a11;--bg3:#282116;--bg4:#382c19;
+ --text:#f6efe2;--muted:#c7bbab;--muted2:#b6aa98;
+ --gold:#dfb44e;--gold2:#edc865;--key-rgb:226,185,79;--on-key:#231807;
+ --border:#e7bc552b;--border2:#e7bc5547;--border3:#e7bc5575;
+ --accent-e2bf61:var(--gold);--accent-e9c975:var(--gold2);
+ --accent-f3ce78:var(--text);--accent-e8ca83:var(--text);--accent-e9ca83:var(--text);
+ --accent-e3c987:var(--muted);--shade-b9a887:var(--muted);
+ --brass:linear-gradient(110deg,#d8aa45,#efcb70 56%,#dfb34b)
+}
 :root{--glow-s:none;--hi-bg:none}
 body :is(.dash-sheet,.hm-card,.header,.rules-panel,.tabbar,.id-card,.habit-item) *{text-shadow:none!important}
 #rules-panel{background:var(--bg2);border-color:var(--border);padding:14px;border-radius:16px}
@@ -993,6 +1002,21 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .goalJump{display:block;width:100%;text-align:left;border:0;background:none;color:var(--muted);font:500 12px/1.4 Inter,sans-serif;cursor:pointer;padding:6px 0}
 #tab-roadmap :is(.rm-sum,.rm-next,.hm-t),#todayOnly .rm-next{overflow-wrap:anywhere;min-width:0}
 #todayOnly .rm-next{margin-top:16px}
+
+/* Clásica · oro mate */
+:root[data-skin=original] .header .title{color:var(--gold2);text-shadow:none}
+:root[data-skin=original] .header{border-image:linear-gradient(90deg,#d9a945,#a47b35 32%,#e7bc552b) 1}
+:root[data-skin=original] .tabbar{background:#211a10;border-color:#765925;box-shadow:none}
+:root[data-skin=original] .tabbar button[aria-selected=true]{background:#443317;color:#ffda7a;box-shadow:inset 0 0 0 1px #b38a38}
+:root[data-skin=original] :is(#quickCreate,#rm-newms,.homeTools button:first-child,.ns-btn:not(.ghost),.supportCard .rm-actions button:first-child){
+ background:var(--brass);border-color:var(--gold);color:var(--on-key);font-weight:700
+}
+:root[data-skin=original] .rm-next{background:linear-gradient(105deg,#342814,var(--bg2));border-color:#836329;border-left:3px solid var(--gold)}
+:root[data-skin=original] :is(.rm-next small,.focusHead span,.lookSample b){color:var(--gold2)}
+:root[data-skin=original] :is(.lookTrack i,.focusBar i,#tab-roadmap>.rm-bar:not(.a,.c,.t) i){background:var(--brass)}
+:root[data-skin=original] .rm-bar{background:#110e09}
+:root[data-skin=original] #rules-panel{--border:#fff1da1c;--border2:#fff1da2b;--border3:#fff1da40}
+:root[data-skin=original] #rules-panel .gd-sec[open] summary:after{color:var(--muted)}
 </style><style id="skinVars"></style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -2931,7 +2955,7 @@ function applySkin(value){
  const classic=name==='Clásica'&&colors.join()===palettes[0].slice(1).join()
  root.dataset.skin=classic?'original':'custom'
  root.dataset.layout=['classic','modern','compact'][skinStyles.indexOf(style)]
- document.querySelector('meta[name=theme-color]').content=classic?'#171513':base
+ document.querySelector('meta[name=theme-color]').content=base
  const target=document.getElementById('skinVars')
  if(classic){target.textContent='';return false}
  const light=lumHex(base)>.179,ink=light?'#000000':'#ffffff'
