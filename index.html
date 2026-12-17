@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.5.3 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.5.4 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1079,7 +1079,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.5.3</div>
+    <div class="subtitle">Sistema de Identidad · Beta 1.5.4</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1110,7 +1110,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>4 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.5.3</div>
+  <div class="gd-h2">Guía rápida · Beta 1.5.4</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1133,9 +1133,10 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   </div></details>
   <details class="gd-sec" id="gd-week"><summary><span class="gd-ic">📆</span>Revisión, previsión y notas</summary><div class="gd-body">En <b>Revisión</b>, compará hitos, repeticiones y días de práctica de los hábitos actualmente vinculados. Un día puede aparecer en ambos registros si practicaste y avanzaste en el mapa. Agregá hitos o misiones a cada bloque de la próxima semana. Escribí notas con enlaces y anotá qué funcionó y qué cambiarías. <b>Copiar mi estado</b> reúne todo en un resumen.</div></details>
   <details class="gd-sec"><summary><span class="gd-ic">📅</span>Temporadas y diagnóstico</summary><div class="gd-body">
-    La <b>temporada</b> define el período, cómo repartís tu esfuerzo entre áreas (editable) y qué objetivos son prioritarios. Inicio te muestra si el esfuerzo real coincide con lo previsto.<br><br>
+    La <b>temporada</b> define el período, cómo repartís tu esfuerzo entre áreas (editable) y qué objetivos forman parte de ese período. Inicio te muestra si el esfuerzo real coincide con lo previsto.<br><br>
     El <b>diagnóstico</b> compara el avance del mapa con la constancia de los últimos 14 días. Cada día con actividad en el mapa o práctica de un hábito activo vinculado cuenta una sola vez. Podés ajustar los umbrales.
   </div></details>
+  <details class="gd-sec"><summary>Objetivos prioritarios en Inicio</summary><div class="gd-body"><p>En Gestionar → Objetivos, elegí un objetivo, marcá Prioridad alta y guardá. Aparece en Inicio aunque todavía no tenga hitos ni fecha.</p><p>Primero ves todos los objetivos activos de prioridad alta. También aparecen los de la temporada vigente, identificados con “En temporada”. Si no hay ninguno de los dos grupos, Inicio muestra hasta tres objetivos por prioridad. Los archivados se ocultan.</p></div></details>
   <details class="gd-sec"><summary>Prioridades de la semana</summary><div class="gd-body"><p>En Revisión, elegí hitos o misiones en los bloques 1 y 2. En Editar hito, fijá su prioridad. El peso mide el avance.</p><p>Concentración y Próximas acciones ponen primero los vencimientos de hoy y atrasados. Siguen las reservas de hoy y luego las demás acciones. Dentro de cada grupo priorizan la previsión de esta semana, la prioridad del hito, la del objetivo y la temporada. Desempatan por fecha, peso y pasos que desbloquea. Si falta un requisito, te proponen resolverlo. Sin fecha propia se usa la del objetivo.</p></div></details>
   <details class="gd-sec" id="gd-day"><summary>Tu día · Calendar, Tasks y Road map</summary><div class="gd-body">
   <p>En <b>Inicio → Tu día</b>, tocá Reservar tiempo para asignar día y hora a un hito, misión o hábito. El horario se guarda en tu plan. Tocá la reserva para cambiarla o quitarla. Si ocultaste la tarjeta, recuperala en Organizar inicio.</p>
@@ -5096,6 +5097,15 @@ function rmRenderGg(sheet){
 
 // ── Pantalla Inicio ──────────────────────────────────────
 function goRoadmap(gid){if(gid)rmPick(gid);setTab('roadmap');}
+function homeGoalSelection(goals,se,td){
+  const seasonal=new Set(se&&se.from<=td&&td<=se.to?se.pri:[])
+  const ordered=goals.filter(g=>!g.archived).sort((a,b)=>
+    (a.prio||2)-(b.prio||2)||
+    Number(seasonal.has(b.id))-Number(seasonal.has(a.id))||
+    (a.due||'9999').localeCompare(b.due||'9999'))
+  const chosen=ordered.filter(g=>g.prio===1||seasonal.has(g.id))
+  return {seasonal,featured:chosen.length>0,pri:chosen.length?chosen:ordered.slice(0,3)}
+}
 function renderHome(){
   const host=document.getElementById('tab-home'),td=today(),se=seasonNow();
   let html='';
@@ -5112,11 +5122,10 @@ function renderHome(){
   html+=calCardHTML().replace('class="hm-card','data-home="calendar" class="hm-card');
   html+=rutCardHTML().replace('class="hm-card','data-home="routine" class="hm-card');
   // objetivos prioritarios
-  const chosen=se?activeGoals().filter(g=>se.pri.includes(g.id)):[]
-  const pri=chosen.length?chosen:activeGoals().slice(0,3)
-  html+=`<div data-home="goals" class="hm-card"><div class="dash-h"><span>${chosen.length?'Objetivos prioritarios':'Objetivos'}</span><button class="hm-link" onclick="goRoadmap()">Road map ›</button></div>`+(pri.length?pri.map(g=>{
+  const {seasonal,featured,pri}=homeGoalSelection(GSTATE.goals,se,td)
+  html+=`<div data-home="goals" class="hm-card"><div class="dash-h"><span>${featured?'Objetivos prioritarios':'Objetivos'}</span><button class="hm-link" onclick="goRoadmap()">Road map ›</button></div>`+(pri.length?pri.map(g=>{
     const p=rmAreaProg(g.id),dl=dueLabel(g.due,g.ms.length&&g.ms.every(rmIsDone));
-    return `<button type="button" class="hm-row" data-g="${esc(g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}</span><span class="hm-s">${p.total?p.pct+'%':'Definir primer hito'}${dl?' · '+dl.txt:''}</span><div class="rm-bar ${g.k}" style="margin:6px 0 0"><i style="width:${p.pct}%"></i></div></button>`;
+    return `<button type="button" class="hm-row" data-g="${esc(g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}</span><span class="hm-s">Prioridad ${['','alta','media','baja'][g.prio||2]}${seasonal.has(g.id)?' · En temporada':''} · ${p.total?p.pct+'%':'Definir primer hito'}${dl?' · '+dl.txt:''}</span><div class="rm-bar ${g.k}" style="margin:6px 0 0"><i style="width:${p.pct}%"></i></div></button>`;
   }).join(''):'<p class="ns-note">Creá un objetivo en el Road map para ver su avance acá.</p>')+`</div>`;
   // siguientes acciones
   const nx=frontActions(nextActions(Infinity));
@@ -5217,9 +5226,9 @@ function rmRenderSeason(sheet){
     <div class="ed-row">${CAT_KEYS.slice(0,2).map(c=>`<label class="ed-f"><span>${CATS[c][0]}</span><input class="se-d" data-c="${c}" type="number" inputmode="numeric" min="0" max="100" value="${se.dist[c]}"></label>`).join('')}</div>
     <div class="ed-row">${CAT_KEYS.slice(2).map(c=>`<label class="ed-f"><span>${CATS[c][0]}</span><input class="se-d" data-c="${c}" type="number" inputmode="numeric" min="0" max="100" value="${se.dist[c]}"></label>`).join('')}</div>
     <p class="ns-note" style="margin-top:-6px">Son prioridades, no obligaciones: no hace falta que sumen 100.</p>
-    <div class="dash-h" style="margin-top:6px"><span>Objetivos prioritarios</span></div>
+    <div class="dash-h" style="margin-top:6px"><span>Objetivos de la temporada</span></div>
     ${goals.map(g=>`<label class="ed-chk"><input type="checkbox" class="se-p" value="${esc(g.id)}" ${se.pri.includes(g.id)?'checked':''}> ${esc(g.name)}</label>`).join('')}
-    <p class="ns-note">Los hitos esperados son los de los objetivos prioritarios, más los que tengan fecha límite dentro de la temporada.</p>
+    <p class="ns-note">La temporada incluye los hitos de estos objetivos y los que vencen durante el período. Los objetivos de prioridad alta siempre aparecen en Inicio, aunque no los selecciones acá.</p>
     <div class="ed-msg" id="ed-msg" role="alert"></div>
     <button class="ns-btn" id="se-save">${isNew?'Crear temporada':'Guardar cambios'}</button>
     ${bal}
@@ -5512,6 +5521,7 @@ function rmRenderEdGoal(sheet){
       <label class="ed-f"><span>Prioridad</span><select id="ed-prio">${[1,2,3].map(p=>`<option value="${p}"${p===g.prio?' selected':''}>${['','Alta','Media','Baja'][p]}</option>`).join('')}</select></label>
       <label class="ed-f"><span>Fecha límite</span><input id="ed-due" type="date" value="${esc(g.due)}"></label>
     </div>
+    <p class="ns-note">La prioridad alta muestra este objetivo en Inicio mientras esté activo.</p>
     <div class="ed-msg" id="ed-msg" role="alert"></div>
     <button class="ns-btn" id="ed-save">${isNew?'Crear objetivo':'Guardar cambios'}</button>
     ${isNew?'':`<button type="button" class="ed-danger" id="ed-arch">${g.archived?'Restaurar objetivo':'Archivar objetivo'}</button>
