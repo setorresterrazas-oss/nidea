@@ -1612,7 +1612,7 @@ function oldBackup(){
 function profiles(){
  const all=readProfiles()
  const legacy=!!nativeStore.getItem('the_game_v6')
- const q=betaPanel('Perfiles locales',`<p class="ns-desc">Cada navegador guarda su propio progreso. Cualquiera que use este navegador puede abrir estos perfiles. No hay contraseña ni sincronización automática entre dispositivos.</p>
+ const q=betaPanel('Perfiles locales',`<p class="ns-note">${GSTATE.personal===true?'Perfil personal · Elongación disponible en Inicio → Tu rutina.':'Perfil general · Si ya tenés un perfil personal, elegilo en la lista.'}</p><p class="ns-desc">Cada navegador guarda su propio progreso. Cualquiera que use este navegador puede abrir estos perfiles. No hay contraseña ni sincronización automática entre dispositivos.</p>
  ${Object.entries(all).map(([id,name])=>`<button class="ed-add" data-profile="${esc(id)}">${id===pid?'✓ ':''}${esc(name)}</button>`).join('')}
  <button class="ns-btn" id="exportBeta">Descargar mi respaldo</button>
  <label class="ed-f"><span>Modo de este perfil</span><select id="mode"><option value="soft">Flexible · sin penalidad automática</option><option value="normal">Equilibrado · sin bloqueo</option><option value="hard">Competitivo · bloqueo a las 3 deudas</option></select></label>
@@ -4949,7 +4949,7 @@ function snHTML(mon){
 function wirePl(host,mon){
   host.querySelectorAll('[data-pl-add]').forEach(b=>b.onclick=()=>{rmSheet={pl:true,b:+b.dataset.plAdd,mon};rmRenderSheet();rmShow();});
   host.querySelectorAll('[data-pl-rm]').forEach(b=>b.onclick=()=>{const[x,i]=b.dataset.plRm.split(':');plSet(mon)['b'+x].splice(+i,1);saveGoals();renderWeek();});
-  host.querySelectorAll('[data-pl-open]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.plOpen];if(m){rmPick(m.area);setTab('roadmap');rmOpenSheet(m.id);}});
+  host.querySelectorAll('[data-pl-open]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.plOpen];if(m){if(!GSTATE.personal){rmPick(m.area);setTab('roadmap');}rmOpenSheet(m.id);}});
   const sg=host.querySelector('#pl-sug');if(sg)sg.onclick=()=>{const pl=plSet(mon),a=nextActions(Infinity,false,mon).filter(x=>!x.m.count).slice(0,6);a.slice(0,3).forEach(x=>pl.b1.push({k:'m',id:x.m.id}));a.slice(3,6).forEach(x=>pl.b2.push({k:'m',id:x.m.id}));saveGoals();renderWeek();};
   const sa=host.querySelector('#sn-add');if(sa)sa.onclick=()=>{rmSheet={sn:true,id:'',mon};rmRenderSheet();rmShow();};
   host.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{rmSheet={sn:true,id:b.dataset.sn,mon};rmRenderSheet();rmShow();});
@@ -5621,7 +5621,7 @@ function renderHome(){
   const hs=q('#hm-season');if(hs)hs.onclick=()=>rmOpenSeason(se.id);
   const ns=q('#hm-newseason');if(ns)ns.onclick=()=>rmOpenSeason('new');
   host.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>goRoadmap(b.dataset.g));
-  host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.m];if(m){rmPick(m.area);setTab('roadmap');rmOpenSheet(m.id);}});
+  host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.m];if(m){if(!GSTATE.personal){rmPick(m.area);setTab('roadmap');}rmOpenSheet(m.id);}});
   const th=q('#hm-thr');if(th)th.onclick=()=>{rmSheet={thr:true};rmRenderSheet();rmShow();};
 }
 // ── Hojas: temporada y umbrales ──────────────────────────
@@ -6151,7 +6151,7 @@ function renderWeek(){
   const re=host.querySelector('#rv-exp');if(re)re.onclick=rmOpenExport;
   wirePl(host,mon);
   host.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>goRoadmap(b.dataset.g));
-  host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.m];if(m){rmPick(m.area);setTab('roadmap');rmOpenSheet(m.id);}});
+  host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.m];if(m){if(!GSTATE.personal){rmPick(m.area);setTab('roadmap');}rmOpenSheet(m.id);}});
   document.getElementById('wk-prev').onclick=()=>{wkOff--;renderWeek();};
   document.getElementById('wk-next').onclick=()=>{if(wkOff<0){wkOff++;renderWeek();}};
   // gráfico acumulado
