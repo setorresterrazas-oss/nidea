@@ -1289,7 +1289,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <details class="gd-sec" id="gd-app"><summary><span class="gd-ic">📲</span>Instalar como app</summary><div class="gd-body">En Chrome para celular, abrí el menú ⋮ y elegí <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>. Si abre un perfil vacío, importá tu respaldo desde el menú del perfil.</div></details>
   
   <details class="gd-sec" id="gd-rut"><summary><span class="gd-ic">💪</span>Mi rutina del día</summary><div class="gd-body">
-    <p id="personalStretchGuide" hidden>En <b>Inicio → Tu rutina</b> elegí Comida, Elongación, Ejercicios o Deporte. En <b>Elongación</b> vas a encontrar el programa de postura, el reset y <b>Mi lista</b>. Tocá <b>Crear mi lista</b> para guardar ejercicios propios. En <b>Editar programa</b> podés cambiar el calentamiento y las sesiones A–F.</p>
+    <p id="personalStretchGuide" hidden>En <b>Inicio → Tu rutina</b> elegí Comida, Elongación, Ejercicios o Deporte. En <b>Elongación</b> vas a encontrar el programa de postura, el reset y <b>Mi lista</b>. Tocá <b>Crear mi lista</b> para guardar ejercicios propios. El programa completo marca Postura y Flexy. El reset marca solo Postura y Mi lista solo Flexy. Comida se vincula con Let him cook y Ejercicios con Move. En <b>Editar programa</b> podés cambiar el calentamiento y las sesiones A–F.</p>
     Armá tu rutina en Inicio › <b>Tu rutina</b> o en Ajustes › Mi rutina. Podés configurar tus sesiones de pesas por día y tu plan de comidas, todo editable. Cada día la tarjeta te muestra qué toca; marcás ejercicios y comidas, anotás el peso que usás y mirás tu progreso.<br><br>
     Completar todos los ejercicios cuenta como una sesión de <i>Entrenar</i>; marcar al menos 2/3 de las comidas cuenta como <i>Plan de alimentación</i>.
   </div></details>
@@ -3003,7 +3003,7 @@ function render(){drawFocus();
     container.appendChild(sec);
     if(isC)return;
 
-    const standalone=activeHabits().filter(h=>h.k===k&&!h.parent&&!RUT_HABS.includes(h.id));
+    const standalone=activeHabits().filter(h=>h.k===k&&!h.parent&&(GSTATE.personal===true||!RUT_HABS.includes(h.id)));
     const sorted=[
       ...standalone.filter(h=>!D[h.id]?.hist?.includes(td)),
       ...standalone.filter(h=> D[h.id]?.hist?.includes(td))
@@ -4600,8 +4600,8 @@ function rutSync(stretchOnly=false){
       if(done&&!r[flag]&&rutHab(id,true))r[flag]=true;
       else if(!done&&r[flag]){rutHab(id,false);r[flag]=false;}
     }
-    syncExisting('posture','pAuto',complete);
-    syncExisting('flexy','fAuto',complete||reset||own);
+    syncExisting(postureHabitId(),'pAuto',complete||reset);
+    syncExisting('flexy','fAuto',complete||own);
   }
   if(stretchOnly){saveGoals();return;}
   const tr=sports().some(S=>depDone(td,S.id));
@@ -4670,6 +4670,7 @@ function renderPersonalRoutine(sheet){
     <div class="ed-seg" id="rut-days" style="margin-bottom:10px">${nm.map((n,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===sel}">${n}${RUT.wk[(i+1)%7]?' •':''}${addDays(mon,i)===td?'<br><small>hoy</small>':''}</button>`).join('')}</div>
     ${isTd?'':'<p class="ns-note">Estás viendo otro día: solo se registra el de hoy.</p>'}
     <div data-rut-view="meals" ${rutPane==='meals'?'':'hidden'}>
+    <p class="ns-note">Hábito · ${esc(HABITS.find(h=>h.id==='let_him_cook')?.name||'Let him cook')}${isArch('let_him_cook')?' · Inactivo':''}</p>
     <div class="dash-h" style="margin-top:16px"><span>Alimentación · ${stt.mlD}/${stt.mlN}</span></div>
     ${stt.mlN?`<p class="ns-note" style="margin:0 0 4px">${esc(M.name||'Comidas de hoy')}. Cuenta como cumplido con al menos ${rutNeed(stt.mlN)} comidas.</p>`:'<p class="ns-note">No hay comidas cargadas para este día. Tocá “Editar comida” para agregarlas.</p>'}
     ${M.it.map((m,i)=>{const id=m[2];return `<div class="rut-row"><button type="button" class="rut-ck" data-ml="${id}" aria-pressed="${!!r.ml[id]}" aria-label="Marcar ${esc(m[0])}"${dis}>✓</button><div class="rut-tx"><b>${esc(m[0])}</b><small>${esc(m[1])}</small></div></div>`;}).join('')}
@@ -4683,7 +4684,7 @@ function renderPersonalRoutine(sheet){
     ${POST.reset.map((e,i)=>{const id='px'+i;return `<div class="rut-row"><button type="button" class="rut-ck" data-po="${id}" aria-pressed="${!!r.po[id]}" aria-label="Marcar ${esc(e[0])}"${dis}>✓</button><div class="rut-tx"><b>${esc(e[0])}</b><small>${esc(e[1])}</small></div></div>`;}).join('')}
     <p class="ns-note">Hacelo sin dolor: una molestia leve de estiramiento es normal, pero si duele, parás. Si querés adaptarla, consultalo con un kinesiólogo.</p>
     ${ownHTML}
-    <p class="ns-note">Si tenés el hábito de elongación activo, el programa, el reset o tu lista suman una sola marca diaria. El hábito de postura requiere el programa completo.</p>
+    <p class="ns-note">Programa completo → Postura y Flexy. Reset → solo Postura. Mi lista → solo Flexy. Cada hábito suma una vez al día.</p>
     <details><summary>Calendario de postura · 4 semanas</summary>
     ${POST.cal.map((week,i)=>`<p class="ns-note">Semana ${i+1} · ${week.concat(week).join(' · ')} · descanso</p>`).join('')}
     ${restartHTML}</details></div>
@@ -4893,6 +4894,38 @@ function rmRenderRutEd(sheet){
   }else armBtn(q('#re-def'),'Tocar de nuevo: se descarta lo editado',()=>{rutDraft=JSON.parse(RUT_DEF);rutFixDraft();redraw();});
   sheet.scrollTop=keep;
 }
+function postureHabitId(){
+  const match=c=>/^postura(?:\s*\(rutina\))?$/i.test(String(c.name||'').trim())||c.roots?.includes('pst1')
+  if(GSTATE.cust?.some(c=>c.id==='posture'))return 'posture'
+  return GSTATE.cust?.find(match)?.id||'posture'
+}
+// Restore the requested meal habit once. Later choices in Gestionar take precedence.
+function setupPersonalRoutineLinks(){
+  if(GSTATE.personal!==true||GSTATE.cfg.routineLinksV2)return
+  const id='let_him_cook',td=today()
+  const bin=habitBin(),index=bin.findIndex(x=>x.c.id===id)
+  const entry=index>=0?bin.splice(index,1)[0]:null
+  const hidden=hiddenHabits(),pos=hidden.findIndex(x=>x.id===id)
+  const old=pos>=0?hidden.splice(pos,1)[0]:null
+  let c=GSTATE.cust.find(x=>x.id===id)
+  if(!c){
+    c=entry?.c||{id,k:identityFor('t'),name:'Let him cook',f:'Diario',pen:'',roots:old?.roots||[]}
+    GSTATE.cust.push(c)
+  }
+  if(['Alimentación (plan)','Plan de alimentación','Let him cook'].includes(c.name))c.name='Let him cook'
+  if(!activeKeys().includes(c.k))c.k=identityFor('t')
+  const move=GSTATE.cust.find(h=>h.id==='move')
+  if(move?.name==='Entrenar (rutina)')move.name='Move'
+  const meta=habMeta(id),since=meta.arch?.on||entry?.on
+  if(since&&since<td)GSTATE.pauses.push({id:uid('p'),hid:id,from:since,to:addDays(td,-1),why:'Archivado'})
+  meta.arch=null
+  if(c.roots.length&&c.roots.every(root=>!PTASK[root]))c.roots=[]
+  const posture=postureHabitId()
+  if(!suppressed(posture)&&!GSTATE.cust.some(h=>h.id===posture)){
+    GSTATE.cust.push({id:posture,k:identityFor('t'),name:'Postura',f:'6x/sem',pen:'',roots:PTASK.pst1?['pst1']:[]})
+  }
+  GSTATE.cfg.routineLinksV2=true
+}
 function ensureRutHabits(){
   const nW=Object.keys(RUT.wk).length,nM=Object.keys(RUT.ml).filter(d=>RUT.ml[d].it.length).length;
   const fr=n=>n>=7?'Diario':n===1?'Semanal':n+'x/sem';
@@ -4900,7 +4933,7 @@ function ensureRutHabits(){
     if(suppressed(id))return;
     let c=GSTATE.cust.find(x=>x.id===id);
     if(n&&!c){c={id,name,k:identityFor('t'),f,pen:'',roots:[]};GSTATE.cust.push(c);regHabit(c);}
-    else if(c){if(!c.manual&&c.f!==f)changeRule(c,f,rulesAt(c.id,today())?.days||null,today());regHabit(c);const m=habMeta(id);if(!n&&!m.arch)m.arch={on:today(),to:'Sin rutina'};else if(n&&m.arch&&m.arch.to==='Sin rutina')m.arch=null;}
+    else if(c){if(!c.manual&&c.f!==f)changeRule(c,f,rulesAt(c.id,today())?.days||null,today());regHabit(c);const m=habMeta(id);if(!n&&!m.arch&&!(GSTATE.personal&&id==='let_him_cook'))m.arch={on:today(),to:'Sin rutina'};else if(n&&m.arch&&m.arch.to==='Sin rutina')m.arch=null;}
   });
   saveGoals();
 }
@@ -6245,6 +6278,7 @@ setInterval(()=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncPaint();if(agendaDate!==today()){agendaDate=today();lastAttempt=0;rmRefresh()}else if(curTab==='home'||inFocus)repaintAgenda()}})
 showPlayer()
 ensureSeason();
+setupPersonalRoutineLinks();
 syncCustomHabits();
 ensureRutHabits();
 checkAutoBlunders();
