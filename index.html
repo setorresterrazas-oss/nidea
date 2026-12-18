@@ -1150,6 +1150,18 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .idIntro{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0;font-size:15px;color:var(--text)}
 .idIntro small{white-space:nowrap;color:var(--muted);font-size:12px}
 @media(max-width:360px){.allIdentityXP .xpLegend{font-size:10px;gap:3px 6px}}
+.rutGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+.rutGrid button{display:block;min-width:0;min-height:46px;padding:10px 4px;font:600 14px/1.25 system-ui;color:var(--text);background:var(--bg2);border:1px solid var(--border2);border-radius:11px;cursor:pointer;overflow-wrap:anywhere}
+.rutGrid button small{display:block;color:var(--muted);font:400 12px/1.3 system-ui;margin-top:4px}
+.rutGrid button:is([aria-pressed=true],:active){border-color:var(--gold);color:var(--gold2);background:var(--bg3)}
+[data-rut-view][hidden]{display:none!important}
+.rutSummary{cursor:pointer;font-size:14px;padding:14px 0}
+#rutPane button,#stretchView .re-seg button{flex:1;min-height:44px}
+#stretchView .rut-ck{flex-basis:44px;height:44px}
+#stretchView .rut-tx{min-width:0;overflow-wrap:anywhere}
+#stretchView summary{cursor:pointer;padding:12px 0;color:var(--text);font-size:14px}
+.ownStretch{scroll-margin-top:84px;border:1px solid var(--border2);background:var(--bg3);padding:12px;border-radius:14px;margin-top:16px}
+.ownStretch .dash-h{margin-top:0}
 </style><style id="skinVars"></style>
 </head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1277,6 +1289,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <details class="gd-sec" id="gd-app"><summary><span class="gd-ic">📲</span>Instalar como app</summary><div class="gd-body">En Chrome para celular, abrí el menú ⋮ y elegí <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>. Si abre un perfil vacío, importá tu respaldo desde el menú del perfil.</div></details>
   
   <details class="gd-sec" id="gd-rut"><summary><span class="gd-ic">💪</span>Mi rutina del día</summary><div class="gd-body">
+    <p id="personalStretchGuide" hidden>En <b>Inicio → Tu rutina</b> elegí Comida, Elongación, Ejercicios o Deporte. En <b>Elongación</b> vas a encontrar el programa de postura, el reset y <b>Mi lista</b>. Tocá <b>Crear mi lista</b> para guardar ejercicios propios. En <b>Editar programa</b> podés cambiar el calentamiento y las sesiones A–F.</p>
     Armá tu rutina en Inicio › <b>Tu rutina</b> o en Ajustes › Mi rutina. Podés configurar tus sesiones de pesas por día y tu plan de comidas, todo editable. Cada día la tarjeta te muestra qué toca; marcás ejercicios y comidas, anotás el peso que usás y mirás tu progreso.<br><br>
     Completar todos los ejercicios cuenta como una sesión de <i>Entrenar</i>; marcar al menos 2/3 de las comidas cuenta como <i>Plan de alimentación</i>.
   </div></details>
@@ -4400,14 +4413,19 @@ function rutNorm(){
     m.it.forEach((x,i)=>{if(!x[2])x[2]='m'+d+'_'+i;});
   }
 }
-function rutSnapshot(){return {wk:RUT.wk,ml:RUT.ml,notes:RUT.notes,post:(typeof POST!=='undefined')?{warm:POST.warm,R:POST.R,reset:POST.reset}:null};}
+function rutSnapshot(){return {wk:RUT.wk,ml:RUT.ml,notes:RUT.notes,post:(GSTATE.personal===true)?{warm:POST.warm,R:POST.R,reset:POST.reset,cal:POST.cal,extra:POST.extra}:null};}
 let RUT_DEF='';
 function rutLoad(){
   rutNorm();
   RUT_DEF=JSON.stringify(rutSnapshot());
   const g=GSTATE.rut;if(!g)return;
   RUT.wk=g.wk;RUT.ml=g.ml;if(Array.isArray(g.notes))RUT.notes=g.notes;
-  if(g.post&&typeof POST!=='undefined'){POST.warm=g.post.warm;POST.R=g.post.R;POST.reset=g.post.reset;}
+  if(g.post&&GSTATE.personal===true){const p=g.post;
+    if(Array.isArray(p.cal)&&p.cal.length===4&&p.cal.every(w=>Array.isArray(w)&&w.length===3&&w.every(k=>typeof k==='string'&&/^[A-F]$/.test(k))))POST.cal=p.cal;
+    if(Array.isArray(p.warm))POST.warm=p.warm;
+    if(Array.isArray(p.reset))POST.reset=p.reset;
+    for(const k of Object.keys(POST.R))if(Array.isArray(p.R?.[k]))POST.R[k]=p.R[k];
+    if(Array.isArray(p.extra))POST.extra=p.extra.filter(e=>Array.isArray(e)&&e[0]&&/^[a-z0-9_-]+$/i.test(e[2])&&e[2]);}
   rutNorm();
 }
 const rutNeed=n=>Math.ceil(n*2/3);
@@ -4415,11 +4433,40 @@ const rutDow=ds=>new Date(ds+'T12:00:00').getDay();
 function rutRL(ds){const r=GSTATE.rlog;const o=r[ds]||(r[ds]={});o.ex=o.ex||{};o.kg=o.kg||{};o.ml=o.ml||{};o.po=o.po||{};o.sp=o.sp||{};return o;}
 function rutIds(d){const w=RUT.wk[d],o=[];if(w)w.blocks.forEach(b=>b.ex.forEach(e=>o.push(e[2])));return o;}
 function rutMealIds(d){return RUT.ml[d]?RUT.ml[d].it.map(x=>x[2]):[];}
+// ── Postura diaria (v43) ─────────────────────────────────
+const POST={
+  extra:[],
+  warm:[['Alcances alternados hacia arriba (Cherry Pickers)','1 × 30 repeticiones'],['Círculos de cadera (Hip Stirs)','1 × 10 en cada sentido']],
+  R:{
+    A:[['Gato-vaca (Cat Cow)','2 × 10 repeticiones'],['Rotación activa sentada, mantenida (Seated Active Twist Hold)','2 × 30 s'],['Estiramiento de dorsales (Lat Stretch)','2 × 30 s'],['Flexión sentada con piernas extendidas (Seated Pike)','2 × 30 s']],
+    B:[['Estiramiento lateral (Lateral Stretch)','2 × 30 s'],['Elevaciones en plancha lateral (Side Plank Lifts)','2 × 10 repeticiones'],['Enhebrar la aguja, posición mantenida (Thread the Needle Hold)','2 × 30 s'],['Postura de la foca (Seal Pose)','2 × 30 s']],
+    C:[['Ángeles en la pared (Wall Angels)','2 × 10 repeticiones'],['Flexión gradual de columna de pie (Roll Down)','2 × 10 repeticiones'],['Extensión en la pared (Wall Extension)','2 × 30 s'],['Rotación pasiva sentada, mantenida (Seated Passive Twist Hold)','2 × 30 s']],
+    D:[['Flexiones en cobra (Cobra Push-ups)','2 × 10 por lado*'],['Estiramiento de columna (Spine Stretch)','2 × 10 por lado'],['Inclinación lateral en zancada (Lunging Side Bend)','2 × 10 por lado'],['Enhebrar la aguja, versión dinámica (Thread the Needle Reps)','2 × 30 s']],
+    E:[['Extensión básica de espalda (Basic Back Extension)','2 × 10 repeticiones'],['Posición de barquito (Hollow Hold)','2 × 30 s'],['Postura del gato (Cat)','2 × 30 s'],['Postura de la vaca (Cow)','2 × 30 s']],
+    F:[['Flexiones graduales de columna sentado (Seated Roll Downs)','2 × 10 en cada dirección'],['Descenso de manos por la pared hacia atrás (Wall Backbend Walkdown)','2 × 10 repeticiones'],['Elefante doble (Double Elephant)','2 × 15 repeticiones'],['Puente mantenido (Bridge Hold)','2 × 30 s']]
+  },
+  cal:[['A','B','A'],['B','C','D'],['C','D','E'],['F','E','F']],
+  reset:[['Ángeles en la pared (Wall Angels)','1 × 10 repeticiones'],['Extensión en la pared (Wall Extension)','1 × 30 s'],['Gato-vaca (Cat Cow)','1 × 10 repeticiones']]
+};
+function postDay(ds){
+  if(!GSTATE.personal)return{none:true};
+  const st=GSTATE.post?.start;if(!st)return{none:true};
+  const n=daysBetween(st,ds);if(n<0)return{before:true,start:st};
+  const cyc=n%28,wk=Math.floor(cyc/7),pos=cyc%7,cycle=Math.floor(n/28)+1;
+  if(pos===6)return{rest:true,week:wk+1,cycle};
+  return{key:POST.cal[wk][pos%3],week:wk+1,pos:pos+1,cycle};
+}
+function postIds(ds){const p=postDay(ds);return p.key?POST.warm.map((_,i)=>'pw'+i).concat((POST.R[p.key]||[]).map((_,i)=>'pr'+i)):[];}
+if(GSTATE.personal===true){
+  if(!GSTATE.post||typeof GSTATE.post!=='object')GSTATE.post={};
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(GSTATE.post.start||'')||!Number.isFinite(Date.parse(GSTATE.post.start)))GSTATE.post.start=today();
+  document.getElementById('personalStretchGuide').hidden=false;
+}
 rutLoad();
 
 function rutStat(ds){
   const d=rutDow(ds),ex=rutIds(d),ml=rutMealIds(d),r=GSTATE.rlog[ds]||{};
-  return{d,name:RUT.wk[d]?RUT.wk[d].name:null,exN:ex.length,exD:ex.filter(i=>r.ex&&r.ex[i]).length,mlN:ml.length,mlD:ml.filter(i=>r.ml&&r.ml[i]).length};
+  return{d,name:RUT.wk[d]?RUT.wk[d].name:null,exN:ex.length,exD:ex.filter(i=>r.ex&&r.ex[i]).length,mlN:ml.length,mlD:ml.filter(i=>r.ml&&r.ml[i]).length,pN:postIds(ds).length,pD:postIds(ds).filter(i=>r.po&&r.po[i]).length};
 }
 function rutLastKg(id,before){
   const ds=Object.keys(GSTATE.rlog).filter(x=>x<before&&GSTATE.rlog[x].kg&&GSTATE.rlog[x].kg[id]>0).sort();
@@ -4501,7 +4548,7 @@ function rmRenderSpEd(sheet){
     <button type="button" class="ns-btn" id="sp-save">Guardar</button>`;
   const q=s=>sheet.querySelector(s),qa=s=>sheet.querySelectorAll(s);
   const redraw=()=>rmRenderSpEd(sheet);
-  q('#ns-close').onclick=()=>{rmOpenRut();};
+  q('#ns-close').onclick=()=>{rmOpenRut(true);};
   qa('[data-si]').forEach(b=>b.onclick=()=>{spEdI=+b.dataset.si;redraw();});
   const nw=q('#sp-new');if(nw)nw.onclick=()=>{L.push({id:uid('sp'),name:'Mi deporte',foc:[],note:'',blocks:[{id:uid('b'),t:'Entrada en calor',min:5,d:'',ok:'',es:''},{id:uid('b'),t:'Trabajo principal',min:20,d:'',ok:'',es:''},{id:uid('b'),t:'Vuelta a la calma',min:5,d:'',ok:'',es:''}]});spEdI=L.length-1;redraw();};
   if(S){
@@ -4517,7 +4564,7 @@ function rmRenderSpEd(sheet){
   q('#sp-save').onclick=()=>{
     GSTATE.sports=spSanitize(L);
     if(!GSTATE.sports.some(x=>x.id===spOpen))spOpen=null;
-    ensureSportHab();saveGoals();rutSync();rmRefresh();rmOpenRut();
+    ensureSportHab();saveGoals();rutSync();rmRefresh();rmOpenRut(true);
     showToast('Tu deporte',0,'Cambios guardados');
   };
   sheet.scrollTop=keep;
@@ -4532,8 +4579,9 @@ function rutHab(hid,on){
   if(!on&&has){toggle(hid);return true;}
   return false;
 }
-function rutSync(){
+function rutSync(stretchOnly=false){
   const td=today(),st=rutStat(td),r=rutRL(td);
+  if(!stretchOnly){
   if(st.exN){
     const full=st.exD>=st.exN;
     if(full&&!r.mvAuto){if(rutHab(RUT_HABS[0],true))r.mvAuto=true;}
@@ -4542,22 +4590,141 @@ function rutSync(){
   const ok=st.mlN>0&&st.mlD>=rutNeed(st.mlN);
   if(ok&&!r.mlAuto){if(rutHab(RUT_HABS[1],true))r.mlAuto=true;}
   else if(!ok&&r.mlAuto){rutHab(RUT_HABS[1],false);r.mlAuto=false;}
+  }
+  if(GSTATE.personal===true){
+    const complete=st.pN>0&&st.pD===st.pN;
+    const reset=POST.reset.length>0&&POST.reset.every((_,i)=>r.po['px'+i]);
+    const own=POST.extra.length>0&&POST.extra.every(e=>r.po['own_'+e[2]]);
+    function syncExisting(id,flag,done){
+      if(!HABITS.some(h=>h.id===id)||isArch(id))return;
+      if(done&&!r[flag]&&rutHab(id,true))r[flag]=true;
+      else if(!done&&r[flag]){rutHab(id,false);r[flag]=false;}
+    }
+    syncExisting('posture','pAuto',complete);
+    syncExisting('flexy','fAuto',complete||reset||own);
+  }
+  if(stretchOnly){saveGoals();return;}
   const tr=sports().some(S=>depDone(td,S.id));
   if(tr&&!r.tAuto){if(rutHab(SPORT_HAB,true))r.tAuto=true;}
   else if(!tr&&r.tAuto){rutHab(SPORT_HAB,false);r.tAuto=false;}
   saveGoals();
 }
 function rutCardHTML(){
+  if(GSTATE.personal===true)return personalRoutineCard();
   if(!Object.keys(RUT.wk).length&&!Object.keys(RUT.ml).some(k=>RUT.ml[k].it.length))return `<button type="button" class="hm-card hm-season rut-card"><small>Mi rutina</small><b>Armá tu rutina</b><span>Cargá tus sesiones de pesas y tus comidas y vas a ver acá lo que toca hoy.</span></button>`;
   const s=rutStat(today()),tot=s.exN+s.mlN,dn=s.exD+s.mlD,pct=tot?Math.round(dn/tot*100):0;
   return `<button type="button" class="hm-card hm-season rut-card"><small>Hoy · Mi rutina</small><b>${s.name?esc(s.name):'Día de descanso'}</b>
     <span>${s.exN?'Entrenamiento '+s.exD+'/'+s.exN+' · ':''}Comidas ${s.mlD}/${s.mlN}${s.exN?'':' · hoy no toca pesas'}</span>
     <div class="rm-bar" style="--ik:var(--t-fill);margin:8px 0 2px"><i style="width:${pct}%"></i></div></button>`;
 }
-function wireRut(host){host.querySelectorAll('.rut-card').forEach(b=>b.onclick=rmOpenRut);}
-let rutSel=null;
-function rmOpenRut(){rutSel=null;document.getElementById('node-sheet').scrollTop=0;rmSheet={rut:true};rmRenderSheet();rmShow();}
+const rutSections=[['meals','Comida'],['stretch','Elongación'],['gym','Ejercicios'],['sport','Deporte']];
+function personalRoutineCard(){
+  const s=rutStat(today()),pd=postDay(today());
+  const info=[s.mlN?s.mlD+'/'+s.mlN:'Ver comidas',s.pN?'Postura '+s.pD+'/'+s.pN:pd.rest?'Reset · Mi lista':'Ver programa',s.exN?s.exD+'/'+s.exN:'Descanso','Ver sesiones'];
+  const tot=s.exN+s.mlN+s.pN,dn=s.exD+s.mlD+s.pD;
+  return `<section class="hm-card rut-card"><small>Tu rutina · Hoy</small>
+    <div class="rutGrid">${rutSections.map(([id,label],i)=>`<button type="button" data-rut-open="${id}">${label}<small>${info[i]}</small></button>`).join('')}</div>
+    <div class="rm-bar" style="--ik:var(--t-fill);margin:10px 0 0"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div></section>`;
+}
+function wireRut(host){host.querySelectorAll('button.rut-card').forEach(b=>b.onclick=rmOpenRut);host.querySelectorAll('[data-rut-open]').forEach(b=>b.onclick=()=>rmOpenRut(b.dataset.rutOpen));}
+let rutSel=null,rutPane='meals';
+function rmOpenRut(resume=false){
+ if(resume!==true){rutSel=null;rutPane=rutSections.some(([id])=>id===resume)?resume:'meals'}
+ document.getElementById('node-sheet').scrollTop=0;rmSheet={rut:true};rmRenderSheet();rmShow();
+}
+function renderPersonalRoutine(sheet){
+  const keep=sheet.scrollTop;
+  sheet.className='dash-sheet t';
+  const td=today(),mon=weekMonday(td),sel=rutSel==null?daysBetween(mon,td):rutSel;
+  const ds=addDays(mon,sel),isTd=ds===td,dw=rutDow(ds),W=RUT.wk[dw],M=RUT.ml[dw]||{name:'',it:[]};
+  const r=GSTATE.rlog[ds]||{ex:{},kg:{},ml:{},po:{}};r.ex=r.ex||{};r.kg=r.kg||{};r.ml=r.ml||{};r.po=r.po||{};
+  const nm=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  const dis=isTd?'':' disabled';
+  const stt=rutStat(ds);
+  const hs=id=>{const h=HABITS.find(x=>x.id===id);return h?calcStreak(D[id].hist,h.f):0;};
+  const exHTML=W?W.blocks.map((b,bi)=>`<div class="dash-h"><span>${esc(b.t)}</span></div>`+b.ex.map((e,ei)=>{
+    const id=e[2],last=rutLastKg(id,ds),kg=r.kg[id];
+    return `<div class="rut-row"><button type="button" class="rut-ck" data-ex="${id}" aria-pressed="${!!r.ex[id]}" aria-label="Marcar ${esc(e[0])}"${dis}>✓</button><div class="rut-tx"><b>${esc(e[0])}</b><small>${esc(e[1])}${last?' · última vez '+last+' kg':''}</small></div><input class="rut-kg" data-kg="${id}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" value="${kg>0?kg:''}" aria-label="Peso usado en ${esc(e[0])}"${dis}></div>`;
+  }).join('')).join(''):`<p class="ns-note">Hoy no toca pesas. Descansá: el músculo crece mientras recuperás.</p>`;
+  const pd=postDay(ds),rsD=POST.reset.filter((_,i)=>r.po['px'+i]).length;
+  const prs=(e)=>pd.cycle>1?e[1].replace(/^2 ×/,'3 ×'):e[1];
+  const prow=(id,e)=>`<div class="rut-row"><button type="button" class="rut-ck" data-po="${id}" aria-pressed="${!!r.po[id]}" aria-label="Marcar ${esc(e[0])}"${dis}>✓</button><div class="rut-tx"><b>${esc(e[0])}</b><small>${esc(id.startsWith('own_')?e[1]:prs(e))}</small></div></div>`;
+  let postHTML='';
+  if(pd.none||pd.before)postHTML=`<p class="ns-note">${pd.before?'El programa arranca el '+fmtShort(pd.start)+'.':'Todavía no empezaste el programa.'}</p>`;
+  else if(pd.rest)postHTML=`<p class="ns-note">Día de descanso del programa (semana ${pd.week}): hoy solo el reset, si querés.</p>`;
+  else postHTML=`<div class="rut-sub">Calentamiento</div>`+POST.warm.map((e,i)=>prow('pw'+i,e)).join('')+`<div class="rut-sub">Rutina ${pd.key}</div>`+POST.R[pd.key].map((e,i)=>prow('pr'+i,e)).join('')+(pd.key==='D'?'<p class="ns-note">*La ficha dice “10 por lado”, aunque la imagen muestra un movimiento simétrico.</p>':'')+(pd.cycle>1?'<p class="ns-note">Ciclo '+pd.cycle+': sumá una 3.ª serie a cada ejercicio.</p>':'')+(isTd?'<button type="button" class="ed-add" id="rut-allpo">'+(stt.pD>=stt.pN?'Desmarcar postura':'Marcar postura completa')+'</button>':'');
+  const restartHTML=isTd?'<button type="button" class="ed-danger" id="rut-postrestart">Reiniciar el programa desde hoy</button>':'';
+  const ownDone=POST.extra.filter(e=>r.po['own_'+e[2]]).length;
+  const ownHTML=`<section class="ownStretch"><div class="dash-h"><span>Mi lista</span><span>${ownDone}/${POST.extra.length}</span></div>
+   ${POST.extra.length?POST.extra.map(e=>prow('own_'+e[2],e)).join(''):'<p class="ns-note">Armá una lista diaria con tus ejercicios, tiempos o repeticiones. Se guarda aparte del programa de postura.</p>'}
+   <button class="ed-add" id="ownEdit">${POST.extra.length?'Editar mi lista':'＋ Crear mi lista'}</button></section>`;
+  const depH=depHTML(ds,r,isTd,dis,mon);
+  // progreso
+  const wk=datesInWeek(mon).filter(x=>x<=td),ses=wk.filter(x=>{const s=rutStat(x);return s.exN&&s.exD>=s.exN;}).length,pl=wk.filter(x=>{const s=rutStat(x);return s.mlN>0&&s.mlD>=rutNeed(s.mlN);}).length;
+  const prog={};Object.keys(GSTATE.rlog).sort().forEach(x=>{const k=GSTATE.rlog[x].kg||{};Object.keys(k).forEach(id=>{if(k[id]>0&&RUT_NAME[id]){const p=prog[id]||(prog[id]={first:k[id],best:0});p.last=k[id];p.best=Math.max(p.best,k[id]);}});});
+  const progHTML=Object.keys(prog).length?Object.keys(prog).map(id=>{const p=prog[id],dif=Math.round((p.last-p.first)*10)/10;return `<div class="ns-hist"><span>${esc(RUT_NAME[id])}</span><b>${p.last} kg <small style="font-weight:400;color:var(--muted)">(mejor ${p.best}${dif?' · '+(dif>0?'+':'')+dif+' desde el inicio':''})</small></b></div>`;}).join(''):'<p class="ns-note">Anotá el peso que usás en cada ejercicio y acá vas a ver cómo subís.</p>';
+  sheet.innerHTML=`
+    <div class="dash-top"><div><div class="dash-kicker">CUERPO Y ALMA</div><div class="ns-title" id="ns-title">Rutina del día</div></div>
+    <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
+    <div class="rutGrid" id="rutPane" role="group" aria-label="Secciones de Tu rutina">${rutSections.map(([id,label])=>`<button type="button" data-pane-rut="${id}" aria-pressed="${rutPane===id}">${label}</button>`).join('')}</div>
+    <div class="ed-seg" id="rut-days" style="margin-bottom:10px">${nm.map((n,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===sel}">${n}${RUT.wk[(i+1)%7]?' •':''}${addDays(mon,i)===td?'<br><small>hoy</small>':''}</button>`).join('')}</div>
+    ${isTd?'':'<p class="ns-note">Estás viendo otro día: solo se registra el de hoy.</p>'}
+    <div data-rut-view="meals" ${rutPane==='meals'?'':'hidden'}>
+    <div class="dash-h" style="margin-top:16px"><span>Alimentación · ${stt.mlD}/${stt.mlN}</span></div>
+    ${stt.mlN?`<p class="ns-note" style="margin:0 0 4px">${esc(M.name||'Comidas de hoy')}. Cuenta como cumplido con al menos ${rutNeed(stt.mlN)} comidas.</p>`:'<p class="ns-note">No hay comidas cargadas para este día. Tocá “Editar comida” para agregarlas.</p>'}
+    ${M.it.map((m,i)=>{const id=m[2];return `<div class="rut-row"><button type="button" class="rut-ck" data-ml="${id}" aria-pressed="${!!r.ml[id]}" aria-label="Marcar ${esc(m[0])}"${dis}>✓</button><div class="rut-tx"><b>${esc(m[0])}</b><small>${esc(m[1])}</small></div></div>`;}).join('')}
+    ${isTd&&stt.mlN?`<button type="button" class="ed-add" id="rut-allml">${stt.mlD>=stt.mlN?'Desmarcar comidas':'Marcar todas las comidas'}</button>`:''}
+    <button type="button" class="ns-btn" id="editMeals">Editar comida</button></div>
+    <div data-rut-view="stretch" id="stretchView" ${rutPane==='stretch'?'':'hidden'}>
+    <div class="dash-h"><span>Postura${stt.pN?' · '+stt.pD+'/'+stt.pN:''}</span><span style="text-transform:none;letter-spacing:0">${pd.key?'Sem '+pd.week+' · día '+pd.pos+' · ciclo '+pd.cycle:''}</span></div>
+    <div class="re-seg"><button id="postEdit">Editar programa</button><button id="ownJump">Mi lista ↓</button></div>
+    ${postHTML}
+    <div class="dash-h" style="margin-top:12px"><span>Reset de postura · ${rsD}/${POST.reset.length}</span><span style="text-transform:none;letter-spacing:0">opcional · 1 o 2 veces al día</span></div>
+    ${POST.reset.map((e,i)=>{const id='px'+i;return `<div class="rut-row"><button type="button" class="rut-ck" data-po="${id}" aria-pressed="${!!r.po[id]}" aria-label="Marcar ${esc(e[0])}"${dis}>✓</button><div class="rut-tx"><b>${esc(e[0])}</b><small>${esc(e[1])}</small></div></div>`;}).join('')}
+    <p class="ns-note">Hacelo sin dolor: una molestia leve de estiramiento es normal, pero si duele, parás. Si querés adaptarla, consultalo con un kinesiólogo.</p>
+    ${ownHTML}
+    <p class="ns-note">Si tenés el hábito de elongación activo, el programa, el reset o tu lista suman una sola marca diaria. El hábito de postura requiere el programa completo.</p>
+    <details><summary>Calendario de postura · 4 semanas</summary>
+    ${POST.cal.map((week,i)=>`<p class="ns-note">Semana ${i+1} · ${week.concat(week).join(' · ')} · descanso</p>`).join('')}
+    ${restartHTML}</details></div>
+    <div data-rut-view="gym" ${rutPane==='gym'?'':'hidden'}>
+    <div class="ns-meta"><span class="ns-pill">${W?esc(W.name):'Descanso'}</span><span class="ns-pill">Racha entreno ${hs(RUT_HABS[0])} d · plan ${hs(RUT_HABS[1])} d</span></div>
+    <div class="dash-h" style="margin-top:12px"><span>Entrenamiento${W?' · '+stt.exD+'/'+stt.exN:''}</span></div>
+    ${exHTML}
+    ${W&&isTd?`<button type="button" class="ed-add" id="rut-allex">${stt.exD>=stt.exN?'Desmarcar entrenamiento':'Marcar entrenamiento completo'}</button><p class="ns-note">Al marcar todos los ejercicios cuenta como una sesión de Entrenar (rutina).</p>`:''}
+    <div class="dash-h" style="margin-top:16px"><span>Mi progreso</span><span style="text-transform:none;letter-spacing:0">semana: ${ses}/${Object.keys(RUT.wk).length} sesiones · plan ${pl}/${wk.length} días</span></div>
+    ${progHTML}
+    <button type="button" class="ns-btn" id="rut-edit">Editar ejercicios</button></div>
+    <div data-rut-view="sport" ${rutPane==='sport'?'':'hidden'}>${depH}</div>
+    <details><summary class="rutSummary">Notas de la rutina</summary>${RUT.notes.map(n=>`<p class="ns-note">${esc(n)}</p>`).join('')}</details>`;
+  sheet.querySelector('#editMeals').onclick=()=>rmOpenRutEd('meals');
+  sheet.querySelectorAll('[data-pane-rut]').forEach(b=>b.onclick=()=>{rutPane=b.dataset.paneRut;sheet.scrollTop=0;rmRenderRut(sheet)});
+  sheet.querySelector('#postEdit').onclick=()=>rmOpenRutEd(pd.key||'warm');
+  sheet.querySelector('#ownEdit').onclick=()=>rmOpenRutEd('extra');
+  sheet.querySelector('#ownJump').onclick=()=>sheet.querySelector('.ownStretch').scrollIntoView({block:'start'});
+  sheet.querySelector('#ns-close').onclick=rmHide;
+  sheet.querySelector('#rut-edit').onclick=()=>rmOpenRutEd('gym');
+  sheet.querySelectorAll('#rut-days button').forEach(b=>b.onclick=()=>{rutSel=+b.dataset.s;rmRenderRut(sheet);});
+  const after=()=>{rutSync(rutPane==='stretch');rmRefresh();rmRenderRut(sheet);};
+  sheet.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const l=rutRL(td);if(l.ex[b.dataset.ex])delete l.ex[b.dataset.ex];else l.ex[b.dataset.ex]=1;after();});
+  sheet.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{const l=rutRL(td);if(l.ml[b.dataset.ml])delete l.ml[b.dataset.ml];else l.ml[b.dataset.ml]=1;after();});
+  sheet.querySelectorAll('[data-kg]').forEach(i=>i.onchange=()=>{const l=rutRL(td),v=parseFloat(String(i.value).replace(',','.'));if(v>0)l.kg[i.dataset.kg]=v;else delete l.kg[i.dataset.kg];saveGoals();rmRenderRut(sheet);});
+  const ae=sheet.querySelector('#rut-allex');if(ae)ae.onclick=()=>{const l=rutRL(td),all=rutIds(dw);if(all.every(i=>l.ex[i]))all.forEach(i=>delete l.ex[i]);else all.forEach(i=>l.ex[i]=1);after();};
+  sheet.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{const l=rutRL(td);if(l.po[b.dataset.po])delete l.po[b.dataset.po];else l.po[b.dataset.po]=1;after();});
+  const ap=sheet.querySelector('#rut-allpo');if(ap)ap.onclick=()=>{const l=rutRL(td),all=postIds(td);if(all.every(i=>l.po[i]))all.forEach(i=>delete l.po[i]);else all.forEach(i=>l.po[i]=1);after();};
+  const pr=sheet.querySelector('#rut-postrestart');if(pr)armBtn(pr,'Tocar de nuevo: semana 1 desde hoy',()=>{GSTATE.post.start=td;rutSync(true);rmRefresh();rmRenderRut(sheet);});
+  const am=sheet.querySelector('#rut-allml');if(am)am.onclick=()=>{const l=rutRL(td),all=rutMealIds(dw);if(all.every(i=>l.ml[i]))all.forEach(i=>delete l.ml[i]);else all.forEach(i=>l.ml[i]=1);after();};
+  const spe=sheet.querySelector('#sp-edit');if(spe)spe.onclick=rmOpenSpEd;
+  sheet.querySelectorAll('[data-spk]').forEach(b=>b.onclick=()=>{spOpen=spOpen===b.dataset.spk?null:b.dataset.spk;rmRenderRut(sheet);});
+  sheet.querySelectorAll('[data-spb]').forEach(b=>b.onclick=()=>{const c=b.dataset.spb.indexOf(':'),k=b.dataset.spb.slice(0,c),i=b.dataset.spb.slice(c+1),l=rutRL(td);l.sp[k]=l.sp[k]||{};depEnsure();if(l.sp[k][i])delete l.sp[k][i];else l.sp[k][i]=1;after();});
+  sheet.querySelectorAll('[data-spall]').forEach(b=>b.onclick=()=>{const k=b.dataset.spall,S=sports().find(x=>x.id===k),l=rutRL(td);if(!S)return;l.sp[k]=l.sp[k]||{};depEnsure();const all=S.blocks.map(x=>x.id);if(all.every(i=>l.sp[k][i]))all.forEach(i=>delete l.sp[k][i]);else all.forEach(i=>l.sp[k][i]=1);after();});
+  sheet.querySelectorAll('[data-dl]').forEach(i=>i.onchange=()=>{const lg=depLogW(mon),f=i.dataset.dl,v=String(i.value).trim();if(v==='')delete lg[f];else lg[f]=i.type==='number'?Math.max(0,parseInt(v,10)||0):v.slice(0,160);saveGoals();});
+  sheet.scrollTop=keep;
+}
+
+// ── Editor de la rutina (v44) ────────────────────────────
 function rmRenderRut(sheet){
+  if(GSTATE.personal===true)return renderPersonalRoutine(sheet);
   const keep=sheet.scrollTop;
   sheet.className='dash-sheet t';
   const td=today(),mon=weekMonday(td),sel=rutSel==null?daysBetween(mon,td):rutSel;
@@ -4617,14 +4784,16 @@ function rmRenderRut(sheet){
 let rutDraft=null,rutEdTab='gym',rutEdI=0,rutEdR='warm';
 const rutClone=o=>JSON.parse(JSON.stringify(o));
 function rutFixDraft(){for(let d=0;d<7;d++)if(!rutDraft.ml[d])rutDraft.ml[d]={name:'',it:[]};if(!Array.isArray(rutDraft.notes))rutDraft.notes=[];}
-function rmOpenRutEd(){rutDraft=rutClone(rutSnapshot());rutFixDraft();rutEdTab='gym';rutEdI=0;rutEdR='warm';document.getElementById('node-sheet').scrollTop=0;rmSheet={rutEd:true};rmRenderSheet();rmShow();}
+function rmOpenRutEd(section){rutDraft=rutClone(rutSnapshot());rutFixDraft();rutEdTab=!GSTATE.personal?'gym':['meals','gym'].includes(section)?section:'post';rutEdI=GSTATE.personal?(rutSel??daysBetween(weekMonday(today()),today())):0;rutEdR=rutEdTab==='post'?section:'warm';
+ if(rutEdR==='extra'&&!rutDraft.post.extra.length)rutDraft.post.extra.push(['','',uid('x')]);
+ document.getElementById('node-sheet').scrollTop=0;rmSheet={rutEd:true};rmRenderSheet();rmShow();}
 function rutSanitize(dr){
   const cl=l=>(l||[]).map(e=>[String(e[0]||'').trim(),String(e[1]||'').trim(),e[2]||uid('x')]).filter(e=>e[0]);
   const wk={};
   Object.keys(dr.wk).forEach(d=>{const w=dr.wk[d];const blocks=(w.blocks||[]).map(b=>({t:String(b.t||'').trim()||'Ejercicios',ex:cl(b.ex)})).filter(b=>b.ex.length);if(blocks.length)wk[d]={name:String(w.name||'').trim()||'Entrenamiento',blocks};});
   const ml={};for(let d=0;d<7;d++){const m=dr.ml[d]||{name:'',it:[]};ml[d]={name:String(m.name||'').trim(),it:cl(m.it)};}
   const out={wk,ml,notes:(dr.notes||[]).map(n=>String(n).trim()).filter(Boolean),post:null};
-  if(dr.post){out.post={warm:cl(dr.post.warm),reset:cl(dr.post.reset),R:{}};Object.keys(dr.post.R).forEach(k=>{out.post.R[k]=cl(dr.post.R[k]);});}
+  if(dr.post){out.post={warm:cl(dr.post.warm),reset:cl(dr.post.reset),cal:dr.post.cal,extra:cl(dr.post.extra),R:{}};Object.keys(dr.post.R).forEach(k=>{out.post.R[k]=cl(dr.post.R[k]);});}
   return out;
 }
 function rmRenderRutEd(sheet){
@@ -4646,24 +4815,24 @@ function rmRenderRutEd(sheet){
     body=`<label class="ed-f"><span>Título del día</span>${inp('mname','m',M.name,'Ej. Lunes · día de entreno')}</label>`+rows(M.it,'m','Comida (ej. Desayuno)','Qué comer')+`<button type="button" class="ed-add" data-add="m">＋ Comida</button>`
       +`<label class="ed-f" style="margin-top:14px"><span>Notas generales (una por línea)</span><textarea class="re-in" data-f="notes" rows="4">${esc((dr.notes||[]).join('\n'))}</textarea></label>`;
   }else{
-    const keys=['warm',...Object.keys(dr.post.R),'reset'],lab=k=>k==='warm'?'Calentamiento':k==='reset'?'Reset diario':'Rutina '+k;
-    const list=rutEdR==='warm'?dr.post.warm:rutEdR==='reset'?dr.post.reset:dr.post.R[rutEdR];
-    body=`<div class="re-seg" id="re-rt">${keys.map(k=>`<button type="button" data-rt="${k}" aria-pressed="${k===rutEdR}">${lab(k)}</button>`).join('')}</div>`+rows(list,'p:'+rutEdR,'Ejercicio','Series y repeticiones')+`<button type="button" class="ed-add" data-add="p:${rutEdR}">＋ Ejercicio</button><p class="ns-note">El calendario de 4 semanas (qué rutina toca cada día) es fijo; acá editás los ejercicios de cada rutina.</p>`;
+    const keys=['extra','warm',...Object.keys(dr.post.R),'reset'],lab=k=>k==='extra'?'Mi lista':k==='warm'?'Calentamiento':k==='reset'?'Reset diario':'Rutina '+k;
+    const list=rutEdR==='extra'?dr.post.extra:rutEdR==='warm'?dr.post.warm:rutEdR==='reset'?dr.post.reset:dr.post.R[rutEdR];
+    body=`<div class="re-seg" id="re-rt">${keys.map(k=>`<button type="button" data-rt="${k}" aria-pressed="${k===rutEdR}">${lab(k)}</button>`).join('')}</div>`+rows(list,'p:'+rutEdR,'Ejercicio','Series y repeticiones')+`<button type="button" class="ed-add" data-add="p:${rutEdR}">＋ Ejercicio</button><p class="ns-note">${rutEdR==='extra'?'Esta lista se repite cada día. Usá las flechas para ordenar los ejercicios.':'El programa rota cada cuatro semanas. Editá los ejercicios de cada bloque.'}</p>`;
   }
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">EDITAR</div><div class="ns-title" id="ns-title">Mi rutina</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar sin guardar">✕</button></div>
-    <div class="re-seg" id="re-tabs"><button type="button" data-tab="gym" aria-pressed="${rutEdTab==='gym'}">Pesas</button><button type="button" data-tab="meals" aria-pressed="${rutEdTab==='meals'}">Comidas</button>${hasPost?`<button type="button" data-tab="post" aria-pressed="${rutEdTab==='post'}">Postura</button>`:''}</div>
+    ${hasPost?`<div class="re-seg" id="re-tabs"><button type="button" data-tab="meals" aria-pressed="${rutEdTab==='meals'}">Comida</button>${hasPost?`<button type="button" data-tab="post" aria-pressed="${rutEdTab==='post'}">Elongación</button>`:''}<button type="button" data-tab="gym" aria-pressed="${rutEdTab==='gym'}">Ejercicios</button></div>`:`<div class="re-seg" id="re-tabs"><button type="button" data-tab="gym" aria-pressed="${rutEdTab==='gym'}">Pesas</button><button type="button" data-tab="meals" aria-pressed="${rutEdTab==='meals'}">Comidas</button>${hasPost?`<button type="button" data-tab="post" aria-pressed="${rutEdTab==='post'}">Postura</button>`:''}</div>`}
     ${rutEdTab==='post'?'':`<div class="re-seg" id="re-days">${nm.map((n,i)=>`<button type="button" data-day="${i}" aria-pressed="${i===rutEdI}">${n}${rutEdTab==='gym'&&dr.wk[(i+1)%7]?' •':''}${rutEdTab==='meals'&&dr.ml[(i+1)%7].it.length?' •':''}</button>`).join('')}</div>`}
     ${body}
     <div class="ed-msg" id="re-msg" role="alert"></div>
     <button class="ns-btn" id="re-save">Guardar rutina</button>
     <button type="button" class="ed-danger" id="re-def">${RUT_DEF&&JSON.parse(RUT_DEF).wk&&Object.keys(JSON.parse(RUT_DEF).wk).length?'Restaurar la rutina original':'Vaciar toda la rutina'}</button>`;
   const q=x=>sheet.querySelector(x),qa=x=>sheet.querySelectorAll(x);
-  const listOf=path=>{const p=path.split(':');if(p[0]==='g')return dr.wk[d].blocks[+p[1]].ex;if(p[0]==='m')return dr.ml[d].it;return p[1]==='warm'?dr.post.warm:p[1]==='reset'?dr.post.reset:dr.post.R[p[1]];};
+  const listOf=path=>{const p=path.split(':');if(p[0]==='g')return dr.wk[d].blocks[+p[1]].ex;if(p[0]==='m')return dr.ml[d].it;return p[1]==='extra'?dr.post.extra:p[1]==='warm'?dr.post.warm:p[1]==='reset'?dr.post.reset:dr.post.R[p[1]];};
   const idxOf=path=>+path.split(':').pop();
   const redraw=()=>rmRenderRutEd(sheet);
-  q('#ns-close').onclick=()=>{rmOpenRut();};
+  q('#ns-close').onclick=()=>{rmOpenRut(true);};
   qa('#re-tabs button').forEach(b=>b.onclick=()=>{rutEdTab=b.dataset.tab;redraw();});
   qa('#re-days button').forEach(b=>b.onclick=()=>{rutEdI=+b.dataset.day;redraw();});
   qa('#re-rt button').forEach(b=>b.onclick=()=>{rutEdR=b.dataset.rt;redraw();});
@@ -4695,16 +4864,35 @@ function rmRenderRutEd(sheet){
     };
   });
   q('#re-save').onclick=()=>{
+    if(dr.post?.extra.some(e=>!e[0].trim()&&e[1].trim())){
+      q('#re-msg').textContent='En Mi lista hay una duración sin ejercicio. Escribí el nombre o quitá esa fila.';return;
+    }
     const out=rutSanitize(dr);
-    RUT.wk=out.wk;RUT.ml=out.ml;RUT.notes=out.notes;
-    if(out.post&&typeof POST!=='undefined'){POST.warm=out.post.warm;POST.R=out.post.R;POST.reset=out.post.reset;}
-    GSTATE.rut=out;rutNorm();ensureRutHabits();saveGoals();rutSync();rmRefresh();rmOpenRut();
+    const onlyPost=GSTATE.personal&&GSTATE.rut&&['wk','ml','notes'].every(key=>JSON.stringify(dr[key])===JSON.stringify(RUT[key]));
+    if(!onlyPost){RUT.wk=out.wk;RUT.ml=out.ml;RUT.notes=out.notes;}
+    if(out.post){
+      out.post={...GSTATE.rut?.post,...out.post};
+      for(const key of ['warm','reset','R','cal','extra'])POST[key]=out.post[key];
+    }
+    if(onlyPost){
+      GSTATE.rut.post=out.post;
+    }else{
+      GSTATE.rut={...GSTATE.rut,...out};rutNorm();ensureRutHabits();
+    }
+    saveGoals();rutSync(!!onlyPost);rmRefresh();rutPane=rutEdTab==='post'?'stretch':rutEdTab;rmOpenRut(true);
+    if(rutEdTab==='post'&&rutEdR==='extra')sheet.querySelector('.ownStretch')?.scrollIntoView({block:'start'});
     showToast('Rutina',0,'Cambios guardados');
   };
-  armBtn(q('#re-def'),'Tocar de nuevo: se descarta lo editado',()=>{rutDraft=JSON.parse(RUT_DEF);rutFixDraft();redraw();});
+  if(GSTATE.personal&&rutEdTab!=='post'){q('#re-def').hidden=true;}else if(rutEdTab==='post'&&rutEdR==='extra'){
+    q('#re-def').hidden=true;
+  }else if(rutEdTab==='post'){
+    q('#re-def').textContent='Restaurar solo el programa original de postura';
+    armBtn(q('#re-def'),'Tocá otra vez para restaurar A–F, calentamiento y reset',()=>{
+      dr.post={...JSON.parse(RUT_DEF).post,extra:dr.post.extra};rutEdR='warm';redraw();
+    });
+  }else armBtn(q('#re-def'),'Tocar de nuevo: se descarta lo editado',()=>{rutDraft=JSON.parse(RUT_DEF);rutFixDraft();redraw();});
   sheet.scrollTop=keep;
 }
-
 function ensureRutHabits(){
   const nW=Object.keys(RUT.wk).length,nM=Object.keys(RUT.ml).filter(d=>RUT.ml[d].it.length).length;
   const fr=n=>n>=7?'Diario':n===1?'Semanal':n+'x/sem';
@@ -5366,6 +5554,7 @@ function dailyCard(){
  <div id="panel-day" ${homePanels.daily==='day'?'':'hidden'}>${calCardHTML()}</div></section>`
 }
 function dailyRoutine(){
+ if(GSTATE.personal===true)return personalRoutineCard();
  const td=today(),s=rutStat(td)
  const parts=[s.exN?'Ejercicios '+s.exD+'/'+s.exN:'',s.mlN?'Comidas '+s.mlD+'/'+s.mlN:'',...sports().map(x=>x.name+' '+depDoneN(td,x.id)+'/'+x.blocks.length)].filter(Boolean)
  const title=s.name?'Tu rutina · '+s.name:'Tu rutina'
