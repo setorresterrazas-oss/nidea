@@ -1,0 +1,1 @@
+{"name":"the-game-lambda-push","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --test server.test.mjs reminder.test.cjs"},"engines":{"node":">=20"},"dependencies":{"web-push":"3.6.7"}}

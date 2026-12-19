@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Beta 1.8.2 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Lambda λ 1.8.2 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1183,7 +1183,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Beta 1.8.2</div>
+    <div class="subtitle">Sistema de Identidad · Lambda λ 1.8.2</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1215,7 +1215,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta 1.8.2</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.2</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1252,7 +1252,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
   <p>Conectá Google arriba y tocá Actualizar Google. Tocá una tarea o evento para vincularlo con una misión o hábito. Confirmá el resultado o abrí el registro de hoy. Calendar y Tasks son de solo lectura. Los vínculos son locales y se quitan al desconectar.</p></div></details>
   <details class="gd-sec" id="gd-sync"><summary>Google Drive · Copias y recuperación</summary><div class="gd-body">
   <p>Tocá la nube. Usá el ID de cliente anterior si aparece o seguí los pasos de configuración. Reconectá al abrir de nuevo la app. Revisá la fecha de la última copia y guardá antes de salir. La copia automática necesita una sesión activa y 20 segundos sin cambios.</p>
-  <p>Para rescatar versiones anteriores, usá el mismo proyecto y cuenta de Google. Elegí <b>Recuperar copias en otro perfil</b>. La versión personal requiere Perfil_personal.json. Las copias beta recuperadas siguen vinculadas al mismo archivo al reconectar.</p>
+  <p>Para rescatar versiones anteriores, usá el mismo proyecto y cuenta de Google. Elegí <b>Recuperar copias en otro perfil</b>. La versión personal requiere Perfil_personal.json. Las copias de versiones anteriores recuperadas siguen vinculadas al mismo archivo al reconectar.</p>
   <p>En caso de conflicto descargá un respaldo local desde Perfiles. Traer la copia reemplaza el perfil actual. Forzar el guardado reemplaza la versión de Drive. Los cambios no se fusionan.</p></div></details>
   <details class="gd-sec"><summary>Novedades · Personalizá tu día</summary><div class="gd-body">
   <p><b>Íconos.</b> Al crear o editar un hábito, abrí Ícono del hábito. Elegí entre 48 opciones, pegá un emoji o tocá Sin ícono. Guardá el hábito.</p>
@@ -1578,7 +1578,7 @@ function betaPanel(title,html){
  rmSheet={beta:true}
  const el=document.getElementById('node-sheet')
  el.className='dash-sheet'
- el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">THE GAME · BETA</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
+ el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">THE GAME · LAMBDA λ</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
  el.querySelector('#ns-title').textContent=title
  el.querySelector('#ns-close').onclick=rmHide
  el.scrollTop=0;rmShow()
@@ -1922,7 +1922,7 @@ function loadData(){
   try{const r=db.getItem('tgc_data');if(r)return JSON.parse(r);}catch(e){}
   return{};
 }
-function saveData(D){try{db.setItem('tgc_data',JSON.stringify(D));}catch(e){}try{ggDirty();}catch(e){}}
+function saveData(D){try{db.setItem('tgc_data',JSON.stringify(D));}catch(e){}try{ggDirty();}catch(e){}window.lambdaReminderChanged?.()}
 
 // ── STATE ────────────────────────────────────────────────
 let D=loadData();
@@ -3168,7 +3168,7 @@ let GSTATE=loadGoals();
 applySkin(GSTATE.cfg.appearance);
 function applyIds(){const i=GSTATE.cfg.ids||{};['c','a','t'].forEach(k=>{ID_CFG[k].label=(i[k]&&String(i[k]).trim())||ID_DEF[k];});}
 applyIds();
-function saveGoals(){try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE));}catch(e){}xpSync();try{ggDirty();}catch(e){}}
+function saveGoals(){try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE));}catch(e){}xpSync();try{ggDirty();}catch(e){}window.lambdaReminderChanged?.()}
 let PTASK={};
 function reindex(){
   PTASK={};
@@ -3193,7 +3193,7 @@ function loadPlan(){
 let PSTATE=loadPlan();
 xpSync();
 try{if(!db.getItem(GOALS_KEY))saveGoals();}catch(e){}
-function savePlan(){try{db.setItem(PLAN_KEY,JSON.stringify(PSTATE));}catch(e){}xpSync();try{ggDirty();}catch(e){}}
+function savePlan(){try{db.setItem(PLAN_KEY,JSON.stringify(PSTATE));}catch(e){}xpSync();try{ggDirty();}catch(e){}window.lambdaReminderChanged?.()}
 
 function rmCount(t){return (PSTATE.count[t.id]||[]).length;}
 function rmIsDone(t){
@@ -4395,7 +4395,8 @@ function loadExample(){
   return true;
 }
 function afterBulk(){render();rmRefresh();}
-function resetAll(){
+async function resetAll(){
+  try{await window.lambdaBeforeReset?.()}catch(e){alert('No se pudieron cancelar los avisos remotos. Desconectá el servicio primero.');return;}
   try{db.setItem('tgc_before_import',buildBackup());}catch(e){}
   ['tgc_data','tgc_plan','tgc_goals','tgc_rm_area'].forEach(k=>{try{db.removeItem(k);}catch(e){}});
   location.reload();
@@ -5632,14 +5633,14 @@ function renderHome(){
   html+=`<div data-home="diagnosis" class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+
     items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pp en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
     :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
-  html+=`<div data-home="settings" class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button class="hm-row" onclick="appearance()"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">${activeKeys().map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
+  html+=`<div data-home="settings" class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button class="hm-row" type="button" onclick="window.lambdaRemindersOpen?.()"><span class="hm-t">🔔 Avisos inteligentes</span><span class="hm-s">Rachas, cuotas y registro diario</span></button><button class="hm-row" onclick="appearance()"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">${activeKeys().map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
 
  const singles=activeHabits().filter(h=>!habChain(h.id)?.length)
  if(linkedCard||singles.length)html+='<div data-home="habits">'+linkedCard+(singles.length?'<div class="hm-card"><div class="dash-h"><span>Hábitos diarios y semanales</span></div>'+singles.map(h=>{
  const m=habMeta(h.id),d=D[h.id],v=d?.entries?.[td]?.amount||0
  return `<button class="hm-row" data-local="${esc(h.id)}"><span class="hm-t">${esc(habitTitle(h))}</span><span>${d?.hist.includes(td)?'✓':isOff(h.id,td)?'Descanso':m.target?esc(v+' / '+m.target):'Registro'}</span></button>`
  }).join('')+'</div>':'')+'</div>'
-  host.innerHTML=html;arrangeHome(host);wirePanels(host)
+  host.innerHTML=html;arrangeHome(host);wirePanels(host);const lambdaBanner=window.lambdaReminderBanner?.();if(lambdaBanner)(host.querySelector('[data-home="daily"]')||host.firstElementChild)?.insertAdjacentHTML('afterend',lambdaBanner)
   host.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>logDay(b.dataset.local))
   const q=s=>host.querySelector(s);
   wireHabCard(host);wireRut(host);wireMonday(host);wireCal(host);
@@ -6303,5 +6304,6 @@ document.getElementById('node-overlay').addEventListener('click',e=>{if(e.target
 if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
 document.addEventListener('click',e=>{const u=document.getElementById('undo-day');if(e.target!==u)u.hidden=true},true)
 </script>
+<script src="./lambda-reminders.js"></script>
 </body>
 </html>

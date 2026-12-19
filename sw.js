@@ -1,17 +1,35 @@
-const cacheName='the-game-unified-v2.1'
+const cacheName='the-game-lambda-1.8.2-alerts-v1'
 const home=new URL('./index.html',self.location.href).href
+const moduleURL=new URL('./lambda-reminders.js',self.location.href).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
- await cache.add(new Request(home,{cache:'reload'}))
+ await cache.addAll([new Request(home,{cache:'reload'}),new Request(moduleURL,{cache:'reload'})])
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{
- const u=new URL(e.request.url)
- if(e.request.mode!=='navigate'||![home,new URL('./',home).href].includes(u.origin+u.pathname))return
+ const u=new URL(e.request.url),key=u.origin+u.pathname
+ const isHome=e.request.mode==='navigate'&&[home,new URL('./',home).href].includes(key)
+ if(!isHome&&key!==moduleURL)return
+ const cacheKey=isHome?home:moduleURL
  e.respondWith((async()=>{
  const c=await caches.open(cacheName)
- try{const r=await fetch(e.request);if(r.ok){await c.put(home,r.clone());return r}return await c.match(home)||r}
- catch{return c.match(home)}
+ try{const r=await fetch(e.request);if(r.ok){await c.put(cacheKey,r.clone());return r}return await c.match(cacheKey)||r}
+ catch{return await c.match(cacheKey)||Response.error()}
+ })())
+})
+self.addEventListener('push',e=>{
+ let data={};try{data=e.data?.json()||{}}catch{}
+ e.waitUntil(self.registration.showNotification(typeof data.title==='string'?data.title.slice(0,100):'THE GAME · Lambda',{
+ body:typeof data.body==='string'?data.body.slice(0,300):'Revisá tu progreso.',
+ icon:new URL('./icon-192.png',self.location.href).href,
+ tag:typeof data.tag==='string'?data.tag.slice(0,80):'lambda-reminder',data:{lambda:true}}))
+})
+self.addEventListener('notificationclick',e=>{
+ e.notification.close();if(!e.notification.data?.lambda)return
+ e.waitUntil((async()=>{
+ const scope=new URL('./',home),clients=await self.clients.matchAll({type:'window',includeUncontrolled:true})
+ for(const client of clients){const u=new URL(client.url);if(u.origin===scope.origin&&[scope.pathname,new URL(home).pathname].includes(u.pathname)){await client.focus();client.postMessage({type:'lambda-checkin'});return}}
+ const url=new URL('./',home);url.searchParams.set('lambda','checkin');await self.clients.openWindow(url.href)
  })())
 })
