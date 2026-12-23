@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Lambda λ 1.8.2 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Lambda λ 1.8.3 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -60,7 +60,11 @@ body{
   padding:20px;
 }
 
-/* ── HEADER ── */
+.recButtons,.recDay{display:flex;align-items:center;gap:6px;margin:10px 0;justify-content:space-between;flex-wrap:wrap}
+.recButtons button,.recDay select{min-height:42px;padding:7px 9px;background:var(--bg3);color:var(--text);border:1px solid var(--border3);border-radius:10px;font:500 12px Inter,sans-serif}
+.recButtons button{flex:1}.recDay select{width:54%}.recDay span,.recDay small{font-size:13px;color:var(--text)}
+#recList .hm-card{margin:12px 0;overflow-wrap:anywhere}#recList .ed-chk{line-height:1.5}
+ /* ── HEADER ── */
 .header{
   display:flex;justify-content:space-between;align-items:flex-end;
   margin-bottom:22px;padding-bottom:14px;
@@ -1183,7 +1187,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Lambda λ 1.8.2</div>
+    <div class="subtitle">Sistema de Identidad · Lambda λ 1.8.3</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1215,7 +1219,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.2</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.3</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1337,6 +1341,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 <div class="tabpanel" id="tab-roadmap" role="tabpanel" aria-labelledby="tb-roadmap" hidden></div>
 <div class="tabpanel" id="tab-habits" role="tabpanel" aria-labelledby="tb-habits" hidden>
 <div class="hab-btns"><button type="button" class="hab-open" id="hab-open">Gestionar hábitos ›<small>Editar, archivar o eliminar</small></button><button type="button" class="hab-open" id="rest-open">Descanso y recuperación ›<small>Domingos libres, pausas y retomar</small></button></div>
+<button type="button" class="ed-add" onclick="openRecovery()">Retomar después de una pausa ›</button>
 <div class="rest-banner" id="rest-banner" hidden></div>
 <div class="identity-grid" id="identity-grid"></div>
 <div class="id-hint" id="hab-audit" role="status"></div>
@@ -3859,6 +3864,169 @@ const REC_CAUSES={
   olvido:['Se me olvidó','Poné un recordatorio con hora fija en el celular o en el calendario.']
 };
 function addPause(hid,from,to,why){GSTATE.pauses.push({id:uid('p'),hid,from,to:to||'',why:why||''});saveGoals();}
+// Recuperación en bloque. La vista previa usa copias y nunca escribe en el perfil.
+function recoveryDraft(rows,td){
+ const original=D,pauses=GSTATE.pauses,plan=PSTATE
+ const stats={done:0,rest:0,removed:0,discounts:0,lines:[]}
+ try{
+  D=structuredClone(original);GSTATE.pauses=structuredClone(pauses);PSTATE=structuredClone(plan)
+  for(const row of rows){
+   const {h,days,extend}=row,id=h.id,d=D[id],old=original[id],changed=new Set()
+   let count=0,free=0
+   if(!d||isArch(id))continue
+   const prev=calcStreak(old.hist,h.f,td,id)
+   const before=new Map(Object.keys(old.blunderLog||{}).map(ds=>[ds,calcStreak(old.hist,h.f,ds,id,true)]))
+   let segment=null
+   for(const [ds,mode] of days){
+    if(ds>td||d.hist.includes(ds)||mode==='skip')continue
+    if(mode==='done'){
+     const m=GSTATE.hab[id]||{},entry=d.entries?.[ds]
+     if(m.target&&entry?.amount!=null&&entry.amount<m.target)continue
+     d.hist.push(ds);d.qualityLog[ds]='good'
+     if(m.target){d.entries??={};d.entries[ds]={...entry,target:m.target,amount:entry?.amount??m.target}}
+     if(ds===td)d.completedAt=Date.now()
+     if(ds<D._start)D._start=ds
+     habSyncToChain(id,true,ds,true)
+     count++;changed.add(ds)
+    }else if(mode==='pause'&&!isOff(id,ds)){
+     if(segment&&addDays(segment.to,1)===ds)segment.to=ds
+     else{segment={id:uid('p'),hid:id,from:ds,to:ds,why:'Recuperación'};GSTATE.pauses.push(segment)}
+     free++;changed.add(ds)
+    }
+   }
+   if(extend&&!pauseOn(id,td)){
+    GSTATE.pauses.push({id:uid('p'),hid:id,from:td,to:'',why:'Recuperación · hasta retomar'})
+    changed.add(td)
+   }
+   if(!changed.size)continue
+   d.hist.sort()
+   const corrected=new Set()
+   for(const [ds,was] of before){
+    if(was===0&&ds<=td&&[...changed].some(x=>x<=ds)&&calcStreak(d.hist,h.f,ds,id,true)>0){
+     corrected.add(ds);delete d.blunderLog[ds];stats.discounts++
+     if(d.lastAutoBlunderDate===ds){delete d.lastAutoBlunderDate;delete d.lastAutoBlunderPrev;delete d.lastAutoBlunderPenalty}
+    }
+   }
+   D._debts=(D._debts||[]).filter(x=>{
+    if(x.hid!==id||x.paid)return true
+    let remove=x.kind==='break'&&corrected.has(x.date)
+    if(x.kind==='drop'&&x.wk&&datesInWeek(x.wk).some(ds=>changed.has(ds))){
+     const a=weekPtsOf(d,addDays(x.wk,-7)),b=weekPtsOf(d,x.wk)
+     remove=datesInWeek(x.wk).some(ds=>pauseOn(id,ds))||a<=0||b>=a
+     if(!remove){const drop=(a-b)/a;x.level=drop>=.5?3:drop>=.25?2:1;x.why='Balance semanal '+a*dMult()+' → '+b*dMult()+' XP'}
+    }
+    if(remove)stats.removed++
+    return !remove
+   })
+   d.prevStreak=calcStreak(d.hist,h.f,td,id)
+   d.best=Math.max(d.best||0,d.prevStreak)
+   for(const ds of d.hist)if(ds>=[...changed][0])d.best=Math.max(d.best,calcStreak(d.hist,h.f,ds,id))
+   stats.done+=count;stats.rest+=free
+   stats.lines.push({name:habitTitle(h),count,free,prev,next:d.prevStreak,paused:pauseOn(id,td)})
+  }
+  return {data:D,pauses:GSTATE.pauses,plan:PSTATE,stats}
+ }finally{D=original;GSTATE.pauses=pauses;PSTATE=plan}
+}
+function recoveryState(){return JSON.stringify([D,GSTATE.pauses,PSTATE])}
+function recoveryCommit(result){
+ const previous=recoveryState(),keys=['tgc_data',GOALS_KEY,PLAN_KEY],saved=keys.map(k=>db.getItem(k))
+ try{
+  D=result.data;GSTATE.pauses=result.pauses;PSTATE=result.plan
+  xpSync()
+  for(const [i,obj] of [D,GSTATE,PSTATE].entries())db.setItem(keys[i],JSON.stringify(obj))
+ }catch(e){
+  ;[D,GSTATE.pauses,PSTATE]=JSON.parse(previous)
+  saved.forEach((v,i)=>{try{if(v===null)db.removeItem(keys[i]);else db.setItem(keys[i],v)}catch{}})
+  throw e
+ }
+ ggDirty();window.lambdaReminderChanged?.();render();rmRefresh()
+}
+function openRecovery(){
+ const td=today(),habits=activeHabits().filter(h=>D[h.id])
+ let from=addDays(td,-3),to=addDays(td,-1),rows=[]
+ function dates(){
+  const q=betaPanel('Retomar después de una pausa',`
+   <p class="ns-desc">Elegí los días que querés revisar. Los registros existentes se conservan.</p>
+   <div class="ed-row"><label class="ed-f"><span>Desde</span><input type="date" id="recFrom" max="${td}" value="${from}"></label><label class="ed-f"><span>Hasta inclusive</span><input type="date" id="recTo" max="${td}" value="${to}"></label></div>
+   <p class="ns-note">Para volver hoy, dejá ayer como último día. Podés revisar hasta 31 días por vez.</p>
+   <p role="alert" class="ed-msg" id="recError"></p><button class="ns-btn" id="recNext">Revisar hábitos</button>`)
+  q('#recNext').onclick=()=>{
+   from=q('#recFrom').value;to=q('#recTo').value
+   if(!from||!to||from>to||to>td||from<addDays(to,-30)||!habits.length){q('#recError').textContent=habits.length?'Elegí un intervalo válido de hasta 31 días.':'No hay hábitos activos.';return}
+   rows=habits.map(h=>({h,days:new Map(dateRange(from,to).map(ds=>[ds,'skip'])),extend:false}))
+   edit()
+  }
+ }
+ function edit(){
+  const q=betaPanel('Recuperar registros',`
+   <button class="ed-add" id="recDates">${fmtShort(from)} – ${fmtShort(to)} · Cambiar fechas</button>
+   <p class="ns-desc">Pausá los días que necesitaste descansar. Luego marcá lo que sí hiciste, incluso si estaba en pausa.</p>
+   <p class="ns-note">La pausa protege la racha sin sumar XP. “Hecho” suma Good y confirma la meta completa. Los registros parciales se editan en Hábitos.</p>
+   <button class="ed-add" id="recAll">Pausar todos los días pendientes</button>
+   <div id="recList"></div><div style="position:sticky;bottom:0;background:var(--bg2);padding:6px 0"><p id="recNote" role="status" class="ns-note"></p>
+   <button class="ns-btn" id="recReview">Ver resumen</button></div>`)
+  function draw(){
+   q('#recList').innerHTML=rows.map(({h,days,extend},i)=>{
+    const id=h.id,d=D[id],m=GSTATE.hab[id]||{}
+    return `<section class="hm-card" data-recrow="${i}"><b>${esc(habitTitle(h))}</b>
+     <div class="recButtons"><button data-bulk="done">Hecho todos</button><button data-bulk="pause">Pausar</button><button data-bulk="skip">Sin cambios</button></div>
+     <details><summary style="padding:10px 0;font-size:13px;cursor:pointer">Editar por día · <span data-tally></span></summary>${[...days].map(([ds,v])=>{
+      const done=d.hist.includes(ds),partial=m.target&&d.entries?.[ds]?.amount!=null&&d.entries[ds].amount<m.target,off=isOff(id,ds)
+      return `<div class="recDay"><span>${fmtShort(ds)}</span>${done?'<small>✓ Registrado</small>':`<select aria-label="${esc(habitTitle(h))} · ${ds}" data-ds="${ds}"><option value="skip">${partial?'Parcial':off?'Descanso':'Sin cambios'}</option>${partial?'':'<option value="done" '+(v==='done'?'selected':'')+'>✓ Hecho</option>'}${off?'':'<option value="pause" '+(v==='pause'?'selected':'')+'>Pausa</option>'}</select>`}</div>`
+     }).join('')}</details>
+     ${pauseOn(id,td)?'<p class="ns-note">Pausa vigente. Podés terminarla en Descanso y recuperación.</p>':`<label class="ed-chk"><input type="checkbox" data-extend ${extend?'checked':''}> Seguir en pausa desde hoy hasta que decida volver</label>`}</section>`
+   }).join('')
+   tally()
+  }
+  function tally(){
+   q('#recList').querySelectorAll('[data-recrow]').forEach(el=>{
+    const row=rows[+el.dataset.recrow],vs=[...row.days.values()]
+    el.querySelector('[data-tally]').textContent=vs.filter(v=>v==='done').length+' hechos · '+vs.filter(v=>v==='pause').length+' en pausa'
+   })
+  }
+  function bulk(i,mode){
+   const row=rows[i],id=row.h.id,d=D[id],m=GSTATE.hab[id]||{}
+   for(const [ds,v] of row.days){
+    if(d.hist.includes(ds)||mode==='pause'&&isOff(id,ds)||mode==='done'&&m.target&&d.entries?.[ds]?.amount!=null&&d.entries[ds].amount<m.target)continue
+    row.days.set(ds,mode)
+   }
+   if(mode==='skip')row.extend=false
+  }
+  draw()
+  q('#recDates').onclick=dates
+  q('#recAll').onclick=()=>{rows.forEach((r,i)=>{for(const [ds,v] of r.days)if(v==='skip'&&!D[r.h.id].hist.includes(ds)&&!isOff(r.h.id,ds))r.days.set(ds,'pause')});draw()}
+  q('#recList').onclick=e=>{const b=e.target.closest('[data-bulk]');if(b){bulk(+b.closest('[data-recrow]').dataset.recrow,b.dataset.bulk);draw()}}
+  q('#recList').onchange=e=>{const b=e.target,r=rows[+b.closest('[data-recrow]').dataset.recrow];if(b.dataset.ds)r.days.set(b.dataset.ds,b.value);else r.extend=b.checked;tally()}
+  q('#recReview').onclick=()=>{
+   const result=recoveryDraft(rows,td)
+   if(!result.stats.lines.length){q('#recNote').textContent='Seleccioná al menos un registro o una pausa.';return}
+   review(result)
+  }
+ }
+ function review(result){
+  const snapshot=recoveryState(),s=result.stats
+  const q=betaPanel('Revisá los cambios',`
+   <p class="ns-desc">${s.done} registros · ${s.rest} días de pausa entre todos los hábitos</p>
+   <p class="ns-note">Se retiran ${s.removed} penalidades pendientes y se revierten ${s.discounts} descuentos automáticos. Se conservan las deudas saldadas y los cortes ajenos a la pausa.</p>
+   ${s.lines.map(x=>`<div class="hm-card"><b>${esc(x.name)}</b><p class="ns-note">${x.count} hechos · ${x.free} en pausa · Racha ${x.prev} → ${x.next} días${x.paused?' · En pausa hoy':''}</p></div>`).join('')}
+   <p class="ed-msg" id="recMsg" role="alert"></p><button class="ns-btn" id="recApply">Confirmar cambios</button><button class="ed-add" id="recEdit">Volver a editar</button>`)
+  q('#recEdit').onclick=edit
+  q('#recApply').onclick=()=>{
+   if(today()!==td||snapshot!==recoveryState()){q('#recMsg').textContent='El día o los registros cambiaron. Volvé a abrir la recuperación.';return}
+   try{recoveryCommit(result)}catch{q('#recMsg').textContent='No se pudo guardar. Revisá el espacio disponible.';return}
+   const after=recoveryState()
+   const a=betaPanel('Listo para retomar',`<p class="ns-desc">Tus registros están al día para las fechas elegidas. Podés terminar las pausas desde Hábitos → Descanso y recuperación.</p><button id="recFocus" class="ns-btn">Ver hábitos de hoy</button><button id="recUndo" class="ed-add">Deshacer estos cambios</button><p class="ns-note" id="recUndoNote">Podés deshacer antes de salir de esta pantalla.</p>`)
+   a('#recFocus').onclick=()=>{rmHide();openFocus();focusPane='hab';drawFocus()}
+   a('#recUndo').onclick=()=>{
+    if(after!==recoveryState()){a('#recUndoNote').textContent='Los registros cambiaron. No se sobrescribieron.';return}
+    const [data,pauses,plan]=JSON.parse(snapshot)
+    try{recoveryCommit({data,pauses,plan});rmHide()}catch{a('#recUndoNote').textContent='No se pudo deshacer.'}
+   }
+  }
+ }
+ dates()
+}
+
 function rmOpenRest(){rmSheet={rest:true};rmRenderSheet();rmShow();}
 function renderRestBanner(){
   const el=document.getElementById('rest-banner');if(!el)return;
@@ -3880,7 +4048,7 @@ function rmRenderRest(sheet){
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">DESCANSO</div><div class="ns-title" id="ns-title">Descanso y recuperación</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
-    <label class="ed-chk"><input type="checkbox" id="rs-on" ${r.on?'checked':''}> Domingos libres (desde el ${fmtShort(r.from)})</label>
+    <button class="ns-btn" type="button" onclick="openRecovery()">Recuperar días anteriores</button><label class="ed-chk"><input type="checkbox" id="rs-on" ${r.on?'checked':''}> Domingos libres (desde el ${fmtShort(r.from)})</label>
     <p class="ns-note">Un domingo libre no cuenta como falta, no corta la racha ni genera penalidad. Si igual hacés el hábito, suma. Para que un hábito no descanse los domingos, desmarcalo en “Hábitos y objetivos”.</p>
     <div class="dash-h" style="margin-top:14px"><span>Pausas</span></div>
     ${live.length?live.map(p=>`<div class="ns-hist"><span>${esc(nm(p.hid))} · ${fmtShort(p.from)} → ${p.to?fmtShort(p.to):'sin fin'}${p.why?' · '+esc(p.why):''}</span><button type="button" class="ed-mx" data-endp="${esc(p.id)}" style="min-width:auto;padding:0 10px;min-height:32px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--muted);font:600 11px 'Inter',sans-serif;cursor:pointer">Terminar</button></div>`).join(''):'<p class="ns-note">No hay pausas activas ni programadas.</p>'}
@@ -5612,7 +5780,7 @@ function renderHome(){
   html+=mondayHTML().replace('class="hm-card','data-home="monday" class="hm-card');
   const linkedCard=habCardHTML(activeMs().filter(m=>m.count&&!m.locked&&!rmIsDone(m)&&rmStatus(m)!=='lock').slice(0,8),'Hábitos');
   const pendD=pendingDebts();
-  if(pendD.length)html+=`<div data-home="debt" class="hm-card"><div class="dash-h"><span>⚖ Penalidades pendientes</span><span>${pendD.length}</span></div><div id="hm-debts">${pendD.map(x=>debtRowHTML(x,true,'')).join('')}</div><p class="ns-note">Tocá una para marcarla como saldada.</p></div>`;
+  if(pendD.length)html+=`<div data-home="debt" class="hm-card"><button class="ed-add" onclick="openRecovery()">Retomar después de una pausa ›</button><div class="dash-h"><span>⚖ Penalidades pendientes</span><span>${pendD.length}</span></div><div id="hm-debts">${pendD.map(x=>debtRowHTML(x,true,'')).join('')}</div><p class="ns-note">Tocá una para marcarla como saldada.</p></div>`;
   // progreso estratégico
   if(se){
     const st=seasonStats(se),sh=seasonShares(se);
@@ -5785,16 +5953,16 @@ function habSyncFromChain(hid){
   const td=today(),reps=ch.some(x=>(PSTATE.count[x.id]||[]).includes(td)),done=D[hid].hist.includes(td);
   if(reps&&!done){habMark(hid);habSyncToChain(hid,true);}else if(!reps&&done)habUnmark(hid);
 }
-function habSyncToChain(hid,on,td=today()){
+function habSyncToChain(hid,on,td=today(),draft=false){
   const ch=habChain(hid);if(!ch)return;
   if(on){
     habRoots(hid).forEach(r=>{
       const rc=chainOf(r);
       if(rc.some(x=>(PSTATE.count[x.id]||[]).includes(td)))return;
-      const c=chainActiveMs(rc);if(c)(PSTATE.count[c.id]||(PSTATE.count[c.id]=[])).push(td);
+      const c=chainActiveMs(rc);if(c)(PSTATE.count[c.id]||(PSTATE.count[c.id]=[])).push(td);if(c&&draft)PSTATE.count[c.id].sort();
     });
   }else ch.forEach(x=>{if(PSTATE.count[x.id])PSTATE.count[x.id]=PSTATE.count[x.id].filter(d=>d!==td);});
-  savePlan();
+  if(!draft)savePlan();
 }
 function habLinkTxt(hid){const ch=habChain(hid);if(!ch)return '';const c=chainActiveMs(ch)||ch[ch.length-1];return ' · Road map: '+c.label+' '+rmCount(c)+'/'+c.count;}
 // Todo contador del road map tiene su hábito (los que no están en el catálogo se crean solos)
