@@ -1,3 +1,4 @@
+// Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE.
 const cacheName='the-game-lambda-1.8.2-alerts-v1'
 const home=new URL('./index.html',self.location.href).href
 const moduleURL=new URL('./lambda-reminders.js',self.location.href).href

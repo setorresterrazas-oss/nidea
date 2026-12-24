@@ -1,3 +1,4 @@
+// Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE.
 import http from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
 import { readFileSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';

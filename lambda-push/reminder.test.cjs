@@ -1,3 +1,4 @@
+// Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE.
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
 const src=fs.readFileSync(require('node:path').join(__dirname,'..','lambda-reminders.js'),'utf8');
 const fakeDate='2026-12-19',st={enabled:true,streak:true,weekly:true,daily:true,private:true,time:'00:00'};

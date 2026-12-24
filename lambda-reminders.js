@@ -1,3 +1,4 @@
+// Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE.
 /* THE GAME Lambda: per-profile reminders; deliberately outside the backup payload. */
 (()=>{
 'use strict';
