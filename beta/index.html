@@ -1199,7 +1199,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel,.public
 .pickRow input{width:21px;height:21px;flex-shrink:0;accent-color:var(--gold)}
 #pathForm input,#pathId,#idForm input{font-size:16px}
 #withSeason{height:auto;white-space:normal;overflow-wrap:anywhere}
-body:has(#node-overlay.open .tour)>:not(#node-overlay){visibility:hidden}
+body:has(#node-overlay.open .tour)>:not(#node-overlay):not(dialog){visibility:hidden}
 #node-sheet.tour .ns-title{font-size:clamp(21px,5.8vw,26px);line-height:1.18;outline:none}
 .tourTrack{height:4px;background:var(--bg4);border-radius:4px;margin:2px 0 16px}
 .tourTrack i{display:block;height:100%;background:var(--c-fill);border-radius:inherit}
@@ -1432,7 +1432,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title brandIdentity"><img src="./icons/identity-nidea-192.png" width="34" height="34" alt=""><span>Identity <small class="byNidea">by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Beta pública 3.6 · GitHub</div>
+    <div class="subtitle">Convertite en quien querés ser · Beta pública 3.6.1 · GitHub</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1488,7 +1488,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" data-go="cmd5">Mis identidades</button><button class="gd-btn" data-go="cmd6">Abrir Road map</button><button class="gd-btn" data-go="cmd7">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta pública 3.6</div>
+  <div class="gd-h2">Guía rápida · Beta pública 3.6.1</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1667,4 +1667,4 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
  <div id="returnMethod"></div><button id="introTutorial" type="button" class="ns-btn">Practicar con el tutorial</button><button id="introFocus" type="button" class="ed-add">Retomar con una acción</button><button id="introDismiss" type="button" class="ed-add">Ahora no, ir a Inicio</button>
 </dialog>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
-<script src="./app.js"></script><script src="./update.js" data-build="36" data-channel="beta"></script></body></html>
+<script src="./app.js?v=361"></script><script src="./update.js" data-build="37" data-channel="beta"></script></body></html>

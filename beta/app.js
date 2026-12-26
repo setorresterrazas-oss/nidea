@@ -100,7 +100,7 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 3.6 · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 3.6.1 · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
  <p>Esta copia no envía estadísticas de uso a nidea. El progreso queda en este navegador y no se sincroniza con el otro enlace de la beta. Para cambiar de enlace usá una copia cifrada.</p>
@@ -5228,7 +5228,7 @@ function initProductNews(){
  document.getElementById('newsGuide').onclick=()=>{autoIntroPending=false;dialog.close();if(GSTATE.onboarded)replayGuide();else runTour(true,()=>chooseStart())}
  button.onclick=()=>open(false)
  refresh()
- if(newsUnread(read()).length)open(true)
+ if(GSTATE.onboarded && !rmSheet && !document.querySelector('dialog[open]') && newsUnread(read()).length)open(true)
 }
 let autoIntroPending=false
 function maybeAutoIntro(){
