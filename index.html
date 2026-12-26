@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.8 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.9 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1207,7 +1207,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./identity-nidea-192.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.8</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.9</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1243,7 +1243,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.8</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.9</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -3299,7 +3299,7 @@ function nextActions(n,_x,mon=weekMonday(today())){
   if(rmStatus(m)!=='avail'||m.count&&!plan&&!urgent&&!scheduled&&m.pri!==1)continue
   const pri=m.pri||2,priority=Math.min(pri,plan?.priority||pri)
   const unlock=list.filter(x=>!rmIsDone(x.m)&&x.m.req.includes(m.id)).length
-  const score=[urgent?0:scheduled?1:2,plan?0:1,priority,g.prio||2,se?.pri.includes(g.id)?0:1,due||'9999',-(m.w||1),-unlock,plan?.block||3]
+  const score=[GSTATE.cfg.summer27?.ids?.includes(m.id)&&scheduled?0:1,urgent?0:scheduled?1:2,plan?0:1,priority,g.prio||2,se?.pri.includes(g.id)?0:1,due||'9999',-(m.w||1),-unlock,plan?.block||3]
   const label=[scheduled?.join(' · '),'Prioridad '+['','alta','media','baja'][pri],plan?[...plan.blocks].map(([b,parts])=>['Bloque '+b,...parts].join(' · ')).join(' · '):'',priority<pri?'Desbloquea prioridad '+['','alta','media','baja'][priority]:'',due?(m.due?'':'Objetivo · ')+(due<td?'Vencido · ':due===td?'Hoy':'')+(due===td?'':fmtShort(due)):'',m.count?rmCount(m)+'/'+m.count:''].filter(Boolean).join(' · ')
   out.push({g,m,plan,urgent,scheduled,label,score})
  }
@@ -5738,6 +5738,94 @@ function seasonList(rows,id,noun){
  if(rows.length<=2)return rows.join('')
  return rows.slice(0,2).join('')+`<details class="seasonMore" data-more="${id}" ${expandedPanels.has(id)?'open':''}><summary><span>Ver ${rows.length-2} ${rows.length===3?noun[0]:noun[1]} más</span><span>Mostrar menos</span></summary>${rows.slice(2).join('')}</details>`
 }
+// Plantilla opcional para la edición personal
+const summerGoals=[
+ ['Clases de español, matemática e inglés','Conseguir alumnos y mantener una oferta online','econ',/profesor de ingl|clases de|tutorías/i],
+ ['Identity · lanzamiento y validación','Probar el recorrido completo y decidir con evidencia','econ',/identity|the game|nidea/i],
+ ['Power BI y análisis financiero','Entregar un informe verificable de caja, deudas y margen','econ',/análisis financiero|power bi|finanzas de la empresa/i],
+ ['Universidad','Preparar Estadística I antes del intensivo del 1 de febrero','acad',/universidad|facultad|estadística i/i]
+]
+const summerRows=[
+ ['12-28',0,'09:00',60,'Definir precios y turnos para las tres materias','Español conversacional para viajeros, matemática escolar e ingreso, e inglés para niños y adolescentes. Definir tarifa, modalidad, cupos y forma de reserva.'],
+ ['12-28',0,'10:00',90,'Publicar la oferta y abrir reservas','Actualizar el anuncio y Superprof. Comprobar que se pueda consultar y reservar por WhatsApp.'],
+ ['12-28',0,'12:00',60,'Enviar la oferta a 10 contactos','Pedir referidos y anotar respuestas, materia y próximo contacto.'],
+ ['12-28',0,'15:00',90,'Dejar listas tres clases de prueba','Preparar una breve evaluación por materia y un cierre con propuesta de continuidad.'],
+ ['12-29',1,'09:00',150,'Probar el primer uso de Identity en celular','Encuesta, primera acción, registro y reingreso. Corregir solo errores que bloquean el recorrido.'],
+ ['12-29',2,'14:00',90,'Acordar el alcance del informe financiero','Definir período, fuentes y quién valida los datos. Guardar la información financiera fuera de la app.'],
+ ['12-30',1,'09:00',180,'Dejar listo el lanzamiento de Año Nuevo','Probar el enlace y el registro desde cero. Preparar y programar la invitación para el día 1 o enviarla anticipadamente. Si falla el flujo básico, limitar el piloto.'],
+ ['12-30',3,'14:00',90,'Diagnóstico de Estadística I','Resolver una práctica sin apuntes. Clasificar errores y elegir dos temas prioritarios.'],
+ ['01-04',0,'09:00',120,'Responder consultas y agendar pruebas','Ofrecer dos horarios concretos. Si no hubo respuestas, probar un segundo canal.'],
+ ['01-04',1,'14:00',60,'Revisar el inicio del piloto','Anotar cuántos llegaron a registrar su primera acción y dónde se trabaron.'],
+ ['01-05',2,'09:00',180,'Ordenar ingresos y egresos en Power Query','Importar una muestra y revisar duplicados, fechas y categorías.'],
+ ['01-06',3,'09:00',120,'Resolver el primer tema débil','Corregir y rehacer los ejercicios fallidos del diagnóstico.'],
+ ['01-07',2,'09:00',180,'Conciliar el flujo de caja','Verificar saldo inicial, movimientos y saldo final con la empresa.'],
+ ['01-08',1,'09:00',90,'Evaluar la primera semana de Identity','Recoger comentarios y priorizar un solo problema de uso.'],
+ ['01-08',0,'14:00',90,'Convertir pruebas en clases pagadas','Confirmar próximos turnos y revisar qué materia genera consultas.'],
+ ['01-11',2,'09:00',180,'Construir el tablero de deudas','Separar fechas de vencimiento, saldos y pagos.'],
+ ['01-12',3,'09:00',120,'Practicar el segundo tema débil','Preparar una lista breve de dudas para el intensivo.'],
+ ['01-13',2,'09:00',180,'Calcular y validar el margen','Comprobar ventas y costos con una muestra antes de presentar el resultado.'],
+ ['01-14',0,'09:00',120,'Asegurar continuidad online','Acordar modalidad y disponibilidad desde febrero con alumnos interesados.'],
+ ['01-15',3,'09:00',150,'Resolver el primer simulacro','Cronometrar, corregir y registrar los errores.'],
+ ['01-18',2,'09:00',180,'Presentar el borrador del informe','Revisar caja, deudas y margen con la empresa. Registrar correcciones.'],
+ ['01-19',3,'09:00',120,'Rehacer los ejercicios del simulacro','Resolver de nuevo sin consultar la solución.'],
+ ['01-20',1,'09:00',90,'Decidir qué hacer con Identity','Revisar uso repetido, errores y tiempo invertido. Elegir continuar, corregir o pausar.'],
+ ['01-21',2,'09:00',150,'Entregar el informe y documentar la actualización','Dejar un procedimiento reproducible y registrar las limitaciones.'],
+ ['01-22',3,'09:00',150,'Resolver el segundo simulacro','Comparar errores y preparar material de repaso.'],
+ ['01-25',0,'09:00',90,'Cerrar agenda de clases en Perú','Confirmar pagos y turnos pendientes. Reservar desde mañana para el viaje.'],
+ ['01-25',3,'11:00',60,'Dejar listo el intensivo del 1 de febrero','Confirmar sede, horarios, documentación y materiales.']
+].map(([md,k,time,min,title,desc])=>({date:(md.startsWith('12')?'2026-':'2027-')+md,k,time,min,title,desc}))
+function summerCard(){
+ if(today()>'2027-01-31'||(!GSTATE.personal&&!GSTATE.goals.some(g=>g.id==='ingles'||g.id==='uni')))return ''
+ if(GSTATE.cfg.summer27)return '<button class="hm-row" onclick="summerPreview()"><span class="hm-t">Plan de verano · Ver calendario</span><span class="hm-s">Desde el 26 de enero · Preparar el viaje</span></button>'
+ return '<button type="button" class="hm-row" onclick="summerPreview()"><span class="hm-t">Revisar plan de verano ›</span><span class="hm-s">28 dic – 25 ene · Clases, Identity, finanzas y facultad</span></button>'
+}
+function summerPreview(){
+ const applied=GSTATE.cfg.summer27,goals=activeGoals(),td=today()
+ const calendar=summerRows.map((r,i)=>{
+ const m=applied&&PTASK[applied.ids[i]]
+ if(applied&&!m)return ''
+ const slot=m&&GSTATE.cfg.slots?.find(x=>x.id===m.id&&x.k==='m')
+ const body='<span class="hm-t">'+(m&&rmIsDone(m)?'✓ ':'')+esc(m?.title||r.title)+'</span><span class="hm-s">'+fmtShort(slot?.date||m?.due||r.date)+' · '+esc(slot?.time||(m?'Sin reserva':r.time))+' · '+(m?.min||r.min)+' min</span>'
+ return m?'<button class="hm-row" data-summer="'+i+'">'+body+'</button>':'<div class="hm-row">'+body+'</div>'
+ }).join('')
+ const q=betaPanel('Plan de verano',`<p class="ns-desc">Hasta 6 h por día entre clases, estudio y proyectos. Fines de semana y 31 dic – 1 ene libres. Desde el 26 ene, viaje. Intensivo el 1 feb.</p>
+ <p class="ns-note">Los bloques dejan margen para alumnos, imprevistos y descansos. Si una clase coincide con un bloque, movelo en Tu día. Las reservas son locales.</p>
+ ${applied?calendar:`<p class="ns-note">Elegí dónde agregar los hitos. Se conserva el historial. Los objetivos vinculados mantienen su nombre, salvo «Profesor de inglés», que pasa a incluir las tres materias. El plan se muestra como temporada preferente hasta el 25 de enero.</p>
+ ${summerGoals.map(([name,,,rx],i)=>{const match=goals.find(g=>rx.test(g.name));return `<label class="ed-f"><span>${esc(name)}</span><select id="sum${i}"><option value="">Crear objetivo</option>${goals.map(g=>`<option value="${esc(g.id)}" ${match===g?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>`}).join('')}
+ <details><summary>Revisar los ${summerRows.length} bloques</summary>${calendar}</details>
+ <p class="ns-note">No cambia hábitos, pausas ni Google Calendar. Los horarios ocupados a la misma hora en Tu día quedan sin nueva reserva.</p>
+ <button class="ns-btn" id="summerApply">Activar en este perfil</button><p id="summerError" role="alert"></p>`}`)
+ if(applied){document.querySelectorAll('[data-summer]').forEach(b=>b.onclick=()=>rmOpenSheet(applied.ids[+b.dataset.summer]));return}
+ q('#summerApply').onclick=()=>{
+ const picks=summerGoals.map((_,i)=>q('#sum'+i).value)
+ if(new Set(picks.filter(Boolean)).size!==picks.filter(Boolean).length){q('#summerError').textContent='Elegí un objetivo diferente para cada área.';return}
+ try{summerInstall(picks,td)}catch(e){q('#summerError').textContent=e.message;return}
+ rmHide();rmRefresh();summerPreview()
+ }
+}
+function summerInstall(picks,td){
+ if(GSTATE.cfg.summer27)return
+ const draft=structuredClone(GSTATE),slots=draft.cfg.slots??=[]
+ const groups=summerGoals.map(([name,goal,cat],i)=>{
+ let g=draft.goals.find(g=>g.id===picks[i]&&!g.archived)
+ if(!g){g={id:uid('g'),name,k:activeKeys()[0],goal,cat,ctx:'',prio:1,due:'2027-01-25',archived:false,ms:[]};draft.goals.push(g)}
+ if(i===0&&/^profesor de inglés$/i.test(g.name)){g.name=name;g.goal=goal}
+ return g
+ })
+ const ids=summerRows.map(r=>{
+ const g=groups[r.k]
+ let m=g.ms.find(x=>x.title===r.title)
+ if(!m){m={id:uid('m'),title:r.title,label:r.title.slice(0,23),desc:r.desc,pri:1,w:1,min:r.min,due:r.date,req:[],count:0,unit:null,linked:'',locked:false,missions:[],area:g.id};g.ms.push(m)}
+ if(r.date>=td&&!slots.some(x=>x.date===r.date&&(x.time===r.time||x.id===m.id)))slots.push({uid:uid('s'),k:'m',id:m.id,time:r.time,date:r.date})
+ return m.id
+ })
+ const season={id:uid('s'),name:'Perú · Clases, proyecto y formación',from:'2026-12-26',to:'2027-01-25',pri:groups.map(g=>g.id),dist:{econ:70,acad:30,pers:0,intl:0}}
+ draft.seasons.unshift(season);draft.seasonInit=true
+ draft.cfg.summer27={ids,season:season.id}
+ db.setItem(GOALS_KEY,JSON.stringify(draft))
+ GSTATE=draft;reindex();saveGoals()
+}
+
 function seasonCard(se,td){
  const {seasonal,featured,pri}=homeGoalSelection(GSTATE.goals,se,td)
  const goals=pri.map(g=>{
@@ -5762,6 +5850,7 @@ function seasonCard(se,td){
  }
  return `<section data-home="season" class="hm-card seasonHub" aria-label="Temporada">
  ${cover}
+ ${summerCard()}
  ${homeSwitch('season','Plan de temporada',[['goals',featured?'Objetivos prioritarios':'Objetivos'],['actions','Próximas acciones']])}
  <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
  ${seasonList(goals,'goals',['objetivo','objetivos'])||'<button class="ed-add" onclick="rmOpenEdGoal()">＋ Crear primer objetivo</button>'}
