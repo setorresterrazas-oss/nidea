@@ -100,7 +100,7 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 3.6.1 · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 3.7 · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
  <p>Esta copia no envía estadísticas de uso a nidea. El progreso queda en este navegador y no se sincroniza con el otro enlace de la beta. Para cambiar de enlace usá una copia cifrada.</p>
@@ -136,7 +136,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 3.6 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 3.7 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -3424,6 +3424,37 @@ function startHeader(q,label,action,handler){
  q('#ns-title').tabIndex=-1
  q('#ns-title').focus({preventScroll:true})
 }
+// A short rehearsal has no profile references after its labels are copied.
+function tryMission(step,habit,goal,weight=1){
+ const title=step||'Leer las primeras 10 páginas'
+ const routine=habit||'Leer 10 minutos'
+ const target=goal||'Terminar un libro'
+ const p=xpAmt({t:'ms',w:weight}),d=dMult()
+ function draw(i){
+  const headings=['Tu próximo paso','Completá una misión','Registrá un hábito','Así se ve un día de avance']
+  const action=['Probar sin guardar','Marcar como hecha en práctica','Registrar en práctica','Volver a mi plan']
+  const n=i>1?p:0,disc=i>2?d:0
+  const q=betaPanel(headings[i],`
+   <div class="trialBox">
+    <div class="trialLabel">${i?'PRÁCTICA · '+i+' DE 3':'MISIÓN DEL DÍA'}</div>
+    <h2>${esc(i===2?routine:i===3?'✦ Primer paso':title)}</h2>
+    <p>${i===0?'Hacé esta acción y volvé a Inicio para marcarla como hecha. Si querés conocer el sistema ahora, ensayá en tres pasos.':i===1?'Imaginá que ya lo hiciste. Este hito te acerca a tu objetivo «'+esc(target)+'».':i===2?'El hito suma XP de progreso. Ahora imaginá que repetiste este hábito. '+(habit?'':'Usamos un ejemplo porque no elegiste un hábito.'):'El hábito suma XP de disciplina. En Identity 30, dos acciones en la misma fecha cuentan como un día y desbloquean la primera insignia.'}</p>
+    ${i?`<div class="trialXP" role="status"><div>Progreso<b>+${n} XP</b></div><div>Disciplina<b>+${disc} XP</b></div></div>`:''}
+    ${i===3?'<p>Cuando hagas tu misión de verdad, marcala en Inicio. En Revisión vas a poder comparar tus resultados con tu constancia.</p>':''}
+   </div>
+   <p class="ns-note">Simulación sin guardar. Tu misión, tus XP, tus rachas y tu reto quedan intactos.</p>
+   <button class="ns-btn" id="trialNext">${action[i]}</button>
+   <button class="ed-add" id="trialExit">${i===3?'Repetir práctica':i?'Salir de la práctica':'Ir a mi plan'}</button>`)
+  q('.dash-kicker').textContent=i?'IDENTITY · SIMULACIÓN':'IDENTITY · PLAN LISTO'
+  const leave=()=>{rmHide();document.querySelector('#tab-home .dailyMission')?.scrollIntoView({block:'center'})}
+  q('#ns-close').onclick=leave
+  q('#trialNext').onclick=()=>i===3?leave():draw(i+1)
+  q('#trialExit').onclick=()=>i===3?draw(1):leave()
+  q('#ns-title').tabIndex=-1
+  q('#ns-title').focus({preventScroll:true})
+ }
+ draw(0)
+}
 function fastStart(draft){
  const se=seasonNow()
  const q=betaPanel('Tu primer camino',`
@@ -3462,7 +3493,7 @@ function fastStart(draft){
   GSTATE.onboarded=true
   pendingIdentity=false;identityDraft=null;pendingPath=null
   reindex();saveData(D);saveGoals();rmPick(g.id);rmHide();afterBulk();setTab('home')
-  showToast('Tu camino está listo',0,'Completá tu misión cuando realmente la hayas hecho')
+  tryMission(step,habit,name)
  }
 }
 function runTour(first=false,backToStart=null){
@@ -4428,13 +4459,17 @@ function dailyMissionHTML(td){
  }else{
   body=activeGoals().length?`<h2>Sin acciones pendientes disponibles</h2><p class="missionGoal">Revisá tu camino o elegí un próximo paso.</p><button class="ns-btn" id="missionPlan">Abrir Road map</button>`:`<h2>Empezá con un objetivo</h2><p class="missionGoal">Elegí quién querés ser y el primer paso que vas a dar.</p><button class="ns-btn" id="missionCreate">Crear un camino</button>`
  }
- return `<section class="hm-card dailyMission" aria-label="Misión del día"><div class="missionTop"><span>Misión del día</span><button type="button" id="homeMode" aria-pressed="${essential}" aria-label="${essential?'Cambiar a vista completa':'Cambiar a vista esencial'}">${essential?'Vista completa':'Vista esencial'}</button></div>${body}${essential&&!(m&&rmIsDone(m))?'<div class="missionLinks"><button data-go="cmd13">◎ Concentración</button></div>':''}</section>`
+ return `<section class="hm-card dailyMission" aria-label="Misión del día"><div class="missionTop"><span>Misión del día</span><button type="button" id="homeMode" aria-pressed="${essential}" aria-label="${essential?'Cambiar a vista completa':'Cambiar a vista esencial'}">${essential?'Vista completa':'Vista esencial'}</button></div>${body}<button type="button" class="ed-add" id="trialAgain">Practicar sin guardar</button>${essential&&!(m&&rmIsDone(m))?'<div class="missionLinks"><button data-go="cmd13">◎ Concentración</button></div>':''}</section>`
 }
 function wireDailyMission(host,td){
  const q=s=>host.querySelector(s)
  const switchMode=()=>{GSTATE.cfg.homeMode=essentialHome()?'full':'essential';saveGoals();renderHome();q('#homeMode')?.focus({preventScroll:true})}
  if(q('#homeMode'))q('#homeMode').onclick=switchMode
  const action=dailyMission(td),m=action?.m
+ if(q('#trialAgain'))q('#trialAgain').onclick=()=>{
+  const g=action?.g,h=g&&HABITS.find(item=>GSTATE.hab[item.id]?.goal===g.id)
+  tryMission(m?.title,h?.name,g?.name,m?.w)
+ }
  if(q('#missionDetails'))q('#missionDetails').onclick=()=>{
   if(!m)return;GSTATE.cfg.dailyMission={day:td,id:m.id};saveGoals();rmOpenSheet(m.id)
  }
@@ -5184,6 +5219,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:38,version:'3.7',date:'26 dic 2026',title:'Practicá tu primera misión',items:['Desde Inicio, elegí Practicar sin guardar para probar una misión y un hábito sin cambiar tus registros.']},
  {id:36,version:'3.6',date:'26 dic 2026',title:'Identity 30 · Un día, un paso',items:['Sumate desde Inicio. Desbloqueá seis insignias por días con avance y compartí tu tarjeta el día 30.','La primera edición empieza el 1 de enero. Probá la misión de lectura en la introducción.']},
  {id:35,version:'3.5',date:'26 dic 2026',title:'Identity by nidea',items:['Al abrir la app verás la montaña dorada y la firma «by nidea».']},
  {id:34,version:'3.4',date:'26 dic 2026',title:'Una nueva forma de abrir Identity',items:['Pantalla de arranque con el símbolo de la montaña y la I; transición breve y suave.']},

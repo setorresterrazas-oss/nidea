@@ -1411,6 +1411,17 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 #ascentResult a{text-align:center;display:block;cursor:pointer}
 @media(max-width:380px){.ascentAwards{grid-template-columns:repeat(2,minmax(0,1fr))}.ascentDemo{padding:12px}}
 </style>
+<style>
+.trialBox{padding:18px;border-radius:16px;background:var(--bg3);border:1px solid var(--border2);overflow-wrap:anywhere}
+.trialLabel{color:var(--gold2);font:600 12px/1.4 system-ui;letter-spacing:.09em}
+.trialBox h2{margin:8px 0;font:600 23px/1.2 Georgia,serif;color:var(--text)}
+.trialBox p{font:15px/1.5 system-ui;color:var(--text);margin:10px 0 0}
+.trialXP{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.trialXP div{background:var(--bg2);padding:12px;border-radius:12px;color:var(--muted);font:14px/1.4 system-ui}
+.trialXP b{display:block;color:var(--gold2);font-size:20px}
+#trialNext,#trialExit,#trialAgain{min-height:44px;white-space:normal}
+#trialAgain{color:var(--gold2);margin:8px 0 0}
+</style>
 </head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./icons/identity-nidea-192.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script>
 <div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1432,7 +1443,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title brandIdentity"><img src="./icons/identity-nidea-192.png" width="34" height="34" alt=""><span>Identity <small class="byNidea">by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Beta pública 3.6.1 · GitHub</div>
+    <div class="subtitle">Convertite en quien querés ser · Beta pública 3.7 · GitHub</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1488,7 +1499,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" data-go="cmd5">Mis identidades</button><button class="gd-btn" data-go="cmd6">Abrir Road map</button><button class="gd-btn" data-go="cmd7">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta pública 3.6.1</div>
+  <div class="gd-h2">Guía rápida · Beta pública 3.7</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1667,4 +1678,4 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
  <div id="returnMethod"></div><button id="introTutorial" type="button" class="ns-btn">Practicar con el tutorial</button><button id="introFocus" type="button" class="ed-add">Retomar con una acción</button><button id="introDismiss" type="button" class="ed-add">Ahora no, ir a Inicio</button>
 </dialog>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
-<script src="./app.js?v=361"></script><script src="./update.js" data-build="37" data-channel="beta"></script></body></html>
+<script src="./app.js?v=370"></script><script src="./update.js" data-build="38" data-channel="beta"></script></body></html>
