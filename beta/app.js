@@ -100,7 +100,7 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 3.7 · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 3.8 · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
  <p>Esta copia no envía estadísticas de uso a nidea. El progreso queda en este navegador y no se sincroniza con el otro enlace de la beta. Para cambiar de enlace usá una copia cifrada.</p>
@@ -136,7 +136,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 3.7 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 3.8 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -2060,6 +2060,7 @@ function setTab(name,noScroll){
     b.setAttribute('aria-selected',String(t===name));b.tabIndex=(t===name)?0:-1;
   });
   if(name==='home')renderHome();else if(name==='roadmap')renderRoadmap();else if(name==='stats')renderStats();else if(name==='week')renderWeek();else render();
+  queueMicrotask(paintJourney)
   if(!noScroll&&!document.body.classList.contains('practicing'))window.scrollTo(0,0);
 }
 function initTabs(){
@@ -2252,7 +2253,7 @@ function rmShow(){
     c.focus({preventScroll:true})
   }
 }
-function rmHide(){document.querySelectorAll('#node-sheet input[type=password]').forEach(el=>el.value='');if(pendingIdentity){startIdentities();return}drawFocus();
+function rmHide(){document.querySelectorAll('#node-sheet input[type=password]').forEach(el=>el.value='');if(pendingIdentity){if(document.getElementById('node-sheet').classList.contains('surveyStep'))return;startIdentities();return}drawFocus();
   if(rmSheet?.skin)applySkin(GSTATE.cfg.appearance)
   if(manager&&!rmSheet?.habs){showManager();return}
   const anchor=manager?.anchor
@@ -2269,6 +2270,7 @@ function rmOpenGoal(){rmSheet={goal:true};rmRenderSheet();rmShow();}
 function rmOpenEdGoal(id){rmSheet={edGoal:true,id};rmRenderSheet();rmShow();}
 function rmOpenEdMs(id,goalId){rmSheet={edMs:true,id,goalId};rmRenderSheet();rmShow();}
 function rmRefresh(){
+  queueMicrotask(paintJourney)
   syncCustomHabits();drawFocus();
   syncTabs();
 
@@ -3425,7 +3427,7 @@ function startHeader(q,label,action,handler){
  q('#ns-title').focus({preventScroll:true})
 }
 // A short rehearsal has no profile references after its labels are copied.
-function tryMission(step,habit,goal,weight=1){
+function tryMission(step,habit,goal,weight=1,auto=false){
  const title=step||'Leer las primeras 10 páginas'
  const routine=habit||'Leer 10 minutos'
  const target=goal||'Terminar un libro'
@@ -3446,16 +3448,16 @@ function tryMission(step,habit,goal,weight=1){
    <button class="ns-btn" id="trialNext">${action[i]}</button>
    <button class="ed-add" id="trialExit">${i===3?'Repetir práctica':i?'Salir de la práctica':'Ir a mi plan'}</button>`)
   q('.dash-kicker').textContent=i?'IDENTITY · SIMULACIÓN':'IDENTITY · PLAN LISTO'
-  const leave=()=>{rmHide();document.querySelector('#tab-home .dailyMission')?.scrollIntoView({block:'center'})}
+  const leave=()=>{rmHide();document.querySelector(auto?'#journey':'#tab-home .dailyMission')?.scrollIntoView({block:'center'})}
   q('#ns-close').onclick=leave
   q('#trialNext').onclick=()=>i===3?leave():draw(i+1)
   q('#trialExit').onclick=()=>i===3?draw(1):leave()
   q('#ns-title').tabIndex=-1
   q('#ns-title').focus({preventScroll:true})
  }
- draw(0)
+ draw(auto?1:0)
 }
-function fastStart(draft){
+function fastStart(draft,back=null){
  const se=seasonNow()
  const q=betaPanel('Tu primer camino',`
  <p class="ns-desc">Elegí un ejemplo o escribí tu idea. Empezá con algo pequeño que puedas hacer hoy.</p>
@@ -3473,7 +3475,8 @@ function fastStart(draft){
  const fields=['#fastId','#fastGoal','#fastStep','#fastHabit'].map(q)
  const fill=values=>{fields.forEach((el,i)=>el.value=values[i]||'');q('#fastError').textContent=''}
  fill(draft)
- startHeader(q,'INICIO RÁPIDO','Atrás',()=>chooseStart(fields.map(el=>el.value)))
+ if(back)document.getElementById('node-sheet').classList.add('surveyStep')
+ startHeader(q,back?'REVISÁ TU PLAN':'INICIO RÁPIDO','Atrás',()=>(back||chooseStart)(fields.map(el=>el.value)))
  fastExamples.forEach((row,i)=>q('[data-fast="'+i+'"]').onclick=()=>fill(row.slice(1)))
  q('#fastForm').onsubmit=e=>{
   e.preventDefault()
@@ -3493,10 +3496,10 @@ function fastStart(draft){
   GSTATE.onboarded=true
   pendingIdentity=false;identityDraft=null;pendingPath=null
   reindex();saveData(D);saveGoals();rmPick(g.id);rmHide();afterBulk();setTab('home')
-  tryMission(step,habit,name)
+  tryMission(step,habit,name,1,!!back)
  }
 }
-function runTour(first=false,backToStart=null){
+function runTour(first=false,backToStart=null,gradual=false){
  if(first)pendingIdentity=true
  let route=0,topic=0,answerIndex=null
  const exit=()=>first?startIdentities():rmHide()
@@ -3510,6 +3513,7 @@ function runTour(first=false,backToStart=null){
   close.classList.add('tourExit');close.textContent=n===8?'Cerrar':'Saltar'
   close.setAttribute('aria-label',n===8?'Cerrar guía':'Saltar tutorial')
   close.onclick=exit
+  if(gradual){close.style.display='none';sheet.classList.add('surveyStep')}
   if(back)q('#tourBack').onclick=back
   q('#ns-title').tabIndex=-1;q('#ns-title').focus({preventScroll:true})
   return q
@@ -3518,8 +3522,8 @@ function runTour(first=false,backToStart=null){
   const q=screen(1,'¿Qué te está costando últimamente?',`
    ${document.querySelector('#rules-panel .gamePromise').outerHTML}
    <div class="tourOptions">${tourRoutes.map((r,i)=>`<button data-problem="${i}">${r.problem}</button>`).join('')}</div>
-   <p class="ns-note">Tu respuesta orienta la práctica. Si tocás Saltar, ${first?'pasás a elegir tu identidad':'volvés a tu perfil'}.</p>
-   <button type="button" class="ed-add" id="focusShortcut">Solo quiero concentrarme</button>
+   <p class="ns-note">${gradual?'Dos preguntas para elegir por dónde empezar. Después vas a practicar sin afectar tus puntos.':'Tu respuesta orienta la práctica. Si tocás Saltar, '+(first?'pasás a elegir tu identidad':'volvés a tu perfil')+'.'}</p>
+   <button type="button" class="ed-add" id="focusShortcut" ${gradual?'hidden style="display:none"':''}>Solo quiero concentrarme</button>
    ${first?'<button type="button" class="ed-add install-link" data-go="install" aria-haspopup="dialog">Cómo instalar la app</button><button class="ed-add" id="tourRecover">Abrir perfil o restaurar una copia</button><small class="ns-note">Beta para adultos · Tu plan queda en este navegador.</small>':''}`,backToStart)
   if(first)q('#tourRecover').onclick=profiles
   q('#focusShortcut').onclick=()=>focusLesson(problem)
@@ -3547,7 +3551,7 @@ function runTour(first=false,backToStart=null){
   const q=screen(2,question,`
    <div class="tourAdvice"><h3>${title}</h3><p>${help}</p></div>
    <div class="tourOptions">${options.map(([label],i)=>`<button type="button" data-answer="${i}">${label}</button>`).join('')}</div>
-   <button type="button" class="ed-add" id="skipFollowup">Prefiero ir a la práctica</button>`,problem)
+   <button type="button" class="ed-add" id="skipFollowup">${gradual?'Otra situación':'Prefiero ir a la práctica'}</button>`,problem)
   options.forEach((_,i)=>q('[data-answer="'+i+'"]').onclick=()=>{answerIndex=i;subject()})
   q('#skipFollowup').onclick=()=>{answerIndex=null;subject()}
  }
@@ -3577,7 +3581,7 @@ function runTour(first=false,backToStart=null){
    <label class="ed-f"><span>${label}</span><input id="personalValue" value="${esc(draft[i])}" placeholder="Ej. ${example}" maxlength="${limit}" autocomplete="off" required></label>
    ${hint(helpNotes[i])}
    <div class="ed-msg" role="alert" id="personalError"></div>
-   <button class="ns-btn" type="submit">${i===3?'Practicar con mi camino':'Continuar →'}</button>
+   <button class="ns-btn" type="submit">${i===3?(gradual?'Revisar mi plan':'Practicar con mi camino'):'Continuar →'}</button>
    </form>
    ${i===1?`<div class="personalSamples"><p class="ns-note">¿Preferís un plan listo con tu identidad?</p><div class="pathChips">${['Lectura','Estudio','Deporte'].map((s,j)=>`<button data-plan="${j}">${s}</button>`).join('')}</div></div>`:''}
    <button id="showExamples" class="ed-add">Ver ejemplos completos</button>
@@ -3586,7 +3590,7 @@ function runTour(first=false,backToStart=null){
   const field=q('#personalValue')
   field.oninput=()=>{draft[i]=field.value;q('#personalError').textContent=''}
   q('#showExamples').onclick=subject
-  if(i===1)starters.forEach((a,j)=>q('[data-plan="'+j+'"]').onclick=()=>{topic=j;practice([draft[0],...a.slice(1)],true)})
+  if(i===1)starters.forEach((a,j)=>q('[data-plan="'+j+'"]').onclick=()=>{topic=j;if(gradual)review([draft[0],...a.slice(1)]);else practice([draft[0],...a.slice(1)],true)})
   q('#personalForm').onsubmit=e=>{
    e.preventDefault()
    const v=field.value.trim().replace(/\s+/g,' ')
@@ -3596,10 +3600,26 @@ function runTour(first=false,backToStart=null){
    }
    draft[i]=v
    if(i<3)personal(i+1)
-   else practice(draft.slice())
+   else if(gradual)review(draft.slice());else practice(draft.slice())
   }
  }
+ function review(values){
+  fastStart(values,fields=>{draft.splice(0,4,...fields);position=0;subject()})
+ }
  function subject(){
+  if(gradual){
+   const r=tourRoutes[route],tip=r.options[answerIndex]?.[1]||r.help
+   const q=screen(2,'¿Qué querés empezar hoy?',`
+    <div class="tourAdvice"><h3>${r.title}</h3><p>${tip}</p></div>
+    <p class="ns-desc">Elegí quién querés ser. Vamos a convertir esa idea en una acción y un hábito, paso a paso.</p>
+    <button id="ownPath" class="ns-btn">${draft.some(Boolean)?'Retomar mi plan':'Crear mi plan paso a paso'}</button>
+    <div class="sampleDivider">O elegí un ejemplo que puedas adaptar</div>
+    <div class="tourOptions">${fastExamples.map(([label,id,goal,step],i)=>`<button data-path="${i}">${label}<small>${step}</small></button>`).join('')}</div>`,followup)
+   q('.dash-kicker').textContent='IDENTITY · TU PRIMER PLAN'
+   q('#ownPath').onclick=()=>personal(position)
+   fastExamples.forEach((a,i)=>q('[data-path="'+i+'"]').onclick=()=>review(a.slice(1)))
+   return
+  }
   const {title,help,options}=tourRoutes[route]
   const answer=options[answerIndex]
   const q=screen(2,'¿Qué camino querés probar?',`
@@ -5219,6 +5239,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:39,version:'3.8',date:'26 dic 2026',title:'Un paso a la vez',items:['Los perfiles nuevos empiezan con dos preguntas y una práctica sin guardar.','Tu guía avanza con tus registros y te acompaña al volver otro día. Podés retomarla desde Guía.']},
  {id:38,version:'3.7',date:'26 dic 2026',title:'Practicá tu primera misión',items:['Desde Inicio, elegí Practicar sin guardar para probar una misión y un hábito sin cambiar tus registros.']},
  {id:36,version:'3.6',date:'26 dic 2026',title:'Identity 30 · Un día, un paso',items:['Sumate desde Inicio. Desbloqueá seis insignias por días con avance y compartí tu tarjeta el día 30.','La primera edición empieza el 1 de enero. Probá la misión de lectura en la introducción.']},
  {id:35,version:'3.5',date:'26 dic 2026',title:'Identity by nidea',items:['Al abrir la app verás la montaña dorada y la firma «by nidea».']},
@@ -5261,7 +5282,7 @@ function initProductNews(){
   maybeAutoIntro()
  })
  document.getElementById('closeNews').onclick=()=>dialog.close()
- document.getElementById('newsGuide').onclick=()=>{autoIntroPending=false;dialog.close();if(GSTATE.onboarded)replayGuide();else runTour(true,()=>chooseStart())}
+ document.getElementById('newsGuide').onclick=()=>{autoIntroPending=false;dialog.close();if(GSTATE.onboarded)replayGuide();else runTour(true,null,true)}
  button.onclick=()=>open(false)
  refresh()
  if(GSTATE.onboarded && !rmSheet && !document.querySelector('dialog[open]') && newsUnread(read()).length)open(true)
@@ -5303,7 +5324,7 @@ function initReturnInvite(legacy){
    card.hidden=!(invite&&GSTATE.onboarded)
    if(!card.hidden){state.shown=date;measurement.once('invited')}
    write(state)
-   if(due){autoIntroPending=true;measurement.once('invited');maybeAutoIntro()}
+   if(due&&document.getElementById('journey').hidden&&!readJourney().paused&&!readJourney().finished){autoIntroPending=true;measurement.once('invited');maybeAutoIntro()}
  }
  document.getElementById('backTour').onclick=()=>{measurement.once('replay');close(false);replayGuide()}
  document.getElementById('backContinue').onclick=()=>{close(false);setTab('home');openFocus()}
@@ -5313,6 +5334,63 @@ function initReturnInvite(legacy){
  window.addEventListener('pageshow',visit)
  visit()
 }
+function readJourney(){
+ try{return JSON.parse(db.getItem('journeyV1')||'{}')||{}}catch{return {}}
+}
+function paintJourney(){
+ const box=document.getElementById('journey')
+ if(!box||document.body.classList.contains('practicing'))return
+ const state=readJourney(),td=today()
+ const save=patch=>{Object.assign(state,patch);db.setItem('journeyV1',JSON.stringify(state));paintJourney()}
+ if(!GSTATE.onboarded||state.paused||state.finished){box.hidden=true;box.dataset.key='';return}
+ const days=[...challengeActivity()].filter(d=>d<=td)
+ if(!state.started&&days.length>=7){box.hidden=true;return}
+ if(!state.started){state.started=true;state.first=td;db.setItem('journeyV1',JSON.stringify(state))}
+ const h=activeHabits()[0],m=dailyMission(td)?.m
+ const logged=HABITS.some(x=>D[x.id]?.hist?.some(d=>d<=td))
+ function show(n,title,desc,label,go){
+  const key=JSON.stringify([td,n,title,desc,label,m?.id,h?.id,curTab])
+  if(!box.hidden&&box.dataset.key===key)return
+  box.dataset.key=key;box.hidden=false
+  box.innerHTML=`<header><strong>GUÍA · ${n} DE 6</strong><button type="button" id="pauseJourney">Pausar guía</button></header>
+   <progress value="${n-1}" max="6"></progress>
+   <div aria-live="polite"><h2>${esc(title)}</h2><p>${esc(desc)}</p></div>
+   <button type="button" class="ns-btn" id="journeyNext">${esc(label)}</button>`
+  box.querySelector('#pauseJourney').onclick=()=>{save({paused:true});document.getElementById('helpTour').focus()}
+  box.querySelector('#journeyNext').onclick=go
+ }
+ function visit(n,tab,name,title,desc,flag){
+  const here=curTab===tab
+  show(n,title,here?desc:'Entrá en '+name+' para '+title.toLowerCase()+'.',here?(flag==='finished'?'Terminar guía y volver a Inicio':'Ya lo encontré · Continuar'):'Ir a '+name,()=>{
+   if(!here){setTab(tab);return}
+   save({[flag]:true});setTab('home')
+   if(flag==='finished')document.querySelector('.dailyMission')?.scrollIntoView({block:'center'})
+  })
+ }
+ if(!state.map)return visit(1,'roadmap','Road map','Ubicar tu primer objetivo','Buscá tu objetivo debajo de tu identidad. Cada hito es un paso que podés completar para acercarte a ese objetivo.','map')
+ if(m&&!rmIsDone(m)&&!days.length)return show(2,m.title,'Es tu primera misión real. Cuando la hagas, registrala en Inicio para ver tus XP. Si querés ensayar, tocá Practicar sin guardar.','Ver mi misión',()=>{
+  setTab('home');document.querySelector('.dailyMission')?.scrollIntoView({block:'center'})
+ })
+ if(!logged&&!h)return show(3,'Elegí algo que puedas repetir','Un hábito te permite sumar XP de disciplina. Empezá con una acción fácil de sostener.','Crear un hábito',()=>rmOpenEdHab(''))
+ function record(n){
+  show(n,habitTitle(h),n===3?'En Hábitos, elegí la fecha y tocá Guardar registro cuando lo hayas hecho. Así medís tu constancia.':'Volviste otro día. Registrá el hábito cuando lo hagas para desbloquear tu revisión.','Abrir registro',()=>{setTab('habits');logDay(h.id)})
+ }
+ if(!logged)return record(3)
+ if(!state.stats)return visit(4,'stats','Estadísticas','Ver tu constancia','Buscá el registro de tu hábito. Los hitos muestran cuánto avanzás y los días con actividad muestran con qué frecuencia volvés.','stats')
+ if(days.length<2){
+  if(!days.includes(td)&&h)return record(5)
+  if(!h&&!days.includes(td))return show(5,'Retomá tu rutina','Creá un hábito y registralo en otro día para abrir la revisión.','Crear hábito',()=>rmOpenEdHab(''))
+  return show(5,'Hoy ya sumaste','Volvé otro día y completá un hábito o una misión para abrir Revisión en la guía. Mientras tanto podés seguir practicando sin sumar XP.','Practicar sin guardar',()=>{setTab('home');document.getElementById('trialAgain')?.click()})
+ }
+ return visit(6,'week','Revisión','Revisar tu semana','Compará tus acciones con lo que planeaste. Elegí qué repetir mañana. En adelante, Inicio te muestra tu próxima misión.','finished')
+}
+document.getElementById('resumeJourney').onclick=()=>{
+ toggleRules()
+ db.setItem('journeyV1',JSON.stringify({...readJourney(),started:true,paused:false,finished:false,...(readJourney().finished?{map:false,stats:false}:{})}))
+ setTab('home');paintJourney()
+}
+for(const event of ['click','submit','visibilitychange','change'])document.addEventListener(event,()=>queueMicrotask(paintJourney))
+window.addEventListener('pageshow',paintJourney)
 function replayGuide(){
  if(document.getElementById('rules-panel').classList.contains('open'))toggleRules()
  runTour()
@@ -5320,9 +5398,10 @@ function replayGuide(){
 document.getElementById('repeatTour').onclick=replayGuide
 document.getElementById('helpTour').onclick=replayGuide
 if(!GSTATE.onboarded){
- if(!GSTATE.goals.length&&!HABITS.length&&!Object.keys(GSTATE.cfg.ids).length)chooseStart()
+ if(!GSTATE.goals.length&&!HABITS.length&&!Object.keys(GSTATE.cfg.ids).length)runTour(true,null,true)
  else{GSTATE.onboarded=true;saveGoals()}
 }
+paintJourney()
 initReturningIntro()
 Promise.resolve(window.identitySplashDone).then(()=>{initProductNews();initReturnInvite(priorVisit);measurement.init()})
 let _rw=window.innerWidth;
