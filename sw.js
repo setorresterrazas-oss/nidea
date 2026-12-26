@@ -1,21 +1,22 @@
 // Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE.
-const cacheName='identity-lambda-1.8.4-alerts-v1'
+const cacheName='identity-lambda-1.8.5-alerts-v1'
 const home=new URL('./index.html',self.location.href).href
 const moduleURL=new URL('./lambda-reminders.js',self.location.href).href
+const updateURL=new URL('./update.js',self.location.href).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
- await cache.addAll([new Request(home,{cache:'reload'}),new Request(moduleURL,{cache:'reload'})])
+ await cache.addAll([new Request(home,{cache:'reload'}),new Request(moduleURL,{cache:'reload'}),new Request(updateURL,{cache:'reload'})])
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url),key=u.origin+u.pathname
  const isHome=e.request.mode==='navigate'&&[home,new URL('./',home).href].includes(key)
- if(!isHome&&key!==moduleURL)return
- const cacheKey=isHome?home:moduleURL
+ if(!isHome&&key!==moduleURL&&key!==updateURL)return
+ const cacheKey=isHome?home:key
  e.respondWith((async()=>{
  const c=await caches.open(cacheName)
- try{const r=await fetch(e.request);if(r.ok){await c.put(cacheKey,r.clone());return r}return await c.match(cacheKey)||r}
+ try{const r=await fetch(new Request(e.request,{cache:'no-store'}));if(r.ok){await c.put(cacheKey,r.clone());return r}return await c.match(cacheKey)||r}
  catch{return await c.match(cacheKey)||Response.error()}
  })())
 })
