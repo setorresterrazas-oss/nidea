@@ -1,18 +1,20 @@
 // Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE.
-const cacheName='identity-lambda-1.8.5-alerts-v1'
+const cacheName='identity-lambda-1.8.6-alerts-v1'
 const home=new URL('./index.html',self.location.href).href
 const moduleURL=new URL('./lambda-reminders.js',self.location.href).href
 const updateURL=new URL('./update.js',self.location.href).href
+const startupURL=new URL('./startup.js',self.location.href).href
+const brandIconURL=new URL('./identity-icon-192.png',self.location.href).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
- await cache.addAll([new Request(home,{cache:'reload'}),new Request(moduleURL,{cache:'reload'}),new Request(updateURL,{cache:'reload'})])
+ await cache.addAll([new Request(home,{cache:'reload'}),new Request(moduleURL,{cache:'reload'}),new Request(updateURL,{cache:'reload'}),new Request(startupURL,{cache:'reload'}),new Request(brandIconURL,{cache:'reload'})])
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url),key=u.origin+u.pathname
  const isHome=e.request.mode==='navigate'&&[home,new URL('./',home).href].includes(key)
- if(!isHome&&key!==moduleURL&&key!==updateURL)return
+ if(!isHome&&![moduleURL,updateURL,startupURL,brandIconURL].includes(key))return
  const cacheKey=isHome?home:key
  e.respondWith((async()=>{
  const c=await caches.open(cacheName)
