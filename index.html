@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>THE GAME · Lambda λ 1.8.3 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by noidea · Lambda λ 1.8.4 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1168,7 +1168,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .ownStretch{scroll-margin-top:84px;border:1px solid var(--border2);background:var(--bg3);padding:12px;border-radius:14px;margin-top:16px}
 .ownStretch .dash-h{margin-top:0}
 </style><style id="skinVars"></style>
-</head>
+<style>.title.identityBrand{display:flex;align-items:center;gap:8px;line-height:1.15}.identityBrand img{display:block;width:34px;height:34px;flex:none;border-radius:8px}.identityBrand small{font:500 11px/1.3 Inter,sans-serif;letter-spacing:0;color:var(--muted);white-space:nowrap}@media(max-width:365px){.identityBrand img{width:28px;height:28px}.identityBrand small{font-size:10px}}</style></head>
 <body><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
 <div class="dash-overlay" id="dash-overlay" aria-hidden="true">
@@ -1187,8 +1187,8 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
-    <div class="title">THE GAME</div>
-    <div class="subtitle">Sistema de Identidad · Lambda λ 1.8.3</div>
+    <div class="title identityBrand"><img src="./identity-icon-192.png" alt="" width="34" height="34"><span>Identity <small>by noidea</small></span></div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.4</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1206,7 +1206,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 </div>
 
 <div class="rules-panel" id="rules-panel">
-  <div class="gd-top"><div class="rules-title">Guía de THE GAME</div><button type="button" class="gd-x" onclick="toggleRules()" aria-label="Cerrar la guía">✕</button></div>
+  <div class="gd-top"><div class="rules-title">Guía de Identity</div><button type="button" class="gd-x" onclick="toggleRules()" aria-label="Cerrar la guía">✕</button></div>
 
   <div class="gamePromise"><p>No es una lista de tareas: es el mapa de <b>quién querés llegar a ser</b> y la prueba, día a día, de que vas en esa dirección.</p>
     <div class="gamePrinciples"><span>Los hábitos son los medios.</span><span>Los hitos son las evidencias.</span><span>Los objetivos son la dirección.</span><span>Las identidades son quién querés llegar a ser.</span></div></div>
@@ -1220,7 +1220,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.3</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.4</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1583,7 +1583,7 @@ function betaPanel(title,html){
  rmSheet={beta:true}
  const el=document.getElementById('node-sheet')
  el.className='dash-sheet'
- el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">THE GAME · LAMBDA λ</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
+ el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY · LAMBDA λ</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
  el.querySelector('#ns-title').textContent=title
  el.querySelector('#ns-close').onclick=rmHide
  el.scrollTop=0;rmShow()
@@ -1596,7 +1596,7 @@ function betaBackup(){
 function convert(files){
  const tpl=files.find(x=>x.template)?.template
  const source=files.find(x=>x.data)?.data
- if(files.some(x=>x.app!=='THE GAME')||(!tpl&&!source)||files.filter(x=>x.data).length>1)throw Error('Elegí una copia de THE GAME o una plantilla.')
+ if(files.some(x=>x.app!=='THE GAME')||(!tpl&&!source)||files.filter(x=>x.data).length>1)throw Error('Elegí una copia de Identity (o THE GAME) o una plantilla.')
  if(source?.tgc_data&&source.tgc_goals?.goals&&!tpl)return {tgc_data:source.tgc_data,tgc_goals:source.tgc_goals,tgc_plan:source.tgc_plan||{}}
  if(!tpl?.habits||source&&!source.the_game_v6)throw Error('Para la versión personal seleccioná juntos Perfil_personal.json y el respaldo original.')
  const g=source?.the_game_goals_v1||{goals:tpl.goals},d=source?.the_game_v6||{},plan=source?.the_game_plan_v1||{}
@@ -4485,7 +4485,7 @@ function rmRenderIds(sheet,first=false){
  const keys=()=>xpKeys.filter(k=>Object.hasOwn(draft,k))
  const read=first?null:xpReader()
  sheet.className=first?'dash-sheet':'dash-sheet manager'
- sheet.innerHTML=(first?`<div class="dash-top"><div><div class="dash-kicker">BIENVENIDO A THE GAME</div><div class="ns-title" tabindex="-1" id="ns-title">¿En quién querés convertirte?</div></div></div>
+ sheet.innerHTML=(first?`<div class="dash-top"><div><div class="dash-kicker">BIENVENIDO A IDENTITY</div><div class="ns-title" tabindex="-1" id="ns-title">¿En quién querés convertirte?</div></div></div>
  ${document.querySelector('#rules-panel .gamePromise').outerHTML}
  <p class="ns-desc">Empezá con una identidad. Podés tener hasta tres y sumar otra más adelante. Tus identidades te acompañan de una temporada a otra.</p>`:hubHeader()+`<div class="idIntro"><b>¿En quién querés convertirte?</b><small id="idCount"></small></div>`)+`
  <form id="idForm"><div id="idFields"></div>
@@ -5201,7 +5201,7 @@ function rmRenderSn(sheet){
 }
 function claudeState(){
   const td=today(),mon=weekMonday(td),se=seasonNow(),o=[];
-  o.push('# Estado de THE GAME · '+td+' (semana del '+mon+')');
+  o.push('# Estado de Identity · '+td+' (semana del '+mon+')');
   const xpWeek=xpBalance(xpReader(),td,mon)
   o.push('XP de la semana · '+sgn(xpWeek.total)+' XP',...xpWeek.rows.map(r=>r.name+' · Progress '+sgn(r.p)+' · Discipline '+sgn(r.d)+' · Total '+sgn(r.total)))
   if(se)o.push('Temporada: '+se.name+' ('+se.from+' → '+se.to+')');
@@ -5293,7 +5293,7 @@ async function ggPull(){
   const generation=serial,version=changeSeq;const f=await ggFind();if(!f)throw new Error('Todavía no hay copia en Drive.');
   const r=await ggFetch('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media');
   let obj;try{obj=JSON.parse(await r.text());}catch(e){throw new Error('La copia de Drive no es válida.');}
-  if(!(obj&&obj.app==='THE GAME'&&obj.data&&obj.data.tgc_data))throw new Error('La copia de Drive no parece de THE GAME.');
+  if(!(obj&&obj.app==='THE GAME'&&obj.data&&obj.data.tgc_data))throw new Error('La copia de Drive no parece de Identity (antes THE GAME).');
   if(serial!==generation||changeSeq!==version||!rmSheet?.gg)throw Error('Cambió el perfil o cerraste el panel. Volvé a elegir la copia.')
   return{obj,f};
 }
@@ -5535,7 +5535,7 @@ function localSchedule(){
 function planSlot(slot){
  const choices=agendaOptions(true)
  if(!choices.length)return goRoadmap()
- const q=betaPanel('Reservar tiempo',`<p class="ns-note">Se guarda en THE GAME. Tus fechas límite y Google quedan intactos.</p>
+ const q=betaPanel('Reservar tiempo',`<p class="ns-note">Se guarda en Identity. Tus fechas límite y Google quedan intactos.</p>
  <label class="ed-f">Actividad<select id="slotRef">${choices.map((o,i)=>`<option value="${i}" ${slot?.id===o.id?'selected':''}>${esc(o.title)}</option>`).join('')}</select></label>
  <div class="ed-row"><label class="ed-f">Día<input type="date" min="${today()}" id="slotDay" required value="${esc(slot?.date||addDays(today(),calDay==='man'?1:0))}"></label><label class="ed-f">Hora<input id="slotAt" required type="time" value="${esc(slot?.time||'09:00')}"></label></div>
  <button class="ns-btn" id="slotSave">Guardar horario</button>${slot?'<button class="ed-add" id="unslot">Quitar horario</button>':''}`)
@@ -6025,7 +6025,7 @@ function wireHabCard(host){
 let expOpt={n:5,mis:true,min:true};
 function exportMarkdown(){
   const se=seasonNow(),td=today(),L=nextActions(60,false).slice(0,expOpt.n);
-  let o='## Próximas acciones · THE GAME ('+fmtShort(td)+')\n';
+  let o='## Próximas acciones · Identity ('+fmtShort(td)+')\n';
   if(se)o+='Temporada: '+se.name+' ('+fmtShort(se.from)+' → '+fmtShort(se.to)+')\n';
   o+='\n';
   if(!L.length)return o+'_No hay hitos disponibles._\n';
@@ -6045,7 +6045,7 @@ function rmRenderExport(sheet){
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">NOTION</div><div class="ns-title" id="ns-title">Exportar próximas acciones</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
-    <p class="ns-desc">Copiá la lista y pegala en tu página semanal de Notion: se convierte en to-dos. THE GAME marca la dirección; la planificación fina queda en Notion y los bloques en Calendar.</p>
+    <p class="ns-desc">Copiá la lista y pegala en tu página semanal de Notion: se convierte en to-dos. Identity marca la dirección; la planificación fina queda en Notion y los bloques en Calendar.</p>
     <div class="ed-row"><label class="ed-f"><span>Cantidad</span><select id="ex-n">${[3,5,8,12].map(n=>`<option value="${n}"${n===expOpt.n?' selected':''}>${n} acciones</option>`).join('')}</select></label></div>
     <label class="ed-chk"><input type="checkbox" id="ex-mis" ${expOpt.mis?'checked':''}> Incluir misiones pendientes</label>
     <label class="ed-chk"><input type="checkbox" id="ex-min" ${expOpt.min?'checked':''}> Incluir tiempo estimado y fecha</label>
@@ -6411,7 +6411,7 @@ function initBackup(){
     let obj;
     try{obj=JSON.parse($('bk-text').value);}catch(e){disarm();bkMsg('El texto no es un respaldo válido.');return;}
     const ok=obj&&obj.app==='THE GAME'&&obj.data&&typeof obj.data==='object'&&obj.data.tgc_data&&typeof obj.data.tgc_data==='object';
-    if(!ok){disarm();bkMsg('Ese texto no parece un respaldo de THE GAME.');return;}
+    if(!ok){disarm();bkMsg('Ese texto no parece un respaldo de Identity (antes THE GAME).');return;}
     if(!armed){
       armed=true;imp.classList.add('armed');imp.textContent='Tocar de nuevo: reemplaza todo';
       bkMsg('Esto reemplaza tu progreso actual por el del respaldo.');

@@ -1,5 +1,5 @@
 // Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE.
-/* THE GAME Lambda: per-profile reminders; deliberately outside the backup payload. */
+/* Identity Lambda: per-profile reminders; deliberately outside the backup payload. */
 (()=>{
 'use strict';
 const KEY='lambda_reminders_v1', OWNER='tg.lambda.alertProfile';
@@ -26,7 +26,7 @@ function pending(){
 }
 function message(){
  const all=pending(),risk=cfg.streak?all.filter(x=>x.risk).sort((a,b)=>b.streak-a.streak):[],weekly=cfg.weekly?all.filter(x=>x.weekly):[];
- const title=cfg.tone==='rpg'?'⚔ THE GAME · Lambda':cfg.tone==='direct'?'THE GAME · Registro pendiente':'🔥 THE GAME · Lambda';
+ const title=cfg.tone==='rpg'?'⚔ Identity · Lambda':cfg.tone==='direct'?'Identity · Registro pendiente':'🔥 Identity · Lambda';
  if(risk.length){const r=risk[0];return {title,body:cfg.private?`Tenés una racha de ${r.streak} días en riesgo. Revisá tus registros.`:`${habitTitle(r.h)}: protegé tus ${r.streak} días de racha${risk.length>1?` (+${risk.length-1} más)`:''}. Registrá tu avance.`};}
  if(weekly.length){const r=weekly[0];return {title,body:cfg.private?'Hay una cuota semanal en riesgo. Revisá tus hábitos.':`${habitTitle(r.h)}: faltan ${r.need} registros esta semana. Revisá tu cuota.`};}
  if(cfg.daily&&(all.length||(!activityDates().has(today())&&(activeHabits().some(h=>!isOff(h.id,today())&&!isLocked(h.id))||(!activeHabits().length&&activeGoals().length)))))return {title,body:cfg.private?'¿Registraste tus avances de hoy?':`${all.length?`${all.length} hábito${all.length===1?'':'s'} pendiente${all.length===1?'':'s'}. `:''}Registrá tus avances de hoy.`};
@@ -39,14 +39,14 @@ function jobs(now=new Date()){
  // Future state cannot be known until the next visit. Only neutral reminders.
  if(cfg.daily)for(let i=1;i<=6;i++){
   const ds=addDays(td,i);if(!activeHabits().some(h=>!isOff(h.id,ds)&&!isLocked(h.id))&&(activeHabits().length||!activeGoals().length))continue;
-  const next=dayDate(ds,hh).getTime();out.push({id:ds,at:next,title:'THE GAME · Lambda',body:'¿Registraste tus avances? Abrí Lambda para revisar tus hábitos.'});
+  const next=dayDate(ds,hh).getTime();out.push({id:ds,at:next,title:'Identity · Lambda',body:'¿Registraste tus avances? Abrí Lambda para revisar tus hábitos.'});
  }
  return out;
 }
 function endpoint(){const u=new URL(cfg.endpoint);if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.pathname!=='/')throw Error('Ingresá la URL HTTPS del servicio, sin ruta.');return u.origin;}
 async function call(path,method='GET',body){const res=await fetch(endpoint()+path,{method,headers:{Authorization:'Bearer '+cfg.token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error('Servicio de avisos: '+res.status);return res.json();}
 async function registration(){if(!('serviceWorker'in navigator)||!('Notification'in window))throw Error('Este navegador no admite notificaciones.');const reg=await navigator.serviceWorker.getRegistration();if(!reg?.active)throw Error('Actualizá Lambda y volvé a intentarlo.');return reg;}
-async function nativeTest(){const reg=await registration();if(await Notification.requestPermission()!=='granted')throw Error('Permiso de notificaciones denegado.');await reg.showNotification('THE GAME · Lambda', {body:'Notificación de prueba. Tu progreso cuenta.',icon:'./icon-192.png',tag:'lambda-test',data:{lambda:true}});}
+async function nativeTest(){const reg=await registration();if(await Notification.requestPermission()!=='granted')throw Error('Permiso de notificaciones denegado.');await reg.showNotification('Identity · Lambda', {body:'Notificación de prueba. Tu progreso cuenta.',icon:'./identity-icon-192.png',tag:'lambda-test',data:{lambda:true}});}
 function decode64(s){const p=s.replace(/-/g,'+').replace(/_/g,'/');return Uint8Array.from(atob(p+'='.repeat((4-p.length%4)%4)),c=>c.charCodeAt(0));}
 async function pair(){if(cfg.token.length<24)throw Error('Ingresá el código privado del servicio.');if(nativeStore.getItem(OWNER)&&nativeStore.getItem(OWNER)!==pid)throw Error('Otro perfil de este navegador ya usa el servicio. Desconectalo primero.');
  const reg=await registration();if(!('PushManager'in window))throw Error('Este navegador no admite Push.');if(await Notification.requestPermission()!=='granted')throw Error('Permiso denegado.');
@@ -67,7 +67,7 @@ async function sync(){if(!paired())return;if(syncing){queued=true;return;}syncin
  }catch(e){status='No se pudo sincronizar: '+e.message;lastSent='';}finally{syncing=false;if(queued){queued=false;void sync();}}
 }
 function changed(){if(!loaded)return;clearTimeout(timer);timer=setTimeout(()=>{void sync();paint();},350);}
-function check(){if(!cfg.enabled)return;const td=today(),msg=message(),due=Date.now()>=dayDate(td,cfg.time).getTime();if(!due||!msg||paired()||localShown===td)return;localShown=td;try{db.setItem('lambda_local_notice',td)}catch{};if(window.Notification?.permission==='granted')registration().then(r=>r.showNotification(msg.title,{body:msg.body,tag:'lambda-'+td,icon:'./icon-192.png',data:{lambda:true}})).catch(()=>{});paint();}
+function check(){if(!cfg.enabled)return;const td=today(),msg=message(),due=Date.now()>=dayDate(td,cfg.time).getTime();if(!due||!msg||paired()||localShown===td)return;localShown=td;try{db.setItem('lambda_local_notice',td)}catch{};if(window.Notification?.permission==='granted')registration().then(r=>r.showNotification(msg.title,{body:msg.body,tag:'lambda-'+td,icon:'./identity-icon-192.png',data:{lambda:true}})).catch(()=>{});paint();}
 try{localShown=db.getItem('lambda_local_notice')||''}catch{}
 function banner(){if(!cfg.enabled||Date.now()<dayDate(today(),cfg.time).getTime()||!message())return '';const msg=message();return `<div data-home="lambda-alert" class="hm-card"><div class="dash-h"><span>🔔 Registro pendiente</span></div><p class="ns-note">${esc(msg.body)}</p><button class="ns-btn" type="button" onclick="lambdaCheckIn()">Revisar hábitos</button></div>`;}
 function paint(){if(curTab==='home'&&!inFocus&&!rmSheet){const host=document.getElementById('tab-home');const old=host.querySelector('[data-home="lambda-alert"]');const html=banner();if(old){if(html)old.outerHTML=html;else old.remove();}else if(html)(host.querySelector('[data-home="daily"]')||host.firstElementChild)?.insertAdjacentHTML('afterend',html);}}
