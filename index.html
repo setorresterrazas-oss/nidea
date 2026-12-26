@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by noidea · Lambda λ 1.8.6 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by noidea · Lambda λ 1.8.7 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1179,16 +1179,16 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 #identityCheckUpdate{margin:10px auto;display:block}
 body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,.practicing) #identityCheckUpdate{display:none!important}
 </style><link rel="preload" as="image" href="./identity-icon-192.png"><style>
-#identitySplash{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:#16110b;color:#e2c45a;isolation:isolate;animation:identitySplashFallback .24s ease 3s forwards}
+#identitySplash{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#16110b;color:#e2c45a;isolation:isolate;opacity:1;animation:identitySplashFallback 1ms steps(1,end) 3s forwards}
 #identitySplash .identitySplashInner{display:grid;justify-items:center;gap:12px;text-align:center;padding:24px}
 #identitySplash img{width:clamp(104px,32vw,148px);height:auto;display:block;border-radius:22%;animation:identitySplashEnter .38s cubic-bezier(.2,.65,.3,1) both}
 #identitySplash .identitySplashName{font:600 clamp(27px,7vw,36px)/1.1 Georgia,serif;letter-spacing:.025em}
 #identitySplash .identitySplashMaker{font:500 13px/1.2 system-ui;letter-spacing:.16em;color:#b8a17b}
-#identitySplash.isReady{animation:identitySplashExit .24s ease forwards}
+#identitySplash.isReady .identitySplashInner{animation:identitySplashContentExit .18s ease forwards}
 @keyframes identitySplashEnter{from{opacity:.3;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
-@keyframes identitySplashExit{to{opacity:0;visibility:hidden;pointer-events:none}}
-@keyframes identitySplashFallback{to{opacity:0;visibility:hidden;pointer-events:none}}
-@media(prefers-reduced-motion:reduce){#identitySplash img{animation:none}#identitySplash{animation-duration:1ms}#identitySplash.isReady{animation-duration:1ms}}
+@keyframes identitySplashContentExit{to{opacity:0;transform:scale(.98)}}
+@keyframes identitySplashFallback{to{visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){#identitySplash img,#identitySplash.isReady .identitySplashInner{animation:none}}
 </style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./identity-icon-192.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashName">Identity</span><span class="identitySplashMaker">by noidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
@@ -1209,7 +1209,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./identity-icon-192.png" alt="" width="34" height="34"><span>Identity <small>by noidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.6</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.7</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1245,7 +1245,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.6</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.7</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -6499,6 +6499,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js" data-build="10806" data-channel="lambda"></script>
+<script src="./update.js" data-build="10807" data-channel="lambda"></script>
 </body>
 </html>
