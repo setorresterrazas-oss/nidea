@@ -1,10 +1,10 @@
-# nidea · THE GAME λ
+# nidea · Identity λ
 
 Aplicación web instalable en español para registrar hábitos, seguir hitos y organizar objetivos personales.
 
 ## Primeros pasos
 
-1. Abrí [THE GAME · Lambda](https://setorresterrazas-oss.github.io/nidea/) en tu navegador.
+1. Abrí [Identity · Lambda](https://setorresterrazas-oss.github.io/nidea/) en tu navegador.
 2. Usá un perfil para registrar tu progreso. Si el navegador lo permite, podés instalar la app desde su menú.
 3. Guardá una copia de respaldo antes de cambiar de navegador, dispositivo o dominio. Para recuperarla, elegí **Importar en un perfil nuevo**.
 

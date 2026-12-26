@@ -1,10 +1,10 @@
 // Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE.
-const cacheName='identity-lambda-1.8.7-alerts-v1'
+const cacheName='identity-lambda-1.8.8-alerts-v1'
 const home=new URL('./index.html',self.location.href).href
 const moduleURL=new URL('./lambda-reminders.js',self.location.href).href
 const updateURL=new URL('./update.js',self.location.href).href
 const startupURL=new URL('./startup.js',self.location.href).href
-const brandIconURL=new URL('./identity-icon-192.png',self.location.href).href
+const brandIconURL=new URL('./identity-nidea-192.png',self.location.href).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  await cache.addAll([new Request(home,{cache:'reload'}),new Request(moduleURL,{cache:'reload'}),new Request(updateURL,{cache:'reload'}),new Request(startupURL,{cache:'reload'}),new Request(brandIconURL,{cache:'reload'})])
@@ -26,7 +26,7 @@ self.addEventListener('push',e=>{
  let data={};try{data=e.data?.json()||{}}catch{}
  e.waitUntil(self.registration.showNotification(typeof data.title==='string'?data.title.slice(0,100):'Identity · Lambda',{
  body:typeof data.body==='string'?data.body.slice(0,300):'Revisá tu progreso.',
- icon:new URL('./identity-icon-192.png',self.location.href).href,
+ icon:new URL('./identity-nidea-192.png',self.location.href).href,
  tag:typeof data.tag==='string'?data.tag.slice(0,80):'lambda-reminder',data:{lambda:true}}))
 })
 self.addEventListener('notificationclick',e=>{

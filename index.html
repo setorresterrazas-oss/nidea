@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-icon-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by noidea · Lambda λ 1.8.7 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.8 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1178,19 +1178,17 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 #identityApplyUpdate{background:var(--gold);color:var(--on-key,#16110b)}
 #identityCheckUpdate{margin:10px auto;display:block}
 body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,.practicing) #identityCheckUpdate{display:none!important}
-</style><link rel="preload" as="image" href="./identity-icon-192.png"><style>
+</style><link rel="preload" as="image" href="./identity-nidea-192.png"><style>
 #identitySplash{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#16110b;color:#e2c45a;isolation:isolate;opacity:1;animation:identitySplashFallback 1ms steps(1,end) 3s forwards}
 #identitySplash .identitySplashInner{display:grid;justify-items:center;gap:12px;text-align:center;padding:24px}
-#identitySplash img{width:clamp(104px,32vw,148px);height:auto;display:block;border-radius:22%;animation:identitySplashEnter .38s cubic-bezier(.2,.65,.3,1) both}
-#identitySplash .identitySplashName{font:600 clamp(27px,7vw,36px)/1.1 Georgia,serif;letter-spacing:.025em}
+#identitySplash img{width:clamp(104px,32vw,148px);height:auto;display:block;border-radius:22%;opacity:1}
 #identitySplash .identitySplashMaker{font:500 13px/1.2 system-ui;letter-spacing:.16em;color:#b8a17b}
 #identitySplash.isReady .identitySplashInner{animation:identitySplashContentExit .18s ease forwards}
-@keyframes identitySplashEnter{from{opacity:.3;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 @keyframes identitySplashContentExit{to{opacity:0;transform:scale(.98)}}
 @keyframes identitySplashFallback{to{visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#identitySplash img,#identitySplash.isReady .identitySplashInner{animation:none}}
 </style></head>
-<body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./identity-icon-192.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashName">Identity</span><span class="identitySplashMaker">by noidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
+<body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./identity-nidea-192.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
 <div class="dash-overlay" id="dash-overlay" aria-hidden="true">
   <div class="dash-sheet" id="dash-sheet" role="dialog" aria-modal="true" aria-label="Dashboard de identidad"></div>
@@ -1208,8 +1206,8 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
-    <div class="title identityBrand"><img src="./identity-icon-192.png" alt="" width="34" height="34"><span>Identity <small>by noidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.7</div>
+    <div class="title identityBrand"><img src="./identity-nidea-192.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.8</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1245,7 +1243,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.7</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.8</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1615,13 +1613,13 @@ function betaPanel(title,html){
  return s=>el.querySelector(s)
 }
 function betaBackup(){
- const blob=new Blob([JSON.stringify({app:'THE GAME',version:'beta-2',data:{tgc_data:D,tgc_goals:GSTATE,tgc_plan:PSTATE}})],{type:'application/json'})
+ const blob=new Blob([JSON.stringify({app:'Identity',version:'beta-2',data:{tgc_data:D,tgc_goals:GSTATE,tgc_plan:PSTATE}})],{type:'application/json'})
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='THE_GAME_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 function convert(files){
  const tpl=files.find(x=>x.template)?.template
  const source=files.find(x=>x.data)?.data
- if(files.some(x=>x.app!=='THE GAME')||(!tpl&&!source)||files.filter(x=>x.data).length>1)throw Error('Elegí una copia de Identity (o THE GAME) o una plantilla.')
+ if(files.some(x=>x.app!=='Identity')||(!tpl&&!source)||files.filter(x=>x.data).length>1)throw Error('Elegí una copia de Identity (o Identity) o una plantilla.')
  if(source?.tgc_data&&source.tgc_goals?.goals&&!tpl)return {tgc_data:source.tgc_data,tgc_goals:source.tgc_goals,tgc_plan:source.tgc_plan||{}}
  if(!tpl?.habits||source&&!source.the_game_v6)throw Error('Para la versión personal seleccioná juntos Perfil_personal.json y el respaldo original.')
  const g=source?.the_game_goals_v1||{goals:tpl.goals},d=source?.the_game_v6||{},plan=source?.the_game_plan_v1||{}
@@ -1637,7 +1635,7 @@ function convert(files){
 function oldBackup(){
  const data={}
  for(const k of ['the_game_v6','the_game_plan_v1','the_game_goals_v1'])data[k]=JSON.parse(nativeStore.getItem(k)||'null')
- return {app:'THE GAME',data}
+ return {app:'Identity',data}
 }
 function profiles(){
  const all=readProfiles()
@@ -5309,7 +5307,7 @@ async function writeDrive(force,generation){
   const f=await ggFind();
   if(generation!==serial)throw Error('La conexión cambió.')
   if(f&&(!force&&(!GG.lastRemote||f.modifiedTime!==GG.lastRemote||GG.remoteId&&GG.remoteId!==f.id)||force&&GG.reviewed!==f.id+'|'+f.modifiedTime)){ggConflict=true;GG.reviewed=f.id+'|'+f.modifiedTime;throw new Error(GG.lastRemote?'Hay una copia más nueva en Drive (de otro dispositivo). Traela o reemplazala a propósito.':'Ya hay una copia en Drive y este dispositivo nunca se sincronizó. Elegí si traerla o reemplazarla.');}
-  const body=JSON.stringify({app:'THE GAME',version:'beta-2',exportedAt:new Date().toISOString(),data:{tgc_data:D,tgc_goals:GSTATE,tgc_plan:PSTATE}});let r;
+  const body=JSON.stringify({app:'Identity',version:'beta-2',exportedAt:new Date().toISOString(),data:{tgc_data:D,tgc_goals:GSTATE,tgc_plan:PSTATE}});let r;
   if(f)r=await ggFetch('https://www.googleapis.com/upload/drive/v3/files/'+f.id+'?uploadType=media&fields=id,modifiedTime',{method:'PATCH',headers:{'Content-Type':'application/json'},body});
   else{const b='tgb'+Date.now();r=await ggFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:'--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:GG_FILE,parents:['appDataFolder']})+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+b+'--'});}
   const j=await r.json();if(generation!==serial)return;GG.remoteId=j.id;GG.lastRemote=j.modifiedTime;GG.lastSync=new Date().toISOString();ggConflict=false;ggSave();
@@ -5318,7 +5316,7 @@ async function ggPull(){
   const generation=serial,version=changeSeq;const f=await ggFind();if(!f)throw new Error('Todavía no hay copia en Drive.');
   const r=await ggFetch('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media');
   let obj;try{obj=JSON.parse(await r.text());}catch(e){throw new Error('La copia de Drive no es válida.');}
-  if(!(obj&&obj.app==='THE GAME'&&obj.data&&obj.data.tgc_data))throw new Error('La copia de Drive no parece de Identity (antes THE GAME).');
+  if(!(obj&&obj.app==='Identity'&&obj.data&&obj.data.tgc_data))throw new Error('La copia de Drive no parece de Identity (antes Identity).');
   if(serial!==generation||changeSeq!==version||!rmSheet?.gg)throw Error('Cambió el perfil o cerraste el panel. Volvé a elegir la copia.')
   return{obj,f};
 }
@@ -6397,7 +6395,7 @@ function renderWeek(){
 const BACKUP_KEYS=['tgc_data','tgc_plan','tgc_goals'];
 function buildBackup(){
   const data={tgc_data:D,tgc_plan:PSTATE,tgc_goals:GSTATE};
-  return JSON.stringify({app:'THE GAME',version:'clean-4',exportedAt:new Date().toISOString(),data},null,1);
+  return JSON.stringify({app:'Identity',version:'clean-4',exportedAt:new Date().toISOString(),data},null,1);
 }
 function bkMsg(t){document.getElementById('bk-msg').textContent=t;}
 function initBackup(){
@@ -6435,8 +6433,8 @@ function initBackup(){
   imp.onclick=()=>{
     let obj;
     try{obj=JSON.parse($('bk-text').value);}catch(e){disarm();bkMsg('El texto no es un respaldo válido.');return;}
-    const ok=obj&&obj.app==='THE GAME'&&obj.data&&typeof obj.data==='object'&&obj.data.tgc_data&&typeof obj.data.tgc_data==='object';
-    if(!ok){disarm();bkMsg('Ese texto no parece un respaldo de Identity (antes THE GAME).');return;}
+    const ok=obj&&obj.app==='Identity'&&obj.data&&typeof obj.data==='object'&&obj.data.tgc_data&&typeof obj.data.tgc_data==='object';
+    if(!ok){disarm();bkMsg('Ese texto no parece un respaldo de Identity (antes Identity).');return;}
     if(!armed){
       armed=true;imp.classList.add('armed');imp.textContent='Tocar de nuevo: reemplaza todo';
       bkMsg('Esto reemplaza tu progreso actual por el del respaldo.');
@@ -6499,6 +6497,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js" data-build="10807" data-channel="lambda"></script>
+<script src="./update.js" data-build="10808" data-channel="lambda"></script>
 </body>
 </html>
