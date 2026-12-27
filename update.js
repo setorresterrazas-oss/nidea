@@ -15,7 +15,7 @@
   if(!showBrand())return
   banner.hidden=false
   el('identityUpdateTitle').textContent='Identity tiene una nueva imagen'
-  status.textContent='El nombre y el icono de la pantalla de inicio pueden tardar en cambiar. Cerrá completamente la app y volvé a abrirla. Tus datos se conservan.'
+  status.textContent='Si aún ves el icono anterior en Android, cerrá la app y dejá el teléfono cargando con Wi-Fi. El cambio puede tardar. Conservá los datos del sitio.'
   apply.hidden=true
   later.textContent='Entendido'
  }
@@ -42,7 +42,7 @@
    if(!valid(v))throw Error('invalid')
    if(!available(v,manual)&&manual){
     banner.hidden=false;el('identityUpdateTitle').textContent='Identity está al día'
-    status.textContent='Usás la versión '+v.version+'. Si tu icono o nombre anterior todavía aparece, cerrá la app por completo y volvé a abrirla. El sistema puede tardar en reflejar el cambio.'
+    status.textContent='Usás la versión '+v.version+'. En Android, si sigue el icono anterior, cerrá la app y dejá el teléfono cargando con Wi-Fi. No borres los datos del sitio.'
     apply.hidden=true;later.textContent='Cerrar'
    }
   }catch{if(manual){banner.hidden=false;el('identityUpdateTitle').textContent='No pudimos comprobar la versión';status.textContent='Revisá tu conexión y volvé a intentarlo.';apply.hidden=true;later.textContent='Cerrar'}}
