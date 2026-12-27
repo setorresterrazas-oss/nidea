@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.14 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.15 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1207,7 +1207,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./identity-nidea-192.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.14</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.15</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1243,7 +1243,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.14</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.15</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -3357,8 +3357,11 @@ function initTabs(){
 
 // ── Road map: pantalla ───────────────────────────────────
 let rmArea=(function(){try{return db.getItem('tgc_rm_area')||'';}catch(e){return '';}})();
-let rmShowArch=false;
-function rmPick(id){rmArea=id;try{db.setItem('tgc_rm_area',id);}catch(e){}}
+let rmShowArch=false,rmViewingDone=false;
+function roadComplete(g){
+  return !!g&&g.ms.length>0&&g.ms.every(rmIsDone);
+}
+function rmPick(id){rmArea=id;rmViewingDone=roadComplete(areaOf(id));try{db.setItem('tgc_rm_area',id);}catch(e){}}
 function dueLabel(ds,done){
   if(!ds)return '';
   const n=daysLeft(ds);
@@ -3400,8 +3403,14 @@ function wireSupport(host,g){
 function renderRoadmap(){
   const host=document.getElementById('tab-roadmap');
   const goals=activeGoals();
-  if(!goals.find(g=>g.id===rmArea)&&goals.length)rmPick(goals[0].id);
-  const a=goals.find(g=>g.id===rmArea);
+  const pending=[],completed=[];
+  for(const g of goals)(roadComplete(g)?completed:pending).push(g);
+  let a=goals.find(g=>g.id===rmArea);
+  if(!a||(roadComplete(a)&&!rmViewingDone&&pending.length)){
+    a=pending[0]||completed[0];
+    if(a)rmPick(a.id);
+  }
+  if(!roadComplete(a))rmViewingDone=false;
   const tot=rmTotalPct(),avail=activeMs().filter(t=>rmStatus(t)==='avail').length;
   const nx=nextActions(activeMs().length).find(x=>x.g.id===a?.id),arch=GSTATE.goals.filter(g=>g.archived);
   const xp=xpSum(),lv=xpLevel(xp),td0=today(),mon0=weekMonday(td0),wkx=xpSum(e=>e.d>=mon0&&e.d<=td0);
@@ -3415,10 +3424,15 @@ function renderRoadmap(){
   const head=`<div class="rm-sum"><span>Avance del plan</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
     <div class="rm-bar" style="--ik:var(--gold)"><i style="width:${tot}%"></i></div>
     ${nx?`<button type="button" class="rm-next" data-open="${esc(nx.m.id)}"><small>Siguiente acción</small>${esc(nx.m.title)}<span>${esc(nx.g.name)} · ${esc(nx.label)}${nx.m.min?' · ~'+nx.m.min+' min':''}</span></button>`:''}
-    <div class="rm-chips" role="group" aria-label="Objetivos" ${goals.length?'':'style="display:none"'}>
-      ${goals.map(x=>{const p=rmAreaProg(x.id);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}
-
-    </div>`;
+    ${goals.length?`<div class="rm-sum" aria-live="polite"><span>Objetivos pendientes</span><span>${pending.length} de ${goals.length}</span></div>`:''}
+    ${pending.length?chips(pending,'Objetivos pendientes'):completed.length?'<p class="ns-note">✓ Completaste todos tus objetivos activos.</p>':''}
+    ${completed.length?`<details class="seasonMore" style="margin-bottom:16px" ${roadComplete(a)?'open':''}>
+      <summary>✓ Objetivos completados · ${completed.length}</summary>
+      ${chips(completed,'Objetivos completados')}
+    </details>`:''}`;
+  function chips(rows,title){
+    return `<div class="rm-chips" role="group" aria-label="${title}">${rows.map(x=>{const p=rmAreaProg(x.id);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}</div>`;
+  }
   let body='';
   if(!a){
     body=`<div class="rm-empty">¿Qué cambio querés conseguir? Tocá ＋ Objetivo para empezar tu mapa.</div>`;
