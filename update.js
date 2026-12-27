@@ -1,8 +1,9 @@
-/* Identity updater — only checks public version metadata on the same origin.
+/* Identity updater — checks public version metadata and the application page on the same origin.
    No account, profile or activity data is sent. */
 (()=>{
  const script=document.currentScript
  const build=Number(script.dataset.build),channel=script.dataset.channel
+ const requested=Number(new URL(location.href).searchParams.get('identity_update'))||0
  const versionURL=new URL('version.json',script.src)
  const el=id=>document.getElementById(id)
  const banner=el('identityUpdateNotice'),status=el('identityUpdateStatus'),apply=el('identityApplyUpdate'),later=el('identityUpdateLater'),check=el('identityCheckUpdate')
@@ -21,6 +22,14 @@
  }
  function available(v,manual){
   if(!valid(v)||v.build<=build)return false
+  if(requested>=v.build&&!manual){
+   if(dismissed===v.build)return true
+   banner.hidden=false;apply.hidden=true;later.textContent='Cerrar'
+   el('identityUpdateTitle').textContent='La actualización quedó pendiente'
+   status.textContent='Seguís en la versión '+document.title.split('λ ').pop().split(' —')[0]+'. Volvé a buscar actualizaciones con conexión. No borres los datos del sitio.'
+   dismissed=v.build
+   return true
+  }
   newest=v
   if(v.build===dismissed&&!manual)return true
   banner.hidden=false
@@ -40,9 +49,10 @@
    if(!r.ok)throw Error('offline')
    const v=await r.json()
    if(!valid(v))throw Error('invalid')
+   if(v.build<=build){newest=null;if(!apply.hidden)banner.hidden=true}
    if(!available(v,manual)&&manual){
     banner.hidden=false;el('identityUpdateTitle').textContent='Identity está al día'
-    status.textContent='Usás la versión '+v.version+'. En Android, si sigue el icono anterior, cerrá la app y dejá el teléfono cargando con Wi-Fi. No borres los datos del sitio.'
+    status.textContent='Usás la versión '+document.title.split('λ ').pop().split(' —')[0]+'. En Android, si sigue el icono anterior, cerrá la app y dejá el teléfono cargando con Wi-Fi. No borres los datos del sitio.'
     apply.hidden=true;later.textContent='Cerrar'
    }
   }catch{if(manual){banner.hidden=false;el('identityUpdateTitle').textContent='No pudimos comprobar la versión';status.textContent='Revisá tu conexión y volvé a intentarlo.';apply.hidden=true;later.textContent='Cerrar'}}
@@ -53,10 +63,23 @@
  apply.onclick=async()=>{
   if(!newest)return
   apply.disabled=true;status.textContent='Actualizando…'
-  // The installed Lambda worker uses network-first navigation. A cache-busted
-  // reload fetches the new shell without clearing cookies, localStorage or IndexedDB.
-  try{const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update()}catch{}
-  const url=new URL(location.href);url.searchParams.set('identity_update',String(newest.build));location.replace(url.href)
+  const target=newest.build
+  try{
+   const dest=new URL('index.html',script.src)
+   dest.search=location.search
+   dest.hash=location.hash
+   dest.searchParams.set('identity_update',String(target))
+   const [page]=await Promise.all([
+    fetch(dest.href,{cache:'no-store',credentials:'same-origin'}),
+    navigator.serviceWorker?.getRegistration().then(reg=>reg?.update()).catch(()=>{})
+   ])
+   if(!page.ok||Number((await page.text()).match(/data-build="(\d+)" data-channel="lambda"/)?.[1]||0)<target)throw Error('pending')
+   location.replace(dest.href)
+  }catch{
+   apply.disabled=false;apply.hidden=true;later.textContent='Cerrar'
+   el('identityUpdateTitle').textContent='Actualización pendiente'
+   status.textContent='No se pudo verificar la nueva versión. Seguí usando esta y volvé a buscar actualizaciones más tarde.'
+  }
  }
  // Remove our temporary navigation parameter without changing the installed start URL.
  try{const url=new URL(location.href);if(url.searchParams.has('identity_update')){url.searchParams.delete('identity_update');history.replaceState(history.state,'',url.href)}}catch{}
