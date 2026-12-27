@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.10 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.11 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1210,7 +1210,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./identity-nidea-192.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.10</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.11</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1246,7 +1246,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.10</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.11</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -3246,6 +3246,7 @@ function rmAreaProg(aid){const L=rmTasks(aid);return{done:L.filter(rmIsDone).len
 function rmTotalPct(){return wpct(activeMs());}
 function rmToggleDone(id){
   const t=PTASK[id],k=planKey(t);
+  if(summerStep(t)&&rmStatus(t)==='lock')return false
   if(PSTATE.done[k])delete PSTATE.done[k];else PSTATE.done[k]={d:today(),t:Date.now()};
   savePlan();
 }
@@ -3302,7 +3303,7 @@ function nextActions(n,_x,mon=weekMonday(today())){
   if(rmStatus(m)!=='avail'||m.count&&!plan&&!urgent&&!scheduled&&m.pri!==1)continue
   const pri=m.pri||2,priority=Math.min(pri,plan?.priority||pri)
   const unlock=list.filter(x=>!rmIsDone(x.m)&&x.m.req.includes(m.id)).length
-  const score=[GSTATE.cfg.summer27?.ids?.includes(m.id)&&scheduled?0:1,urgent?0:scheduled?1:2,plan?0:1,priority,g.prio||2,se?.pri.includes(g.id)?0:1,due||'9999',-(m.w||1),-unlock,plan?.block||3]
+  const score=[summerStep(m)&&scheduled?0:1,summerStep(m)&&scheduled?scheduled[0]:'',urgent?0:scheduled?1:2,plan?0:1,priority,g.prio||2,se?.pri.includes(g.id)?0:1,due||'9999',-(m.w||1),-unlock,plan?.block||3]
   const label=[scheduled?.join(' · '),'Prioridad '+['','alta','media','baja'][pri],plan?[...plan.blocks].map(([b,parts])=>['Bloque '+b,...parts].join(' · ')).join(' · '):'',priority<pri?'Desbloquea prioridad '+['','alta','media','baja'][priority]:'',due?(m.due?'':'Objetivo · ')+(due<td?'Vencido · ':due===td?'Hoy':'')+(due===td?'':fmtShort(due)):'',m.count?rmCount(m)+'/'+m.count:''].filter(Boolean).join(' · ')
   out.push({g,m,plan,urgent,scheduled,label,score})
  }
@@ -3431,6 +3432,7 @@ function renderRoadmap(){
     <div class="rm-bar ${a.k}"><i style="width:${ap.pct}%"></i></div>
     ${dl?`<div class="rm-sum" style="margin-top:-6px"><span class="${dl.late?'':''}" style="${dl.late?'color:var(--down)':''}">${dl.txt}</span><span>Prioridad ${['','alta','media','baja'][a.prio]}</span></div>`:''}
     ${a.goal?`<p class="mapTarget">Meta · ${esc(a.goal)}</p>`:''}
+    ${summerSteps(a)}
     <div class="rm-actions"><button type="button" id="rm-newms">${a.ms.length?'＋ Hito':'＋ Primer hito'}</button><button type="button" id="rm-editgoal">Editar objetivo</button></div>
     ${a.ms.length?`<div class="rm-wrap ${a.k}" id="rm-graph"></div>
     <p class="rm-legend">Tocá un hito para ver sus misiones y registrar el resultado. ▶ indica que ya podés avanzar.</p>`
@@ -3438,6 +3440,7 @@ function renderRoadmap(){
   }
   const archHTML=arch.length?`<div class="rm-arch"><button type="button" id="rm-archtg" aria-expanded="${rmShowArch}">Archivados (${arch.length}) ${rmShowArch?'▴':'▾'}</button>${rmShowArch?arch.map(g=>`<button type="button" class="row" data-arch="${esc(g.id)}"><span>${esc(g.name)}</span><small>${rmAreaProg(g.id).pct}%</small></button>`).join(''):''}</div>`:'';
   host.innerHTML=head+body+(a?habCardHTML(a.ms.filter(m=>m.count&&!m.locked),'Hitos con contador')+supportCard(a):'')+points+archHTML;
+  host.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.route))
   if(a)wireSupport(host,a)
   wireHabCard(host);
   host.querySelectorAll('.rm-chip[data-area]').forEach(b=>b.onclick=()=>{rmPick(b.dataset.area);renderRoadmap();});
@@ -3631,6 +3634,7 @@ function rmRenderSheet(){
         ?`<button class="ns-btn ghost" id="ns-toggle">Desmarcar</button>`
         :`<button class="ns-btn" id="ns-toggle">Marcar como hecho</button>`;
     }
+    if(summerStep(t)&&st==='lock')body='<button class="ns-btn" data-open="'+esc(missing[0])+'">Ir al requisito pendiente</button>'
     const pills=[
       `<span class="ns-pill ${done?'ok':''}">${t.locked?'Cumplido':t.count?(done?'Completado':'En curso'):done?'Hecho el '+fmtShort(dn.d):st==='avail'?'Disponible':'Bloqueado'}</span>`,
       t.count?`<span class="ns-pill hab">Hábito · +${dMult()} Discipline XP por repetición</span>`:'',
@@ -3649,14 +3653,16 @@ function rmRenderSheet(){
     const notes=[
       t.linked&&PTASK[t.linked]?`<p class="ns-note">Comparte estado con “${esc(PTASK[t.linked].title)}” (${esc(areaOf(PTASK[t.linked].area).name)}).</p>`:'',
       followers.length?`<p class="ns-note">Al marcarlo también se marca: ${followers.map(f=>'“'+esc(f.title)+'”').join(', ')}.</p>`:'',
-      (!done&&st==='lock'&&!t.count&&missing.length)?`<p class="ns-warn">Todavía falta: ${missing.map(r=>esc(PTASK[r].label)).join(', ')}. Podés marcarlo igual.</p>`:''
+      (!done&&st==='lock'&&!t.count&&missing.length)?`<p class="ns-warn">Todavía falta: ${missing.map(r=>esc(PTASK[r].label)).join(', ')}. ${summerStep(t)?'Completá los requisitos para habilitar este paso.':'Podés marcarlo igual.'}</p>`:''
     ].join('');
     sheet.innerHTML=`
       <div class="dash-top"><div><div class="dash-kicker">${esc(a.name.toUpperCase())} · ${esc(ID_CFG[a.k].label.toUpperCase())}</div><div class="ns-title" id="ns-title">${esc(t.title)}</div></div>
       <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
       ${t.desc?`<p class="ns-desc">${esc(t.desc)}</p>`:''}
+      ${summerStep(t)&&GSTATE.cfg.summer27.ids[6]===t.id?'<p class="ns-note">Terminá este paso cuando hayas enviado o programado la invitación. Revisá los resultados cuando el piloto esté abierto.</p>':''}
+      ${summerStep(t)&&GSTATE.cfg.summer27.ids[14]===t.id?'<p class="ns-note">Dá las clases de prueba agendadas y ofrecé continuidad. Registrá las respuestas, aunque todavía no haya ventas.</p>':''}
       <div class="ns-meta">${pills}</div>
-      ${reqs}${mis}${notes}
+      ${reqs}${mis}${notes}${summerPath(t)}
       <div class="dash-h" style="margin-top:14px"><span>Evidencia o resultado</span></div>
       <textarea class="ns-evid" id="ns-evid" placeholder="Opcional: dato, enlace o resultado que lo respalde" aria-label="Evidencia o resultado">${esc(PSTATE.ev[t.id]||'')}</textarea>
       ${body}
@@ -3674,7 +3680,7 @@ function rmRenderSheet(){
   const tg=sheet.querySelector('#ns-toggle');
   if(tg)tg.onclick=()=>{
     const t=PTASK[rmSheet.id],was=rmIsDone(t);
-    rmToggleDone(t.id);
+    if(rmToggleDone(t.id)===false)return;
     if(!was){
       const a=areaOf(t.area),reached=a.ms.every(rmIsDone);
       rmHide();rmRefresh();
@@ -5577,6 +5583,10 @@ function planSlot(slot){
 }
 function agendaRows(){
  const td=today(),tom=addDays(td,1),end=addDays(td,6),slots=localSchedule()
+ for(const slot of GSTATE.cfg.slots||[]){
+  const m=PTASK[slot.id]
+  if(slot.k==='m'&&slot.date>=td&&summerStep(m)&&rmStatus(m)==='lock'&&linkedLabel(slot))slots.push({...slot,title:'🔒 '+m.title,source:'Faltan requisitos',blocked:true})
+ }
  const rows=[...googleRows(),...slots]
  const scheduled=(id,date)=>slots.some(x=>x.id===id&&x.date===date)
  for(const m of activeMs()){
@@ -5590,6 +5600,7 @@ function agendaRows(){
 }
 function openAgendaRow(x){
  if(!x)return
+ if(x.blocked)return rmOpenSheet(x.id)
  if(x.key)return openCommitment(x)
  if(x.uid){
   const q=betaPanel(x.title,`<p class="ns-desc">${esc(fmtShort(x.date))} · ${esc(x.time)}</p><button id="slotOpen" class="ns-btn">${x.k==='h'?'Ver hábito':'Abrir hito'}</button><button id="slotEdit" class="ed-add">Modificar horario</button>`)
@@ -5777,6 +5788,54 @@ const summerRows=[
  ['01-25',0,'09:00',90,'Cerrar agenda de clases en Perú','Confirmar pagos y turnos pendientes. Reservar desde mañana para el viaje.'],
  ['01-25',3,'11:00',60,'Dejar listo el intensivo del 1 de febrero','Confirmar sede, horarios, documentación y materiales.']
 ].map(([md,k,time,min,title,desc])=>({date:(md.startsWith('12')?'2026-':'2027-')+md,k,time,min,title,desc}))
+// Índices estables de summerRows. Las ramas independientes convergen en los entregables.
+const summerDeps=[[],[0],[1],[0],[],[],[4],[],[2],[6],[5],[7],[10],[9],[3,8],[10],[7],[10],[14],[11,16],[12,15,17],[19],[13],[20],[21],[18],[24]]
+const summerLabels=['Oferta','Publicar','Difundir','Preparar pruebas','Probar app','Alcance','Lanzar','Diagnóstico','Agendar','Primer uso','Datos','Tema 1','Caja','Semana 1','Dar pruebas','Deudas','Tema 2','Margen','Continuidad','Simulacro 1','Borrador','Corrección','Decidir','Entrega','Simulacro 2','Cerrar agenda','Intensivo']
+function summerWire(state){
+ const plan=state.cfg.summer27
+ if(!Array.isArray(plan?.ids)||plan.linksVersion>=1)return false
+ const by=new Map(state.goals.flatMap(g=>g.ms.map(m=>[m.id,m])))
+ const get=i=>by.get(plan.ids[i])
+ function reaches(m,id,seen=new Set()){
+  if(!m||seen.has(m.id))return false
+  if(m.id===id)return true
+  seen.add(m.id)
+  return m.req.some(r=>reaches(by.get(r),id,seen))
+ }
+ summerDeps.forEach((parents,i)=>{
+  const m=get(i)
+  if(!m)return
+  if(m.label===summerRows[i].title.slice(0,23))m.label=summerLabels[i]
+  for(const j of parents){
+   const p=get(j)
+   if(p&&!m.req.includes(p.id)&&!reaches(p,m.id))m.req.push(p.id)
+  }
+ })
+ plan.linksVersion=1
+ return true
+}
+function summerStep(t){return !!t&&!!GSTATE.cfg.summer27?.ids?.includes(t.id)}
+function summerPath(t){
+ if(!summerStep(t))return ''
+ const next=activeMs().filter(x=>x.req.includes(t.id)&&!rmIsDone(x))
+ if(!next.length)return ''
+ return '<div class="dash-h" style="margin-top:14px"><span>Después de este paso</span></div>'+next.map(x=>{
+  const others=x.req.filter(id=>id!==t.id&&PTASK[id]&&!rmIsDone(PTASK[id]))
+  const hint=others.length?'También requiere '+others.map(id=>PTASK[id].title).join(' · '):rmIsDone(t)?'Disponible':'Se habilita al terminar'
+  return '<button type="button" class="hm-row" data-open="'+esc(x.id)+'"><span class="hm-t">'+esc(x.title)+'</span><span class="hm-s">'+esc(hint)+'</span></button>'
+ }).join('')
+}
+function summerSteps(g){
+ const steps=g.ms.filter(summerStep)
+ if(!steps.length)return ''
+ const ids=GSTATE.cfg.summer27.ids
+ steps.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id))
+ return '<details class="hm-card"><summary>Pasos del verano · '+steps.filter(rmIsDone).length+' de '+steps.length+'</summary>'+steps.map((m,i)=>{
+  const pending=m.req.filter(id=>PTASK[id]&&!rmIsDone(PTASK[id]))
+  const state=rmIsDone(m)?'✓ Hecho':pending.length?'Primero · '+pending.map(id=>PTASK[id].title).join(' + '):'Disponible'
+  return '<button type="button" class="hm-row" data-route="'+esc(m.id)+'"><span class="hm-t">'+(i+1)+'. '+esc(m.title)+'</span><span class="hm-s">'+esc(state)+'</span></button>'
+ }).join('')+'</details>'
+}
 function summerCard(){
  if(today()>'2027-01-31'&&!GSTATE.cfg.summer27)return ''
  if(GSTATE.cfg.summer27)return '<button class="hm-row summerLaunch" onclick="summerPreview()"><span class="hm-t">Plan de verano · Ver calendario</span><span class="hm-s">Desde el 26 de enero · Preparar el viaje</span></button>'
@@ -5788,7 +5847,9 @@ function summerPreview(){
  const m=applied&&PTASK[applied.ids[i]]
  if(applied&&!m)return ''
  const slot=m&&GSTATE.cfg.slots?.find(x=>x.id===m.id&&x.k==='m')
- const body='<span class="hm-t">'+(m&&rmIsDone(m)?'✓ ':'')+esc(m?.title||r.title)+'</span><span class="hm-s">'+fmtShort(slot?.date||m?.due||r.date)+' · '+esc(slot?.time||(m?'Sin reserva':r.time))+' · '+(m?.min||r.min)+' min</span>'
+ const needs=m?m.req.map(id=>PTASK[id]).filter(x=>x&&!rmIsDone(x)).map(x=>x.title):summerDeps[i].map(j=>summerRows[j].title)
+ const hint=m&&rmIsDone(m)?'Hecho':needs.length?'Requiere · '+needs.join(' + '):m?'Disponible':'Inicio de rama'
+ const body='<span class="hm-s">'+esc(hint)+'</span><span class="hm-t">'+(m&&rmIsDone(m)?'✓ ':'')+esc(m?.title||r.title)+'</span><span class="hm-s">'+fmtShort(slot?.date||m?.due||r.date)+' · '+esc(slot?.time||(m?'Sin reserva':r.time))+' · '+(m?.min||r.min)+' min</span>'
  return m?'<button class="hm-row" data-summer="'+i+'">'+body+'</button>':'<div class="hm-row">'+body+'</div>'
  }).join('')
  const q=betaPanel('Plan de verano',`<p class="ns-desc">Hasta 6 h por día entre clases, estudio y proyectos. Fines de semana y 31 dic – 1 ene libres. Desde el 26 ene, viaje. Intensivo el 1 feb.</p>
@@ -5825,6 +5886,7 @@ function summerInstall(picks,td){
  const season={id:uid('s'),name:'Perú · Clases, proyecto y formación',from:'2026-12-26',to:'2027-01-25',pri:groups.map(g=>g.id),dist:{econ:70,acad:30,pers:0,intl:0}}
  draft.seasons.unshift(season);draft.seasonInit=true
  draft.cfg.summer27={ids,season:season.id}
+ summerWire(draft)
  db.setItem(GOALS_KEY,JSON.stringify(draft))
  GSTATE=draft;reindex();saveGoals()
 }
@@ -6572,6 +6634,7 @@ document.getElementById('hab-open').onclick=rmOpenHabs;
 document.getElementById('rest-open').onclick=rmOpenRest;
 initTabs();
 readyCloud=true
+if(summerWire(GSTATE)){saveGoals();rmRefresh()}
 if(!GSTATE.onboarded){
  if(!GSTATE.goals.length&&!HABITS.length&&!Object.keys(GSTATE.cfg.ids).length)startIdentities()
  else{GSTATE.onboarded=true;saveGoals()}
