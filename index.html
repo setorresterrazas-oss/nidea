@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.9 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.10 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1133,6 +1133,9 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .xpBreakdown button{flex:1;min-height:44px;cursor:pointer;padding:5px;font:500 12px/1.45 Inter,sans-serif;border:1px solid var(--border2);background:var(--bg3);border-radius:12px;color:var(--text)}
 .xpBreakdown button[aria-pressed=true]{border-color:var(--it);color:var(--it)}
 .xpBreakdown b{display:block;font-size:15px}
+.seasonHub button.summerLaunch{display:block;width:100%;min-height:52px;background:var(--bg3);border:1px solid var(--border3);padding:12px;margin:0 0 10px;border-radius:12px}
+.seasonHub .summerLaunch .hm-t{color:var(--gold2);font-weight:600}
+.seasonHub .summerLaunch .hm-s{display:block;white-space:normal;line-height:1.4}
 </style><style>.allIdentityXP .xpLegend{margin:0 0 5px;justify-content:center;gap:3px 8px;position:relative;min-height:44px;padding-right:42px}
 .identityEdit{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;background:none;border:none;color:var(--muted);cursor:pointer;padding:0;border-radius:50%}
 .identityEdit svg{width:17px;height:17px}
@@ -1207,7 +1210,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./identity-nidea-192.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.9</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.10</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1243,7 +1246,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.9</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.10</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -5775,9 +5778,9 @@ const summerRows=[
  ['01-25',3,'11:00',60,'Dejar listo el intensivo del 1 de febrero','Confirmar sede, horarios, documentación y materiales.']
 ].map(([md,k,time,min,title,desc])=>({date:(md.startsWith('12')?'2026-':'2027-')+md,k,time,min,title,desc}))
 function summerCard(){
- if(today()>'2027-01-31'||(!GSTATE.personal&&!GSTATE.goals.some(g=>g.id==='ingles'||g.id==='uni')))return ''
- if(GSTATE.cfg.summer27)return '<button class="hm-row" onclick="summerPreview()"><span class="hm-t">Plan de verano · Ver calendario</span><span class="hm-s">Desde el 26 de enero · Preparar el viaje</span></button>'
- return '<button type="button" class="hm-row" onclick="summerPreview()"><span class="hm-t">Revisar plan de verano ›</span><span class="hm-s">28 dic – 25 ene · Clases, Identity, finanzas y facultad</span></button>'
+ if(today()>'2027-01-31'&&!GSTATE.cfg.summer27)return ''
+ if(GSTATE.cfg.summer27)return '<button class="hm-row summerLaunch" onclick="summerPreview()"><span class="hm-t">Plan de verano · Ver calendario</span><span class="hm-s">Desde el 26 de enero · Preparar el viaje</span></button>'
+ return '<button type="button" class="hm-row summerLaunch" onclick="summerPreview()"><span class="hm-t">Revisar plan de verano ›</span><span class="hm-s">28 dic – 25 ene · Clases, Identity, finanzas y facultad</span></button>'
 }
 function summerPreview(){
  const applied=GSTATE.cfg.summer27,goals=activeGoals(),td=today()
@@ -5849,8 +5852,8 @@ function seasonCard(se,td){
    <div class="seasonStats"><span><b>${st.expDone}/${st.exp}</b> hitos previstos</span><span>XP <b>${sgn(st.xpTot+st.disc)}</b></span></div>`
  }
  return `<section data-home="season" class="hm-card seasonHub" aria-label="Temporada">
- ${cover}
  ${summerCard()}
+ ${cover}
  ${homeSwitch('season','Plan de temporada',[['goals',featured?'Objetivos prioritarios':'Objetivos'],['actions','Próximas acciones']])}
  <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
  ${seasonList(goals,'goals',['objetivo','objetivos'])||'<button class="ed-add" onclick="rmOpenEdGoal()">＋ Crear primer objetivo</button>'}
@@ -6573,6 +6576,14 @@ if(!GSTATE.onboarded){
  if(!GSTATE.goals.length&&!HABITS.length&&!Object.keys(GSTATE.cfg.ids).length)startIdentities()
  else{GSTATE.onboarded=true;saveGoals()}
 }
+function summerLink(){
+ if(location.hash!=='#verano'||pendingIdentity||!GSTATE.onboarded)return
+ history.replaceState(null,'',location.pathname+location.search)
+ if(inFocus)leaveFocus()
+ setTab('home');summerPreview()
+}
+window.addEventListener('hashchange',summerLink)
+summerLink()
 let _rw=window.innerWidth;
 window.addEventListener('resize',()=>{
   const w=window.innerWidth;if(w===_rw)return;_rw=w;
