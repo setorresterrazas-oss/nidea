@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.11 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.12 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1133,9 +1133,6 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .xpBreakdown button{flex:1;min-height:44px;cursor:pointer;padding:5px;font:500 12px/1.45 Inter,sans-serif;border:1px solid var(--border2);background:var(--bg3);border-radius:12px;color:var(--text)}
 .xpBreakdown button[aria-pressed=true]{border-color:var(--it);color:var(--it)}
 .xpBreakdown b{display:block;font-size:15px}
-.seasonHub button.summerLaunch{display:block;width:100%;min-height:52px;background:var(--bg3);border:1px solid var(--border3);padding:12px;margin:0 0 10px;border-radius:12px}
-.seasonHub .summerLaunch .hm-t{color:var(--gold2);font-weight:600}
-.seasonHub .summerLaunch .hm-s{display:block;white-space:normal;line-height:1.4}
 </style><style>.allIdentityXP .xpLegend{margin:0 0 5px;justify-content:center;gap:3px 8px;position:relative;min-height:44px;padding-right:42px}
 .identityEdit{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;background:none;border:none;color:var(--muted);cursor:pointer;padding:0;border-radius:50%}
 .identityEdit svg{width:17px;height:17px}
@@ -1210,7 +1207,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./identity-nidea-192.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.11</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.12</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1246,7 +1243,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.11</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.12</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -3432,6 +3429,7 @@ function renderRoadmap(){
     <div class="rm-bar ${a.k}"><i style="width:${ap.pct}%"></i></div>
     ${dl?`<div class="rm-sum" style="margin-top:-6px"><span class="${dl.late?'':''}" style="${dl.late?'color:var(--down)':''}">${dl.txt}</span><span>Prioridad ${['','alta','media','baja'][a.prio]}</span></div>`:''}
     ${a.goal?`<p class="mapTarget">Meta · ${esc(a.goal)}</p>`:''}
+    ${parallelRoad(a)}
     ${summerSteps(a)}
     <div class="rm-actions"><button type="button" id="rm-newms">${a.ms.length?'＋ Hito':'＋ Primer hito'}</button><button type="button" id="rm-editgoal">Editar objetivo</button></div>
     ${a.ms.length?`<div class="rm-wrap ${a.k}" id="rm-graph"></div>
@@ -3441,6 +3439,8 @@ function renderRoadmap(){
   const archHTML=arch.length?`<div class="rm-arch"><button type="button" id="rm-archtg" aria-expanded="${rmShowArch}">Archivados (${arch.length}) ${rmShowArch?'▴':'▾'}</button>${rmShowArch?arch.map(g=>`<button type="button" class="row" data-arch="${esc(g.id)}"><span>${esc(g.name)}</span><small>${rmAreaProg(g.id).pct}%</small></button>`).join(''):''}</div>`:'';
   host.innerHTML=head+body+(a?habCardHTML(a.ms.filter(m=>m.count&&!m.locked),'Hitos con contador')+supportCard(a):'')+points+archHTML;
   host.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.route))
+  const peer=host.querySelector('#parallelRoad')
+  if(peer)peer.onclick=()=>{const {finance,imports}=financePair(GSTATE);const other=a===finance?imports:finance;if(other)goRoadmap(other.id)}
   if(a)wireSupport(host,a)
   wireHabCard(host);
   host.querySelectorAll('.rm-chip[data-area]').forEach(b=>b.onclick=()=>{rmPick(b.dataset.area);renderRoadmap();});
@@ -5836,11 +5836,57 @@ function summerSteps(g){
   return '<button type="button" class="hm-row" data-route="'+esc(m.id)+'"><span class="hm-t">'+(i+1)+'. '+esc(m.title)+'</span><span class="hm-s">'+esc(state)+'</span></button>'
  }).join('')+'</details>'
 }
-function summerCard(){
- if(today()>'2027-01-31'&&!GSTATE.cfg.summer27)return ''
- if(GSTATE.cfg.summer27)return '<button class="hm-row summerLaunch" onclick="summerPreview()"><span class="hm-t">Plan de verano · Ver calendario</span><span class="hm-s">Desde el 26 de enero · Preparar el viaje</span></button>'
- return '<button type="button" class="hm-row summerLaunch" onclick="summerPreview()"><span class="hm-t">Revisar plan de verano ›</span><span class="hm-s">28 dic – 25 ene · Clases, Identity, finanzas y facultad</span></button>'
+// Relación de planificación independiente de los requisitos y del cálculo de XP.
+function financePair(state){
+ const goals=state.goals.filter(g=>!g.archived)
+ const plan=state.cfg.summer27
+ const unique=arr=>arr.length===1?arr[0]:null
+ const finance=goals.find(g=>g.ms.some(m=>plan?.ids?.[5]&&m.id===plan.ids[5]))||
+  unique(goals.filter(g=>/an[aá]lisis financiero|finanzas de la empresa/i.test(g.name)))
+ const candidates=goals.filter(g=>g!==finance)
+ const imports=plan?.importId?candidates.find(g=>g.id===plan.importId):
+   unique(candidates.filter(g=>/\bimportadora\b|\bimportaci[oó]n(?:es)?\b/i.test(g.name)))
+ return {finance,imports}
 }
+function wireFinance(state){
+ const plan=state.cfg.summer27
+ if(!plan||plan.financeLinked)return false
+ const {finance,imports}=financePair(state)
+ if(!finance||!imports)return false
+ plan.importId=imports.id
+ plan.financeLinked=true
+ finance.prio=2
+ imports.prio=1
+ return true
+}
+function parallelRoad(g){
+ const {finance,imports}=financePair(GSTATE)
+ if(!finance||!imports||![finance,imports].includes(g))return ''
+ const other=g===finance?imports:finance
+ return '<button type="button" class="hm-row" id="parallelRoad"><span class="hm-t">En paralelo · '+esc(other.name)+' · Prioridad '+['','alta','media','baja'][other.prio||2]+' ›</span><span class="hm-s">Usá el análisis de costos, caja y márgenes para evaluar productos y proveedores. Cada proyecto avanza por separado.</span></button>'
+}
+function seasonAudit(se){
+ if(!se)return ''
+ const {finance,imports}=financePair(GSTATE)
+ const active=activeGoals()
+ const expected=new Set(expectedMs(se))
+ const rows=[[],[],[],[]]
+ for(const g of GSTATE.goals){
+  const list=g.ms.filter(m=>expected.has(m)),total=list.length
+  const category=g.archived?3:se.pri.includes(g.id)?0:total?1:2
+  let note=total?list.filter(rmIsDone).length+'/'+total+' hitos previstos completados':g.ms.filter(rmIsDone).length+'/'+g.ms.length+' hitos totales'
+  if(g===imports&&finance)note+=' · En paralelo con '+finance.name
+  if(g===finance&&imports)note+=' · En paralelo con '+imports.name
+  if(!g.archived&&g.prio===1&&category!==0)note+=' · Prioridad alta fuera de la selección'
+  if(!g.archived&&g.due)note+=' · Meta '+fmtShort(g.due)
+  rows[category].push('<div class="hm-row"><span class="hm-t">'+esc(g.name)+'</span><span class="hm-s">'+esc(note)+'</span></div>')
+ }
+ const headings=['Seleccionados','Solo por fecha de hito','Fuera del período y de la selección','Archivados']
+ const pick=finance&&!imports&&GSTATE.cfg.summer27&&se.id===GSTATE.cfg.summer27.season?
+ '<label class="ed-f"><span>Proyecto paralelo al análisis financiero</span><select id="parallelPick"><option value="">Sin vincular</option>'+active.filter(g=>g!==finance).map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join('')+'</select></label><p class="ns-note">Elegí la importadora si tiene otro nombre. Al guardar, la importadora pasa a prioridad alta y Finanzas a media. Si falta el objetivo, crealo en Road map.</p>':''
+ return '<details class="hm-card"><summary>Alcance de la temporada · '+rows[0].length+' seleccionados</summary><p class="ns-note">Según la última configuración guardada. Un objetivo de prioridad alta puede aparecer en Inicio sin estar seleccionado. Solo la fecha de un hito lo incluye por vencimiento.</p>'+rows.map((items,i)=>items.length?'<div class="dash-h"><span>'+headings[i]+'</span><span>'+items.length+'</span></div>'+items.join(''):'').join('')+pick+'</details>'
+}
+
 function summerPreview(){
  const applied=GSTATE.cfg.summer27,goals=activeGoals(),td=today()
  const calendar=summerRows.map((r,i)=>{
@@ -5887,6 +5933,7 @@ function summerInstall(picks,td){
  draft.seasons.unshift(season);draft.seasonInit=true
  draft.cfg.summer27={ids,season:season.id}
  summerWire(draft)
+ wireFinance(draft)
  db.setItem(GOALS_KEY,JSON.stringify(draft))
  GSTATE=draft;reindex();saveGoals()
 }
@@ -5914,7 +5961,6 @@ function seasonCard(se,td){
    <div class="seasonStats"><span><b>${st.expDone}/${st.exp}</b> hitos previstos</span><span>XP <b>${sgn(st.xpTot+st.disc)}</b></span></div>`
  }
  return `<section data-home="season" class="hm-card seasonHub" aria-label="Temporada">
- ${summerCard()}
  ${cover}
  ${homeSwitch('season','Plan de temporada',[['goals',featured?'Objetivos prioritarios':'Objetivos'],['actions','Próximas acciones']])}
  <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
@@ -6051,6 +6097,7 @@ function rmRenderSeason(sheet){
     <div class="ed-row">${CAT_KEYS.slice(0,2).map(c=>`<label class="ed-f"><span>${CATS[c][0]}</span><input class="se-d" data-c="${c}" type="number" inputmode="numeric" min="0" max="100" value="${se.dist[c]}"></label>`).join('')}</div>
     <div class="ed-row">${CAT_KEYS.slice(2).map(c=>`<label class="ed-f"><span>${CATS[c][0]}</span><input class="se-d" data-c="${c}" type="number" inputmode="numeric" min="0" max="100" value="${se.dist[c]}"></label>`).join('')}</div>
     <p class="ns-note" style="margin-top:-6px">Son prioridades, no obligaciones: no hace falta que sumen 100.</p>
+    ${cur?seasonAudit(cur):""}
     <div class="dash-h" style="margin-top:6px"><span>Objetivos de la temporada</span></div>
     ${goals.map(g=>`<label class="ed-chk"><input type="checkbox" class="se-p" value="${esc(g.id)}" ${se.pri.includes(g.id)?'checked':''}> ${esc(g.name)}</label>`).join('')}
     <p class="ns-note">La temporada incluye los hitos de estos objetivos y los que vencen durante el período. Los objetivos de prioridad alta siempre aparecen en Inicio, aunque no los selecciones acá.</p>
@@ -6067,6 +6114,8 @@ function rmRenderSeason(sheet){
     const dist={};sheet.querySelectorAll('.se-d').forEach(i=>{dist[i.dataset.c]=Math.max(0,Math.min(100,Math.round(+i.value||0)));});
     const o=cur||{id:uid('s')};
     Object.assign(o,{name,from:f,to:t,dist,pri:[...sheet.querySelectorAll('.se-p:checked')].map(c=>c.value)});
+    const peerId=q('#parallelPick')?.value
+    if(peerId&&GSTATE.cfg.summer27){Object.assign(GSTATE.cfg.summer27,{importId:peerId,financeLinked:false});wireFinance(GSTATE)}
     if(!cur)GSTATE.seasons.push(o);
     saveGoals();rmHide();rmRefresh();showToast(name,0,isNew?'Temporada creada':'Temporada guardada');
   };
@@ -6634,7 +6683,8 @@ document.getElementById('hab-open').onclick=rmOpenHabs;
 document.getElementById('rest-open').onclick=rmOpenRest;
 initTabs();
 readyCloud=true
-if(summerWire(GSTATE)){saveGoals();rmRefresh()}
+const updatedSummerLinks=summerWire(GSTATE)
+if(wireFinance(GSTATE)||updatedSummerLinks){saveGoals();rmRefresh()}
 if(!GSTATE.onboarded){
  if(!GSTATE.goals.length&&!HABITS.length&&!Object.keys(GSTATE.cfg.ids).length)startIdentities()
  else{GSTATE.onboarded=true;saveGoals()}
