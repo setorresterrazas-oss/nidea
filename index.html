@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.12 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.13 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1207,7 +1207,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./identity-nidea-192.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.12</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.13</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1243,7 +1243,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.12</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.13</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -4369,10 +4369,37 @@ function doneDateOf(m){
   if(m.count){const a=PSTATE.count[m.id]||[];return rmIsDone(m)?(a[a.length-1]||''):'';}
   const v=PSTATE.done[planKey(m)];return v&&v.d?v.d:'';
 }
+function seasonIds(se,state=GSTATE){
+ if(Array.isArray(se.commitments))return new Set(se.commitments)
+ const plan=state.cfg.summer27
+ const summer=plan&&plan.season===se.id?new Set(plan.ids):null
+ const ids=new Set()
+ for(const g of state.goals){
+   if(!se.pri.includes(g.id))continue
+   const planned=summer&&g.ms.some(m=>summer.has(m.id))
+   for(const m of g.ms)if(!m.locked&&(planned?summer.has(m.id):m.due&&m.due>=se.from&&m.due<=se.to))ids.add(m.id)
+ }
+ return ids
+}
 function expectedMs(se){
-  const ids=new Set(se.pri);const out=[];
-  activeGoals().forEach(g=>g.ms.forEach(m=>{if(!m.locked&&(ids.has(g.id)||(m.due&&m.due>=se.from&&m.due<=se.to)))out.push(m);}));
-  return out;
+ const ids=seasonIds(se)
+ return activeGoals().flatMap(g=>g.ms.filter(m=>!m.locked&&ids.has(m.id)&&!(doneDateOf(m)&&doneDateOf(m)<se.from)))
+}
+function seasonDone(m,se){
+ const end=se.to<today()?se.to:today()
+ if(m.count){const dates=PSTATE.count[m.id]||[];return dates.filter(d=>d<se.from).length<m.count&&dates.filter(d=>d<=end).length>=m.count}
+ const d=doneDateOf(m)
+ return !!d&&d>=se.from&&d<=end
+}
+function seasonChoices(se,goals){
+ const ids=new Set(expectedMs(se).map(m=>m.id))
+ return goals.map(g=>{
+  const items=g.ms.filter(m=>!m.locked&&(ids.has(m.id)||!rmIsDone(m)||(doneDateOf(m)>=se.from&&doneDateOf(m)<=se.to)))
+  if(!items.length)return ''
+  const n=items.filter(m=>ids.has(m.id)).length
+  return '<details class="seasonMore" data-scope="'+esc(g.id)+'"><summary style="justify-content:space-between;padding:12px;margin-top:5px">'+esc(g.name)+' <b>'+n+' elegidos</b></summary>'+
+    items.map(m=>'<label class="ed-chk"><input type="checkbox" class="se-m" value="'+esc(m.id)+'" '+(ids.has(m.id)?'checked':'')+'> '+esc(m.title)+'</label>').join('')+'</details>'
+ }).join('')
 }
 function seasonStats(se){
   const td=today(),end=se.to<td?se.to:td;
@@ -4385,9 +4412,9 @@ function seasonStats(se){
     const dd=doneDateOf(m);if(dd&&inW(dd)&&!m.linked)msWin++;
   }));
   let tot=0;CAT_KEYS.forEach(c=>{eff[c]=xp[c]+reps[c];tot+=eff[c];});
-  const exp=expectedMs(se),prev=addDays(se.from,-1);
-  return{xp,reps,eff,tot,exp:exp.length,expDone:exp.filter(rmIsDone).length,msWin,
-    gain:Math.round((planPctAt(end)-planPctAt(prev))*10)/10,disc:disciplineTotal(end)-disciplineTotal(prev),
+  const exp=expectedMs(se),prev=addDays(se.from,-1),completed=exp.filter(m=>seasonDone(m,se)).length;
+  return{xp,reps,eff,tot,exp:exp.length,expDone:completed,msWin,
+    gain:exp.length?Math.round(completed*100/exp.length):0,disc:disciplineTotal(end)-disciplineTotal(prev),
     xpTot:CAT_KEYS.reduce((s,c)=>s+xp[c],0),repsTot:CAT_KEYS.reduce((s,c)=>s+reps[c],0)};
 }
 // ── Diagnóstico disciplina × progreso ────────────────────
@@ -5814,7 +5841,7 @@ function summerWire(state){
  plan.linksVersion=1
  return true
 }
-function summerStep(t){return !!t&&!!GSTATE.cfg.summer27?.ids?.includes(t.id)}
+function summerStep(t){return !!t&&!!(GSTATE.cfg.summer27?.ids?.includes(t.id)||GSTATE.cfg.summer27?.driveIds?.includes(t.id))}
 function summerPath(t){
  if(!summerStep(t))return ''
  const next=activeMs().filter(x=>x.req.includes(t.id)&&!rmIsDone(x))
@@ -5828,9 +5855,9 @@ function summerPath(t){
 function summerSteps(g){
  const steps=g.ms.filter(summerStep)
  if(!steps.length)return ''
- const ids=GSTATE.cfg.summer27.ids
+ const ids=[...GSTATE.cfg.summer27.ids,...(GSTATE.cfg.summer27.driveIds||[])]
  steps.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id))
- return '<details class="hm-card"><summary>Pasos del verano · '+steps.filter(rmIsDone).length+' de '+steps.length+'</summary>'+steps.map((m,i)=>{
+ return '<details class="hm-card"><summary>Pasos del plan · '+steps.filter(rmIsDone).length+' de '+steps.length+'</summary>'+steps.map((m,i)=>{
   const pending=m.req.filter(id=>PTASK[id]&&!rmIsDone(PTASK[id]))
   const state=rmIsDone(m)?'✓ Hecho':pending.length?'Primero · '+pending.map(id=>PTASK[id].title).join(' + '):'Disponible'
   return '<button type="button" class="hm-row" data-route="'+esc(m.id)+'"><span class="hm-t">'+(i+1)+'. '+esc(m.title)+'</span><span class="hm-s">'+esc(state)+'</span></button>'
@@ -5850,13 +5877,51 @@ function financePair(state){
 }
 function wireFinance(state){
  const plan=state.cfg.summer27
- if(!plan||plan.financeLinked)return false
+ if(!plan||plan.financeVersion===2)return false
  const {finance,imports}=financePair(state)
- if(!finance||!imports)return false
+ if(!finance)return false
+ const changed=!plan.financePrimary
+ if(changed){finance.prio=1;plan.financePrimary=true}
+ if(!imports)return changed
  plan.importId=imports.id
- plan.financeLinked=true
- finance.prio=2
- imports.prio=1
+ plan.financeVersion=2
+ finance.prio=1
+ imports.prio=2
+ return true
+}
+function setSeasonScope(state){
+ const plan=state.cfg.summer27
+ if(!plan)return false
+ const se=state.seasons.find(s=>s.id===plan.season)
+ if(!se||plan.scopeVersion===1||se.to<today())return false
+ const ids=seasonIds(se,state)
+ let drive=state.goals.find(g=>!g.archived&&(g.id==='manejo'||/\b(manejo|conducci[oó]n|aprender a conducir)\b/i.test(g.name)))
+ if(!drive){
+   drive={id:uid('g'),name:'Manejo y licencia',k:activeKeys()[0]||'t',goal:'Conducir con autonomía y preparar la licencia',ctx:'',cat:'pers',prio:1,due:'',archived:false,ms:[]}
+   state.goals.push(drive)
+ }
+ drive.prio=1
+ if(drive.due==='2027-01-22'&&drive.id==='manejo')drive.due=''
+ const skills=[
+   ['Arrancar y detener el auto con control','Arranque','Repetir un arranque suave y frenar con control, sin ayuda en los pedales.',[]],
+   ['Cambiar de marcha con suavidad','Marchas','Coordinar embrague, acelerador y palanca sin perder el control del auto.',[0]],
+   ['Maniobrar a baja velocidad','Maniobras','Girar, retroceder y corregir la trayectoria cuidando las distancias.',[0]],
+   ['Estacionar y salir del espacio','Estacionar','Entrar dentro de los límites, corregir la posición y salir con control.',[2]]
+ ]
+ const steps=[]
+ for(const [title,label,desc,parents] of skills){
+   let m=drive.ms.find(x=>x.title===title&&!x.locked)
+   if(!m){
+    m={id:uid('m'),area:drive.id,title,label,desc:desc+' Validar con el instructor en un lugar habilitado, cuando tenga disponibilidad.',min:0,pri:1,w:1,due:'',req:parents.map(i=>steps[i]),count:0,unit:null,locked:false,linked:'',missions:[]}
+    drive.ms.push(m)
+   }
+   steps.push(m.id)
+   ids.add(m.id)
+ }
+ if(!se.pri.includes(drive.id))se.pri.push(drive.id)
+ se.commitments=[...ids]
+ plan.driveIds=steps
+ plan.scopeVersion=1
  return true
 }
 function parallelRoad(g){
@@ -5865,28 +5930,11 @@ function parallelRoad(g){
  const other=g===finance?imports:finance
  return '<button type="button" class="hm-row" id="parallelRoad"><span class="hm-t">En paralelo · '+esc(other.name)+' · Prioridad '+['','alta','media','baja'][other.prio||2]+' ›</span><span class="hm-s">Usá el análisis de costos, caja y márgenes para evaluar productos y proveedores. Cada proyecto avanza por separado.</span></button>'
 }
-function seasonAudit(se){
- if(!se)return ''
+function parallelChoice(se){
  const {finance,imports}=financePair(GSTATE)
- const active=activeGoals()
- const expected=new Set(expectedMs(se))
- const rows=[[],[],[],[]]
- for(const g of GSTATE.goals){
-  const list=g.ms.filter(m=>expected.has(m)),total=list.length
-  const category=g.archived?3:se.pri.includes(g.id)?0:total?1:2
-  let note=total?list.filter(rmIsDone).length+'/'+total+' hitos previstos completados':g.ms.filter(rmIsDone).length+'/'+g.ms.length+' hitos totales'
-  if(g===imports&&finance)note+=' · En paralelo con '+finance.name
-  if(g===finance&&imports)note+=' · En paralelo con '+imports.name
-  if(!g.archived&&g.prio===1&&category!==0)note+=' · Prioridad alta fuera de la selección'
-  if(!g.archived&&g.due)note+=' · Meta '+fmtShort(g.due)
-  rows[category].push('<div class="hm-row"><span class="hm-t">'+esc(g.name)+'</span><span class="hm-s">'+esc(note)+'</span></div>')
- }
- const headings=['Seleccionados','Solo por fecha de hito','Fuera del período y de la selección','Archivados']
- const pick=finance&&!imports&&GSTATE.cfg.summer27&&se.id===GSTATE.cfg.summer27.season?
- '<label class="ed-f"><span>Proyecto paralelo al análisis financiero</span><select id="parallelPick"><option value="">Sin vincular</option>'+active.filter(g=>g!==finance).map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join('')+'</select></label><p class="ns-note">Elegí la importadora si tiene otro nombre. Al guardar, la importadora pasa a prioridad alta y Finanzas a media. Si falta el objetivo, crealo en Road map.</p>':''
- return '<details class="hm-card"><summary>Alcance de la temporada · '+rows[0].length+' seleccionados</summary><p class="ns-note">Según la última configuración guardada. Un objetivo de prioridad alta puede aparecer en Inicio sin estar seleccionado. Solo la fecha de un hito lo incluye por vencimiento.</p>'+rows.map((items,i)=>items.length?'<div class="dash-h"><span>'+headings[i]+'</span><span>'+items.length+'</span></div>'+items.join(''):'').join('')+pick+'</details>'
+ if(!finance||imports||GSTATE.cfg.summer27?.season!==se.id)return ''
+ return '<label class="ed-f"><span>Proyecto paralelo a Finanzas (opcional)</span><select id="parallelPick"><option value="">Sin vincular</option>'+activeGoals().filter(g=>g!==finance).map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join('')+'</select></label>'
 }
-
 function summerPreview(){
  const applied=GSTATE.cfg.summer27,goals=activeGoals(),td=today()
  const calendar=summerRows.map((r,i)=>{
@@ -5934,21 +5982,24 @@ function summerInstall(picks,td){
  draft.cfg.summer27={ids,season:season.id}
  summerWire(draft)
  wireFinance(draft)
+ setSeasonScope(draft)
  db.setItem(GOALS_KEY,JSON.stringify(draft))
  GSTATE=draft;reindex();saveGoals()
 }
 
 function seasonCard(se,td){
- const {seasonal,featured,pri}=homeGoalSelection(GSTATE.goals,se,td)
+ const scope=new Set(se?expectedMs(se):[])
+ const {pri}=homeGoalSelection(GSTATE.goals,se,td,scope)
  const goals=pri.map(g=>{
-   const p=rmAreaProg(g.id),dl=dueLabel(g.due,g.ms.length&&g.ms.every(rmIsDone))
+   const items=g.ms.filter(m=>scope.has(m)),done=items.filter(m=>seasonDone(m,se)).length
+   const p=se?{total:items.length,done,pct:Math.round(100*done/items.length)}:rmAreaProg(g.id)
    return `<div class="seasonGoal"><button class="hm-row" data-g="${esc(g.id)}">
     <span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}<strong>${p.total?p.pct+'%':''}</strong></span>
-    <span class="hm-s">Prioridad ${['','alta','media','baja'][g.prio||2]}${seasonal.has(g.id)?' · En temporada':''}${!p.total?' · Sin hitos':''}${dl?' · '+dl.txt:''}</span>
+    <span class="hm-s">${p.done}/${p.total} ${se?'compromisos':'hitos'}</span>
     ${p.total?`<div class="rm-bar ${g.k}"><i style="width:${p.pct}%"></i></div>`:''}</button>
     <button class="seasonPen" data-goal-edit="${esc(g.id)}" aria-label="Editar objetivo ${esc(g.name)}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></button></div>`
  })
- const actions=nextActions(Infinity).map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`)
+ const actions=nextActions(Infinity).filter(x=>!se||scope.has(x.m)).map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`)
  let cover='<button class="seasonCover" id="hm-newseason"><span><small>Temporada</small><b>Crear temporada ＋</b></span></button>'
  if(se){
   const total=Math.max(1,daysBetween(se.from,se.to)+1),el=Math.max(0,Math.min(total,daysBetween(se.from,td)+1)),left=Math.max(0,daysBetween(td,se.to))
@@ -5958,13 +6009,13 @@ function seasonCard(se,td){
    <span><small>Temporada · Editar ›</small><b>${esc(se.name)}</b>
    <span>${fmtShort(se.from)} – ${fmtShort(se.to)}</span><span>${timing}</span></span>
    <span class="seasonDial" style="--elapsed:${pct}%"><strong>${pct}%</strong>Tiempo</span></button>
-   <div class="seasonStats"><span><b>${st.expDone}/${st.exp}</b> hitos previstos</span><span>XP <b>${sgn(st.xpTot+st.disc)}</b></span></div>`
+   <div class="seasonStats"><span><b>${st.expDone}/${st.exp}</b> compromisos</span><span>XP del período <b>${sgn(st.xpTot+st.disc)}</b></span></div>`
  }
  return `<section data-home="season" class="hm-card seasonHub" aria-label="Temporada">
  ${cover}
- ${homeSwitch('season','Plan de temporada',[['goals',featured?'Objetivos prioritarios':'Objetivos'],['actions','Próximas acciones']])}
+ ${homeSwitch('season','Plan de temporada',[['goals',se?'Compromisos':'Objetivos'],['actions','Próximas acciones']])}
  <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
- ${seasonList(goals,'goals',['objetivo','objetivos'])||'<button class="ed-add" onclick="rmOpenEdGoal()">＋ Crear primer objetivo</button>'}
+ ${seasonList(goals,'goals',['objetivo','objetivos'])||(se?'<p class="ns-note">Tocá el nombre de la temporada para elegir hitos.</p>':'<button class="ed-add" onclick="rmOpenEdGoal()">＋ Crear primer objetivo</button>')}
  </div>
  <div id="panel-actions" ${homePanels.season==='actions'?'':'hidden'}>
  ${seasonList(actions,'actions',['acción','acciones'])||'<p class="ns-note">Sin hitos disponibles por ahora.</p>'}
@@ -5986,14 +6037,11 @@ function dailyRoutine(){
  return `<button class="rut-card dailyRoutine"><span><b>${esc(title)}</b><small>${esc(parts.join(' · ')||(Object.keys(RUT.wk).length?'Día de descanso':'Configurar ejercicios, deporte y comidas'))}</small></span><span aria-hidden="true">›</span></button>`
 }
 
-function homeGoalSelection(goals,se,td){
-  const seasonal=new Set(se&&se.from<=td&&td<=se.to?se.pri:[])
-  const ordered=goals.filter(g=>!g.archived).sort((a,b)=>
-    (a.prio||2)-(b.prio||2)||
-    Number(seasonal.has(b.id))-Number(seasonal.has(a.id))||
-    (a.due||'9999').localeCompare(b.due||'9999'))
-  const chosen=ordered.filter(g=>g.prio===1||seasonal.has(g.id))
-  return {seasonal,featured:chosen.length>0,pri:chosen.length?chosen:ordered.slice(0,3)}
+function homeGoalSelection(goals,se,td,scope=new Set(se?expectedMs(se):[])){
+  const ordered=goals.filter(g=>!g.archived).sort((a,b)=>(a.prio||2)-(b.prio||2)||(a.due||'9999').localeCompare(b.due||'9999'))
+  if(se)return {pri:ordered.filter(g=>g.ms.some(m=>scope.has(m)))}
+  const featured=ordered.filter(g=>g.prio===1)
+  return {pri:featured.length?featured:ordered.slice(0,3)}
 }
 function renderHome(){
   const host=document.getElementById('tab-home'),td=today(),se=seasonNow();
@@ -6007,7 +6055,7 @@ function renderHome(){
   // progreso estratégico
   if(se){
     const st=seasonStats(se),sh=seasonShares(se);
-    html+=`<div data-home="strategy" class="hm-card"><div class="dash-h"><span>Progreso estratégico</span><span style="text-transform:none;letter-spacing:0">${rmTotalPct()}% del plan</span></div>`+CAT_KEYS.map(c=>{
+    html+=`<div data-home="strategy" class="hm-card"><div class="dash-h"><span>Progreso estratégico</span><span style="text-transform:none;letter-spacing:0">${st.exp?st.gain+'% de la temporada':'Sin compromisos'}</span></div>`+CAT_KEYS.map(c=>{
       const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);
       return `<div class="dist"><div class="dist-l"><span>${CATS[c][0]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;
     }).join('')+`<div class="dash-note">Esfuerzo real (Progress XP + repeticiones) contra el reparto previsto (marca blanca). Son prioridades, no obligaciones.</div></div>`;
@@ -6072,7 +6120,7 @@ function rmRenderSeason(sheet){
   if(!isNew&&!cur){rmHide();return;}
   const base=seasonNow(),td=today();
   const se=cur||{id:'',name:'Temporada '+(GSTATE.seasons.length+1),from:base&&base.to>=td?addDays(base.to,1):td,to:addDays(base&&base.to>=td?addDays(base.to,1):td,41),
-    dist:base?Object.assign({},base.dist):{econ:40,acad:30,pers:20,intl:10},pri:base?base.pri.slice():[]};
+    dist:base?Object.assign({},base.dist):{econ:40,acad:30,pers:20,intl:10},pri:[],commitments:[]};
   const goals=activeGoals();
   let bal='';
   if(cur){
@@ -6080,12 +6128,10 @@ function rmRenderSeason(sheet){
     const others=GSTATE.seasons.filter(x=>x!==cur).sort((a,b)=>a.from<b.from?1:-1);
     bal=`<div class="dash-h" style="margin-top:16px"><span>Balance de resultados</span></div>
       ${CAT_KEYS.map(c=>{const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);return `<div class="dist"><div class="dist-l"><span>${CATS[c][1]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;}).join('')}
-      <div class="ns-hist"><span>Hitos esperados completados</span><b>${st.expDone}/${st.exp}</b></div>
-      <div class="ns-hist"><span>Hitos completados en la temporada</span><b>${st.msWin}</b></div>
-      <div class="ns-hist"><span>Avance del plan</span><b>${st.gain>=0?'+':''}${st.gain} pp</b></div>
+      <div class="ns-hist"><span>Compromisos cumplidos</span><b>${st.exp?st.expDone+'/'+st.exp+' · '+st.gain+'%':'—'}</b></div>
       <div class="ns-hist"><span>Progress XP · repeticiones</span><b>${st.xpTot} · ${st.repsTot}</b></div>
       <div class="ns-hist"><span>Discipline XP</span><b>${st.disc>=0?'+':''}${st.disc}</b></div>
-      ${others.length?`<div class="dash-h" style="margin-top:14px"><span>Comparación con otras temporadas</span></div>`+others.map(o=>{const s2=seasonStats(o);return `<button type="button" class="hm-row" data-s="${esc(o.id)}"><span class="hm-t">${esc(o.name)}</span><span class="hm-s">${s2.xpTot} XP · ${s2.repsTot} rep. · ${s2.msWin} hitos · ${s2.gain>=0?'+':''}${s2.gain} pp</span></button>`;}).join(''):''}`;
+      ${others.length?`<div class="dash-h" style="margin-top:14px"><span>Comparación con otras temporadas</span></div>`+others.map(o=>{const s2=seasonStats(o);return `<button type="button" class="hm-row" data-s="${esc(o.id)}"><span class="hm-t">${esc(o.name)}</span><span class="hm-s">${s2.xpTot} XP · ${s2.repsTot} rep. · ${s2.expDone}/${s2.exp} compromisos</span></button>`;}).join(''):''}`;
   }
   sheet.className='dash-sheet';
   sheet.innerHTML=`
@@ -6097,25 +6143,26 @@ function rmRenderSeason(sheet){
     <div class="ed-row">${CAT_KEYS.slice(0,2).map(c=>`<label class="ed-f"><span>${CATS[c][0]}</span><input class="se-d" data-c="${c}" type="number" inputmode="numeric" min="0" max="100" value="${se.dist[c]}"></label>`).join('')}</div>
     <div class="ed-row">${CAT_KEYS.slice(2).map(c=>`<label class="ed-f"><span>${CATS[c][0]}</span><input class="se-d" data-c="${c}" type="number" inputmode="numeric" min="0" max="100" value="${se.dist[c]}"></label>`).join('')}</div>
     <p class="ns-note" style="margin-top:-6px">Son prioridades, no obligaciones: no hace falta que sumen 100.</p>
-    ${cur?seasonAudit(cur):""}
-    <div class="dash-h" style="margin-top:6px"><span>Objetivos de la temporada</span></div>
-    ${goals.map(g=>`<label class="ed-chk"><input type="checkbox" class="se-p" value="${esc(g.id)}" ${se.pri.includes(g.id)?'checked':''}> ${esc(g.name)}</label>`).join('')}
-    <p class="ns-note">La temporada incluye los hitos de estos objetivos y los que vencen durante el período. Los objetivos de prioridad alta siempre aparecen en Inicio, aunque no los selecciones acá.</p>
+    <div class="dash-h"><span>Compromisos de la temporada</span></div>
+    <p class="ns-note">Abrí cada objetivo y marcá solo los hitos que querés completar en este período.</p>
+    ${seasonChoices(se,goals)}
+    ${cur?parallelChoice(cur):''}
     <div class="ed-msg" id="ed-msg" role="alert"></div>
     <button class="ns-btn" id="se-save">${isNew?'Crear temporada':'Guardar cambios'}</button>
     ${bal}
     ${isNew?'':`<button type="button" class="ns-btn ghost" id="se-new" style="margin-top:14px">＋ Nueva temporada</button>${GSTATE.seasons.length>1?'<button type="button" class="ed-danger" id="se-del">Eliminar temporada</button>':''}`}`;
   const q=s=>sheet.querySelector(s);
   q('#ns-close').onclick=rmHide;
+  sheet.querySelectorAll('[data-scope]').forEach(row=>row.onchange=()=>{row.querySelector('summary b').textContent=row.querySelectorAll('.se-m:checked').length+' elegidos'})
   q('#se-save').onclick=()=>{
     const name=q('#se-name').value.trim(),f=q('#se-from').value,t=q('#se-to').value,m=q('#ed-msg');
     if(!name){m.textContent='Poné un nombre a la temporada.';return;}
     if(!f||!t||t<f){m.textContent='Revisá las fechas: el fin no puede ser anterior al inicio.';return;}
     const dist={};sheet.querySelectorAll('.se-d').forEach(i=>{dist[i.dataset.c]=Math.max(0,Math.min(100,Math.round(+i.value||0)));});
     const o=cur||{id:uid('s')};
-    Object.assign(o,{name,from:f,to:t,dist,pri:[...sheet.querySelectorAll('.se-p:checked')].map(c=>c.value)});
+    Object.assign(o,{name,from:f,to:t,dist,pri:[...sheet.querySelectorAll('[data-scope]')].filter(row=>row.querySelector('.se-m:checked')).map(row=>row.dataset.scope),commitments:[...sheet.querySelectorAll('.se-m:checked')].map(c=>c.value)});
     const peerId=q('#parallelPick')?.value
-    if(peerId&&GSTATE.cfg.summer27){Object.assign(GSTATE.cfg.summer27,{importId:peerId,financeLinked:false});wireFinance(GSTATE)}
+    if(peerId&&GSTATE.cfg.summer27){Object.assign(GSTATE.cfg.summer27,{importId:peerId,financeVersion:0});wireFinance(GSTATE)}
     if(!cur)GSTATE.seasons.push(o);
     saveGoals();rmHide();rmRefresh();showToast(name,0,isNew?'Temporada creada':'Temporada guardada');
   };
@@ -6250,7 +6297,7 @@ function wireHabCard(host){
 // ── Exportar próximas acciones (Notion) ──────────────────
 let expOpt={n:5,mis:true,min:true};
 function exportMarkdown(){
-  const se=seasonNow(),td=today(),L=nextActions(60,false).slice(0,expOpt.n);
+  const se=seasonNow(),td=today(),scope=new Set(se?expectedMs(se):[]),L=nextActions(Infinity,false).filter(x=>!se||scope.has(x.m)).slice(0,expOpt.n);
   let o='## Próximas acciones · Identity ('+fmtShort(td)+')\n';
   if(se)o+='Temporada: '+se.name+' ('+fmtShort(se.from)+' → '+fmtShort(se.to)+')\n';
   o+='\n';
@@ -6343,7 +6390,7 @@ function renderStats(){
   // temporada
   const se=seasonNow();
   if(se){const st=seasonStats(se),sh=seasonShares(se);
-    html+=`<div class="hm-card"><div class="dash-h"><span>${esc(se.name)}</span><button type="button" class="hm-link" id="st-season">Detalle</button></div>`+CAT_KEYS.map(c=>{const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);return `<div class="dist"><div class="dist-l"><span>${CATS[c][1]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;}).join('')+`<div class="ns-hist"><span>Hitos completados en la temporada</span><b>${st.msWin}</b></div><div class="ns-hist"><span>Avance del plan</span><b>${st.gain>=0?'+':''}${st.gain} pp</b></div></div>`;}
+    html+=`<div class="hm-card"><div class="dash-h"><span>${esc(se.name)}</span><button type="button" class="hm-link" id="st-season">Detalle</button></div>`+CAT_KEYS.map(c=>{const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);return `<div class="dist"><div class="dist-l"><span>${CATS[c][1]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;}).join('')+`<div class="ns-hist"><span>Hitos globales del período</span><b>${st.msWin}</b></div><div class="ns-hist"><span>Compromisos cumplidos</span><b>${st.exp?st.gain+'%':'—'}</b></div></div>`;}
   // identidades
   html+=balanceHTML(td)
   host.innerHTML=html;
@@ -6408,7 +6455,7 @@ function rmRenderEdGoal(sheet){
     const o=isNew?{id:uid('g'),ms:[],archived:false}:g;
     o.name=name;o.k=k;o.goal=sheet.querySelector('#ed-goal').value.trim();o.ctx=sheet.querySelector('#ed-ctx').value.trim();
     o.cat=sheet.querySelector('#ed-cat').value;o.prio=+sheet.querySelector('#ed-prio').value;o.due=sheet.querySelector('#ed-due').value||'';
-    if(isNew){GSTATE.goals.push(o);const se=seasonNow();if(se&&se.pri.length<3)se.pri.push(o.id);}
+    if(isNew){GSTATE.goals.push(o);}
     saveGoals();reindex();
     if(manager){
      if(isNew){manager.goals.archived=false;manager.goals.search='';manager.scroll=0}
@@ -6684,7 +6731,13 @@ document.getElementById('rest-open').onclick=rmOpenRest;
 initTabs();
 readyCloud=true
 const updatedSummerLinks=summerWire(GSTATE)
-if(wireFinance(GSTATE)||updatedSummerLinks){saveGoals();rmRefresh()}
+const scopedSummer=setSeasonScope(GSTATE)
+let scopedLegacy=false
+for(const se of GSTATE.seasons)if(!Array.isArray(se.commitments)){
+ se.commitments=[...seasonIds(se)]
+ scopedLegacy=true
+}
+if(wireFinance(GSTATE)||updatedSummerLinks||scopedSummer||scopedLegacy){reindex();saveGoals();rmRefresh()}
 if(!GSTATE.onboarded){
  if(!GSTATE.goals.length&&!HABITS.length&&!Object.keys(GSTATE.cfg.ids).length)startIdentities()
  else{GSTATE.onboarded=true;saveGoals()}
