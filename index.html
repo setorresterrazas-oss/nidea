@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.13 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./identity-nidea-192.png" type="image/png"><link rel="apple-touch-icon" href="./identity-nidea-192.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.14 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1207,7 +1207,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./identity-nidea-192.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.13</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.14</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1243,7 +1243,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.13</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.14</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -5990,15 +5990,18 @@ function summerInstall(picks,td){
 function seasonCard(se,td){
  const scope=new Set(se?expectedMs(se):[])
  const {pri}=homeGoalSelection(GSTATE.goals,se,td,scope)
- const goals=pri.map(g=>{
+ const goals=[],finished=[]
+ for(const g of pri){
    const items=g.ms.filter(m=>scope.has(m)),done=items.filter(m=>seasonDone(m,se)).length
    const p=se?{total:items.length,done,pct:Math.round(100*done/items.length)}:rmAreaProg(g.id)
-   return `<div class="seasonGoal"><button class="hm-row" data-g="${esc(g.id)}">
+   const row=`<div class="seasonGoal"><button class="hm-row" data-g="${esc(g.id)}">
     <span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}<strong>${p.total?p.pct+'%':''}</strong></span>
     <span class="hm-s">${p.done}/${p.total} ${se?'compromisos':'hitos'}</span>
     ${p.total?`<div class="rm-bar ${g.k}"><i style="width:${p.pct}%"></i></div>`:''}</button>
     <button class="seasonPen" data-goal-edit="${esc(g.id)}" aria-label="Editar objetivo ${esc(g.name)}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></button></div>`
- })
+   if(p.total&&p.done===p.total)finished.push(row)
+   else goals.push(row)
+ }
  const actions=nextActions(Infinity).filter(x=>!se||scope.has(x.m)).map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`)
  let cover='<button class="seasonCover" id="hm-newseason"><span><small>Temporada</small><b>Crear temporada ＋</b></span></button>'
  if(se){
@@ -6015,7 +6018,9 @@ function seasonCard(se,td){
  ${cover}
  ${homeSwitch('season','Plan de temporada',[['goals',se?'Compromisos':'Objetivos'],['actions','Próximas acciones']])}
  <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
- ${seasonList(goals,'goals',['objetivo','objetivos'])||(se?'<p class="ns-note">Tocá el nombre de la temporada para elegir hitos.</p>':'<button class="ed-add" onclick="rmOpenEdGoal()">＋ Crear primer objetivo</button>')}
+ ${pri.length?`<div class="dash-h" aria-live="polite"><span>Objetivos pendientes</span><span>${goals.length} de ${pri.length}</span></div>`:''}
+ ${seasonList(goals,'goals',['objetivo','objetivos'])||(finished.length?`<p class="ns-note">✓ Completaste todos los objetivos${se?' de esta temporada':''}.</p>`:se?'<p class="ns-note">Tocá el nombre de la temporada para elegir hitos.</p>':'<button class="ed-add" onclick="rmOpenEdGoal()">＋ Crear primer objetivo</button>')}
+ ${finished.length?`<details class="seasonMore" data-more="completed" ${expandedPanels.has('completed')?'open':''}><summary>✓ Objetivos completados · ${finished.length}</summary>${finished.join('')}</details>`:''}
  </div>
  <div id="panel-actions" ${homePanels.season==='actions'?'':'hidden'}>
  ${seasonList(actions,'actions',['acción','acciones'])||'<p class="ns-note">Sin hitos disponibles por ahora.</p>'}
