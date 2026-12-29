@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.18 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.19 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1264,7 +1264,131 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 .a2Hero .chart-tip{background:var(--bg2);color:var(--text)}
 
 </style>
-</head>
+<style>
+/* Lambda · superficies conectadas */
+body{padding-top:max(6px,env(safe-area-inset-top))}
+.header{padding:0;gap:4px}
+.betaBar{margin:1px 0 10px;gap:4px;padding-bottom:5px}
+.betaBar #mainManage{flex:1.36;font-weight:700;background:var(--gold);color:var(--on-key);border-radius:13px;font-size:clamp(12px,3.7vw,15px)}
+.betaBar #rules-btn{font-weight:650;background:var(--bg4);border:1px solid var(--border3);color:var(--gold2);border-radius:13px}
+.betaBar #cloudBadge{flex-basis:36px}
+.betaBar #a2Sync{min-height:24px}
+.innerPage .header .subtitle,.innerPage .date-badge{display:none}
+.innerPage .header .title{font-size:19px}
+.innerPage .identityBrand img{height:25px;width:25px}
+.innerPage .a2Page{font-size:22px;margin:0 0 8px}
+.innerPage .betaBar{margin-bottom:7px}
+.manager .hubTop .hubTabs{grid-template-columns:1.28fr 1fr .65fr 1.1fr .9fr}
+.manager .hubTop .hubTabs button[data-hub]{font-size:clamp(10px,3vw,14px);padding:5px 1px;overflow-wrap:anywhere}
+.manager .hubTop .hubTabs [aria-pressed=true]{background:var(--bg4);border-radius:8px 8px 0 0}
+.manageLesson{background:var(--bg3);padding:14px;border-radius:12px;font-size:14px;line-height:1.5}
+.manageLesson p{margin:5px 0 12px}
+.quietSettings,.weekDays,.habitExtra{margin:10px 0;border-top:1px solid var(--border2);color:var(--muted)}
+:is(.quietSettings,.weekDays,.habitExtra,.habBottom,.weekTop,.wakeBox,.reviewNotes)>summary,.reviewNotes summary,.weekTop summary,.habBottom summary{cursor:pointer;padding:13px 3px;font:600 13px/1.4 Inter,sans-serif}
+.quietSettings[open],.weekDays[open],.habitExtra[open],.reviewNotes details[open],.habBottom details[open]{background:var(--bg3);border-radius:12px;padding:0 10px 10px}
+#tab-home .seasonHub,.joinedRoad,.joinedHab,.statsCluster{border-radius:18px;overflow:hidden;background:var(--bg3);margin:0 0 14px}
+#tab-home .seasonHub{margin-bottom:0;border-radius:18px 18px 0 0;padding:0 clamp(12px,3.8vw,18px) 7px}
+#tab-home .seasonHub .a2Hero{padding:14px 0 2px;background:none;margin:0 0 10px}
+#tab-home .dailyHub{background:var(--bg4);padding:12px;border-radius:0 0 18px 18px;border-top:1px solid var(--border3);margin-bottom:14px}
+.seasonHub .homeTools button:only-child{font-size:12px;margin:0;min-height:34px}
+.seasonHub .seasonGoal .hm-t{align-items:baseline}
+.seasonHub .seasonGoal .hm-t strong{white-space:nowrap;flex:none}
+.seasonHub .seasonGoal .hm-t .rm-dot{flex:none}
+.roadTop,.roadBottom,.habBottom,.insights{padding:12px 14px}
+.roadBottom,.habBottom,.insights{background:var(--bg4)}
+.roadTop .rm-next.a2Hero,#tab-roadmap .roadTop .rm-next.a2Hero{background:none;padding:0;border:0;margin:0}
+.tinyNext,.habBottom #rest-open,.wakeRow{display:flex;align-items:center;gap:8px;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);min-height:43px;width:100%;text-align:left;cursor:pointer;font:600 13px/1.35 Inter,sans-serif;padding:6px 2px;overflow-wrap:anywhere}
+.tinyNext small{font-size:11px;color:var(--muted);margin-left:auto;text-align:right;flex:0 0 32%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.roadBottom .rm-chips{margin-bottom:5px}
+.roadBottom .rm-chip .nm{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.roadBottom .rm-chip{padding:8px}
+.roadBottom .rm-chip[aria-pressed=true]{outline:2px solid var(--gold)}
+.roadBottom .seasonMore{margin:6px 0 0!important}
+.joinedHab .daily-bar.a2Hero{margin:0;border-radius:0}
+.habBottom{padding:0 13px 5px}
+.habBottom>details+details{border-top:1px solid var(--border)}
+.habBottom summary span{float:right;font-weight:500}
+.habBottom .debt-panel{margin:0}
+.habBottom .debt-h{display:none}
+.habBottom .rut-card>small:first-child{display:none}
+#tab-habits #habits-container .habit-item{align-items:center;gap:9px;min-height:52px;padding:3px 11px;margin:4px 0;background:var(--bg2);border:1px solid var(--border);border-radius:13px}
+#tab-habits #habits-container .habit-item.done{background:var(--bg3)}
+#habits-container .habit-item .habit-right{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 8px;padding:4px;min-height:44px;border-left:0}
+.habit-right .habit-pts{grid-column:2;grid-row:1}
+.habit-right .habit-streak{grid-column:1;grid-row:1}
+.habit-right .habit-streak-bar{grid-column:1/-1;width:100%;margin:0}
+.habit-item button.checkbox{padding:0;cursor:pointer;position:relative;background-color:transparent}
+.habit-item button.checkbox:before{content:'';position:absolute;inset:-10px}
+#habits-container .habit-item .habit-name{font:550 14px/1.3 Inter,sans-serif}
+.habitControls{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:stretch;margin:8px 0}
+.habitControls button{margin:0;min-height:44px}
+.wakeBox{border-radius:13px;background:var(--bg2);padding:10px 12px;margin:8px 0 12px;color:var(--text)}
+details.wakeBox{padding:0 10px}
+.wakeRow:last-child{border:0}
+.wakeRow small{display:block;color:var(--muted);font-size:11px}
+.wakeRow>span:first-child{font-size:20px;width:22px;color:var(--gold)}
+.wakeRow[aria-pressed=true]{color:var(--muted)}
+.wakeDone{font-size:13px;color:var(--muted);margin:10px 0}
+.statsCluster>.a2Hero{margin:0;border-radius:0}
+.statsCluster .dash-tiles{padding:0 12px 12px;margin:0}
+.insights>.hm-card{background:none;border:0;padding:6px 0;margin-bottom:4px}
+.insights>.hm-card+.hm-card{border-top:1px solid var(--border3);padding-top:15px;border-radius:0}
+.insights .dash-h{flex-wrap:wrap;gap:5px}
+.insights .dgrow{background:none;border:0;border-bottom:1px solid var(--border2)}
+.trendPlot{background:var(--bg2);border-radius:12px;padding:10px 6px}
+.trendLabels{display:flex;gap:5px 12px;flex-wrap:wrap;justify-content:center;font:600 11px Inter,sans-serif}
+.trendLabels span:before{content:'';display:inline-block;width:12px;border-top:2px solid currentColor;vertical-align:middle;margin-right:4px}
+.trendLabels span:nth-child(3):before{border-top-style:dashed}
+.trendLabels span:nth-child(4):before{border-top-style:dotted}
+.trendPlot .chart-tip{max-width:93%;white-space:normal;overflow-wrap:anywhere}
+.weekScore{display:flex;align-items:baseline;justify-content:space-between;font-size:15px;margin:7px 0;gap:6px;flex-wrap:wrap}
+.weekScore strong{font:600 27px Georgia,serif}
+.weekTop svg{display:block;width:100%;margin:7px 0;fill:var(--text);font:9px Inter,sans-serif}
+.weekTop table{font-size:11px;width:100%;text-align:right}
+.weekTop details{border-bottom:1px solid var(--border2);margin-bottom:12px;padding-bottom:4px;font:12px/1.45 Inter,sans-serif}
+.weekTop summary{text-align:center}
+#tab-week .reviewNotes.hm-card{padding:14px;background:var(--bg2);border:1px solid var(--border2);border-radius:15px}
+.reviewNotes>p{font:14px/1.5 Inter,sans-serif}
+.reviewNotes>.dash-h:not(:first-child){padding-top:14px;border-top:1px solid var(--border2)}
+:root[data-skin=original] :is(#tab-home .seasonHub,#tab-home .dailyHub,#rules-panel.open,#node-sheet.sandSheet,.joinedRoad,.habBottom,.statsCluster,.quietSettings[open]){
+ --text:#25190e;--muted:#533c26;--muted2:#654829;--gold:#76490e;--gold2:#593607;--bg:#e9d3ae;--bg2:#f8e8ca;--bg3:#f3dfbb;--bg4:#ddbf91;--border:#65451f38;--border2:#a18054;--border3:#8e6538;--on-key:#fff7e8;--grid:#99714351;--up:#225633;--down:#902f24;--c-text:#184c79;--a-text:#842d50;--t-text:#774307;--brass:#6c4115;
+ background:linear-gradient(118deg,#ffedcc,#efdbb4);color:var(--text);color-scheme:light}
+:root[data-skin=original] :is(#tab-home .dailyHub,.roadBottom,.habBottom,.insights,#node-sheet.sandSheet,#rules-panel.open){background:#e3c89e}
+:root[data-skin=original] :is(.seasonHub,.dailyHub,.insights,.roadBottom,.habBottom,#node-sheet.sandSheet,#rules-panel.open,.quietSettings) :is(.hm-row,.rm-chip,.hm-link,.ns-note,.rm-sum,.gd-body,.ed-add,.seasonPen,.ns-title,.idIntro,.rules-title,.dash-close,.gd-x,.dash-h,.hm-s,.hm-d,.gd-sec summary,.gd-btn,.ed-f span,.rutGrid button,.rm-actions button,.agendaRow,.agendaRow small){color:var(--text)}
+:root[data-skin=original] :is(#rules-panel.open,#node-sheet.sandSheet) :is(input,textarea,select,.dash-top,.gd-sec,.gd-feat,.hm-row,.idIntro){background:var(--bg2);color:var(--text)}
+:root[data-skin=original] :is(.homeSwitch,.agendaTabs) [aria-pressed=true],:root[data-skin=original] .roadBottom .rm-chip[aria-pressed=true],:root[data-skin=original] #rules-btn[aria-expanded=true]{background:#382713;color:#fff3db}
+:root[data-skin=original] .roadBottom .rm-chip[aria-pressed=true] .ct{color:#fff3db}
+:root[data-skin=original] #tab-home .seasonHub .a2Hero{background:none}
+:root[data-skin=original] .statsCluster .trendPlot{--text:#fff0d2;--muted:#ebddca;--muted2:#ddc09c;--grid:#ffffff26;--bg2:#31251e;--bg3:#211a15;--c-text:#87c8ff;--a-text:#ff97b5;--t-text:#ffcb61;background:#211a15;color:var(--text)}
+:root[data-skin=original] .insights .dist-b{background:#b99769}
+:root[data-skin=original] .insights .dist-b b{background:#25190e}
+:root[data-skin=original] .statsCluster .tile{background:#f9e9c9;color:var(--text)}
+:root[data-skin=original] .statsCluster .tile-v{color:var(--text)}
+:root[data-skin=original] .manager .hubTabs button[aria-pressed=true]{color:#21170c}
+.weekCluster{margin:0 0 14px;border-radius:18px;overflow:hidden}
+.weekCluster>.a2Hero{margin:0;border-radius:0}
+:root[data-skin=original] .weekCluster .insights{--text:#2e200c;--muted:#50381d;--muted2:#553e23;--gold:#77420a;--gold2:#693708;--bg:#f4dcad;--bg2:#fceccd;--bg3:#eedbb9;--border2:#987a53;--border3:#735434;color:var(--text);background:#e3c89e}
+.insights .byGoal summary{padding:12px 0;font-size:13px;cursor:pointer}
+.insights .dgrow .hm-t,.insights .dgrow .hm-s,.insights .dgrow .hm-d{color:var(--text)}
+.insights .dg text{fill:var(--muted)}
+:root[data-skin=original] .statsCluster{background:#f1dcb4}
+:root[data-skin=original] .statsCluster .tile :is(.tile-l,.tile-s){color:#503820}
+:root[data-skin=original] .statsCluster .tile-v{color:#25190c}
+:root[data-skin=original] .trendPlot .chart-tip{background:#342619;color:#fff0d2}
+:root[data-skin=original] #node-sheet.sandSheet{--accent-e9c975:#684317;--accent-f3ce78:#65390e;--accent-e3c987:#674017;--accent-e2bf61:#704414;--accent-e9ca83:#673b13;--accent-e8ca83:#673b13}
+:root[data-skin=original] #node-sheet.sandSheet :is(.habitActions button[data-action=delete],.habitActions button[data-action=purge],.ed-danger){color:#812611;background:#ffe6d4}
+:root[data-skin=original] #node-sheet.sandSheet :is(.manageTabs button[aria-pressed=true],#hb-new,.ns-btn:not(.ghost)){color:#fff7e6;background:#573613}
+:root[data-skin=original] #node-sheet.sandSheet .hubTabs button[data-hub][aria-pressed=true]{background:#422b12;color:#fff4d9}
+:root[data-skin=original] .dailyHub .agendaTabs button[aria-pressed=true]{color:#fff4d9}
+:root[data-skin=original] #rules-panel.open .gd-sec[open]{background:#ffefcd;padding-inline:10px;border-radius:12px}
+#node-sheet .manageTools,#node-sheet .hubTabs,.seasonHub .hm-row{min-width:0}
+#tab-home .dailyHub .wakeBox{margin-top:3px}
+:root[data-skin=original] .seasonHub .homeTools button:first-child{background:transparent;color:var(--muted);border:0;font-weight:500}
+:root[data-skin=original] .seasonHub .seasonGoal .rm-bar{background:#ccb083}
+:root[data-skin=original] .roadBottom .rm-chip .mini{background:#bba079}
+:root[data-skin=original] .statsCluster .tile-v span{color:#573b1c!important}
+
+</style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./lambda-192-f897b009.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
 <div class="dash-overlay" id="dash-overlay" aria-hidden="true">
@@ -1284,12 +1408,12 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.18</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.19</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
 </div>
-<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button>    <button type="button" id="cloudBadge" aria-haspopup="dialog" onclick="openGoogle()"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.6 9a5 5 0 0 1-.6 10Z"/></svg><span>Google</span></button><button onclick="rmOpenIds()">Gestionar</button>    <button class="rules-btn" id="rules-btn" aria-label="Guía y reglas" aria-expanded="false" aria-controls="rules-panel" onclick="toggleRules()"><span class="rb-ic" aria-hidden="true">✦</span> Guía<span class="fullGuide"> y reglas</span></button><button id="quickCreate">＋ Objetivo</button><button type="button" id="a2Sync" onclick="openGoogle()" hidden></button></div><aside id="identityUpdateNotice" class="identityUpdateNotice" hidden aria-live="polite">
+<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button>    <button type="button" id="cloudBadge" aria-haspopup="dialog" onclick="openGoogle()"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.6 9a5 5 0 0 1-.6 10Z"/></svg><span>Google</span></button><button id="mainManage" onclick="rmOpenIds()">⚙ Gestionar</button>    <button class="rules-btn" id="rules-btn" aria-label="Guía y reglas" aria-expanded="false" aria-controls="rules-panel" onclick="toggleRules()"><span class="rb-ic" aria-hidden="true">✦</span> Guía<span class="fullGuide"> y reglas</span></button><button type="button" id="a2Sync" onclick="openGoogle()" hidden></button></div><aside id="identityUpdateNotice" class="identityUpdateNotice" hidden aria-live="polite">
  <strong id="identityUpdateTitle">Actualización de Identity</strong>
  <p id="identityUpdateStatus"></p>
  <div><button type="button" id="identityApplyUpdate" hidden>Actualizar ahora</button><button type="button" id="identityUpdateLater">Cerrar</button></div>
@@ -1309,6 +1433,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 </dialog>
 <div class="rules-panel" id="rules-panel">
   <div class="gd-top"><div class="rules-title">Guía de Identity</div><button type="button" class="gd-x" onclick="toggleRules()" aria-label="Cerrar la guía">✕</button></div>
+  <div class="manageLesson"><b>⚙ Gestionar · Tu centro de edición</b><p>Elegí Identidades, Hábitos, Hitos u Objetivos para crear y editar. Abrí Ajustes para cambiar tu rutina, apariencia y conexión con Google.</p><button class="ns-btn" onclick="toggleRules();rmOpenIds()">Explorar Gestionar →</button></div>
   <button type="button" class="a2Start" onclick="guideFocus()">◎ Aprendé a usar Concentración →</button>
 
   <div class="gamePromise"><p>No es una lista de tareas: es el mapa de <b>quién querés llegar a ser</b> y la prueba, día a día, de que vas en esa dirección.</p>
@@ -1317,17 +1442,17 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
   <div class="gd-h2">De tu identidad al Road map</div>
   <div class="gd-day">
     <div><b>1 · ¿En quién querés convertirte?</b><small>Definí de una a tres identidades. Con una alcanza para empezar. Por ejemplo, «Docente creativo». Tu identidad trasciende las temporadas. Podés sumar otra o cambiar su nombre en Gestionar → Identidades o con el lápiz junto a la leyenda de XP en Inicio.</small></div>
-    <div><b>2 · Elegí adónde querés llegar</b><small>En Road map → ＋ Objetivo, escribí qué querés lograr y cómo vas a reconocerlo. Por ejemplo, dar tu primera clase de inglés.</small></div>
+    <div><b>2 · Elegí adónde querés llegar</b><small>En ⚙ Gestionar → Objetivos → ＋ Objetivo, escribí qué querés lograr y cómo vas a reconocerlo. Por ejemplo, dar tu primera clase de inglés.</small></div>
     <div><b>3 · Definí qué va a demostrar tu avance</b><small>Tocá ＋ Primer hito. Podés empezar por «Tener lista una clase de prueba». Dividí el trabajo en misiones, como preparar una actividad y ensayarla.</small></div>
     <div><b>4 · Elegí cómo sostener el cambio</b><small>En ese objetivo, tocá ＋ Hábito o vinculá uno que todavía no tenga objetivo. Por ejemplo, practicar la explicación 15 minutos tres veces por semana. Registrá cada práctica y marcá el hito cuando la clase esté lista.</small></div>
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.18</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.19</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
-    Podés definir qué hitos requieren completar otros antes de avanzar. Tocá un hito para ver el detalle y registrarlo; con <b>＋ Objetivo</b>, <b>＋ Hito</b> y <b>Editar</b> armás los tuyos, con pesos, fechas, requisitos y misiones. “Siguiente acción” te sugiere qué conviene hacer ahora.<br><br>
+    Podés definir qué hitos requieren completar otros antes de avanzar. Tocá un hito para ver el detalle y registrarlo; con <b>Gestionar → Objetivos</b>, <b>＋ Hito</b> y <b>Editar</b> armás los tuyos, con pesos, fechas, requisitos y misiones. “Siguiente acción” te sugiere qué conviene hacer ahora.<br><br>
     <span class="gd-key"><i class="k-av">▶</i> dorado: disponible</span>
     <span class="gd-key"><i class="k-great">!</i> azul: hito hecho</span>
     <span class="gd-key"><i class="k-bri">!!</i> turquesa: hito cercano a la meta</span>
@@ -1339,17 +1464,18 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
   <p>El porcentaje del objetivo depende del peso y el avance de sus hitos. Si un hito pesa el doble, cuenta el doble. Las misiones dan Progress XP y te ayudan a prepararlo.</p>
   <p><b>Hábito asociado.</b> Cada registro muestra tu constancia. El hito simple se completa por separado, cuando conseguís el resultado.</p>
   <p><b>Hito de tipo Contador.</b> Si el resultado es completar 10 prácticas, cada repetición mueve el mapa. Registrala una sola vez, desde el contador o su hábito vinculado.</p>
-  <p>Para cambiar la asociación de un hábito independiente, abrí Hábitos → Editar → Objetivo asociado. Conservás el historial.</p></div></details>
+  <p>Para cambiar la asociación de un hábito independiente, abrí Hábitos → XP → Editar hábito → Objetivo asociado. Conservás el historial.</p></div></details>
   <details class="gd-sec"><summary><span class="gd-ic">⚡</span>Dos tipos de XP</summary><div class="gd-body">
     <b>Progress XP</b> premia <i>resultados</i>: misión chica +5, importante +15, hito +50 (× su peso) y objetivo completo +100, una sola vez cada uno. Los valores se editan tocando la tarjeta.<br><br>
     <p><b>Discipline XP</b> mide la constancia. Incluye registros, calidad, bonos de racha y penalidades. Cada repetición independiente suma la base de XP. Si el contador está vinculado a un hábito, cuenta el hábito una sola vez. Ajustá los valores en Gestionar → Hábitos → Descansos y XP.</p>
     <p><b>Identidades.</b> En Inicio, cada color identifica una de tus identidades. La línea continua representa Progress XP y la discontinua Discipline XP. Tocá una tarjeta para explorar los últimos 7 o 30 días o todo el historial. Hábitos muestra solo Discipline XP.</p>
     <p><b>Rangos.</b> Se suman ambas XP de la identidad a lo largo de todas las temporadas. Aprendiz empieza en 125 XP, Practicante en 400, Comprometido en 1.000, Disciplinado en 2.100, Maestro en 3.750 y Ascendido en 6.000. Cada hábito tiene su propio rango por Discipline XP. El nivel del Road map y los emblemas siguen ligados a Progress XP.</p>
-    <p><b>Revisión.</b> Ves el cambio neto de cada identidad durante la semana y el acumulado hasta la fecha. Los porcentajes y su variación en puntos porcentuales (pp) miden avance del plan.</p>
+    <p><b>Revisión.</b> Las barras muestran la XP neta de cada semana y la línea cuenta los hitos logrados. Tocá la leyenda para consultar los valores de las ocho semanas.</p>
   </div></details>
-  <details class="gd-sec" id="gd-week"><summary><span class="gd-ic">📆</span>Revisión, previsión y notas</summary><div class="gd-body">En <b>Revisión</b>, compará hitos, repeticiones y días de práctica de los hábitos actualmente vinculados. Un día puede aparecer en ambos registros si practicaste y avanzaste en el mapa. Agregá hitos o misiones a cada bloque de la próxima semana. Escribí notas con enlaces y anotá qué funcionó y qué cambiarías. <b>Copiar mi estado</b> reúne todo en un resumen.</div></details>
+  <details class="gd-sec"><summary>Despertar y registro de hábitos</summary><div class="gd-body">En el perfil personal, abrí Tu día → Hoy o Concentración. Poner música, poner ropa y bañarte marcan solo el paso de la mañana. Dreams se registra como hábito y Postura abre el programa del día. Al terminar, revisá el check en Tu rutina. Para cambiar un registro, tocá la XP del hábito y elegí Registrar o Editar hábito.</div></details>
+  <details class="gd-sec" id="gd-week"><summary><span class="gd-ic">📆</span>Revisión, previsión y notas</summary><div class="gd-body">En <b>Revisión</b>, compará ocho semanas, comprobá tus días activos y revisá los objetivos en el gráfico de diagnóstico. Agregá hitos o misiones a cada bloque de la próxima semana. Escribí notas con enlaces y anotá qué funcionó y qué cambiarías. <b>Copiar mi estado</b> reúne todo en un resumen.</div></details>
   <details class="gd-sec"><summary><span class="gd-ic">📅</span>Temporadas y diagnóstico</summary><div class="gd-body">
-    La <b>temporada</b> define el período, cómo repartís tu esfuerzo entre áreas (editable) y qué objetivos forman parte de ese período. Inicio te muestra si el esfuerzo real coincide con lo previsto.<br><br>
+    La <b>temporada</b> define el período, cómo repartís tu esfuerzo entre áreas (editable) y qué objetivos forman parte de ese período. En Revisión, Progreso estratégico compara el esfuerzo real con lo previsto.<br><br>
     El <b>diagnóstico</b> compara el avance del mapa con la constancia de los últimos 14 días. Cada día con actividad en el mapa o práctica de un hábito activo vinculado cuenta una sola vez. Podés ajustar los umbrales.
   </div></details>
   <details class="gd-sec"><summary>Temporada, objetivos y próximas acciones</summary><div class="gd-body"><p>En Inicio, debajo de tus identidades, tocá el título de la temporada para editar la temporada o consultar su balance. Alterná entre objetivos y Próximas acciones. El lápiz edita el objetivo y su nombre abre el Road map. Para destacarlo, marcá Prioridad alta y guardá. Aparece en Inicio aunque todavía no tenga hitos ni fecha.</p><p>Primero ves todos los objetivos activos de prioridad alta. También aparecen los de la temporada vigente, identificados con “En temporada”. Si no hay ninguno de los dos grupos, Inicio muestra hasta tres objetivos por prioridad. Los archivados se ocultan.</p></div></details>
@@ -1373,11 +1499,11 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
   <p>En <b>Elegir mis colores</b> podés cambiar el fondo, el acento y cada identidad. Las señales de calidad y alerta mantienen sus propios colores. La app ajusta el contraste. Tocá <b>Guardar estilo</b> para este perfil o <b>Cancelar</b> para descartar la prueba.</p>
   <p>Para restablecer todo, tocá <b>Volver al diseño original</b> y guardá.</p></div></details>
   <details class="gd-sec"><summary>Editar, duplicar y organizar hábitos</summary><div class="gd-body">
-  <p><b>Gestionar</b> abre Identidades. A la derecha están Hábitos, Hitos y Objetivos. En Identidades, tocá un nombre para editarlo y guardá los cambios. El signo − permite quitar una identidad sin actividad. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>Para los hábitos también podés entrar desde Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
+  <p><b>Gestionar</b> abre Identidades. También podés abrir Hábitos, Hitos, Objetivos y Ajustes desde ahí. En Identidades, tocá un nombre para editarlo y guardá los cambios. El signo − permite quitar una identidad sin actividad. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>Para los hábitos también podés entrar desde Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
   <p>Al cambiar la frecuencia o los días de descanso, elegí desde hoy o desde el próximo lunes. Los días anteriores mantienen su regla. En los hábitos de rutina, desmarcá la frecuencia automática para elegirla a mano.</p>
   <p>El menú <b>Descansos y XP</b> reúne esos ajustes. Volver conserva tu búsqueda. La app recuerda la última pestaña del perfil.</p></div></details>
   <details class="gd-sec"><summary>Archivar, eliminar y recuperar</summary><div class="gd-body">
-  <p>En <b>Hábitos → •••</b> o en <b>Gestionar</b>, elegí una acción. Para varios hábitos, tocá <b>Seleccionar</b>, marcá los nombres y elegí la acción.</p>
+  <p>En <b>Hábitos → XP → Más opciones</b> o en <b>Gestionar</b>, elegí una acción. Para varios hábitos, tocá <b>Seleccionar</b>, marcá los nombres y elegí la acción.</p>
   <p><b>Archivar</b> conserva XP e historial. Para retomarlo, abrí Archivados → Reactivar.</p>
   <p><b>Eliminar</b> lo mueve a la papelera y deja de sumar XP. <b>Recuperar</b> lo devuelve a su lista anterior. <b>Borrar para siempre</b> elimina su historial del perfil. Los objetivos e hitos se conservan.</p></div></details>
   <details class="gd-sec"><summary>Cantidades, calidad y correcciones</summary><div class="gd-body">
@@ -1444,7 +1570,11 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div class="tabpanel" id="tab-home" role="tabpanel" aria-labelledby="tb-home"></div>
 <div class="tabpanel" id="tab-roadmap" role="tabpanel" aria-labelledby="tb-roadmap" hidden></div>
 <div class="tabpanel" id="tab-habits" role="tabpanel" aria-labelledby="tb-habits" hidden>
-<h2 class="a2Page">Hábitos</h2><div class="daily-bar a2Hero">
+<h2 class="a2Page">Hábitos</h2><div class="identity-grid" id="identity-grid"></div>
+<div class="id-hint" id="hab-audit" role="status"></div>
+<div class="id-hint">Tocá una identidad o la XP de un hábito para ver su evolución, registrar y editar.</div>
+
+<div class="joinedHab"><div class="daily-bar a2Hero">
   <div class="daily-header">
     <span class="daily-label">Progreso de hoy</span>
     <span class="daily-count" id="daily-count"></span>
@@ -1452,14 +1582,10 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
   <div class="daily-pb"><div class="daily-pf" id="daily-pf" style="width:0%"></div></div>
 </div>
 
-<div class="hab-btns"><button type="button" class="hab-open" id="hab-open">Gestionar hábitos ›<small>Editar, archivar o eliminar</small></button><button type="button" class="hab-open" id="rest-open">Descanso y recuperación ›<small>Pausas, descansos y registros anteriores</small></button></div>
+<div class="habBottom"><button type="button" id="rest-open">Descanso y recuperación ›</button>
 <div class="rest-banner" id="rest-banner" hidden></div>
-<div class="identity-grid" id="identity-grid"></div>
-<div class="id-hint" id="hab-audit" role="status"></div>
-<div class="id-hint">Tocá una identidad o la XP de un hábito para ver su evolución.</div>
-
-<div class="debt-panel" id="debt-panel"></div>
-
+<details><summary>Penalidades <span id="penCount"></span></summary><div class="debt-panel" id="debt-panel"></div></details>
+<details><summary>Tu rutina <span id="wakeStatus"></span></summary><div id="habitRoutine"></div></details></div></div>
 <div id="habits-container"></div>
 </div>
 <div class="tabpanel" id="tab-stats" role="tabpanel" aria-labelledby="tb-stats" hidden></div>
@@ -1513,7 +1639,7 @@ function wireIconPicker(sheet){
    p.querySelector('summary').focus({preventScroll:true})
  }
 }
-const homeNames={start:'Primeros pasos',habits:'Hábitos',monday:'Aviso del lunes',debt:'Penalidades',strategy:'Progreso estratégico',discipline:'Disciplina',diagnosis:'Diagnóstico',settings:'Ajustes'}
+const homeNames={start:'Primeros pasos',monday:'Aviso del lunes',debt:'Penalidades',discipline:'Disciplina',settings:'Ajustes'}
 function homePrefs(cfg){
  const keys=Object.keys(homeNames),known=k=>keys.includes(k)
  return {order:[...new Set([...(Array.isArray(cfg?.order)?cfg.order.filter(known):[]),...keys])],hidden:Array.isArray(cfg?.hidden)?cfg.hidden.filter(known):[]}
@@ -1610,6 +1736,7 @@ function drawFocus(){
  const expanded=host.querySelector('#doneFocus')?.open,moreOpen=host.querySelector('#morePlan')?.open
  host.innerHTML=`<div class="focusHead"><span>◎ Concentración</span><button id="endFocus">Salir</button></div>
  <p class="focusDate">${esc(fmtD(td))} · Temporada</p><h1>${esc(seasonNow()?.name||'Sin temporada')}</h1>
+ ${wakeHTML()}
  <div id="focusTabs" role="group" aria-label="Vista de concentración"><button data-pane="map" aria-pressed="${map}">Próximas acciones</button><button data-pane="hab" aria-pressed="${!map}">Hábitos · ${done.length}/${list.length}</button></div>
  ${map?`${current?`<section class="a2Hero">
  <div class="a2Label">Ahora · ${esc(current.g.name)}</div>
@@ -2329,28 +2456,15 @@ function habitRow(h,td,k,indented){
   const isDone=d.hist.includes(td);
   const s=calcStreak(d.hist,h.f);
   const pts=habitXP(h);
-  const tr=trendOf(r=>habitXP(h,r));
+
   const rk=getRank(pts,HABIT_RANKS);
   const nxt=getNext(pts,HABIT_RANKS);
   const pr=progress(pts,rk,nxt);
-  const sh=getShields(d.hist,h.f);
   const todayQ=isDone?d.qualityLog?.[td]:null;
   const showPicker=activePicker===h.id&&!isDone;
 
   const wrap=document.createElement('div');
   if(indented)wrap.style.marginLeft='20px';
-
-  // Shields
-  let shieldHTML='';
-  if(sh){
-    const icons=Array.from({length:sh.total},(_,i)=>
-      `<span style="font-size:11px;opacity:${i<sh.remaining?1:0.18}">🛡</span>`
-    ).join('');
-    const lbl=(sh.remaining===0&&sh.completions<sh.freq)
-      ?`<span style="font-size:10px;color:#e84040;font-weight:600">¡Hazlo ya!</span>`
-      :`<span style="font-size:10px;color:var(--muted2)">${sh.completions}/${sh.freq} esta sem</span>`;
-    shieldHTML=`<div style="display:flex;align-items:center;gap:3px;margin-top:3px;flex-wrap:wrap">${icons} ${lbl}</div>`;
-  }
 
   // Blunder warning: show if blunder was detected today or yesterday
   const yd=yesterday();
@@ -2385,19 +2499,13 @@ function habitRow(h,td,k,indented){
   if(badge)nameRow.appendChild(badge);
 
   item.innerHTML=`
-    <div class="checkbox ${isDone?'checked '+k:''}"></div>
+    <button type="button" class="checkbox ${isDone?'checked '+k:''}" aria-pressed="${isDone}" aria-label="Marcar ${esc(habitTitle(h))}"></button>
     <div class="habit-info">
-      <div class="habit-meta">
-        <span style="opacity:0.7">${h.f}${esc(habLinkTxt(h.id))}</span>
-        <span class="habit-rank-tag rank-tag-${k}">${rk.n}</span>
-      </div>
-      ${shieldHTML}
       ${blunderHTML}
       ${debtHTML}
     </div>
     <div class="habit-right" role="button" tabindex="0" aria-label="Ver dashboard de ${esc(habitTitle(h))}">
       <div class="habit-pts ${k}">${pts} <small>XP</small><span class="chev">›</span></div>
-      ${trendBadge(tr,true)}
       ${s>0?`<div class="habit-streak">${s}d</div>`:''}
       ${pts>0&&nxt?`<div class="habit-streak-bar"><div class="habit-streak-fill streak-fill-${k}" style="width:${pr}%"></div></div>`:''}
     </div>
@@ -2405,34 +2513,16 @@ function habitRow(h,td,k,indented){
   // Insert name row at top of habit-info
   const info=item.querySelector('.habit-info');
   info.insertBefore(nameRow,info.firstChild);
-  const meta=habMeta(h.id),amount=d.entries?.[today()]?.amount
-  const goal=areaOf(meta.goal)
-  if(goal&&!goal.archived){
-    const jump=document.createElement('button')
-    jump.className='goalJump';jump.textContent='↗ '+goal.name
-    jump.onclick=e=>{e.stopPropagation();goRoadmap(goal.id)}
-    info.appendChild(jump)
-  }
-  for(const [label,fn] of [[meta.target?((amount??(isDone?meta.target:0))+'/'+meta.target+' '+meta.unit):'Registro',logDay],['Editar',rmOpenEdHab]]){
-    const b=document.createElement('button');b.className='quickBtn';b.textContent=label
-    b.onclick=e=>{e.stopPropagation();fn(h.id)};info.appendChild(b)
-  }
-
   item.addEventListener('click',e=>{
     if(e.target.closest('.habit-right')){e.stopPropagation();openHabitDash(h.id);return;}
-    toggle(h.id);
+    if(e.target.closest('.checkbox')){
+      if(d.entries?.[td])return logDay(h.id)
+      toggle(h.id)
+    }else openHabitDash(h.id)
   });
   const hr=item.querySelector('.habit-right');
   hr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openHabitDash(h.id);}});
   wrap.appendChild(item);
-  const more=document.createElement('button')
-  more.type='button';more.className='quickBtn moreHabit';more.textContent='•••'
-  more.setAttribute('aria-label','Más opciones de '+h.name);more.setAttribute('aria-expanded','false')
-  const options=document.createElement('div');options.className='habitActions inlineOptions';options.hidden=true
-  options.innerHTML='<button data-action="archive">Archivar</button><button data-action="delete">Eliminar</button>'
-  more.onclick=e=>{e.stopPropagation();options.hidden=!options.hidden;more.setAttribute('aria-expanded',String(!options.hidden))}
-  options.onclick=e=>{if(e.target.dataset.action)manageHabit(e.target.dataset.action,[h.id])}
-  info.appendChild(more);wrap.appendChild(options)
   if(showPicker){
     wrap.appendChild(buildQualityPicker(h.id));
     if(BRILLIANT_CRIT[h.id]){
@@ -2870,6 +2960,10 @@ function renderHabitDash(){
       <div class="dash-meter-track"><div class="dash-meter-fill" style="width:${pr}%"></div></div>
     </div>
 
+    ${wakeProperty(h.id)}<div class="habitControls"><button class="ns-btn" id="dashLog">Registrar</button><button id="dashEdit" class="ed-add">Editar hábito</button></div>
+    <div class="ns-note">${esc(h.f)}${esc(habLinkTxt(h.id))}</div>
+    ${areaOf(habMeta(h.id).goal)&&!areaOf(habMeta(h.id).goal).archived?`<button class="ed-add" id="dashGoal">↗ ${esc(areaOf(habMeta(h.id).goal).name)}</button>`:''}
+    <details class="habitExtra"><summary>Más opciones</summary><button class="ed-add" data-manage="archive">Archivar</button><button class="ed-danger" data-manage="delete">Eliminar</button></details>
     ${debtSection}
 
     <div class="dash-range" role="group" aria-label="Rango de tiempo">
@@ -2919,7 +3013,7 @@ function renderHabitDash(){
     <div class="dash-card">
       <div class="dash-h"><span>Últimas 5 semanas</span><span style="text-transform:none;letter-spacing:0">color = calidad</span></div>
       <div class="cal-h">${['L','M','M','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}</div>
-      <div class="cal">${cal}</div><p class="ns-note">Tocá una fecha para editar el registro.</p><button id="dashEdit" class="ed-add">Editar hábito</button>
+      <div class="cal">${cal}</div><p class="ns-note">Tocá una fecha para editar el registro.</p>
     </div>
 
     ${weeksHTML}
@@ -2942,6 +3036,12 @@ function renderHabitDash(){
   wireDebtRows(sheet);
 
   sheet.querySelectorAll('[data-logday]').forEach(b=>b.onclick=()=>{closeDash();logDay(h.id,b.dataset.logday)})
+  const goalLink=sheet.querySelector('#dashGoal')
+  if(goalLink)goalLink.onclick=()=>{closeDash();if(inFocus)leaveFocus();goRoadmap(habMeta(h.id).goal)}
+  const wakeButton=sheet.querySelector('[data-morning]')
+  if(wakeButton)wakeButton.onclick=()=>{closeDash();morningStep(h.id)}
+  sheet.querySelector('#dashLog').onclick=()=>{closeDash();logDay(h.id)}
+  sheet.querySelectorAll('[data-manage]').forEach(b=>b.onclick=()=>{closeDash();manageHabit(b.dataset.manage,[h.id])})
   sheet.querySelector('#dashEdit').onclick=()=>{closeDash();rmOpenEdHab(h.id)}
   const subPts=i=>{
     if(i===0)return 'punto de partida';
@@ -2988,10 +3088,11 @@ function wireHover(host,n,xAt,onIdx,info,L,pw){
   });
 }
 
-function drawLine(host,dates,vals,subAt,nxt,unit,thrLabel){
+function drawLine(host,dates,vals,subAt,nxt,unit,thrLabel,series=[]){
   const W=Math.max(260,host.clientWidth||320),H=190,L=36,R=16,T=14,B=24;
   const pw=W-L-R,ph=H-T-B,n=vals.length;
-  let mn=Math.min(0,...vals),mx=Math.max(1,...vals);
+  const limits=series.flatMap(row=>row.values)
+  let mn=Math.min(0,...vals,...limits),mx=Math.max(1,...vals,...limits);
   if(nxt&&nxt.m<=Math.max(mx*1.8,mx+15))mx=Math.max(mx,nxt.m);
   const ticks=niceTicks(mn,mx,4),lo=ticks[0],hi=ticks[ticks.length-1];
   const X=i=>L+(n>1?i*pw/(n-1):pw/2),Y=v=>T+ph-(v-lo)/(hi-lo)*ph;
@@ -3018,6 +3119,7 @@ function drawLine(host,dates,vals,subAt,nxt,unit,thrLabel){
 
   host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
       ${grid}${thr}
+      ${series.map((r,j)=>`<polyline points="${r.values.map((v,i)=>X(i)+','+Y(v)).join(' ')}" stroke="${r.color}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="${['none','6 2','2 2'][j]}"/>`).join('')}
       <path d="${area}" fill="${color}" opacity=".1"/>
       <path d="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       ${xl}
@@ -3109,6 +3211,13 @@ function render(){drawFocus();
 
   document.getElementById('identity-grid').innerHTML=identityCards(true)
   renderDebtPanel();renderRestBanner();
+  document.getElementById('penCount').textContent=pendingDebts().length
+  const rc=document.getElementById('habitRoutine')
+  rc.innerHTML=wakeHTML(true)+rutCardHTML();wireRut(rc)
+  const fold=rc.querySelector('details.wakeBox')
+  if(fold)fold.ontoggle=()=>{if(fold.isConnected){if(fold.open)expandedPanels.add('wake');else expandedPanels.delete('wake')}}
+  const morning=wakeRows()
+  document.getElementById('wakeStatus').textContent=morning.length&&morning.every(r=>r.done)?'✓ Despertar':''
 
   // Daily progress
   const AH=activeHabits();
@@ -3126,7 +3235,7 @@ function render(){drawFocus();
   container.innerHTML='';
   document.querySelector('.daily-bar').style.display=AH.length?'':'none';
   if(!AH.length){container.innerHTML='<div class="rm-empty">No hay hábitos activos.<button class="ns-btn" onclick="rmOpenEdHab()">＋ Crear hábito</button><button class="ed-add" onclick="rmOpenHabs();manager.view=habitBin().length?&quot;bin&quot;:&quot;arch&quot;;showManager()">Ver archivados y papelera</button></div>';return;}
-  {const rc=document.createElement('div');rc.innerHTML=rutCardHTML();container.appendChild(rc.firstElementChild);wireRut(container);}
+
   activeKeys().forEach(k=>{
     const isC=collapsed[k];
     const sec=document.createElement('div');
@@ -3444,10 +3553,7 @@ const TAB_IDS=['home','roadmap','habits','stats','week'];
 function syncTabs(){document.getElementById('tb-habits').hidden=false}
 function tabOrder(){return TAB_IDS.filter(t=>!document.getElementById('tb-'+t).hidden);}
 function setTab(name,noScroll){
-  const quick=document.getElementById("quickCreate")
-  const planning=name==='home'||name==='roadmap'
-  quick.textContent=planning?'＋ Objetivo':'＋ Hábito'
-  quick.onclick=()=>{if(planning){goRoadmap();rmOpenEdGoal()}else rmOpenEdHab('')}
+  document.body.classList.toggle('innerPage',name!=='home')
   syncCustomHabits();
   syncTabs();
   if(!tabOrder().includes(name))name='home';
@@ -3462,18 +3568,18 @@ function setTab(name,noScroll){
 }
 function initTabs(){
   document.querySelectorAll('.tabbar [role=tab]').forEach(b=>{
-    b.onclick=()=>setTab(b.dataset.tab);
+    b.onclick=()=>{if(b.dataset.tab==='roadmap')rmPick('');setTab(b.dataset.tab)};
     b.onkeydown=e=>{
       const order=tabOrder();let i=order.indexOf(curTab);
       if(e.key==='ArrowRight')i=(i+1)%order.length;else if(e.key==='ArrowLeft')i=(i+order.length-1)%order.length;else return;
-      e.preventDefault();setTab(order[i]);document.getElementById('tb-'+order[i]).focus();
+      e.preventDefault();if(order[i]==='roadmap')rmPick('');setTab(order[i]);document.getElementById('tb-'+order[i]).focus();
     };
   });
   setTab(db.getItem('lastTab')||'roadmap',true);
 }
 
 // ── Road map: pantalla ───────────────────────────────────
-let rmArea=(function(){try{return db.getItem('tgc_rm_area')||'';}catch(e){return '';}})();
+let rmArea='';
 let rmShowArch=false,rmViewingDone=false;
 function roadComplete(g){
   return !!g&&g.ms.length>0&&g.ms.every(rmIsDone);
@@ -3523,13 +3629,10 @@ function renderRoadmap(){
   const pending=[],completed=[];
   for(const g of goals)(roadComplete(g)?completed:pending).push(g);
   let a=goals.find(g=>g.id===rmArea);
-  if(!a||(roadComplete(a)&&!rmViewingDone&&pending.length)){
-    a=pending[0]||completed[0];
-    if(a)rmPick(a.id);
-  }
+  if(!a||(roadComplete(a)&&!rmViewingDone&&pending.length)){rmArea='';a=null}
   if(!roadComplete(a))rmViewingDone=false;
   const tot=rmTotalPct(),avail=activeMs().filter(t=>rmStatus(t)==='avail').length;
-  const nx=nextActions(activeMs().length).find(x=>x.g.id===a?.id),arch=GSTATE.goals.filter(g=>g.archived);
+  const ranked=nextActions(activeMs().length),nx=ranked.find(x=>x.g.id===a?.id),arch=GSTATE.goals.filter(g=>g.archived);
   const xp=xpSum(),lv=xpLevel(xp),td0=today(),mon0=weekMonday(td0),wkx=xpSum(e=>e.d>=mon0&&e.d<=td0);
   const dis=disciplineTotal(),disW=dis-disciplineTotal(addDays(mon0,-1));
   const points=`
@@ -3540,19 +3643,23 @@ function renderRoadmap(){
     `;
   const head=`<h2 class="a2Page">Road map</h2><div class="rm-sum"><span>Avance del plan</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
     <div class="rm-bar" style="--ik:var(--gold)"><i style="width:${tot}%"></i></div>
+    <section class="joinedRoad"><div class="roadTop">
+    ${!a?`<div class="a2Label">Siguientes acciones</div>${ranked.slice(0,3).map(x=>`<button class="tinyNext" data-open="${esc(x.m.id)}">${esc(x.m.title)} <small>${esc(x.g.name)} ›</small></button>`).join('')||'Sin acciones disponibles'}`:''}
     ${nx?`<button type="button" class="rm-next a2Hero" data-open="${esc(nx.m.id)}"><small>Siguiente acción</small>${esc(nx.m.title)}<span>${esc(nx.g.name)} · ${esc(nx.label)}${nx.m.min?' · ~'+nx.m.min+' min':''}</span><b class="a2Go">Abrir hito →</b></button>`:''}
+    ${a&&!nx?`<div class="a2Label">${roadComplete(a)?'Objetivo completado':'Sin acciones disponibles'}</div>`:''}
+    </div><div class="roadBottom">
     ${goals.length?`<div class="rm-sum" aria-live="polite"><span>Objetivos pendientes</span><span>${pending.length} de ${goals.length}</span></div>`:''}
     ${pending.length?chips(pending,'Objetivos pendientes'):completed.length?'<p class="ns-note">✓ Completaste todos tus objetivos activos.</p>':''}
     ${completed.length?`<details class="seasonMore" style="margin-bottom:16px" ${roadComplete(a)?'open':''}>
       <summary>✓ Objetivos completados · ${completed.length}</summary>
       ${chips(completed,'Objetivos completados')}
-    </details>`:''}`;
+    </details>`:''}</div></section>`;
   function chips(rows,title){
     return `<div class="rm-chips" role="group" aria-label="${title}">${rows.map(x=>{const p=rmAreaProg(x.id);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}</div>`;
   }
   let body='';
   if(!a){
-    body=`<div class="rm-empty">¿Qué cambio querés conseguir? Tocá ＋ Objetivo para empezar tu mapa.</div>`;
+    body=`<div class="rm-empty">${goals.length?'Elegí un objetivo para ver su mapa.':'Creá un objetivo en ⚙ Gestionar → Objetivos.'}</div>`;
   }else{
     const ap=rmAreaProg(a.id),dl=dueLabel(a.due,a.ms.length&&a.ms.every(rmIsDone));
     body=`
@@ -3568,14 +3675,14 @@ function renderRoadmap(){
     :`<div class="rm-empty">¿Qué resultado concreto te indicaría que avanzaste? Tocá ＋ Primer hito.</div>`}`;
   }
   const archHTML=arch.length?`<div class="rm-arch"><button type="button" id="rm-archtg" aria-expanded="${rmShowArch}">Archivados (${arch.length}) ${rmShowArch?'▴':'▾'}</button>${rmShowArch?arch.map(g=>`<button type="button" class="row" data-arch="${esc(g.id)}"><span>${esc(g.name)}</span><small>${rmAreaProg(g.id).pct}%</small></button>`).join(''):''}</div>`:'';
-  host.innerHTML=head+body+(a?habCardHTML(a.ms.filter(m=>m.count&&!m.locked),'Hitos con contador')+supportCard(a):'')+points+archHTML;
+  host.innerHTML=head+body+(a?supportCard(a):'')+points+archHTML;
   host.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.route))
   const peer=host.querySelector('#parallelRoad')
   if(peer)peer.onclick=()=>{const {finance,imports}=financePair(GSTATE);const other=a===finance?imports:finance;if(other)goRoadmap(other.id)}
   if(a)wireSupport(host,a)
   wireHabCard(host);
-  host.querySelectorAll('.rm-chip[data-area]').forEach(b=>b.onclick=()=>{rmPick(b.dataset.area);renderRoadmap();});
-  const nxb=host.querySelector('.rm-next');if(nxb)nxb.onclick=()=>rmOpenSheet(nxb.dataset.open);
+  host.querySelectorAll('.rm-chip[data-area]').forEach(b=>b.onclick=()=>{rmPick(rmArea===b.dataset.area?'':b.dataset.area);renderRoadmap();});
+  host.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.open));
 
   host.querySelector('#xp-open').onclick=rmOpenXp;
   const eg=host.querySelector('#rm-editgoal');if(eg)eg.onclick=()=>rmOpenEdGoal(a.id);
@@ -3662,6 +3769,8 @@ function rmDrawGraph(){
 let rmSheet=null;
 function rmShow(){
   const ov=document.getElementById('node-overlay');
+  const panel=document.getElementById('node-sheet')
+  panel.classList.toggle('sandSheet',!!(rmSheet?.gg||rmSheet?.habs||rmSheet?.beta&&panel.querySelector('#ns-title')?.textContent==='Perfiles locales'))
   ov.classList.add('open');ov.setAttribute('aria-hidden','false');
   document.body.classList.add('dash-open');
   const c=document.getElementById('ns-close');if(c){
@@ -3674,7 +3783,7 @@ function rmHide(){if(pendingIdentity){startIdentities();return}drawFocus();
   if(manager&&!rmSheet?.habs){showManager();return}
   const anchor=manager?.anchor
   manager=null
-  if(anchor){const el=document.getElementById('hm-habs');if(el)window.scrollBy(0,el.getBoundingClientRect().top-anchor.y)}
+  if(anchor){const el=document.querySelector('#tab-home [data-pref=habs]');if(el)window.scrollBy(0,el.getBoundingClientRect().top-anchor.y)}
   document.getElementById('node-sheet').onscroll=null
   const ov=document.getElementById('node-overlay');
   ov.classList.remove('open');ov.setAttribute('aria-hidden','true');
@@ -4267,7 +4376,16 @@ const hiddenHabits=()=>GSTATE.hiddenHabits??=[]
 function suppressed(id){
  return !!GSTATE.habitBin?.some(x=>x.c.id===id)||!!GSTATE.hiddenHabits?.some(x=>x.id===id)
 }
-const hubNames={ids:'Identidades',habits:'Hábitos',steps:'Hitos',goals:'Objetivos'}
+const hubNames={ids:'Identidades',habits:'Hábitos',steps:'Hitos',goals:'Objetivos',settings:'Ajustes'}
+function settingsRows(){
+ return `<button class="hm-row" type="button" onclick="window.lambdaRemindersOpen?.()"><span class="hm-t">🔔 Avisos inteligentes</span><span class="hm-s">Rachas, cuotas y registro diario</span></button><button class="hm-row" onclick="appearance()"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" data-pref="habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" data-pref="rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Pausas, descansos y registros anteriores</span></button><button type="button" class="hm-row" data-pref="ids"><span class="hm-t">Mis identidades</span><span class="hm-s">${activeKeys().map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" data-pref="gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" data-pref="rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" data-pref="ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" data-pref="reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button>`
+}
+function wireSettings(host){
+ const get=name=>host.querySelector('[data-pref="'+name+'"]')
+  get('habs').onclick=rmOpenHabs;get('rest').onclick=rmOpenRest;get('ids').onclick=rmOpenIds;get('gg').onclick=()=>{rmSheet={gg:true};rmRenderSheet();rmShow();};get('rut').onclick=rmOpenRut;
+  get('ex').onclick=()=>{loadExample();afterBulk();};
+  armBtn(get('reset'),'Tocar de nuevo: se borra todo',resetAll);
+}
 function hubHeader(){
  return `<div class="dash-top hubTop"><div class="ns-title" id="ns-title">Gestionar</div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button>
  <div class="hubTabs" role="group" aria-label="Qué querés gestionar">${Object.entries(hubNames).map(([key,title])=>`<button type="button" data-hub="${key}" aria-pressed="${manager.page===key}">${title}</button>`).join('')}</div></div>`
@@ -4335,7 +4453,7 @@ function hubRoad(sheet){
 }
 
 function rmOpenHabs(event,page='habits'){
- manager={page,positions:{},steps:{goalId:'',search:''},goals:{archived:false,search:''},anchor:event?.currentTarget?.id==='hm-habs'?{y:event.currentTarget.getBoundingClientRect().top}:null,view:'active',search:'',scroll:0,selected:new Set(),notice:'',multi:false}
+ manager={page,positions:{},steps:{goalId:'',search:''},goals:{archived:false,search:''},anchor:event?.currentTarget?.dataset?.pref==='habs'?{y:event.currentTarget.getBoundingClientRect().top}:null,view:'active',search:'',scroll:0,selected:new Set(),notice:'',multi:false}
  showManager()
 }
 function showManager(){
@@ -4419,6 +4537,12 @@ function refreshBackLabel(sheet){
 function rmRenderHabs(sheet){
  const state=manager
  sheet.className='dash-sheet manager'
+ if(state.page==='settings'){
+   sheet.innerHTML=hubHeader()+settingsRows()
+   sheet.querySelector('#ns-close').onclick=rmHide
+   wireSettings(sheet)
+   return
+ }
  if(state.page==='ids')return rmRenderIds(sheet)
  if(state.page!=='habits')return hubRoad(sheet)
  const lists={active:activeHabits(),arch:HABITS.filter(h=>isArch(h.id)),bin:habitBin().map(x=>x.c)}
@@ -4576,11 +4700,11 @@ const DIAG={
   stuck:['Sin actividad','Elegí un paso pequeño para retomar este objetivo.'],
   done:['Completado','Meta alcanzada.']
 };
-function diagOf(g){
-  const td=today(),from=addDays(td,-(DIAG_DAYS-1)),cfg=GSTATE.cfg.matrix;
+function diagOf(g,end){
+  const td=typeof end==="string"?end:today(),from=addDays(td,-(DIAG_DAYS-1)),cfg=GSTATE.cfg.matrix;
   const pct=goalPctAt(g,td),delta=pct-goalPctAt(g,addDays(from,-1)),days=goalActiveDays(g,from,td,true);
   const hiD=days>=cfg.dis,hiP=delta>=cfg.prog;
-  const st=g.ms.length&&g.ms.every(rmIsDone)?'done':hiD&&hiP?'ok':hiD?'busy':hiP?'irr':days||delta>0?'building':'stuck';
+  const st=g.ms.length&&pct>=100?'done':hiD&&hiP?'ok':hiD?'busy':hiP?'irr':days||delta>0?'building':'stuck';
   let pace='';
   if(st!=='done'&&g.due){
     const left=daysBetween(td,g.due);
@@ -5779,6 +5903,7 @@ function calCardHTML(){
  displayedAgenda=agendaRows()
  const active=tokenLive()&&GG.conn&&GG.cal
  return `<section class="hm-card agendaCard" aria-label="Tu día">
+ ${calDay==='hoy'?wakeHTML():''}
  <div class="agendaTabs">${[['hoy','Hoy'],['man','Mañana'],['week','7 días'],['tar','Pendientes']].map(([k,v])=>`<button data-view="${k}" aria-pressed="${calDay===k}">${v}</button>`).join('')}</div>
  <div class="agendaList">${displayedAgenda.map(rowMarkup).join('')||'<p class="ns-note">Sin actividades para esta vista.</p>'}</div>
  <div class="rm-actions"><button id="reserveSlot">${agendaOptions(true).length?'＋ Reservar tiempo':'Abrir Road map'}</button><button id="cal-r">${active?'Actualizar Google':'Configurar Google'}</button></div>
@@ -5798,7 +5923,7 @@ function focusCommitments(){
 
 function rmRenderGg(sheet){
   const legacy=legacyGoogle()
-  sheet.className='dash-sheet';
+  sheet.className='dash-sheet sandSheet';
   sheet.innerHTML=`<div class="dash-top"><div><div class="dash-kicker">AJUSTES</div><div class="ns-title" id="ns-title">Google y app</div></div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
     <p class="ns-desc">Calendar y Tasks se leen sin modificar Google. Drive guarda una copia por perfil. Al traerla se reemplaza el perfil actual, sin fusionar cambios.</p><p class="ns-note" id="syncDetail" role="status">${esc(syncLabel())} · Última copia ${clock15(GG.lastSync)}</p>
     <details class="gd-sec"><summary><span class="gd-ic">🔑</span>Cómo conseguir tu ID de cliente (una vez)</summary><div class="gd-body"><ol class="gg-steps">
@@ -5888,7 +6013,7 @@ function rmRenderGg(sheet){
 
 
 // ── Pantalla Inicio ──────────────────────────────────────
-function goRoadmap(gid){if(gid)rmPick(gid);setTab('roadmap');}
+function goRoadmap(gid){rmPick(gid||'');setTab('roadmap');}
 const homePanels={season:'goals',daily:'day'}
 const expandedPanels=new Set()
 function homeSwitch(section,label,panels){
@@ -6157,7 +6282,6 @@ function seasonCard(se,td){
  <div class="a2Hero">${cover}
  ${lead?`<div class="a2Next"><div class="a2Label">${scoped.length?'Siguiente acción':'Disponible fuera de temporada'}</div><strong>${esc(lead.m.title)}</strong>${lead.m.min?' · '+lead.m.min+' min':''}</div>`:''}
  <button id="focusStart" class="a2Start" data-id="${esc(lead?.m.id||'')}" onclick="openFocus(this.dataset.id)">◎ Concentración</button></div>
- <details class="a2Plan" data-more="planDetails" ${expandedPanels.has('planDetails')?'open':''}><summary>Compromisos y próximas acciones</summary>
  ${homeSwitch('season','Plan de temporada',[['goals',se?'Compromisos':'Objetivos'],['actions','Próximas acciones']])}
  <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
  ${pri.length?`<div class="dash-h" aria-live="polite"><span>Objetivos pendientes</span><span>${goals.length} de ${pri.length}</span></div>`:''}
@@ -6167,13 +6291,64 @@ function seasonCard(se,td){
  <div id="panel-actions" ${homePanels.season==='actions'?'':'hidden'}>
  ${seasonList(actions,'actions',['acción','acciones'])||'<p class="ns-note">Sin hitos disponibles por ahora.</p>'}
  <button class="hm-link seasonLink" id="hm-exp">Exportar a Notion ›</button></div>
- <div class="homeTools"><button onclick="organizeHome()">Organizar inicio</button></div></details>
+ <div class="homeTools"><button onclick="organizeHome()">Organizar inicio</button></div>
  </section>`
 }
+// Despertar shares the profile's daily log. No separate streak or penalty.
+function wakeRows(){
+ if(GSTATE.personal!==true)return []
+ const day=today(),habits=activeHabits(),log=GSTATE.rlog[day]?.wake||{}
+ const rows=[
+   ['music','Poner música','Music'],['dreams','Anotar sueños','Dreams'],
+   ['inner_self','Poner ropa','Inner self (us)'],[postureHabitId(),'Rutina de postura','Postura'],
+   ['skin','Bañarse','Skin']
+ ]
+ return rows.flatMap(([id,label,name],i)=>{
+   const habit=habits.find(h=>h.id===id)||habits.find(h=>h.name.trim().toLowerCase()===name.toLowerCase())
+   if(!habit||!D[habit.id]||pauseOn(habit.id,day))return []
+   const sub=i===0||i===2||i===4
+   const recorded=D[habit.id].hist.includes(day)
+   return [{id:habit.id,label,name:habit.name,sub,recorded,done:sub?!!log[habit.id]:recorded,post:i===3}]
+ })
+}
+function wakeHTML(routine=false){
+ const rows=wakeRows()
+ if(!rows.length)return ''
+ const done=rows.filter(x=>x.done).length,all=done===rows.length
+ const title=all?'✓ Despertar':'Despertar · '+done+'/'+rows.length
+ if(all&&!routine)return '<div class="wakeDone">✓ Despertar</div>'
+ const body=rows.map(x=>`<button type="button" class="wakeRow" data-morning-date="${esc(today())}" data-wake="${esc(x.id)}" aria-pressed="${x.done}"><span>${x.done?'✓':'○'}</span><span>${esc(x.label)}<small>${esc(x.name)}${x.post?' · Ver rutina':x.sub?' · Solo subhábito':''}</small></span>${x.post?'›':''}</button>`).join('')
+ return routine?`<details class="wakeBox" data-more="wake" ${expandedPanels.has('wake')?'open':''}><summary>${title}</summary>${body}</details>`:`<section class="wakeBox"><div class="a2Label">${title}</div>${body}</section>`
+}
+function wakeProperty(id){
+ const x=wakeRows().find(r=>r.id===id&&r.sub)
+ return x?`<button type="button" class="ed-add" data-morning aria-pressed="${x.done}">Despertar · ${x.done?'✓ ':'○ '}${esc(x.label)}</button>`:''
+}
+function morningStep(id){
+ const row=wakeRows().find(x=>x.id===id)
+ if(!row)return
+ if(row.post)return rmOpenRut('stretch')
+ const day=today()
+ if(!row.sub){
+   if(row.done||habMeta(id).target||D[id].entries?.[day])return logDay(id)
+   rutHab(id,true)
+ }else{
+   const log=rutRL(day).wake??={}
+   if(row.done)delete log[id]
+   else log[id]=true
+   saveGoals()
+ }
+ rmRefresh()
+}
+document.addEventListener('click',event=>{
+ const btn=event.target.closest('[data-wake]')
+ if(btn){if(btn.dataset.morningDate!==today())return rmRefresh();morningStep(btn.dataset.wake)}
+})
+
 function dailyCard(){
  return `<section data-home="daily" class="hm-card dailyHub" aria-label="Agenda y rutina">
  ${homeSwitch('daily','Vista diaria',[['day','Tu día'],['routine','Tu rutina']])}
- <div id="panel-routine" ${homePanels.daily==='routine'?'':'hidden'}>${dailyRoutine()}</div>
+ <div id="panel-routine" ${homePanels.daily==='routine'?'':'hidden'}>${wakeHTML(true)}${dailyRoutine()}</div>
  <div id="panel-day" ${homePanels.daily==='day'?'':'hidden'}>${calCardHTML()}</div></section>`
 }
 function dailyRoutine(){
@@ -6196,16 +6371,9 @@ function renderHome(){
   if(!GSTATE.goals.length&&!HABITS.length)html+=`<div data-home="start" class="hm-card"><div class="dash-h"><span>Cómo empezar</span></div><p class="ns-note" style="margin:0 0 8px">Elegí un objetivo que te acerque a quien querés ser. Elegí un hito que demuestre tu avance y un hábito que lo sostenga.</p><button type="button" class="ns-btn" id="em-goal">＋ Crear objetivo</button><button type="button" class="ed-add" id="em-hab">＋ Crear hábito</button><button type="button" class="ed-add" id="em-ex">Cargar un ejemplo</button></div>`;
   html='<section aria-label="Identidades" class="allIdentityXP">'+identityCards()+'</section>'+seasonCard(se,td)+dailyCard()+html
   html+=mondayHTML().replace('class="hm-card','data-home="monday" class="hm-card');
-  const linkedCard=habCardHTML(activeMs().filter(m=>m.count&&!m.locked&&!rmIsDone(m)&&rmStatus(m)!=='lock').slice(0,8),'Hábitos');
   const pendD=pendingDebts();
   if(pendD.length)html+=`<div data-home="debt" class="hm-card"><div class="dash-h"><span>⚖ Penalidades pendientes</span><span>${pendD.length}</span></div><div id="hm-debts">${pendD.map(x=>debtRowHTML(x,true,'')).join('')}</div><p class="ns-note">Tocá una para marcarla como saldada.</p></div>`;
-  // progreso estratégico
   if(se){
-    const st=seasonStats(se),sh=seasonShares(se);
-    html+=`<div data-home="strategy" class="hm-card"><div class="dash-h"><span>Progreso estratégico</span><span style="text-transform:none;letter-spacing:0">${st.exp?st.gain+'% de la temporada':'Sin compromisos'}</span></div>`+CAT_KEYS.map(c=>{
-      const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);
-      return `<div class="dist"><div class="dist-l"><span>${CATS[c][0]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;
-    }).join('')+`<div class="dash-note">Esfuerzo real (Progress XP + repeticiones) contra el reparto previsto (marca blanca). Son prioridades, no obligaciones.</div></div>`;
     const wk=weekMonday(td),reps=repsUpTo(td)-repsUpTo(addDays(wk,-1)),disW=disciplineTotal()-disciplineTotal(addDays(wk,-1));
     const ev=wkEvents();const act=datesInWeek(wk).filter(d=>d<=td&&ev[d]&&(ev[d].tasks.length||ev[d].habits.length)).length;
     html+=`<div data-home="discipline" class="hm-card"><div class="dash-h"><span>Disciplina</span></div><div class="dash-tiles" style="margin:0">
@@ -6214,27 +6382,14 @@ function renderHome(){
       <div class="tile"><div class="tile-l">Días con avance</div><div class="tile-v">${act}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / ${Math.max(1,datesInWeek(wk).filter(d=>d<=td).length)}</span></div><div class="tile-s">esta semana</div></div>
       <div class="tile"><div class="tile-l">Domingo</div><div class="tile-v" style="font-size:16px">${GSTATE.cfg.rest.on?'Libre':'Activo'}</div><div class="tile-s">no penaliza</div></div></div></div>`;
   }
-  // diagnóstico
-  const items=activeGoals().filter(g=>g.ms.length).map(diagOf).map((d,i)=>Object.assign(d,{n:i+1}));
-  html+=`<div data-home="diagnosis" class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+
-    items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pp en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
-    :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
-  html+=`<div data-home="settings" class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button class="hm-row" type="button" onclick="window.lambdaRemindersOpen?.()"><span class="hm-t">🔔 Avisos inteligentes</span><span class="hm-s">Rachas, cuotas y registro diario</span></button><button class="hm-row" onclick="appearance()"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Pausas, descansos y registros anteriores</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">${activeKeys().map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Google: Drive, Calendar y app</span><span class="hm-s">${GG.conn?'Conectado'+(GG.lastSync?' · última copia '+new Date(GG.lastSync).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'Sincronizar entre dispositivos y ver tu Calendar'}</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Cargar ejemplo</span><span class="hm-s">Suma objetivos y hábitos de muestra</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Reiniciar la app</span><span class="hm-s">Borra todo y empieza de cero</span></button></div>`;
-
- const singles=activeHabits().filter(h=>!habChain(h.id)?.length)
- if(linkedCard||singles.length)html+='<div data-home="habits">'+linkedCard+(singles.length?'<div class="hm-card"><div class="dash-h"><span>Hábitos diarios y semanales</span></div>'+singles.map(h=>{
- const m=habMeta(h.id),d=D[h.id],v=d?.entries?.[td]?.amount||0
- return `<button class="hm-row" data-local="${esc(h.id)}"><span class="hm-t">${esc(habitTitle(h))}</span><span>${d?.hist.includes(td)?'✓':isOff(h.id,td)?'Descanso':m.target?esc(v+' / '+m.target):'Registro'}</span></button>`
- }).join('')+'</div>':'')+'</div>'
+  html+=`<details data-home="settings" data-more="settings" class="quietSettings" ${expandedPanels.has('settings')?'open':''}><summary>⚙ Ajustes</summary>${settingsRows()}</details>`
   host.innerHTML=html;arrangeHome(host);wirePanels(host);const lambdaBanner=window.lambdaReminderBanner?.();if(lambdaBanner)(host.querySelector('[data-home="daily"]')||host.firstElementChild)?.insertAdjacentHTML('afterend',lambdaBanner)
-  host.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>logDay(b.dataset.local))
+
   const q=s=>host.querySelector(s);
-  wireHabCard(host);wireRut(host);wireMonday(host);wireCal(host);
+  wireRut(host);wireMonday(host);wireCal(host);
   const hd=q('#hm-debts');if(hd)wireDebtRows(hd);
   const ex=q('#hm-exp');if(ex)ex.onclick=rmOpenExport;
-  q('#hm-habs').onclick=rmOpenHabs;q('#hm-rest').onclick=rmOpenRest;q('#hm-ids').onclick=rmOpenIds;q('#hm-gg').onclick=()=>{rmSheet={gg:true};rmRenderSheet();rmShow();};q('#hm-rut').onclick=rmOpenRut;
-  q('#hm-ex').onclick=()=>{loadExample();afterBulk();};
-  armBtn(q('#hm-reset'),'Tocar de nuevo: se borra todo',resetAll);
+  wireSettings(host)
   const eg=q('#em-goal');if(eg)eg.onclick=()=>{goRoadmap();rmOpenEdGoal()};
   const eh=q('#em-hab');if(eh)eh.onclick=()=>rmOpenEdHab('');
   const ee=q('#em-ex');if(ee)ee.onclick=()=>{loadExample();afterBulk();};
@@ -6242,7 +6397,7 @@ function renderHome(){
   const ns=q('#hm-newseason');if(ns)ns.onclick=()=>rmOpenSeason('new');
   host.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>goRoadmap(b.dataset.g));
   host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.m];if(m){if(!GSTATE.personal){rmPick(m.area);setTab('roadmap');}rmOpenSheet(m.id);}});
-  const th=q('#hm-thr');if(th)th.onclick=()=>{rmSheet={thr:true};rmRenderSheet();rmShow();};
+
 }
 // ── Hojas: temporada y umbrales ──────────────────────────
 function rmOpenSeason(id){rmSheet={season:id};rmRenderSheet();rmShow();}
@@ -6500,18 +6655,74 @@ function qualCounts(){
   GSTATE.goals.forEach(g=>g.ms.forEach(m=>{if(m.locked||m.linked)return;if(m.count){o.good+=rmCount(m);}else if(rmIsDone(m))o[msQual(m)]++;}));
   return o;
 }
+function insightsHTML(se,end){
+ let html=''
+  if(se){
+    const st=seasonStats(se),sh=seasonShares(se);
+    html+=`<div data-home="strategy" class="hm-card"><div class="dash-h"><span>Progreso estratégico</span><button class="hm-link" id="st-season">Detalle</button><span style="text-transform:none;letter-spacing:0">${st.exp?st.gain+'% de la temporada':'Sin compromisos'}</span></div>`+CAT_KEYS.map(c=>{
+      const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);
+      return `<div class="dist"><div class="dist-l"><span>${CATS[c][0]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;
+    }).join('')+`<div class="dash-note">Esfuerzo real (Progress XP + repeticiones) contra el reparto previsto (marca vertical). </div></div>`;
+  }
+  // diagnóstico
+  const items=activeGoals().filter(g=>g.ms.length).map(g=>diagOf(g,end)).map((d,i)=>Object.assign(d,{n:i+1}));
+  html+=`<div data-home="diagnosis" class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+'<details class="byGoal"><summary>Ver objetivos del gráfico</summary>'+
+    items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pp en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
+    +'</details>':'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
+
+ return '<div class="insights">'+html+'</div>'
+}
+function hitDates(){
+ const dates=new Map()
+ for(const m of Object.values(PTASK)){
+   if(m.locked)continue
+   const key=planKey(m)
+   const d=m.count?[...(PSTATE.count[m.id]||[])].sort()[m.count-1]:PSTATE.done[key]?.d
+   if(d)dates.set(key,d)
+ }
+ return [...dates.values()]
+}
+function weeklyChart(mon,td){
+ const completions=hitDates()
+ const read=xpReader()
+ const weeks=Array.from({length:8},(_,i)=>{
+   const start=addDays(mon,7*(i-7)),end=addDays(start,6)>td?td:addDays(start,6)
+   const period=xpBalance(read,end,start)
+   return {start,end,xp:period.total,hits:completions.filter(d=>d>=start&&d<=end).length,period}
+ })
+ const now=weeks[7],prev=weeks[6],lo=Math.min(0,...weeks.map(w=>w.xp)),hi=Math.max(1,...weeks.map(w=>w.xp))
+ const cap=Math.max(1,...weeks.map(w=>w.hits))
+ const y=v=>18+116*(hi-v)/(hi-lo),x=i=>48+34*i,py=v=>134-116*v/cap
+ const bars=weeks.map((w,i)=>`<rect x="${x(i)-9}" y="${Math.min(y(w.xp),y(0))}" width="18" height="${Math.abs(y(w.xp)-y(0))}" fill="var(--gold)" opacity="${i===7?1:.55}" rx="2"/><text x="${x(i)}" y="151" text-anchor="middle">${w.start.slice(8)}/${w.start.slice(5,7)}</text>`).join('')
+ const line=weeks.map((w,i)=>x(i)+','+py(w.hits)).join(' ')
+ return `<div class="weekTop"><div class="a2Label">XP semanal e hitos logrados</div>
+ <div class="weekScore"><strong>${sgn(now.xp)} XP</strong><span>${now.hits} ${now.hits===1?'hito':'hitos'}</span></div>
+ <small>${now.end<addDays(mon,6)?'Semana en curso · ':''}Semana anterior · ${sgn(prev.xp)} XP · ${prev.hits} ${prev.hits===1?'hito':'hitos'}</small>
+ <svg viewBox="0 0 336 161" role="img" aria-label="Ocho semanas. Barras de XP semanal y línea de hitos completados. Valores en el detalle.">
+ ${(cap%2?[0,cap]:[0,cap/2,cap]).map(v=>`<path d="M32 ${py(v)}H302" stroke="var(--border2)"/><text x="306" y="${py(v)+3}">${v}</text>`).join('')}
+ <text x="29" y="20" text-anchor="end">${hi}</text><text x="29" y="137" text-anchor="end">${lo}</text>
+ <path d="M32 ${y(0)}H302" stroke="var(--muted)"/>${bars}
+ <polyline points="${line}" fill="none" stroke="var(--text)" stroke-width="2"/>
+ ${weeks.map((w,i)=>`<circle cx="${x(i)}" cy="${py(w.hits)}" r="3" fill="var(--text)"/>`).join('')}</svg>
+ <details><summary>▮ XP semanal　 ━ Hitos logrados</summary>
+ <table><thead><tr><th>Desde</th><th>Progress</th><th>Discipline</th><th>XP</th><th>Hitos</th></tr></thead><tbody>${weeks.map(w=>`<tr><td>${fmtShort(w.start)}</td><td>${w.period.p}</td><td>${w.period.d}</td><td>${w.xp}</td><td>${w.hits}</td></tr>`).join('')}</tbody></table>
+ <p>Cada hito cuenta una vez al completarlo. Los hitos con contador cuentan cuando alcanzás la meta.</p></details></div>`
+}
 function renderStats(){
   const host=document.getElementById('tab-stats'),td=today();
   const xp=xpSum(),lv=xpLevel(xp),dis=disciplineTotal(),sk=streaks(),qc=qualCounts();
   const act=activeGoals(),allMs=act.reduce((s,g)=>s+g.ms.length,0),doneMs=act.reduce((s,g)=>s+g.ms.filter(rmIsDone).length,0);
-  const reps=repsUpTo(td);
-  let html=`<h2 class="a2Page">Estadísticas</h2>    <div class="a2Hero"><div class="dash-h"><span>Esfuerzo acumulado</span><span style="text-transform:none;letter-spacing:0">últimos 60 días</span></div>
-      <div class="a2Title">${xp+dis} XP</div><div class="chart-host" id="st-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Esfuerzo acumulado: Progress XP más Discipline XP."></div>
-      <div class="dash-note">Progress XP + Discipline XP acumuladas día a día.</div></div><div class="dash-tiles">
+  const reps=repsUpTo(td)
+  const readStats=xpReader(),dates=dateRange(addDays(td,-59),td)
+  const series=activeKeys().map(k=>({name:ID_CFG[k].label,color:'var(--'+k+'-text)',values:dates.map(d=>readStats(k,d).total)}))
+  let html=`<h2 class="a2Page">Estadísticas</h2><div class="statsCluster">    <div class="a2Hero"><div class="dash-h"><span>Esfuerzo acumulado</span><span style="text-transform:none;letter-spacing:0">últimos 60 días</span></div>
+      <div class="a2Title">${xp+dis} XP</div><div class="trendPlot"><div class="chart-host" id="st-chart" style="--ik:var(--text)" tabindex="0" role="img" aria-label="Esfuerzo acumulado: Progress XP más Discipline XP."></div>
+      <div class="trendLabels"><span>Total</span>${series.map(r=>`<span style="color:${r.color}">${esc(r.name)}</span>`).join('')}</div></div><div class="dash-note">Progress XP y Discipline XP acumuladas · Tocá el gráfico para comparar.</div></div><div class="dash-tiles">
     <div class="tile"><div class="tile-l">Progress XP</div><div class="tile-v">${xp}</div><div class="tile-s">Nivel ${lv.n}</div></div>
     <div class="tile"><div class="tile-l">Discipline XP</div><div class="tile-v">${dis}</div><div class="tile-s">${reps} repeticiones</div></div>
     <div class="tile"><div class="tile-l">Hitos</div><div class="tile-v">${doneMs}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / ${allMs}</span></div><div class="tile-s">${rmTotalPct()}% del plan</div></div>
     <div class="tile"><div class="tile-l">Racha de actividad</div><div class="tile-v">${sk.cur}<span style="font-size:13px;color:var(--muted2);font-weight:500"> d</span></div><div class="tile-s">mejor ${sk.best} · domingos no cortan</div></div></div>
+    </div>
     <div class="hm-card"><div class="dash-h"><span>Calidad de jugadas</span></div>
       <div class="qrow"><span class="q-badge q-brilliant">!!</span><span>Brilliant · hitos cercanos a la meta</span><b>${qc.brilliant}</b></div>
       <div class="qrow"><span class="q-badge q-brilliant big">!!</span><span>Brilliant grande · metas alcanzadas</span><b>${qc.meta}</b></div>
@@ -6530,21 +6741,16 @@ function renderStats(){
   chains.sort((a,b)=>b.cur-a.cur||b.best-a.best);
   html+=`<div class="hm-card"><div class="dash-h"><span>Rachas de hábitos</span><span style="text-transform:none;letter-spacing:0">domingos libres no cortan</span></div>`+(chains.length?chains.map(c=>`<div class="ns-hist"><span>${esc(c.name)} <small style="color:var(--muted2)">· ${esc(c.g)}</small></span><b>${c.cur} d <small style="color:var(--muted2);font-weight:400">mejor ${c.best}</small></b></div>`).join(''):'<p class="ns-note">Cuando sumes repeticiones, acá aparece la racha de cada hábito.</p>')+`</div>`;
   // por objetivo
-  const dg=act.filter(g=>g.ms.length).map(diagOf);
+  const dg=act.filter(g=>g.ms.length).map(g=>diagOf(g));
   html+=`<div class="hm-card"><div class="dash-h"><span>Por objetivo</span></div>`+dg.map(i=>{
     const g=i.g,x=xpSum(e=>e.g===g.id),rp=g.ms.reduce((s,m)=>s+rmCount(m),0),dn=g.ms.filter(rmIsDone).length;
-    return `<button type="button" class="hm-row" data-g="${esc(g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${dn}/${g.ms.length} hitos · ${x} XP · ${rp} rep. · ${i.days} d activos (14 d)</span><div class="rm-bar ${g.k}" style="margin:6px 0 0"><i style="width:${i.pct}%"></i></div></button>`;}).join('')+`</div>`;
-  // temporada
-  const se=seasonNow();
-  if(se){const st=seasonStats(se),sh=seasonShares(se);
-    html+=`<div class="hm-card"><div class="dash-h"><span>${esc(se.name)}</span><button type="button" class="hm-link" id="st-season">Detalle</button></div>`+CAT_KEYS.map(c=>{const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);return `<div class="dist"><div class="dist-l"><span>${CATS[c][1]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;}).join('')+`<div class="ns-hist"><span>Hitos globales del período</span><b>${st.msWin}</b></div><div class="ns-hist"><span>Compromisos cumplidos</span><b>${st.exp?st.gain+'%':'—'}</b></div></div>`;}
+    return `<button type="button" class="hm-row" data-g="${esc(g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${g.k}-fill)"></span>${esc(g.name)}</span><span class="hm-d">${i.pct}% · ${dn}/${g.ms.length} hitos · ${x} XP · ${rp} rep. · ${i.days} d activos (14 d)</span><div class="rm-bar ${g.k}" style="margin:6px 0 0"><i style="width:${i.pct}%"></i></div></button>`;}).join('')+`</div>`;
   // identidades
   html+=balanceHTML(td)
   host.innerHTML=html;
   host.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>goRoadmap(b.dataset.g));
-  const ss=host.querySelector('#st-season');if(ss)ss.onclick=()=>rmOpenSeason(se.id);
-  const readStats=xpReader(),dates=dateRange(addDays(td,-59),td),vals=dates.map(d=>xpBalance(readStats,d).total)
-  drawLine(host.querySelector('#st-chart'),dates,vals,i=>i===0?'inicio de la ventana':sgn(vals[i]-vals[i-1])+' XP ese día',null,' XP');
+  const vals=dates.map(d=>xpBalance(readStats,d).total)
+  drawLine(host.querySelector('#st-chart'),dates,vals,i=>series.map(r=>r.name+' '+r.values[i]).join(' · '),null,' XP',null,series)
 }
 // ── Revisión semanal ─────────────────────────────────────
 function weekGoalStats(g,f,t){
@@ -6552,22 +6758,22 @@ function weekGoalStats(g,f,t){
   return{h,r,days:goalActiveDays(g,f,t),practice:practiceDays(g,f,t)};
 }
 function reviewHTML(mon){
-  const sun=addDays(mon,6),td=today(),end=sun<td?sun:td,se=seasonNow();
+  const sun=addDays(mon,6),td=today(),end=sun<td?sun:td,se=GSTATE.seasons.find(x=>end>=x.from&&mon<=x.to);
   const rv=(GSTATE.reviews[mon])||{};
   const rows=activeGoals().filter(g=>g.ms.length||goalSupport(g).length).map(g=>{const s=weekGoalStats(g,mon,end);return {g,s};});
   const still=rows.filter(x=>se&&se.pri.includes(x.g.id)&&!x.s.h&&!x.s.r&&!x.s.days&&!x.s.practice).map(x=>x.g.name);
-  const nx=nextActions(5,false,mon);
-  return `<div class="hm-card"><div class="dash-h"><span>Revisión de la semana</span></div>
-    ${rows.map(x=>`<button type="button" class="hm-row" data-g="${esc(x.g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${x.g.k}-fill)"></span>${esc(x.g.name)}</span><span class="hm-s">${x.s.h?'Hitos logrados':x.s.r||x.s.days?'En marcha':x.s.practice?'Práctica registrada':'Sin registro'}</span><span class="hm-d">${x.s.h} hito${x.s.h===1?'':'s'} · ${x.s.r} ${x.s.r===1?'repetición':'repeticiones'} · ${x.s.days} d en el mapa${goalSupport(x.g).length?' · '+x.s.practice+' d de práctica':''}</span></button>`).join('')||'<p class="ns-note">Agregá un hito o vinculá un hábito para revisar tu avance.</p>'}
-    ${still.length?`<p class="ns-warn" style="margin-top:10px">Prioritarios sin movimiento esta semana: ${still.map(esc).join(', ')}. ¿Cambia la estrategia o falta constancia?</p>`:''}
+  const cold=rows.filter(x=>!x.s.h&&!x.s.r&&!x.s.days&&!x.s.practice)
+  const message=still.length?'Sin avance en '+(still.length===1?'una prioridad':still.length+' prioridades')+'. Retomá «'+still[0]+'» con un paso concreto.':
+    !rows.length?'Todavía no hay objetivos para evaluar.':cold.length?(cold.length===1?'Quedó un objetivo':('Quedaron '+cold.length+' objetivos'))+' sin actividad. Revisá si «'+cold[0].g.name+'» sigue siendo prioridad.':
+    !hitDates().some(d=>d>=mon&&d<=end)?'Hubo actividad, pero ningún hito cerrado. Elegí un paso más pequeño.':'Todos los objetivos tuvieron actividad y cerraste hitos. Mantené el ritmo.'
+  return `<div class="hm-card reviewNotes"><div class="dash-h"><span>Revisión de la semana</span></div>
+    <p>${esc(message)}</p>
     ${plHTML(mon)}
-    ${snHTML(mon)}
     <div class="dash-h" style="margin-top:14px"><span>Reflexión</span></div>
     <label class="ed-f"><span>¿Qué resultado logré y qué hábito me ayudó?</span><textarea class="ns-evid rv" data-f="won" maxlength="600">${esc(rv.won||'')}</textarea></label>
     <label class="ed-f"><span>¿Qué ajusto?</span><textarea class="ns-evid rv" data-f="adj" maxlength="600">${esc(rv.adj||'')}</textarea></label>
     <label class="ed-f"><span>Próximo hito y hábito que voy a sostener</span><textarea class="ns-evid rv" data-f="focus" maxlength="600">${esc(rv.focus||'')}</textarea></label>
-    <div class="dash-h" style="margin-top:14px"><span>Próximas acciones</span><span style="display:flex;gap:12px;justify-content:flex-end"><button type="button" class="hm-link" id="rv-cs">Copiar mi estado</button><button type="button" class="hm-link" id="rv-exp">Notion</button></span></div>
-    ${nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles.</p>'}</div>`;
+    <details><summary>Notas y exportación</summary>${snHTML(mon)}<div class="rm-actions"><button id="rv-cs">Copiar mi estado</button><button id="rv-exp">Notion</button></div></details></div>`;
 }
 
 // ── Editor de objetivo ───────────────────────────────────
@@ -6728,12 +6934,9 @@ function planPctAt(ds){
 function renderWeek(){
   const host=document.getElementById('tab-week'),td=today(),ev=wkEvents();
   const mon=addDays(weekMonday(td),wkOff*7),days=datesInWeek(mon),pmon=addDays(mon,-7),pdays=datesInWeek(pmon);
-  const cnt=(ds,key)=>ds.reduce((s,d)=>s+((ev[d]&&ev[d][key])?ev[d][key].length:0),0);
-  const rc=ds=>ds.reduce((s,d)=>s+(ev[d]?ev[d].tasks.filter(x=>x.rep).length:0),0);
-  const tk=cnt(days,'tasks')-rc(days),tkp=cnt(pdays,'tasks')-rc(pdays),hb=cnt(days,'habits')+rc(days),hbp=cnt(pdays,'habits')+rc(pdays);
   const act=days.filter(d=>ev[d]&&(ev[d].tasks.length||ev[d].habits.length)).length;
-  const areas=new Set();days.forEach(d=>ev[d]&&ev[d].tasks.forEach(x=>areas.add(x.area)));
-  const isCur=wkOff===0;
+  const isCur=wkOff===0,end=isCur?td:days[6]
+  const se=GSTATE.seasons.find(x=>end>=x.from&&mon<=x.to)||null
   const label=fmtShort(days[0])+' – '+fmtShort(days[6])+(isCur?' · esta semana':'');
   const dayHTML=days.map(ds=>{
     const e=ev[ds]||{tasks:[],habits:[]},fut=ds>td;
@@ -6745,50 +6948,29 @@ function renderWeek(){
       ${(fut||!activeHabits().length)?'':`<div class="wk-hab"><span>Hábitos ${hn}/${Math.max(activeHabits().length,hn)}</span><div class="rm-bar" style="--ik:var(--gold)"><i style="width:${Math.round(hn/Math.max(activeHabits().length,hn,1)*100)}%"></i></div></div>`}
     </div>`;
   }).join('');
-  const areaRows=activeGoals().map(a=>{const p=rmAreaProg(a.id);return `<div class="row"><span>${esc(a.name)}</span><div class="rm-bar ${a.k}"><i style="width:${p.pct}%"></i></div><span>${p.pct}%</span></div>`;}).join('');
   host.innerHTML=`
     <h2 class="a2Page">Revisión</h2>
-    <div class="a2Hero"><div class="wk-nav">
+    <div class="weekCluster"><div class="a2Hero"><div class="wk-nav">
       <button type="button" id="wk-prev" aria-label="Semana anterior">‹</button>
       <strong>${label}</strong>
       <button type="button" id="wk-next" aria-label="Semana siguiente" ${isCur?'disabled':''}>›</button>
     </div>
-    <div class="a2Title">${act} de 7 días con actividad</div>
+    ${weeklyChart(mon,td)}<div class="a2Title">${act} de 7 días con actividad</div>
     <div class="a2Days">${days.map((d,i)=>`<span class="${ev[d]?.tasks.length||ev[d]?.habits.length?'active':''} ${d===td?'today':''}" title="${fmtD(d)}">${'LMXJVSD'[i]}</span>`).join('')}</div></div>
-    ${balanceHTML(isCur?td:days[6],mon)}
-    <div class="dash-tiles">
-      <div class="tile"><div class="tile-l">Pasos del plan</div><div class="tile-v">${tk}</div><div class="tile-s">${trendBadge(tk-tkp,true)} vs semana anterior</div></div>
-      <div class="tile"><div class="tile-l">Hábitos y repeticiones</div><div class="tile-v">${hb}</div><div class="tile-s">${trendBadge(hb-hbp,true)} vs semana anterior</div></div>
-      <div class="tile"><div class="tile-l">Días con avance</div><div class="tile-v">${act}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / 7</span></div><div class="tile-s">algún paso o hábito</div></div>
-      <div class="tile"><div class="tile-l">Áreas tocadas</div><div class="tile-v">${areas.size}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / ${activeGoals().length}</span></div><div class="tile-s">del plan</div></div>
-    </div>
+    ${insightsHTML(se&&se.to>end?{...se,to:end}:se,end)}</div>
     ${reviewHTML(mon)}
-    ${dayHTML}
-    <div class="dash-card" style="margin-top:14px">
-      <div class="dash-h"><span>Avance del plan en el tiempo</span><span style="text-transform:none;letter-spacing:0">${rmTotalPct()}% hoy</span></div>
-      <div class="chart-host wk-chart" id="wk-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Avance acumulado del plan. Usá las flechas para recorrer los días."></div>
-      <div class="dash-note">Porcentaje de pasos completados a cada fecha. El road map no fija fechas: este gráfico muestra cuándo fuiste avanzando.</div>
-    </div>
-    <div class="dash-card wk-areas">
-      <div class="dash-h"><span>Avance por área</span></div>${areaRows}
-    </div>`;
+    <details class="weekDays"><summary>Detalle por día</summary>${dayHTML}</details>`;
   host.querySelectorAll('.rv').forEach(t=>t.oninput=()=>{const r=GSTATE.reviews[mon]||(GSTATE.reviews[mon]={});r[t.dataset.f]=t.value;saveGoals();});
+  const ss=host.querySelector('#st-season');if(ss)ss.onclick=()=>rmOpenSeason(se.id);
+  const th=host.querySelector('#hm-thr')
+  if(th)th.onclick=()=>{rmSheet={thr:true};rmRenderSheet();rmShow()}
   const re=host.querySelector('#rv-exp');if(re)re.onclick=rmOpenExport;
   wirePl(host,mon);
   host.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>goRoadmap(b.dataset.g));
   host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.m];if(m){if(!GSTATE.personal){rmPick(m.area);setTab('roadmap');}rmOpenSheet(m.id);}});
   document.getElementById('wk-prev').onclick=()=>{wkOff--;renderWeek();};
   document.getElementById('wk-next').onclick=()=>{if(wkOff<0){wkOff++;renderWeek();}};
-  // gráfico acumulado
-  let first=td;Object.keys(ev).forEach(d=>{if(d<first)first=d;});
-  let from=addDays(td,-6);if(first<from)from=first;
-  const lo=addDays(td,-59);if(from<lo)from=lo;
-  const dates=dateRange(from,td),vals=dates.map(planPctAt);
-  drawLine(document.getElementById('wk-chart'),dates,vals,i=>{
-    if(i===0)return 'punto de partida';
-    const df=Math.round((vals[i]-vals[i-1])*10)/10;
-    return df>0?'+'+df+' pp de avance ese día':'sin avance ese día';
-  },null,'%');
+
 }
 
 // ── RESPALDO: exportar / importar ────────────────────────
@@ -6876,7 +7058,7 @@ ensureRutHabits();
 checkAutoBlunders();
 render();
 initBackup();
-document.getElementById('hab-open').onclick=rmOpenHabs;
+
 document.getElementById('rest-open').onclick=rmOpenRest;
 initTabs();
 readyCloud=true
@@ -6913,6 +7095,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10818" data-build="10818" data-channel="lambda"></script>
+<script src="./update.js?v=10819" data-build="10819" data-channel="lambda"></script>
 </body>
 </html>
