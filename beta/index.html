@@ -1431,6 +1431,54 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 #journey button{min-height:42px;margin:0}
 #journey header button{color:var(--muted);background:none;border:none;font-size:13px;padding:5px}
 #journey progress{display:block;width:100%;height:5px;accent-color:var(--gold2)}
+
+:root[data-skin=custom] .brandMark{filter:url("#brandInk")}
+.lookBrand{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bg);color:var(--gold2);padding:9px;border-radius:12px;margin-bottom:10px;font:700 21px Georgia,serif}
+.lookBrand img{border-radius:7px}
+/* Beta 3.9 · Jerarquía de lectura sin cambiar el orden de navegación. */
+:root[data-skin=original]{--c-fill:#7eb3e0;--a-fill:#d48aa6;--t-fill:#c9963a}
+:root[data-skin] .header .brandIdentity{color:var(--gold2)}
+:root[data-skin] :is(.dailyMission,.rm-next,.daily-bar,.lookSample,.xpSummary,#tab-stats>.dash-tiles:first-child,#todayOnly #focusTabs+.focusRow,#todayOnly #focusTabs+h2+.focusRow[data-task],#tab-home:not(:has(.dailyMission)) .seasonHub){
+ --bg:var(--lead);--bg2:var(--lead-field);--bg3:var(--lead-shade);--bg4:var(--lead-field);
+ --text:var(--lead-text);--muted:var(--lead-muted);--muted2:var(--lead-muted);
+ --gold:var(--lead-action);--gold2:var(--lead-key);--on-key:#fff;
+ --border:var(--lead-line);--border2:var(--lead-line);--border3:var(--lead-edge);
+ --up:var(--lead-up);--down:var(--lead-down);--grid:var(--lead-grid);
+ --a-text:var(--lead-a);--c-text:var(--lead-c);--t-text:var(--lead-t);
+ --a-fill:var(--lead-a);--c-fill:var(--lead-c);--t-fill:var(--lead-t);
+ background:var(--lead);color:var(--lead-text);border-color:var(--lead-line);text-shadow:none
+}
+:root[data-skin] :is(.dailyMission,.seasonHub) .ns-btn:not(.ghost){
+ background:var(--gold);color:var(--on-key);border-color:var(--gold);box-shadow:none
+}
+:root[data-skin] :is(.dailyMission,.rm-next,.daily-bar,.xpSummary,.seasonHub,.dailyHub,.lookSample,#tab-stats>.dash-tiles:first-child,#todayOnly .focusRow[data-task]){border-radius:var(--panel-radius,15px)}
+[data-layout=modern]{--panel-radius:20px}
+[data-layout=compact]{--panel-radius:9px}
+:root[data-skin] :is(.dailyHub,.rm-chip,.gd-sec[open],.manageTabs){background:var(--bg3);color:var(--text);border-color:var(--border2)}
+:root[data-skin] .rm-chip[aria-pressed=true]{background:var(--bg4);border-color:var(--ik);color:var(--text);box-shadow:inset 0 0 0 1px var(--ik)}
+.rm-chip[aria-pressed=true] :is(.nm,.ct){color:var(--text);font-weight:650}
+.rm-chip .mini{background:var(--chart-track)}
+.daily-bar .daily-pb{background:var(--lead-line)}
+:root[data-skin] .cal-c[data-logday][style*="background"]{color:var(--on-mark)}
+#tab-stats>.dash-tiles:first-child{padding:9px;gap:6px}
+#tab-stats>.dash-tiles:first-child .tile{background:var(--lead-field);border-color:var(--lead-line)}
+#tab-stats .tile-s{white-space:normal;line-height:1.4}
+:root[data-skin] :is(.tile-s,.tile-l,.rm-next span,.daily-label,.lookSample span,.rm-next small,.rm-chip .ct){font-size:12px;line-height:1.45}
+:root[data-skin] .rm-next{padding:15px;font-size:17px;line-height:1.4;font-weight:600}
+.rm-next :is(span,small){font-weight:500}
+#todayOnly #focusTabs+.focusRow,#todayOnly #focusTabs+h2+.focusRow[data-task]{padding-inline:14px}
+:root[data-layout=classic] :is(.dailyMission h2,.rm-next,.tile-v){font-family:'Playfair Display',Georgia,serif;font-weight:700}
+:root[data-layout=modern] :is(.dailyMission h2,.rm-next,.lookBrand,.tile-v){font-family:Inter,system-ui,sans-serif;letter-spacing:-.025em;font-weight:700}
+:root[data-layout=compact] :is(.dailyMission,.rm-next,.daily-bar,.xpSummary){padding:10px}
+:root[data-layout=compact] :is(.dailyMission h2,.rm-next){font:600 16px/1.35 Inter,system-ui,sans-serif}
+:root[data-skin] :is(.daily-count,.tile-v,.id-pts,.xpSummary){font-variant-numeric:tabular-nums}
+:root[data-skin] :is(.ns-in,input:not([type=checkbox],[type=radio],[type=range],[type=color]),textarea,select){border-color:var(--field-edge)}
+:root[data-skin] :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:380px){
+ #tab-stats>.dash-tiles:first-child .tile{padding:9px 7px}
+ .xpSummary :is(th,td){font-size:11px}
+ .missionTop>span{letter-spacing:.035em}
+}
 </style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./icons/identity-nidea-192.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script>
 <div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1451,8 +1499,13 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
-    <div class="title brandIdentity"><img src="./icons/identity-nidea-192.png" width="34" height="34" alt=""><span>Identity <small class="byNidea">by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Beta pública 3.8 · GitHub</div>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+      <defs><filter id="brandInk" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feColorMatrix id="brandTone" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+      </filter></defs>
+    </svg>
+    <div class="title brandIdentity"><img class="brandMark" src="./icons/identity-nidea-192.png" width="34" height="34" alt=""><span>Identity <small class="byNidea">by nidea</small></span></div>
+    <div class="subtitle">Convertite en quien querés ser · Beta pública 3.9 · GitHub</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1510,7 +1563,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" data-go="cmd5">Mis identidades</button><button class="gd-btn" data-go="cmd6">Abrir Road map</button><button class="gd-btn" data-go="cmd7">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta pública 3.8</div>
+  <div class="gd-h2">Guía rápida · Beta pública 3.9</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1689,4 +1742,4 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
  <div id="returnMethod"></div><button id="introTutorial" type="button" class="ns-btn">Practicar con el tutorial</button><button id="introFocus" type="button" class="ed-add">Retomar con una acción</button><button id="introDismiss" type="button" class="ed-add">Ahora no, ir a Inicio</button>
 </dialog>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
-<script src="./app.js?v=380"></script><script src="./update.js" data-build="39" data-channel="beta"></script></body></html>
+<script src="./app.js?v=390"></script><script src="./update.js" data-build="40" data-channel="beta"></script></body></html>

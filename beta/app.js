@@ -100,7 +100,7 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 3.8 · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 3.9 · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
  <p>Esta copia no envía estadísticas de uso a nidea. El progreso queda en este navegador y no se sincroniza con el otro enlace de la beta. Para cambiar de enlace usá una copia cifrada.</p>
@@ -136,7 +136,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 3.8 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 3.9 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -506,12 +506,12 @@ const ID_RANKS=[
 // Deltas son los puntos REALES. calcPoints los lee desde qualityLog.
 // bonusPts ya no se usa para calidad — solo para penalizaciones de blunder.
 const QUALITIES=[
-  {id:'brilliant',symbol:'!!', label:'Brilliant',cls:'q-brilliant',delta:+3,color:'#22d1e3'},
-  {id:'great',    symbol:'!',  label:'Great',    cls:'q-great',    delta:+2,color:'#5da0e8'},
-  {id:'good',     symbol:'!?', label:'Good',     cls:'q-good',     delta:+1,color:'#5cb85c'},
-  {id:'dubious',  symbol:'?!', label:'Dubious',  cls:'q-dubious',  delta:-1,color:'#e8c040'},
-  {id:'mistake',  symbol:'?',  label:'Mistake',  cls:'q-mistake',  delta:-2,color:'#e87d20'},
-  {id:'blunder',  symbol:'??', label:'Blunder',  cls:'q-blunder',  delta:-3,color:'#e84040',autoOnly:true},
+  {id:'brilliant',symbol:'!!', label:'Brilliant',cls:'q-brilliant',delta:+3,color:'var(--q-brilliant)'},
+  {id:'great',    symbol:'!',  label:'Great',    cls:'q-great',    delta:+2,color:'var(--q-great)'},
+  {id:'good',     symbol:'!?', label:'Good',     cls:'q-good',     delta:+1,color:'var(--q-good)'},
+  {id:'dubious',  symbol:'?!', label:'Dubious',  cls:'q-dubious',  delta:-1,color:'var(--q-dubious)'},
+  {id:'mistake',  symbol:'?',  label:'Mistake',  cls:'q-mistake',  delta:-2,color:'var(--q-mistake)'},
+  {id:'blunder',  symbol:'??', label:'Blunder',  cls:'q-blunder',  delta:-3,color:'var(--q-blunder)',autoOnly:true},
 ];
 function getQuality(qid){return QUALITIES.find(q=>q.id===qid)||QUALITIES[2];}
 
@@ -1728,7 +1728,7 @@ function render(){drawFocus();
     `${done}/${AH.length} — ${pct}%${pct===100?' — Perfecto!':''}${freeDay?' · Día libre':''}`;
   const dpf=document.getElementById('daily-pf');
   dpf.style.width=pct+'%';
-  dpf.style.background=pct===100?'#5cb85c':'#c9a227';
+  dpf.style.background=pct===100?'var(--lead-up)':'var(--lead-action)';
 
   // Habits
   const container=document.getElementById('habits-container');
@@ -1843,43 +1843,90 @@ function tintHex(a,b,p){
 }
 function lumHex(h){return rgbColor(h).reduce((a,x,i)=>{const s=x/255;return a+[.2126,.7152,.0722][i]*(s<=.04045?s/12.92:((s+.055)/1.055)**2.4)},0)}
 function contrastHex(a,b){const x=lumHex(a)+.05,y=lumHex(b)+.05;return Math.max(x/y,y/x)}
-function applySkin(value){
- const {name,style,colors}=validSkin(value),root=document.documentElement
+// Tinta del emblema en pantalla. La imagen instalada y el manifiesto quedan intactos.
+function tintBrand(base,key){
+ const low=rgbColor(base),high=rgbColor(key)
+ // La luminancia de la roca conserva las facetas y la I en negativo.
+ const slope=high.map((c,i)=>(c-low[i])/(255*.72))
+ const rows=slope.map((gain,i)=>[.2126*gain,.7152*gain,.0722*gain,0,low[i]/255-.075*gain])
+ return [...rows.flat(),0,0,0,1,0].map(n=>n.toFixed(6)).join(' ')
+}
+const themeSurfaces={
+ 'Clásica':['#f9e4bd','#2b2018'],
+ 'Océano':['#c0edea','#172d41'],
+ 'Bosque':['#d9e9bf','#21372c'],
+ 'Órbita':['#e2d5fa','#302744'],
+ 'Grafito':['#d6dae1','#252830'],
+ 'Papel':['#e8c59d','#eee7d9'],
+ 'Aurora':['#c2f1d6','#1e343c'],
+ 'Coral':['#ffd2c3','#402731']
+}
+function skinTokens({name,colors}){
  const [base,accent,...ids]=colors
- const classic=name==='Clásica'&&colors.join()===palettes[0].slice(1).join()
- root.dataset.skin=classic?'original':'custom'
- root.dataset.layout=['classic','modern','compact'][skinStyles.indexOf(style)]
- document.querySelector('meta[name=theme-color]').content=base
- const target=document.getElementById('skinVars')
+ const preset=palettes.find(p=>p[0]===name)
  const light=lumHex(base)>.179,ink=light?'#000000':'#ffffff'
- root.dataset.tone=light?'light':'dark'
- if(classic){target.textContent='';return false}
- const surface=p=>tintHex(base,light?'#ffffff':lumHex(base)>.08?'#000000':ink,p)
- const panel=surface(.045),soft=surface(.085),raised=surface(.13)
- let adjusted=false
- function visible(c,ratio=4.5){
+ function readable(c,on,end=ink){
    for(let i=0;i<=100;i+=2){
-    const x=tintHex(c,ink,i/100)
-    if([base,panel,soft,raised].every(b=>contrastHex(x,b)>=ratio)){if(i)adjusted=true;return x}
+     const x=tintHex(c,end,i/100)
+     if(on.every(b=>contrastHex(x,b)>=4.5))return x
    }
-   adjusted=true;return ink
+   return end
  }
- const key=visible(accent),v={bg:base,bg2:panel,bg3:soft,bg4:raised,text:ink,gold:key,gold2:key,'on-key':light?'#ffffff':'#000000','key-rgb':rgbColor(key).join(','),up:visible(light?'#126535':'#81d792'),down:visible(light?'#ad2635':'#ff9991')}
+ const standard=base===preset[1]&&accent===preset[2]
+ const [lead,soft]=standard?themeSurfaces[name]:[
+   tintHex(accent,'#ffffff',light ? .68 : .56),
+   tintHex(base,light?'#ffffff':lumHex(base)>.08?'#000000':'#ffffff',.085)
+ ]
+ const panel=tintHex(base,soft,.53)
+ const raised=standard?tintHex(soft,light?'#ffffff':ink,.045):tintHex(soft,light?'#ffffff':'#000000',.05)
+ const surfaces=[base,panel,soft,raised]
+ const visible=c=>readable(c,surfaces)
+ const badgeInk=light?'#ffffff':'#000000' 
+ const key=visible(accent)
+ const v={bg:base,bg2:panel,bg3:soft,bg4:raised,gold:key,gold2:key,'on-key':light?'#ffffff':'#000000','key-rgb':rgbColor(key).join(','),up:visible(light?'#126535':'#81d792'),down:visible(light?'#ad2635':'#ff9991')}
+ // Los indicadores también se usan como fondo en el calendario.
+ v['on-mark']=badgeInk
+ v['field-edge']=visible(tintHex(base,ink,.58))
+ v['chart-track']=tintHex(panel,key,.17)
+ for(const [k,c] of Object.entries({'brilliant': '#22d1e3', 'great': '#5da0e8', 'good': '#5cb85c', 'dubious': '#e8c040', 'mistake': '#e87d20', 'blunder': '#e84040'}))v['q-'+k]=visible(c)
+ // Texto y acciones sobre la tarjeta clara, independientes del fondo general.
+ const dark='#000000',paper='#ffffff'
+ const leadFields=[lead,tintHex(lead,paper,.32),tintHex(lead,dark,.06)]
+ const onLead=c=>readable(c,leadFields,dark)
+ const action=readable(light?accent:base,[...leadFields,paper],dark)
+ Object.assign(v,{'lead':lead,'lead-field':leadFields[1],'lead-shade':leadFields[2],
+   'lead-text':onLead(tintHex(action,dark,.34)),'lead-muted':onLead(tintHex(action,lead,.2)),
+   'lead-key':onLead(accent),'lead-action':action,'lead-up':onLead('#205831'),'lead-down':onLead('#922920'),
+   'lead-line':tintHex(lead,action,.26),'lead-edge':tintHex(lead,action,.55),'lead-grid':tintHex(lead,action,.18)})
+ let adjusted=key!==accent.toLowerCase()
  for(const [i,k] of ['c','a','t'].entries()){
-  const x=visible(ids[i])
-  for(const a of ['text','fill','color'])v[k+'-'+a]=x
-  v[k+'-bg']=tintHex(panel,x,.09);v[k+'-border']=tintHex(base,x,.43)
+   const x=readable(ids[i],[...surfaces,tintHex(panel,ids[i],.09)])
+   if(x!==ids[i].toLowerCase())adjusted=true
+   for(const a of ['text','fill','color'])v[k+'-'+a]=x
+   v[k+'-bg']=tintHex(panel,x,.09);v[k+'-border']=tintHex(base,x,.43)
+   v['lead-'+k]=onLead(ids[i])
  }
  for(const [k,p] of [['border',.15],['border2',.28],['border3',.42],['grid',.18]])v[k]=tintHex(base,key,p)
- for(const [k,c] of [['muted',.74],['muted2',.63],['text',.93]]){
-  const prior=adjusted;v[k]=visible(tintHex(base,ink,c));adjusted=prior
- }
- target.textContent=':root{'+Object.entries(v).map(([k,x])=>'--'+k+':'+x).join(';')+'}'
- return adjusted
+ for(const [k,c] of [['muted',.74],['muted2',.63],['text',.93]])v[k]=visible(tintHex(base,ink,c))
+ return {v,adjusted,light}
+}
+function applySkin(value){
+ const skin=validSkin(value),{name,style,colors}=skin,root=document.documentElement
+ const classic=name==='Clásica'&&colors.join()===palettes[0].slice(1).join()
+ const {v,adjusted,light}=skinTokens(skin)
+ root.dataset.skin=classic?'original':'custom'
+ root.dataset.layout=['classic','modern','compact'][skinStyles.indexOf(style)]
+ root.dataset.tone=light?'light':'dark'
+ document.querySelector('meta[name=theme-color]').content=colors[0]
+ if(!classic)document.getElementById('brandTone').setAttribute('values',tintBrand(colors[0],v.gold))
+ // Clásica conserva sus tonos originales fuera de los paneles destacados.
+ const tokens=Object.entries(v).filter(([k])=>!classic||k.startsWith('lead')||k.startsWith('q-')||['on-mark','field-edge','chart-track'].includes(k))
+ document.getElementById('skinVars').textContent=':root[data-skin='+root.dataset.skin+']{color-scheme:'+(light?'light':'dark')+';'+tokens.map(([k,x])=>'--'+k+':'+x).join(';')+'}'
+ return !classic&&adjusted
 }
 function appearance(){
  let draft=validSkin(GSTATE.cfg.appearance),avatar=avatarMark()
- const q=betaPanel('Apariencia',`<div class="lookSample"><div><span>VISTA PREVIA</span><b>Lectura</b></div><strong>15 / 20</strong><div class="lookTrack"><i></i></div><div class="lookIds">${activeKeys().map(k=>`<span style="color:var(--${k}-text)">● ${esc(ID_CFG[k].label)}</span>`).join('')}</div></div>
+ const q=betaPanel('Apariencia',`<div class="lookBrand" aria-hidden="true"><img class="brandMark" src="./icons/identity-nidea-192.png" width="32" height="32" alt="">Identity</div><div class="lookSample"><div><span>VISTA PREVIA</span><b>Lectura</b></div><strong>15 / 20</strong><div class="lookTrack"><i></i></div><div class="lookIds">${activeKeys().map(k=>`<span style="color:var(--${k}-text)">● ${esc(ID_CFG[k].label)}</span>`).join('')}</div></div>
  <div class="lookHeading">Paleta</div><div class="lookOptions">${palettes.map(([n,b,a,...ids],i)=>`<button data-palette="${i}" ${i>=6&&rewardXP()<(i===6?30:120)?'disabled':''} style="background:${b};color:${a}"><span>${n}${i>=6&&rewardXP()<(i===6?30:120)?' 🔒 '+(i===6?30:120)+' XP':''}</span><span class="lookDots">${[a,...ids].map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`).join('')}</div>
  <div class="lookHeading">Estilo</div><div class="ed-seg" id="looks">${skinStyles.map(s=>`<button data-look="${s}">${s}</button>`).join('')}</div>
  <details class="hm-card"><summary>Elegir mis colores</summary><div class="pickColors">${['Fondo','Acento',...activeKeys().map(k=>ID_CFG[k].label)].map((s,i)=>`<label><input type="color" data-pick="${i<2?i:2+xpKeys.indexOf(activeKeys()[i-2])}" aria-label="${esc(s)}"><span>${esc(s)}</span></label>`).join('')}</div></details>
@@ -2209,11 +2256,11 @@ function rmDrawGraph(){
   const gy=Y0+(gTier-1)*TY+4,H=gy+86;
   host.style.height=H+'px';
   let svg=`<svg width="${W}" height="${H}" aria-hidden="true"><defs>
-    <marker id="rmah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="#c9a227"/></marker>
-    <marker id="rmad" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="#6b5a40"/></marker></defs>`;
+    <marker id="rmah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--gold)"/></marker>
+    <marker id="rmad" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--muted2)"/></marker></defs>`;
   const edge=(x1,y1,x2,y2,on)=>{
     const m=(y1+y2)/2;
-    svg+=`<path d="M${x1.toFixed(1)},${y1} C${x1.toFixed(1)},${m} ${x2.toFixed(1)},${m} ${x2.toFixed(1)},${y2}" fill="none" stroke="${on?'#c9a227':'#4a3d28'}" stroke-width="${on?2.4:1.6}" ${on?'':'stroke-dasharray="4 4"'} marker-end="url(#${on?'rmah':'rmad'})"/>`;
+    svg+=`<path d="M${x1.toFixed(1)},${y1} C${x1.toFixed(1)},${m} ${x2.toFixed(1)},${m} ${x2.toFixed(1)},${y2}" fill="none" stroke="${on?'var(--gold)':'var(--muted2)'}" stroke-width="${on?2.4:1.6}" ${on?'':'stroke-dasharray="4 4"'} marker-end="url(#${on?'rmah':'rmad'})"/>`;
   };
   tasks.forEach(t=>{
     const ps=inReq(t);
@@ -3011,7 +3058,7 @@ function diagSVG(items){
   s+=`<text x="10" y="${T+ph/2}" text-anchor="middle" transform="rotate(-90 10 ${T+ph/2})">Progreso (pp)</text>`;
   items.forEach(i=>{
     const cx=X(i.days),cy=Y(i.delta);
-    s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" style="fill:${colr[i.g.k]};stroke:var(--bg)" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy+3.5).toFixed(1)}" text-anchor="middle" style="fill:#0c0a06;font-weight:700">${i.n}</text>`;
+    s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" style="fill:${colr[i.g.k]};stroke:var(--bg)" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy+3.5).toFixed(1)}" text-anchor="middle" style="fill:var(--on-mark);font-weight:700">${i.n}</text>`;
   });
   return s+'</svg>';
 }
@@ -5239,6 +5286,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:40,version:'3.9',date:'29 dic 2026',title:'Apariencias de Identity',items:['El logo junto a Identity toma los colores de tu paleta.','Probá el nuevo contraste y la tipografía desde Apariencia antes de guardar.']},
  {id:39,version:'3.8',date:'26 dic 2026',title:'Un paso a la vez',items:['Los perfiles nuevos empiezan con dos preguntas y una práctica sin guardar.','Tu guía avanza con tus registros y te acompaña al volver otro día. Podés retomarla desde Guía.']},
  {id:38,version:'3.7',date:'26 dic 2026',title:'Practicá tu primera misión',items:['Desde Inicio, elegí Practicar sin guardar para probar una misión y un hábito sin cambiar tus registros.']},
  {id:36,version:'3.6',date:'26 dic 2026',title:'Identity 30 · Un día, un paso',items:['Sumate desde Inicio. Desbloqueá seis insignias por días con avance y compartí tu tarjeta el día 30.','La primera edición empieza el 1 de enero. Probá la misión de lectura en la introducción.']},
