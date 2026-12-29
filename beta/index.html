@@ -1438,7 +1438,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 /* Beta 3.9 · Jerarquía de lectura sin cambiar el orden de navegación. */
 :root[data-skin=original]{--c-fill:#7eb3e0;--a-fill:#d48aa6;--t-fill:#c9963a}
 :root[data-skin] .header .brandIdentity{color:var(--gold2)}
-:root[data-skin] :is(.dailyMission,.rm-next,.daily-bar,.lookSample,.xpSummary,#tab-stats>.dash-tiles:first-child,#todayOnly #focusTabs+.focusRow,#todayOnly #focusTabs+h2+.focusRow[data-task],#tab-home:not(:has(.dailyMission)) .seasonHub){
+:root[data-skin] :is(.dailyMission,.rm-next,.daily-bar,.lookSample,.xpSummary,.statsTop,#todayOnly #focusTabs+.focusRow,#todayOnly #focusTabs+h2+.focusRow[data-task],#tab-home .seasonHub,.weekTop,.planTrend,.weekDays,#tab-week>.dash-tiles){
  --bg:var(--lead);--bg2:var(--lead-field);--bg3:var(--lead-shade);--bg4:var(--lead-field);
  --text:var(--lead-text);--muted:var(--lead-muted);--muted2:var(--lead-muted);
  --gold:var(--lead-action);--gold2:var(--lead-key);--on-key:#fff;
@@ -1451,7 +1451,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 :root[data-skin] :is(.dailyMission,.seasonHub) .ns-btn:not(.ghost){
  background:var(--gold);color:var(--on-key);border-color:var(--gold);box-shadow:none
 }
-:root[data-skin] :is(.dailyMission,.rm-next,.daily-bar,.xpSummary,.seasonHub,.dailyHub,.lookSample,#tab-stats>.dash-tiles:first-child,#todayOnly .focusRow[data-task]){border-radius:var(--panel-radius,15px)}
+:root[data-skin] :is(.dailyMission,.rm-next,.daily-bar,.xpSummary,.seasonHub,.dailyHub,.lookSample,.statsTop,#todayOnly .focusRow[data-task]){border-radius:var(--panel-radius,15px)}
 [data-layout=modern]{--panel-radius:20px}
 [data-layout=compact]{--panel-radius:9px}
 :root[data-skin] :is(.dailyHub,.rm-chip,.gd-sec[open],.manageTabs){background:var(--bg3);color:var(--text);border-color:var(--border2)}
@@ -1460,8 +1460,8 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 .rm-chip .mini{background:var(--chart-track)}
 .daily-bar .daily-pb{background:var(--lead-line)}
 :root[data-skin] .cal-c[data-logday][style*="background"]{color:var(--on-mark)}
-#tab-stats>.dash-tiles:first-child{padding:9px;gap:6px}
-#tab-stats>.dash-tiles:first-child .tile{background:var(--lead-field);border-color:var(--lead-line)}
+.statsTop{padding:9px;gap:6px}
+.statsTop .tile{background:var(--lead-field);border-color:var(--lead-line)}
 #tab-stats .tile-s{white-space:normal;line-height:1.4}
 :root[data-skin] :is(.tile-s,.tile-l,.rm-next span,.daily-label,.lookSample span,.rm-next small,.rm-chip .ct){font-size:12px;line-height:1.45}
 :root[data-skin] .rm-next{padding:15px;font-size:17px;line-height:1.4;font-weight:600}
@@ -1475,10 +1475,101 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 :root[data-skin] :is(.ns-in,input:not([type=checkbox],[type=radio],[type=range],[type=color]),textarea,select){border-color:var(--field-edge)}
 :root[data-skin] :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:380px){
- #tab-stats>.dash-tiles:first-child .tile{padding:9px 7px}
+ .statsTop .tile{padding:9px 7px}
  .xpSummary :is(th,td){font-size:11px}
  .missionTop>span{letter-spacing:.035em}
 }
+/* 3.9 · Secciones y controles. El recorrido guiado conserva sus destinos. */
+:root{--panel-radius:15px}
+.header{gap:8px;margin-bottom:8px;padding-bottom:8px}
+.betaBar{margin:6px 0 12px;display:grid;grid-template-columns:1fr 1.32fr 1fr 1.1fr;gap:5px}
+:root[data-skin] .betaBar #quickCreate{color:var(--gold);background:var(--bg2);box-shadow:none;border-color:var(--border3)}
+:root[data-skin] .betaBar button[data-go=cmd4]{background:var(--gold);color:var(--on-key);font-weight:700}
+:root[data-skin] .headerTools #rules-btn{color:var(--gold);background:var(--bg4)}
+:root[data-skin] .headerTools #rules-btn[aria-expanded=true],:root[data-skin] .manager .hubTabs button[data-hub][aria-pressed=true]{background:var(--lead);color:var(--lead-text)}
+.manager .hubTop .hubTabs{grid-template-columns:1.28fr 1fr .7fr 1.1fr .95fr;gap:2px}
+.manager .hubTop .hubTabs button[data-hub]{padding:6px 0;font-size:clamp(10px,2.85vw,14px);border-radius:9px 9px 0 0;min-height:44px}
+.manager [data-setting]{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+:is(.quietSettings,.habitFold,.secondary,.reviewGoals,.weekDays,.nextList,.weekTop details)>summary{cursor:pointer;padding:13px 2px;min-height:44px;font:600 14px/1.45 Inter,system-ui,sans-serif;color:var(--text)}
+:root[data-skin] .quietSettings{padding:2px 12px;background:transparent;border-color:var(--border)}
+.quietSettings>summary{color:var(--muted)}
+:root[data-skin] :is(.quietSettings,.secondary,.habitFold)[open],:root[data-skin] #node-sheet.manager{background:var(--bg3)}
+:root[data-skin] :is(.dailyHub,.mapPlan,.habitFold,.weekAnalysis){background:var(--bg3);background:color-mix(in srgb,var(--bg2),var(--lead) 6%);border:1px solid var(--border2);color:var(--text)}
+#tab-home:not(.essentialHome)>.seasonHub{margin-bottom:0;border-radius:var(--panel-radius) var(--panel-radius) 0 0}
+#tab-home:not(.essentialHome)>.seasonHub+.dailyHub{margin-top:0;border-radius:0 0 var(--panel-radius) var(--panel-radius)}
+:root[data-skin] .seasonHub .homeTools button:first-child,.seasonHub .homeSwitch button[aria-pressed=true]{background:var(--lead-action);color:white;box-shadow:none}
+.seasonHub .homeSwitch,.seasonHub .rm-bar,.weekDays .rm-bar{background:var(--lead-line)}
+.seasonHub .hm-s,.seasonHub .hm-d,.seasonCover small{font-size:12px;line-height:1.45}
+.seasonHub .seasonGoal .hm-t{font-weight:600}
+:root[data-skin] .dailyHub .homeSwitch [aria-pressed=true]{background:var(--bg4);color:var(--gold);box-shadow:inset 0 0 0 1px var(--border3)}
+.mapPlan,.weekAnalysis,.secondary{padding:12px;margin-bottom:16px;border-radius:var(--panel-radius)}
+.mapList h3,.weekAnalysis>h3,.weeklyLabel{font:650 12px/1.4 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+.mapList+.mapList{border-top:1px solid var(--border2);margin-top:12px;padding-top:12px}
+.mapPlan .rm-chips{margin-bottom:0;gap:7px}
+:root[data-skin] .mapList .rm-chip[aria-pressed=false]{background:var(--bg2);color:var(--text)}
+.mapList .rm-chip .nm{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.mapList .rm-chip .ct{flex:none}
+#tab-roadmap .rm-wrap{background:var(--bg)}
+.secondary{padding:2px 12px;background:var(--bg2);border:1px solid var(--border)}
+#tab-habits .daily-bar{margin-bottom:0;border-radius:var(--panel-radius) var(--panel-radius) 0 0;padding:15px}
+#tab-habits .daily-label{font-weight:650;color:var(--text);font-size:15px}
+#tab-habits .hab-btns{gap:0;margin:0;grid-template-columns:1.3fr 1fr}
+.hab-btns #rest-open{grid-column:1;grid-row:1}
+#tab-habits .hab-open{border-radius:0;background:var(--bg3);color:var(--text);overflow-wrap:anywhere;line-height:1.4;font-size:13px}
+.habitFold{padding:0 12px}
+.habitFold+.habitFold{border-radius:0 0 var(--panel-radius) var(--panel-radius);margin-bottom:16px}
+.habitFold .debt-h{display:none}
+.habitFold .debt-panel{padding:0;border:none;background:none}
+#tab-habits .habit-item{padding:8px 10px;gap:8px;border-radius:12px;margin-bottom:5px;align-items:center}
+.habit-item .habit-meta{flex-wrap:wrap;gap:3px 7px}
+.habit-item .habit-info{overflow-wrap:anywhere}
+.habit-item .habit-info .quickBtn{font-size:12px;min-height:44px;min-width:44px;margin:4px 4px 0 0;padding:5px 9px;background:var(--bg2);color:var(--text)}
+.habit-item .habit-right{padding-left:8px;min-height:44px}
+.inlineOptions .quickBtn{margin:0}
+#tab-stats .statsTop,#tab-week .weekTop{padding:15px;border-radius:var(--panel-radius) var(--panel-radius) 0 0;margin:0}
+#tab-stats .statsTop .dash-tiles{margin:10px 0 0}
+.statsTop .tile-v,#tab-week .tile-v{overflow-wrap:anywhere;white-space:normal}
+.statsTop .dash-note,#tab-week .dash-note,.weekTop small{font-size:12px;line-height:1.5}
+.statsTop .totalXP,.weekScore strong{font-size:clamp(24px,7vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.trendPlot{border-radius:12px;margin:10px 0;padding:5px 0 10px;background:var(--lead-field);overflow-wrap:anywhere}
+.trendLabels{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center;font:600 12px Inter,system-ui,sans-serif}
+.trendLabels span:before{content:'';display:inline-block;width:14px;border-top:2px solid currentColor;vertical-align:middle;margin-right:4px}
+.trendLabels span:nth-child(3):before{border-top-style:dashed}
+.trendLabels span:nth-child(4):before{border-top-style:dotted}
+.trendPlot .chart-tip,.trendPlot .tip-s{max-width:95%;white-space:normal;overflow-wrap:anywhere}
+.weekScore{display:flex;align-items:baseline;justify-content:space-between;font-size:16px;gap:6px;flex-wrap:wrap}
+.weekTop svg{display:block;width:100%;margin:6px 0;fill:var(--text);font:10px Inter,system-ui,sans-serif}
+.weekTop details{overflow-x:auto;font-size:13px}
+.weekTop summary{text-align:center}
+.weekTop table{width:100%;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.weekTop td{padding-block:6px;border-top:1px solid var(--border)}
+:root[data-skin] #tab-stats>.xpSummary{border-radius:0 0 var(--panel-radius) var(--panel-radius);border-top:1px solid var(--lead-line);padding:12px;margin:0 0 16px}
+:root[data-skin] #tab-week>:is(.xpSummary,.dash-tiles,.planTrend,.weekDays){padding:10px 12px;margin:0;border:none;border-top:1px solid var(--lead-line);border-radius:0}
+#tab-week>.dash-tiles .tile{background:var(--lead-field)}
+#tab-week>.dash-tiles .tile-s{white-space:normal;line-height:1.4}
+:root[data-skin] #tab-week>.weekDays{padding-block:0;border-radius:0 0 var(--panel-radius) var(--panel-radius);margin-bottom:12px}
+#tab-week:has(.weekAnalysis)>.weekDays{border-radius:0;margin-bottom:0}
+.weekAnalysis{border-radius:0 0 var(--panel-radius) var(--panel-radius)}
+:root[data-skin] .weekAnalysis .hm-card{padding:8px 0;margin:0;background:none;border:none}
+.weekAnalysis .hm-card+.hm-card{border-top:1px solid var(--border2);padding-top:14px}
+.weekAnalysis .dist-b{background:var(--chart-track)}
+.dgrow .dgn{color:var(--on-mark)}
+.reviewGoals,.nextList{border-top:1px solid var(--border2)}
+[data-layout=compact] :is(.mapPlan,.weekAnalysis),[data-layout=compact] #tab-stats .statsTop,[data-layout=compact] #tab-week .weekTop{padding:9px}
+@media(max-width:375px){
+ .betaBar{grid-template-columns:1fr 1fr}
+ .betaBar button{font-size:12px}
+ .mapPlan .rm-chips{grid-template-columns:1fr}
+ .manager .hubTop .hubTabs{grid-template-columns:repeat(3,1fr)}
+ #tab-habits .habit-item{gap:6px;padding:7px}
+}
+.habitActions.inlineOptions{flex-wrap:wrap}
+.habitActions.inlineOptions .goalJump{flex:1 0 100%;padding:8px}
+#tab-stats .statsTop .tile{padding:10px 8px}
+:root[data-skin] .betaBar button{min-height:44px}
+:root[data-skin] .seasonHub .homeSwitch [aria-pressed=false]{color:var(--lead-text)}
+#tab-week .weekTop svg text{fill:var(--text)}
+#tab-week .weekTop table{font-variant-numeric:tabular-nums}
 </style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./icons/identity-nidea-192.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script>
 <div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1514,7 +1605,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <button class="rules-btn" id="rules-btn" aria-label="Guía y reglas" aria-expanded="false" aria-controls="rules-panel" data-go="cmd2"><span class="rb-ic" aria-hidden="true">✦</span> Guía<span class="fullGuide"> y reglas</span></button>
   </div>
 </div>
-<div class="betaBar"><button id="profileBtn" data-go="cmd3">Perfiles</button><button data-go="cmd4">Gestionar</button><button id="newsLaunch" type="button" aria-haspopup="dialog">Novedades</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
+<div class="betaBar"><button id="profileBtn" data-go="cmd3">Perfiles</button><button data-go="cmd4"><span aria-hidden="true">⚙ </span>Gestionar</button><button id="newsLaunch" type="button" aria-haspopup="dialog">Novedades</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
   <button type="button" role="tab" id="tb-home" data-tab="home" aria-selected="true" aria-controls="tab-home">Inicio</button>
   <button type="button" role="tab" id="tb-roadmap" data-tab="roadmap" aria-selected="false" aria-controls="tab-roadmap" tabindex="-1">Road map</button>
   <button type="button" role="tab" id="tb-habits" data-tab="habits" aria-selected="false" aria-controls="tab-habits" tabindex="-1">Hábitos</button>
@@ -1692,7 +1783,6 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div class="tabpanel" id="tab-home" role="tabpanel" aria-labelledby="tb-home"></div>
 <div class="tabpanel" id="tab-roadmap" role="tabpanel" aria-labelledby="tb-roadmap" hidden></div>
 <div class="tabpanel" id="tab-habits" role="tabpanel" aria-labelledby="tb-habits" hidden>
-<div class="hab-btns"><button type="button" class="hab-open" id="hab-open">Gestionar hábitos ›<small>Editar, archivar o eliminar</small></button><button type="button" class="hab-open" id="rest-open">Descanso y recuperación ›<small>Domingos libres, pausas y retomar</small></button></div>
 <div class="rest-banner" id="rest-banner" hidden></div>
 <div class="identity-grid" id="identity-grid"></div>
 <div class="id-hint" id="hab-audit" role="status"></div>
@@ -1706,7 +1796,9 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
   <div class="daily-pb"><div class="daily-pf" id="daily-pf" style="width:0%"></div></div>
 </div>
 
-<div class="debt-panel" id="debt-panel"></div>
+<div class="hab-btns"><button type="button" class="hab-open" id="rest-open">Descanso y recuperación ›<small>Domingos libres, pausas y retomar</small></button><button type="button" class="hab-open" id="hab-open">Gestionar hábitos ›<small>Editar, archivar o eliminar</small></button></div>
+<details class="habitFold"><summary id="penaltyLabel">Penalidades</summary><div class="debt-panel" id="debt-panel"></div></details>
+<details class="habitFold"><summary>Tu rutina</summary><div id="routineToday"></div></details>
 
 <div id="habits-container"></div>
 </div>
@@ -1742,4 +1834,4 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
  <div id="returnMethod"></div><button id="introTutorial" type="button" class="ns-btn">Practicar con el tutorial</button><button id="introFocus" type="button" class="ed-add">Retomar con una acción</button><button id="introDismiss" type="button" class="ed-add">Ahora no, ir a Inicio</button>
 </dialog>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
-<script src="./app.js?v=390"></script><script src="./update.js" data-build="40" data-channel="beta"></script></body></html>
+<script src="./app.js?v=390b"></script><script src="./update.js" data-build="40" data-channel="beta"></script></body></html>

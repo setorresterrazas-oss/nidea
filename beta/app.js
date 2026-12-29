@@ -181,7 +181,7 @@ function wireIconPicker(sheet){
 const homeNames={start:'Primeros pasos',habits:'Hábitos',monday:'Aviso del lunes',debt:'Penalidades',strategy:'Progreso estratégico',discipline:'Disciplina',diagnosis:'Diagnóstico',settings:'Ajustes'}
 function homePrefs(cfg){
  const keys=Object.keys(homeNames),known=k=>keys.includes(k)
- return {order:[...new Set([...(Array.isArray(cfg?.order)?cfg.order.filter(known):[]),...keys])],hidden:Array.isArray(cfg?.hidden)?cfg.hidden.filter(known):[]}
+ return {order:[...new Set([...(Array.isArray(cfg?.order)?cfg.order.filter(known):[]),...keys])],hidden:Array.isArray(cfg?.hidden)?cfg.hidden.filter(known):['strategy','diagnosis']}
 }
 function arrangeHome(host){
  const pref=homePrefs(GSTATE.cfg.home)
@@ -216,7 +216,7 @@ function organizeHome(){
   el.querySelector('[data-move="'+delta+'"]').focus({preventScroll:true})
   el.scrollIntoView({block:'nearest'})
  }
- q('#allCards').onclick=()=>{v=homePrefs();draw()}
+ q('#allCards').onclick=()=>{v=homePrefs({hidden:[]});draw()}
  q('#homeCancel').onclick=rmHide
  q('#homeSave').onclick=()=>{
   const prev=GSTATE.cfg.home;GSTATE.cfg.home=v
@@ -792,6 +792,7 @@ function wireDebtRows(root){
 function renderDebtPanel(){
   const host=document.getElementById('debt-panel');
   const pend=pendingDebts();
+  document.getElementById('penaltyLabel').textContent='Penalidades · '+pend.length+' pendientes'
   if(!pend.length){
     host.innerHTML=`<div class="debt-h"><span>⚖ Penalidades</span></div><div class="debt-empty">Sin penalidades pendientes. Un corte de racha o una baja semanal genera una acá.</div>`;
     return;
@@ -1016,15 +1017,17 @@ function habitRow(h,td,k,indented){
   info.insertBefore(nameRow,info.firstChild);
   const meta=habMeta(h.id),amount=d.entries?.[today()]?.amount
   const goal=areaOf(meta.goal)
+  let goalLink
   if(goal&&!goal.archived){
     const jump=document.createElement('button')
     jump.className='goalJump';jump.textContent='↗ '+goal.name
     jump.onclick=e=>{e.stopPropagation();goRoadmap(goal.id)}
-    info.appendChild(jump)
+    goalLink=jump
   }
+  let editHabitButton
   for(const [label,fn] of [[meta.target?((amount??(isDone?meta.target:0))+'/'+meta.target+' '+meta.unit):'Registro',logDay],['Editar',rmOpenEdHab]]){
     const b=document.createElement('button');b.className='quickBtn';if(fn===logDay)b.dataset.recordHabit=h.id;b.textContent=label
-    b.onclick=e=>{e.stopPropagation();fn(h.id)};info.appendChild(b)
+    b.onclick=e=>{e.stopPropagation();fn(h.id)};if(fn===logDay)info.appendChild(b);else editHabitButton=b
   }
 
   item.addEventListener('click',e=>{
@@ -1036,9 +1039,11 @@ function habitRow(h,td,k,indented){
   wrap.appendChild(item);
   const more=document.createElement('button')
   more.type='button';more.className='quickBtn moreHabit';more.textContent='•••'
-  more.setAttribute('aria-label','Más opciones de '+h.name);more.setAttribute('aria-expanded','false')
+  more.setAttribute('aria-label','Editar y ver más opciones de '+h.name);more.setAttribute('aria-expanded','false')
   const options=document.createElement('div');options.className='habitActions inlineOptions';options.hidden=true
   options.innerHTML='<button data-action="archive">Archivar</button><button data-action="delete">Eliminar</button>'
+  options.insertBefore(editHabitButton,options.firstChild)
+  if(goalLink)options.appendChild(goalLink)
   more.onclick=e=>{e.stopPropagation();options.hidden=!options.hidden;more.setAttribute('aria-expanded',String(!options.hidden))}
   options.onclick=e=>{if(e.target.dataset.action)manageHabit(e.target.dataset.action,[h.id])}
   info.appendChild(more);wrap.appendChild(options)
@@ -1597,10 +1602,11 @@ function wireHover(host,n,xAt,onIdx,info,L,pw){
   });
 }
 
-function drawLine(host,dates,vals,subAt,nxt,unit,thrLabel){
-  const W=Math.max(260,host.clientWidth||320),H=190,L=36,R=16,T=14,B=24;
+function drawLine(host,dates,vals,subAt,nxt,unit,thrLabel,series=[]){
+  const W=Math.max(260,host.clientWidth||320),H=190,L=47,R=16,T=18,B=24;
   const pw=W-L-R,ph=H-T-B,n=vals.length;
-  let mn=Math.min(0,...vals),mx=Math.max(1,...vals);
+  const limits=series.flatMap(row=>row.values)
+  let mn=Math.min(0,...vals,...limits),mx=Math.max(1,...vals,...limits);
   if(nxt&&nxt.m<=Math.max(mx*1.8,mx+15))mx=Math.max(mx,nxt.m);
   const ticks=niceTicks(mn,mx,4),lo=ticks[0],hi=ticks[ticks.length-1];
   const X=i=>L+(n>1?i*pw/(n-1):pw/2),Y=v=>T+ph-(v-lo)/(hi-lo)*ph;
@@ -1618,8 +1624,8 @@ function drawLine(host,dates,vals,subAt,nxt,unit,thrLabel){
   let thr='';
   if(nxt&&nxt.m>=lo&&nxt.m<=hi){
     const y=Y(nxt.m).toFixed(1);
-    thr=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--gold)" stroke-width="1" opacity=".55"/>
-         <text x="${L+4}" y="${(y-4)}">${thrLabel||nxt.n+' · '+nxt.m}</text>`;
+    thr=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--gold)" stroke-width="1.5" opacity=".85"/>
+         <text x="${L+4}" y="${Math.max(12,y-4)}">${thrLabel||nxt.n+' · '+nxt.m}</text>`;
   }
   const want=n<=2?[0,n-1]:[0,Math.floor((n-1)/3),Math.floor(2*(n-1)/3),n-1];
   const xl=[...new Set(want)].map((i,j,a)=>`<text x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${fmtShort(dates[i])}</text>`).join('');
@@ -1627,6 +1633,7 @@ function drawLine(host,dates,vals,subAt,nxt,unit,thrLabel){
 
   host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
       ${grid}${thr}
+      ${series.map((r,j)=>`<polyline points="${r.values.map((v,i)=>X(i)+','+Y(v)).join(' ')}" stroke="${r.color}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="${['none','6 2','2 2'][j]}"/>`).join('')}
       <path d="${area}" fill="${color}" opacity=".1"/>
       <path d="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       ${xl}
@@ -1718,6 +1725,8 @@ function render(){drawFocus();
 
   document.getElementById('identity-grid').innerHTML=identityCards(true)
   renderDebtPanel();renderRestBanner();
+  const routine=document.getElementById('routineToday')
+  routine.innerHTML=dailyRoutine();wireRut(routine)
 
   // Daily progress
   const AH=activeHabits();
@@ -2179,13 +2188,13 @@ function renderRoadmap(){
       <div class="xp-card"><small>Discipline XP · constancia</small><b>${dis}</b><span>${disW>=0?'+':''}${disW} esta semana</span></div>
     </div>
     `;
-  const head=`<div class="rm-sum"><span>Avance del plan</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
+  const finished=goals.filter(g=>g.ms.length&&g.ms.every(rmIsDone))
+  const doneSet=new Set(finished),pending=goals.filter(g=>!doneSet.has(g))
+  const goalChips=(list,title)=>list.length?`<div class="mapList"><h3>${title} · ${list.length}</h3><div class="rm-chips" role="group" aria-label="${title}">${list.map(x=>{const p=rmAreaProg(x.id);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}</div></div>`:''
+  const head=`<section class="mapPlan"><div class="rm-sum"><span>Avance del plan</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
     <div class="rm-bar" style="--ik:var(--gold)"><i style="width:${tot}%"></i></div>
     ${nx?`<button type="button" class="rm-next" data-open="${esc(nx.m.id)}"><small>Siguiente acción</small>${esc(nx.m.title)}<span>${esc(nx.g.name)} · ${esc(nx.label)}${nx.m.min?' · ~'+nx.m.min+' min':''}</span></button>`:''}
-    <div class="rm-chips" role="group" aria-label="Objetivos" ${goals.length?'':'style="display:none"'}>
-      ${goals.map(x=>{const p=rmAreaProg(x.id);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}
-
-    </div>`;
+    ${goalChips(pending,'Objetivos pendientes')}${goalChips(finished,'Completados')}</section>`;
   let body='';
   if(!a){
     body=`<div class="rm-empty">¿Qué cambio querés conseguir? Tocá ＋ Objetivo para empezar tu mapa.</div>`;
@@ -2202,7 +2211,8 @@ function renderRoadmap(){
     :`<div class="rm-empty">¿Qué resultado concreto te indicaría que avanzaste? Tocá ＋ Primer hito.</div>`}`;
   }
   const archHTML=arch.length?`<div class="rm-arch"><button type="button" id="rm-archtg" aria-expanded="${rmShowArch}">Archivados (${arch.length}) ${rmShowArch?'▴':'▾'}</button>${rmShowArch?arch.map(g=>`<button type="button" class="row" data-arch="${esc(g.id)}"><span>${esc(g.name)}</span><small>${rmAreaProg(g.id).pct}%</small></button>`).join(''):''}</div>`:'';
-  host.innerHTML=head+body+(a?habCardHTML(a.ms.filter(m=>m.count&&!m.locked),'Hitos con contador')+supportCard(a):'')+points+archHTML;
+  const counters=a?habCardHTML(a.ms.filter(m=>m.count&&!m.locked),'Hitos con contador'):''
+  host.innerHTML=head+body+(a?supportCard(a):'')+(counters?`<details class="secondary"><summary>Hitos con contador</summary>${counters}</details>`:'')+points+archHTML;
   if(a)wireSupport(host,a)
   wireHabCard(host);
   host.querySelectorAll('.rm-chip[data-area]').forEach(b=>b.onclick=()=>{rmPick(b.dataset.area);renderRoadmap();});
@@ -2747,7 +2757,7 @@ const hiddenHabits=()=>GSTATE.hiddenHabits??=[]
 function suppressed(id){
  return !!GSTATE.habitBin?.some(x=>x.c.id===id)||!!GSTATE.hiddenHabits?.some(x=>x.id===id)
 }
-const hubNames={ids:'Identidades',habits:'Hábitos',steps:'Hitos',goals:'Objetivos'}
+const hubNames={ids:'Identidades',habits:'Hábitos',steps:'Hitos',goals:'Objetivos',settings:'Ajustes'}
 function hubHeader(){
  return `<div class="dash-top hubTop"><div class="ns-title" id="ns-title">Gestionar</div><button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button>
  <div class="hubTabs" role="group" aria-label="Qué querés gestionar">${Object.entries(hubNames).map(([key,title])=>`<button type="button" data-hub="${key}" aria-pressed="${manager.page===key}">${title}</button>`).join('')}</div></div>`
@@ -2900,6 +2910,13 @@ function rmRenderHabs(sheet){
  const state=manager
  sheet.className='dash-sheet manager'
  if(state.page==='ids')return rmRenderIds(sheet)
+ if(state.page==='settings'){
+   const entries=[['Apariencia',appearance],['Organizar inicio',organizeHome],['Descanso y recuperación',rmOpenRest],['Mi rutina',rmOpenRut],['Valores de XP',rmOpenXp],['Umbrales del diagnóstico',openThresholds]]
+   sheet.innerHTML=hubHeader()+entries.map(([label],i)=>`<button type="button" class="hm-row" data-setting="${i}"><span class="hm-t">${label}</span><span aria-hidden="true">›</span></button>`).join('')
+   sheet.querySelector('#ns-close').onclick=rmHide
+   sheet.querySelectorAll('[data-setting]').forEach(b=>b.onclick=()=>entries[+b.dataset.setting][1]())
+   return
+ }
  if(state.page!=='habits')return hubRoad(sheet)
  const lists={active:activeHabits(),arch:HABITS.filter(h=>isArch(h.id)),bin:habitBin().map(x=>x.c)}
  const labels={active:'Activos',arch:'Archivados',bin:'Papelera'}
@@ -4648,6 +4665,22 @@ function challengeEnroll(){
  }
  q('#challengeCancel').onclick=rmHide
 }
+function openThresholds(){rmSheet={thr:true};rmRenderSheet();rmShow()}
+function strategyCard(se){
+ if(!se)return ''
+    const st=seasonStats(se),sh=seasonShares(se);
+    return `<div data-home="strategy" class="hm-card"><div class="dash-h"><span>Progreso estratégico</span><span style="text-transform:none;letter-spacing:0">${rmTotalPct()}% del plan</span></div>`+CAT_KEYS.map(c=>{
+      const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);
+      return `<div class="dist"><div class="dist-l"><span>${CATS[c][0]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;
+    }).join('')+`<div class="dash-note">Esfuerzo real (Progress XP + repeticiones) contra el reparto previsto (marca blanca). Son prioridades, no obligaciones.</div></div>`;
+}
+function diagnosisCard(thresholdId='hm-thr'){
+  // diagnóstico
+  const items=activeGoals().filter(g=>g.ms.length).map(diagOf).map((d,i)=>Object.assign(d,{n:i+1}));
+  return `<div data-home="diagnosis" class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="${thresholdId}">Umbrales</button></div>`+(items.length?diagSVG(items)+
+    items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pp en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
+    :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
+}
 function renderHome(){
   const host=document.getElementById('tab-home'),td=today(),se=seasonNow();
   let html='';
@@ -4662,11 +4695,7 @@ function renderHome(){
   if(pendD.length)html+=`<div data-home="debt" class="hm-card"><div class="dash-h"><span>⚖ Penalidades pendientes</span><span>${pendD.length}</span></div><div id="hm-debts">${pendD.map(x=>debtRowHTML(x,true,'')).join('')}</div><p class="ns-note">Tocá una para marcarla como saldada.</p></div>`;
   // progreso estratégico
   if(se){
-    const st=seasonStats(se),sh=seasonShares(se);
-    html+=`<div data-home="strategy" class="hm-card"><div class="dash-h"><span>Progreso estratégico</span><span style="text-transform:none;letter-spacing:0">${rmTotalPct()}% del plan</span></div>`+CAT_KEYS.map(c=>{
-      const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);
-      return `<div class="dist"><div class="dist-l"><span>${CATS[c][0]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;
-    }).join('')+`<div class="dash-note">Esfuerzo real (Progress XP + repeticiones) contra el reparto previsto (marca blanca). Son prioridades, no obligaciones.</div></div>`;
+    html+=strategyCard(se)
     const wk=weekMonday(td),reps=repsUpTo(td)-repsUpTo(addDays(wk,-1)),disW=disciplineTotal()-disciplineTotal(addDays(wk,-1));
     const ev=wkEvents();const act=datesInWeek(wk).filter(d=>d<=td&&ev[d]&&(ev[d].tasks.length||ev[d].habits.length)).length;
     html+=`<div data-home="discipline" class="hm-card"><div class="dash-h"><span>Disciplina</span></div><div class="dash-tiles" style="margin:0">
@@ -4675,12 +4704,8 @@ function renderHome(){
       <div class="tile"><div class="tile-l">Días con avance</div><div class="tile-v">${act}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / ${Math.max(1,datesInWeek(wk).filter(d=>d<=td).length)}</span></div><div class="tile-s">esta semana</div></div>
       <div class="tile"><div class="tile-l">Domingo</div><div class="tile-v" style="font-size:16px">${GSTATE.cfg.rest.on?'Libre':'Activo'}</div><div class="tile-s">no penaliza</div></div></div></div>`;
   }
-  // diagnóstico
-  const items=activeGoals().filter(g=>g.ms.length).map(diagOf).map((d,i)=>Object.assign(d,{n:i+1}));
-  html+=`<div data-home="diagnosis" class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="hm-thr">Umbrales</button></div>`+(items.length?diagSVG(items)+
-    items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pp en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
-    :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
-  html+=`<div data-home="settings" class="hm-card"><div class="dash-h"><span>Ajustes</span></div><button class="hm-row" data-go="cmd0"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">${activeKeys().map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Opinar sobre la beta</span><span class="hm-s">Enviar sugerencias o informar un error</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Crear un camino</span><span class="hm-s">Elegí un ejemplo o armá tu propio plan</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Borrar mis datos locales</span><span class="hm-s">Un perfil o todos los de esta beta</span></button></div>`;
+  html+=diagnosisCard()
+  html+=`<details data-home="settings" class="hm-card quietSettings"><summary>Ajustes</summary><button class="hm-row" data-go="cmd0"><span class="hm-t">Apariencia</span><span class="hm-s">Paleta, estilo y colores por identidad</span></button><button type="button" class="hm-row" id="hm-habs"><span class="hm-t">Gestionar hábitos</span><span class="hm-s">Editar, archivar, eliminar o recuperar</span></button><button type="button" class="hm-row" id="hm-rest"><span class="hm-t">Descanso y recuperación</span><span class="hm-s">Domingos libres, pausas y retomar</span></button><button type="button" class="hm-row" id="hm-ids"><span class="hm-t">Mis identidades</span><span class="hm-s">${activeKeys().map(x=>esc(ID_CFG[x].label)).join(' · ')}</span></button><button type="button" class="hm-row" id="hm-gg"><span class="hm-t">Opinar sobre la beta</span><span class="hm-s">Enviar sugerencias o informar un error</span></button><button type="button" class="hm-row" id="hm-rut"><span class="hm-t">Mi rutina</span><span class="hm-s">Pesas, comidas y plan del día</span></button><button type="button" class="hm-row" id="hm-ex"><span class="hm-t">Crear un camino</span><span class="hm-s">Elegí un ejemplo o armá tu propio plan</span></button><button type="button" class="hm-row" id="hm-reset"><span class="hm-t">Borrar mis datos locales</span><span class="hm-s">Un perfil o todos los de esta beta</span></button></details>`;
 
  const singles=activeHabits().filter(h=>!habChain(h.id)?.length)
  if(linkedCard||singles.length)html+='<div data-home="habits">'+linkedCard+(singles.length?'<div class="hm-card"><div class="dash-h"><span>Hábitos diarios y semanales</span></div>'+singles.map(h=>{
@@ -4706,7 +4731,7 @@ function renderHome(){
   const ns=q('#hm-newseason');if(ns)ns.onclick=()=>rmOpenSeason('new');
   host.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>goRoadmap(b.dataset.g));
   host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.m];if(m)rmOpenSheet(m.id);});
-  const th=q('#hm-thr');if(th)th.onclick=()=>{rmSheet={thr:true};rmRenderSheet();rmShow();};
+  const th=q('#hm-thr');if(th)th.onclick=openThresholds;
 }
 // ── Hojas: temporada y umbrales ──────────────────────────
 function rmOpenSeason(id){rmSheet={season:id};rmRenderSheet();rmShow();}
@@ -4962,24 +4987,65 @@ function qualCounts(){
   GSTATE.goals.forEach(g=>g.ms.forEach(m=>{if(m.locked||m.linked)return;if(m.count){o.good+=rmCount(m);}else if(rmIsDone(m))o[msQual(m)]++;}));
   return o;
 }
+function hitDates(){
+ const dates=new Map()
+ for(const m of Object.values(PTASK)){
+   if(m.locked)continue
+   const key=planKey(m)
+   const d=m.count?[...(PSTATE.count[m.id]||[])].sort()[m.count-1]:PSTATE.done[key]?.d
+   if(d)dates.set(key,d)
+ }
+ return [...dates.values()]
+}
+function weeklyChart(mon,td){
+ const completions=hitDates()
+ const read=xpReader()
+ const weeks=Array.from({length:8},(_,i)=>{
+   const start=addDays(mon,7*(i-7)),end=addDays(start,6)>td?td:addDays(start,6)
+   const period=xpBalance(read,end,start)
+   return {start,end,xp:period.total,hits:completions.filter(d=>d>=start&&d<=end).length,period}
+ })
+ const now=weeks[7],prev=weeks[6],lo=Math.min(0,...weeks.map(w=>w.xp)),hi=Math.max(1,...weeks.map(w=>w.xp))
+ const cap=Math.max(1,...weeks.map(w=>w.hits))
+ const y=v=>18+116*(hi-v)/(hi-lo),x=i=>48+34*i,py=v=>134-116*v/cap
+ const bars=weeks.map((w,i)=>`<rect x="${x(i)-9}" y="${Math.min(y(w.xp),y(0))}" width="18" height="${Math.abs(y(w.xp)-y(0))}" fill="var(--gold)" opacity="${i===7?1:.80}" rx="2"/><text x="${x(i)}" y="151" text-anchor="middle">${w.start.slice(8)}/${w.start.slice(5,7)}</text>`).join('')
+ const line=weeks.map((w,i)=>x(i)+','+py(w.hits)).join(' ')
+ return `<div class="weekTop"><div class="weeklyLabel">XP semanal e hitos logrados</div>
+ <div class="weekScore"><strong>${sgn(now.xp)} XP</strong><span>${now.hits} ${now.hits===1?'hito':'hitos'}</span></div>
+ <small>${now.end<addDays(mon,6)?'Semana en curso · ':''}Semana anterior · ${sgn(prev.xp)} XP · ${prev.hits} ${prev.hits===1?'hito':'hitos'}</small>
+ <svg viewBox="0 0 336 161" role="img" aria-label="Ocho semanas. Barras de XP semanal y línea de hitos completados. Valores en el detalle.">
+ ${(cap%2?[0,cap]:[0,cap/2,cap]).map(v=>`<path d="M32 ${py(v)}H302" stroke="var(--border2)"/><text x="306" y="${py(v)+3}">${v}</text>`).join('')}
+ <text x="29" y="20" text-anchor="end">${hi}</text><text x="29" y="137" text-anchor="end">${lo}</text>
+ <path d="M32 ${y(0)}H302" stroke="var(--muted)"/>${bars}
+ <polyline points="${line}" fill="none" stroke="var(--text)" stroke-width="2"/>
+ ${weeks.map((w,i)=>`<circle cx="${x(i)}" cy="${py(w.hits)}" r="3" fill="var(--text)"/>`).join('')}</svg>
+ <details><summary>▮ XP semanal　 ━ Hitos logrados</summary>
+ <table><thead><tr><th>Desde</th><th>Progress</th><th>Discipline</th><th>XP</th><th>Hitos</th></tr></thead><tbody>${weeks.map(w=>`<tr><td>${fmtShort(w.start)}</td><td>${w.period.p}</td><td>${w.period.d}</td><td>${w.xp}</td><td>${w.hits}</td></tr>`).join('')}</tbody></table>
+ <p>Cada hito cuenta una vez al completarlo. Los hitos con contador cuentan cuando alcanzás la meta.</p></details></div>`
+}
 function renderStats(){
   const host=document.getElementById('tab-stats'),td=today();
   const xp=xpSum(),lv=xpLevel(xp),dis=disciplineTotal(),sk=streaks(),qc=qualCounts();
   const act=activeGoals(),allMs=act.reduce((s,g)=>s+g.ms.length,0),doneMs=act.reduce((s,g)=>s+g.ms.filter(rmIsDone).length,0);
   const reps=practiceCount(td);
-  let html=`<div class="dash-tiles">
+  const readStats=xpReader(),dates=dateRange(addDays(td,-59),td)
+  const series=activeKeys().map(k=>({name:ID_CFG[k].label,color:'var(--'+k+'-text)',values:dates.map(d=>readStats(k,d).total)}))
+  let html=`<section class="statsTop"><div class="dash-h"><span>Esfuerzo acumulado</span><span>60 días</span></div>
+    <strong class="totalXP">${xpBalance(readStats,td).total} XP</strong>
+    <div class="trendPlot"><div class="chart-host" id="st-chart" style="--ik:var(--text)" tabindex="0" role="img" aria-label="XP acumulada total y por identidad durante 60 días"></div>
+    <div class="trendLabels"><span>Total</span>${series.map(row=>`<span style="color:${row.color}">${esc(row.name)}</span>`).join('')}</div></div>
+    <div class="dash-note">Progress XP + Discipline XP · Tocá el gráfico para comparar.</div>
+    <div class="dash-tiles">
     <div class="tile"><div class="tile-l">Progress XP</div><div class="tile-v">${xp}</div><div class="tile-s">Nivel ${lv.n}</div></div>
     <div class="tile"><div class="tile-l">Discipline XP</div><div class="tile-v">${dis}</div><div class="tile-s">${reps} ${reps===1?'registro':'registros'}</div></div>
     <div class="tile"><div class="tile-l">Hitos</div><div class="tile-v">${doneMs}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / ${allMs}</span></div><div class="tile-s">${rmTotalPct()}% del plan</div></div>
     <div class="tile"><div class="tile-l">Racha de actividad</div><div class="tile-v">${sk.cur}<span style="font-size:13px;color:var(--muted2);font-weight:500"> d</span></div><div class="tile-s">mejor ${sk.best} · domingos no cortan</div></div></div>
-    <div class="hm-card"><div class="dash-h"><span>Calidad de jugadas</span></div>
+    </section>${balanceHTML(td)}<div class="hm-card"><div class="dash-h"><span>Calidad de jugadas</span></div>
       <div class="qrow"><span class="q-badge q-brilliant">!!</span><span>Brilliant · hitos cercanos a la meta</span><b>${qc.brilliant}</b></div>
       <div class="qrow"><span class="q-badge q-brilliant big">!!</span><span>Brilliant grande · metas alcanzadas</span><b>${qc.meta}</b></div>
       <div class="qrow"><span class="q-badge q-great">!</span><span>Great · hitos completados</span><b>${qc.great}</b></div>
       <div class="qrow"><span class="q-badge q-good">!?</span><span>Good · repeticiones de hábitos</span><b>${qc.good}</b></div></div>
-    <div class="hm-card"><div class="dash-h"><span>Esfuerzo acumulado</span><span style="text-transform:none;letter-spacing:0">últimos 60 días</span></div>
-      <div class="chart-host" id="st-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Esfuerzo acumulado: Progress XP más Discipline XP."></div>
-      <div class="dash-note">Progress XP + Discipline XP acumuladas día a día.</div></div>`;
+`;
   // semanas
   const mon=weekMonday(td),wk=[];
   for(let i=7;i>=0;i--){const f=addDays(mon,-7*i),t=addDays(f,6);
@@ -5001,12 +5067,11 @@ function renderStats(){
   if(se){const st=seasonStats(se),sh=seasonShares(se);
     html+=`<div class="hm-card"><div class="dash-h"><span>${esc(se.name)}</span><button type="button" class="hm-link" id="st-season">Detalle</button></div>`+CAT_KEYS.map(c=>{const a=st.tot?Math.round(st.eff[c]/st.tot*100):0,t=Math.round(sh[c]*100);return `<div class="dist"><div class="dist-l"><span>${CATS[c][1]}</span><span>${a}% <small>de ${t}%</small></span></div><div class="dist-b"><i style="width:${a}%"></i><b style="left:${t}%"></b></div></div>`;}).join('')+`<div class="ns-hist"><span>Hitos completados en la temporada</span><b>${st.msWin}</b></div><div class="ns-hist"><span>Avance del plan</span><b>${st.gain>=0?'+':''}${st.gain} pp</b></div></div>`;}
   // identidades
-  html+=balanceHTML(td)
   host.innerHTML=html;
   host.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>goRoadmap(b.dataset.g));
   const ss=host.querySelector('#st-season');if(ss)ss.onclick=()=>rmOpenSeason(se.id);
-  const readStats=xpReader(),dates=dateRange(addDays(td,-59),td),vals=dates.map(d=>xpBalance(readStats,d).total)
-  drawLine(host.querySelector('#st-chart'),dates,vals,i=>i===0?'inicio de la ventana':sgn(vals[i]-vals[i-1])+' XP ese día',null,' XP');
+  const vals=dates.map(d=>xpBalance(readStats,d).total)
+  drawLine(host.querySelector('#st-chart'),dates,vals,i=>[(i===0?'Inicio de la ventana':sgn(vals[i]-vals[i-1])+' XP ese día'),...series.map(r=>r.name+' '+r.values[i])].join(' · '),null,' XP',null,series);
 }
 // ── Revisión semanal ─────────────────────────────────────
 function weekGoalStats(g,f,t){
@@ -5020,16 +5085,18 @@ function reviewHTML(mon){
   const still=rows.filter(x=>se&&se.pri.includes(x.g.id)&&!x.s.h&&!x.s.r&&!x.s.days&&!x.s.practice).map(x=>x.g.name);
   const nx=nextActions(5,false,mon);
   return `<div class="hm-card"><div class="dash-h"><span>Revisión de la semana</span></div>
+    ${rows.length?`<details class="reviewGoals"><summary>Detalle por objetivo · ${rows.length}</summary>
     ${rows.map(x=>`<button type="button" class="hm-row" data-g="${esc(x.g.id)}"><span class="hm-t"><span class="rm-dot" style="--ik:var(--${x.g.k}-fill)"></span>${esc(x.g.name)}</span><span class="hm-s">${x.s.h?'Hitos logrados':x.s.r||x.s.days?'En marcha':x.s.practice?'Práctica registrada':'Sin registro'}</span><span class="hm-d">${x.s.h} hito${x.s.h===1?'':'s'} · ${x.s.r} ${x.s.r===1?'repetición':'repeticiones'} · ${x.s.days} d en el mapa${goalSupport(x.g).length?' · '+x.s.practice+' d de práctica':''}</span></button>`).join('')||'<p class="ns-note">Agregá un hito o vinculá un hábito para revisar tu avance.</p>'}
-    ${still.length?`<p class="ns-warn" style="margin-top:10px">Prioritarios sin movimiento esta semana: ${still.map(esc).join(', ')}. ¿Cambia la estrategia o falta constancia?</p>`:''}
+    </details>`:''}
+    ${still.length?`<p class="ns-warn" style="margin-top:10px">Prioritarios sin movimiento esta semana: ${still.map(esc).join(', ')}. ¿Cambia la estrategia o falta constancia?</p>`:`<p class="ns-note">${rows.length?rows.filter(x=>x.s.days||x.s.practice||x.s.r||x.s.h).length+' de '+rows.length+' objetivos con actividad esta semana.':'Todavía no hay objetivos con hitos o hábitos vinculados.'}</p>`}
     ${plHTML(mon)}
     ${snHTML(mon)}
     <div class="dash-h" style="margin-top:14px"><span>Reflexión</span></div>
     <label class="ed-f"><span>¿Qué resultado logré y qué hábito me ayudó?</span><textarea class="ns-evid rv" data-f="won" maxlength="600">${esc(rv.won||'')}</textarea></label>
     <label class="ed-f"><span>¿Qué ajusto?</span><textarea class="ns-evid rv" data-f="adj" maxlength="600">${esc(rv.adj||'')}</textarea></label>
     <label class="ed-f"><span>Próximo hito y hábito que voy a sostener</span><textarea class="ns-evid rv" data-f="focus" maxlength="600">${esc(rv.focus||'')}</textarea></label>
-    <div class="dash-h" style="margin-top:14px"><span>Próximas acciones</span><span style="display:flex;gap:12px;justify-content:flex-end"><button type="button" class="hm-link" id="rv-cs">Copiar mi estado</button><button type="button" class="hm-link" id="rv-exp">Notion</button></span></div>
-    ${nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles.</p>'}</div>`;
+    <div class="dash-h" style="margin-top:14px"><span>Compartir</span><span style="display:flex;gap:12px;justify-content:flex-end"><button type="button" class="hm-link" id="rv-cs">Copiar mi estado</button><button type="button" class="hm-link" id="rv-exp">Notion</button></span></div>
+    <details class="nextList"><summary>Próximas acciones</summary>${nx.length?nx.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`).join(''):'<p class="ns-note">No hay hitos disponibles.</p>'}</details></div>`;
 }
 
 // ── Editor de objetivo ───────────────────────────────────
@@ -5221,6 +5288,7 @@ function renderWeek(){
       <strong>${label}</strong>
       <button type="button" id="wk-next" aria-label="Semana siguiente" ${isCur?'disabled':''}>›</button>
     </div>
+    ${weeklyChart(mon,td)}
     ${balanceHTML(isCur?td:days[6],mon)}
     <div class="dash-tiles">
       <div class="tile"><div class="tile-l">Pasos del plan</div><div class="tile-v">${tk}</div><div class="tile-s">${trendBadge(tk-tkp,true)} vs semana anterior</div></div>
@@ -5228,16 +5296,17 @@ function renderWeek(){
       <div class="tile"><div class="tile-l">Días con avance</div><div class="tile-v">${act}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / 7</span></div><div class="tile-s">algún paso o hábito</div></div>
       <div class="tile"><div class="tile-l">Áreas tocadas</div><div class="tile-v">${areas.size}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / ${activeGoals().length}</span></div><div class="tile-s">del plan</div></div>
     </div>
-    ${reviewHTML(mon)}
-    ${dayHTML}
-    <div class="dash-card" style="margin-top:14px">
+
+    <div class="dash-card planTrend">
       <div class="dash-h"><span>Avance del plan en el tiempo</span><span style="text-transform:none;letter-spacing:0">${rmTotalPct()}% hoy</span></div>
       <div class="chart-host wk-chart" id="wk-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Avance acumulado del plan. Usá las flechas para recorrer los días."></div>
       <div class="dash-note">Porcentaje de pasos completados a cada fecha. El road map no fija fechas: este gráfico muestra cuándo fuiste avanzando.</div>
     </div>
-    <div class="dash-card wk-areas">
-      <div class="dash-h"><span>Avance por área</span></div>${areaRows}
-    </div>`;
+    <details class="weekDays"><summary>Días de actividad · ${act} de 7</summary>${dayHTML}</details>
+    ${isCur?`<section class="weekAnalysis"><h3>Situación actual</h3>${strategyCard(seasonNow())}${diagnosisCard('weekThresholds')}</section>`:''}
+    ${reviewHTML(mon)}
+    <details class="dash-card wk-areas secondary"><summary>Avance por área</summary>${areaRows}</details>`;
+  const thresholds=host.querySelector('#weekThresholds');if(thresholds)thresholds.onclick=openThresholds
   host.querySelectorAll('.rv').forEach(t=>t.oninput=()=>{const r=GSTATE.reviews[mon]||(GSTATE.reviews[mon]={});r[t.dataset.f]=t.value;saveGoals();});
   const re=host.querySelector('#rv-exp');if(re)re.onclick=rmOpenExport;
   wirePl(host,mon);
@@ -5286,7 +5355,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
- {id:40,version:'3.9',date:'29 dic 2026',title:'Apariencias de Identity',items:['El logo junto a Identity toma los colores de tu paleta.','Probá el nuevo contraste y la tipografía desde Apariencia antes de guardar.']},
+ {id:40,version:'3.9',date:'29 dic 2026',title:'Nuevo diseño de Identity',items:['Gestionar reúne los ajustes. En Hábitos, tocá ••• para editar o ir al objetivo.','Compará identidades en Estadísticas y ocho semanas de XP e hitos en Revisión.','El logo junto a Identity toma los colores de tu paleta.','Probá el nuevo contraste y la tipografía desde Apariencia antes de guardar.']},
  {id:39,version:'3.8',date:'26 dic 2026',title:'Un paso a la vez',items:['Los perfiles nuevos empiezan con dos preguntas y una práctica sin guardar.','Tu guía avanza con tus registros y te acompaña al volver otro día. Podés retomarla desde Guía.']},
  {id:38,version:'3.7',date:'26 dic 2026',title:'Practicá tu primera misión',items:['Desde Inicio, elegí Practicar sin guardar para probar una misión y un hábito sin cambiar tus registros.']},
  {id:36,version:'3.6',date:'26 dic 2026',title:'Identity 30 · Un día, un paso',items:['Sumate desde Inicio. Desbloqueá seis insignias por días con avance y compartí tu tarjeta el día 30.','La primera edición empieza el 1 de enero. Probá la misión de lectura en la introducción.']},
