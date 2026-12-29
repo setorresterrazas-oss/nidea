@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.25 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.26 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1552,6 +1552,94 @@ details.wakeBox{padding:0 10px}
 :root[data-layout=compact] :is(#node-sheet,#dash-sheet):has(.lambdaLead) :is(.ns-title,.dash-eyebrow){font-size:19px}
 :root[data-layout=modern] :is(#node-sheet,#dash-sheet) .lambdaLead :is(.ns-btn,#hb-new){border-radius:26px}
 :root[data-layout=compact] :is(#node-sheet,#dash-sheet) .lambdaLead :is(.ns-btn,#hb-new){border-radius:7px}
+/* Lambda · legibilidad de estados, formularios y gráficos */
+:root[data-skin=original]{
+ --q-brilliant:#54dce7;--q-great:#88bffa;--q-good:#8bd489;
+ --q-dubious:#f0cd62;--q-mistake:#ffad68;--q-blunder:#ff968d;
+ --on-mark:#100d09;--field-edge:#ad9470;--chart-track:#4e4132
+}
+:root[data-skin] :is(.lambdaLead,.a2Hero,.roadTop,.seasonHub,.habBottom,.statsCluster,#rules-panel.open,.quietSettings[open],#focusLesson,.lookSample){
+ --q-brilliant:#00505c;--q-great:#143d76;--q-good:#164924;
+ --q-dubious:#593a00;--q-mistake:#702a03;--q-blunder:#781421;
+ --on-mark:#fff;--field-edge:var(--muted);--chart-track:var(--border2)
+}
+:root[data-skin=original] :is(.weekCluster .insights){--c-fill:#7eb3e0;--a-fill:#d48aa6;--t-fill:#c9963a}
+:root[data-skin] :is(.q-badge,.q-opt){background:var(--bg2);font-size:11px;text-shadow:none;box-shadow:none}
+:root[data-skin] .q-badge.big{font-size:13px}
+:root[data-skin] .q-opt{font-size:13px}
+:root[data-skin] :is(.dq-i.zero,.cal-c.fut,.wk-day.fut,.hab-row.lock,.habit-item.locked,.rm-node.lock .rm-qb,.lookOptions button:disabled){opacity:1}
+:root[data-skin] :is(.cal-c.fut,.wk-day.fut,.hab-row.lock .hab-t,.dq-i.zero){color:var(--muted);border-style:dashed}
+:root[data-skin] .lookOptions button:disabled{border-style:dashed}
+:root[data-skin] button.cal-c[style*="background"]{color:var(--on-mark)}
+:root[data-skin] button.cal-c.today{outline:2px solid var(--gold);outline-offset:1px}
+:root[data-skin] :is(.rm-node.done .rm-med,.dgn,.ns-req.ok .ck){color:var(--on-mark);text-shadow:none}
+:root[data-skin] .rm-node.done .rm-med{box-shadow:0 0 0 2px var(--bg2),0 0 0 3px var(--ik)}
+:root[data-skin] .rm-qb{background:var(--bg2);font-size:10px;text-shadow:none}
+:root[data-skin] .rm-tag{font-size:10px;letter-spacing:.02em}
+:root[data-skin] .rm-lbl{font-size:11px;overflow-wrap:anywhere;max-width:100%}
+:root[data-skin] .rm-goal.ok{background:var(--bg3);box-shadow:none;text-shadow:none}
+:root[data-skin] .rm-chip .nm{white-space:normal;overflow-wrap:anywhere;text-align:left}
+:root[data-skin] :is(.rm-sum,.dash-h,.daily-header,.seasonStats,.dist-l,.ns-meta,.dash-meter-row){flex-wrap:wrap;row-gap:5px}
+:root[data-skin] :is(.tile-l,.tile-s,.tile-v,.xpName,.xpRank,.gg-st,.ns-title,.manageName,.habit-name,.agendaRow,.wakeRow>span,.tinyNext,.dash-h span,.hm-t,.rm-sum span){
+ white-space:normal;overflow-wrap:anywhere;line-height:1.35;min-width:0
+}
+:root[data-skin] :is(.tile-s,.tile-l,.xpRank,.xpPair,.xpLegend,.ns-note,.dash-note,.trendLabels,.ed-f>span,.cal-h span,.tip-s,.tip-d,.debt-why,.debt-grp,.debt-lv,.wakeRow small,.manageName small,.gg-st){font-size:12px;line-height:1.45;letter-spacing:normal}
+:root[data-skin] :is(.xpMini small,.dash-kicker,.a2Label,.trend.sm,.ns-pill,.subtitle){font-size:11px;line-height:1.35;letter-spacing:.045em}
+:root[data-skin] :is(.xpMini,.tinyNext,.wakeRow,.ed-row,.habit-name-row,.hm-row,.habitControls,.dash-top)>*{min-width:0}
+:root[data-skin] .dash-top .dash-close{min-width:44px}
+:root[data-skin] .tinyNext small{white-space:normal;overflow-wrap:anywhere;font-size:12px}
+:root[data-skin] :is(.ed-f input,.ed-f textarea,.ed-f select,.ns-evid,.manageTools input,.symbolTools input,#guideFilter){border-color:var(--field-edge)}
+:root[data-skin] :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+:root[data-skin] :is(button,summary,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+:root[data-skin] :is(.days label:focus-within span,.dash-range button[aria-pressed=true],.ed-seg button[aria-pressed=true],.re-seg button[aria-pressed=true],.rutGrid button[aria-pressed=true],.tabbar button[aria-selected=true]){
+ outline:2px solid var(--gold);outline-offset:-2px;font-weight:650
+}
+:root[data-skin] :is(.ed-seg,.habitActions,.pickColors,.hubTabs) button{overflow-wrap:anywhere;white-space:normal;min-width:0}
+:root[data-skin] .dash-sheet :is(.ed-seg button,.rutGrid button,.habitActions button,.re-seg button,.dash-range button){min-height:44px}
+:root[data-skin] :is(.chart-host,.dg,.weekTop) text{font-size:11px;font-weight:500}
+:root[data-skin] .weekTop svg text{fill:var(--text);font-size:10px}
+:root[data-skin] .weekTop svg polyline{stroke-width:2.5;paint-order:stroke;filter:drop-shadow(0 1px var(--bg3))}
+:root[data-skin] .weekTop svg circle{stroke:var(--bg3);stroke-width:1.5}
+:root[data-skin] .dg text:not([style]){fill:var(--text);paint-order:stroke;stroke:var(--bg3);stroke-width:2px}
+:root[data-skin] .dg line{stroke:var(--muted)!important}
+:root[data-skin] .statsCluster .trendPlot{--bg4:var(--canvas-bg3,#31251e)}
+:root[data-skin] .trendPlot .chart-tip{background:var(--bg3);color:var(--text);border-color:var(--muted)}
+:root[data-skin] .trendPlot polyline{stroke-width:2.5}
+:root[data-skin] .dist-b{background:var(--chart-track)}
+:root[data-skin] .dist-b b{opacity:1;box-shadow:0 0 0 1px var(--bg2)}
+@media(max-width:639px){
+ :root[data-skin] .tabbar{display:grid;grid-template-columns:.8fr 1.08fr .95fr 1.4fr 1fr;gap:1px;padding-inline:3px}
+ :root[data-skin] .tabbar button{font-size:clamp(11px,3vw,13px);overflow-wrap:anywhere;line-height:1.2;padding-inline:0}
+ :root[data-skin] .manager .hubTop .hubTabs{display:flex;flex-wrap:wrap;gap:2px}
+ :root[data-skin] .manager .hubTop .hubTabs button[data-hub]{flex:1 0 auto;padding-inline:4px;min-height:44px;font-size:12px}
+ :root[data-skin] .lookOptions button{flex-wrap:wrap;gap:4px}
+ :root[data-skin] .tile{padding:9px}
+ :root[data-skin] .tile-v{font-size:clamp(18px,5vw,22px)}
+ :root[data-skin] .xpStrip{gap:4px}
+ :root[data-skin] .xpMini{padding-inline:3px}
+ :root[data-skin] .xpName{font-size:clamp(12px,3.3vw,14px)}
+ :root[data-skin] .xpPair{font-size:11px}
+ :root[data-skin] .subtitle{letter-spacing:.035em}
+}
+@media(max-width:380px){
+ :root[data-skin] .ed-row{flex-wrap:wrap}
+ :root[data-skin] .ed-row>.ed-f{flex:1 1 145px}
+ :root[data-skin] #rut-days{gap:2px}
+ :root[data-skin] #rut-days button{font-size:11px;padding-inline:0;overflow-wrap:normal}
+ :root[data-skin] .weekTop svg text{font-size:9.5px}
+ :root[data-skin] .xpRank{font-size:11px}
+}
+:root[data-skin] .rm-goal small{overflow-wrap:anywhere;font-size:12px;line-height:1.35}
+:root[data-skin=original] :is(.dash-sheet,.rm-wrap){--c-fill:#7eb3e0;--a-fill:#d48aa6;--t-fill:#c9963a}
+:root[data-skin=original] .weekCluster .insights .dist-b{background:var(--chart-track)}
+:root[data-skin] .rm-node:not(.done) .rm-med.ring{background:conic-gradient(var(--ik) var(--p),var(--chart-track) 0)}
+:root[data-skin] :is(.debt-lock,.debt-chip.lock,.backup-row button.armed){background:var(--bg2);color:var(--q-blunder)}
+:root[data-skin] .ns-req.ok .ck{background:var(--q-good);border-color:var(--q-good)}
+:root[data-skin] :is(#todayOnly,.dash-sheet,.tabpanel) :is(.ns-btn,.ed-add,.hm-link,.tinyNext,.hm-row){overflow-wrap:anywhere}
+:root[data-skin] #node-sheet .lambdaLead :is(input,.ed-f input,.manageTools input){border-color:var(--field-edge)}
+:root[data-skin] #node-sheet .lambdaLead input::placeholder{opacity:1;color:var(--muted)}
+:root[data-skin] .tinyNext>small{flex-shrink:1}
+:root[data-skin] .tabbar button:focus-visible{outline-offset:-3px}
 </style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./lambda-192-f897b009.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
@@ -1572,7 +1660,7 @@ details.wakeBox{padding:0 10px}
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.25</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.26</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1612,7 +1700,7 @@ details.wakeBox{padding:0 10px}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.25</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.26</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -2177,12 +2265,12 @@ const ID_RANKS=[
 // Deltas son los puntos REALES. calcPoints los lee desde qualityLog.
 // bonusPts ya no se usa para calidad — solo para penalizaciones de blunder.
 const QUALITIES=[
-  {id:'brilliant',symbol:'!!', label:'Brilliant',cls:'q-brilliant',delta:+3,color:'#22d1e3'},
-  {id:'great',    symbol:'!',  label:'Great',    cls:'q-great',    delta:+2,color:'#5da0e8'},
-  {id:'good',     symbol:'!?', label:'Good',     cls:'q-good',     delta:+1,color:'#5cb85c'},
-  {id:'dubious',  symbol:'?!', label:'Dubious',  cls:'q-dubious',  delta:-1,color:'#e8c040'},
-  {id:'mistake',  symbol:'?',  label:'Mistake',  cls:'q-mistake',  delta:-2,color:'#e87d20'},
-  {id:'blunder',  symbol:'??', label:'Blunder',  cls:'q-blunder',  delta:-3,color:'#e84040',autoOnly:true},
+  {id:'brilliant',symbol:'!!', label:'Brilliant',cls:'q-brilliant',delta:+3,color:'var(--q-brilliant)'},
+  {id:'great',    symbol:'!',  label:'Great',    cls:'q-great',    delta:+2,color:'var(--q-great)'},
+  {id:'good',     symbol:'!?', label:'Good',     cls:'q-good',     delta:+1,color:'var(--q-good)'},
+  {id:'dubious',  symbol:'?!', label:'Dubious',  cls:'q-dubious',  delta:-1,color:'var(--q-dubious)'},
+  {id:'mistake',  symbol:'?',  label:'Mistake',  cls:'q-mistake',  delta:-2,color:'var(--q-mistake)'},
+  {id:'blunder',  symbol:'??', label:'Blunder',  cls:'q-blunder',  delta:-3,color:'var(--q-blunder)',autoOnly:true},
 ];
 function getQuality(qid){return QUALITIES.find(q=>q.id===qid)||QUALITIES[2];}
 
@@ -3254,7 +3342,7 @@ function wireHover(host,n,xAt,onIdx,info,L,pw){
 }
 
 function drawLine(host,dates,vals,subAt,nxt,unit,thrLabel,series=[]){
-  const W=Math.max(260,host.clientWidth||320),H=190,L=36,R=16,T=14,B=24;
+  const W=Math.max(260,host.clientWidth||320),H=190,L=47,R=16,T=18,B=24;
   const pw=W-L-R,ph=H-T-B,n=vals.length;
   const limits=series.flatMap(row=>row.values)
   let mn=Math.min(0,...vals,...limits),mx=Math.max(1,...vals,...limits);
@@ -3275,8 +3363,8 @@ function drawLine(host,dates,vals,subAt,nxt,unit,thrLabel,series=[]){
   let thr='';
   if(nxt&&nxt.m>=lo&&nxt.m<=hi){
     const y=Y(nxt.m).toFixed(1);
-    thr=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--gold)" stroke-width="1" opacity=".55"/>
-         <text x="${L+4}" y="${(y-4)}">${thrLabel||nxt.n+' · '+nxt.m}</text>`;
+    thr=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--gold)" stroke-width="1.5" opacity=".85"/>
+         <text x="${L+4}" y="${Math.max(12,y-4)}">${thrLabel||nxt.n+' · '+nxt.m}</text>`;
   }
   const want=n<=2?[0,n-1]:[0,Math.floor((n-1)/3),Math.floor(2*(n-1)/3),n-1];
   const xl=[...new Set(want)].map((i,j,a)=>`<text x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${fmtShort(dates[i])}</text>`).join('');
@@ -3549,8 +3637,14 @@ function skinTokens({name,colors}){
  const raised=standard?tintHex(soft,light?'#ffffff':ink,.045):tintHex(soft,light?'#ffffff':'#000000',.05)
  const surfaces=[base,panel,soft,raised]
  const visible=c=>readable(c,surfaces)
+ const badgeInk=light?'#ffffff':'#000000' 
  const key=visible(accent)
  const v={bg:base,bg2:panel,bg3:soft,bg4:raised,gold:key,gold2:key,'on-key':light?'#ffffff':'#000000','key-rgb':rgbColor(key).join(','),up:visible(light?'#126535':'#81d792'),down:visible(light?'#ad2635':'#ff9991')}
+ // Los indicadores también se usan como fondo en el calendario.
+ v['on-mark']=badgeInk
+ v['field-edge']=visible(tintHex(base,ink,.58))
+ v['chart-track']=tintHex(panel,key,.17)
+ for(const [k,c] of Object.entries({'brilliant': '#22d1e3', 'great': '#5da0e8', 'good': '#5cb85c', 'dubious': '#e8c040', 'mistake': '#e87d20', 'blunder': '#e84040'}))v['q-'+k]=visible(c)
  // Texto y acciones sobre la tarjeta clara, independientes del fondo general.
  const dark='#000000',paper='#ffffff'
  const leadFields=[lead,tintHex(lead,paper,.32),tintHex(lead,dark,.06)]
@@ -3562,7 +3656,7 @@ function skinTokens({name,colors}){
    'lead-line':tintHex(lead,action,.26),'lead-edge':tintHex(lead,action,.55),'lead-grid':tintHex(lead,action,.18)})
  let adjusted=key!==accent.toLowerCase()
  for(const [i,k] of ['c','a','t'].entries()){
-   const x=visible(ids[i])
+   const x=readable(ids[i],[...surfaces,tintHex(panel,ids[i],.09)])
    if(x!==ids[i].toLowerCase())adjusted=true
    for(const a of ['text','fill','color'])v[k+'-'+a]=x
    v[k+'-bg']=tintHex(panel,x,.09);v[k+'-border']=tintHex(base,x,.43)
@@ -3913,9 +4007,9 @@ function rmDrawGraph(){
   const rows={};tasks.forEach(t=>(rows[tierOf[t.id]]=rows[tierOf[t.id]]||[]).push(t));
   const K=Math.max(...Object.values(rows).map(r=>r.length));
   const vw=Math.max(260,host.clientWidth||Math.min(window.innerWidth-24,560));
-  const W=K>=7?Math.max(vw,K*58):vw;
+  const W=Math.max(vw,K*74);
   host.style.overflowX=W>vw?'auto':'hidden';host.style.overflowY='hidden';
-  const cs=K>=5?38:44,TY=K>=5?90:96,Y0=64,nodeW=Math.max(40,Math.min(84,Math.floor(W/K)-2));
+  const cs=K>=5?38:44,TY=K>=5?120:126,Y0=64,nodeW=Math.max(40,Math.min(84,Math.floor(W/(K+1))-2));
   host.style.setProperty('--cs',cs+'px');
   const x={};const lv=Object.keys(rows).map(Number).sort((p,q)=>p-q);
   const mean=(ids,def)=>ids.length?ids.reduce((s,id)=>s+(x[id]!==undefined?x[id]:W/2),0)/ids.length:def;
@@ -3930,14 +4024,14 @@ function rmDrawGraph(){
   }
   tasks.forEach(t=>{delete t._bc;});
   const top=t=>Y0+(tierOf[t.id]-1)*TY, out=t=>top(t)+cs+32;
-  const gy=Y0+(gTier-1)*TY+4,H=gy+86;
+  const gy=Y0+(gTier-1)*TY+4,H=gy+108;
   host.style.height=H+'px';
   let svg=`<svg width="${W}" height="${H}" aria-hidden="true"><defs>
-    <marker id="rmah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="#c9a227"/></marker>
-    <marker id="rmad" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="#6b5a40"/></marker></defs>`;
+    <marker id="rmah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--gold)"/></marker>
+    <marker id="rmad" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--muted2)"/></marker></defs>`;
   const edge=(x1,y1,x2,y2,on)=>{
     const m=(y1+y2)/2;
-    svg+=`<path d="M${x1.toFixed(1)},${y1} C${x1.toFixed(1)},${m} ${x2.toFixed(1)},${m} ${x2.toFixed(1)},${y2}" fill="none" stroke="${on?'#c9a227':'#4a3d28'}" stroke-width="${on?2.4:1.6}" ${on?'':'stroke-dasharray="4 4"'} marker-end="url(#${on?'rmah':'rmad'})"/>`;
+    svg+=`<path d="M${x1.toFixed(1)},${y1} C${x1.toFixed(1)},${m} ${x2.toFixed(1)},${m} ${x2.toFixed(1)},${y2}" fill="none" stroke="${on?'var(--gold)':'var(--muted2)'}" stroke-width="${on?2.4:1.6}" ${on?'':'stroke-dasharray="4 4"'} marker-end="url(#${on?'rmah':'rmad'})"/>`;
   };
   tasks.forEach(t=>{
     const ps=inReq(t);
@@ -3959,6 +4053,8 @@ function rmDrawGraph(){
   const reached=tasks.every(rmIsDone),ap=rmAreaProg(a.id),gl=a.goal||a.name;
   html+=`<button type="button" class="rm-goal${reached?' ok':''}" style="top:${gy}px;left:${W/2}px;width:${Math.min(80*W/100,Math.max(220,vw*.8))}px" data-goal="1" aria-label="${esc('Meta: '+gl+'. '+ap.done+' de '+ap.total+' hitos')}">${reached?'!! ¡META!':'GOAL'}<small>${esc(gl)}</small></button>`;
   host.innerHTML=html;
+  const goalButton=host.querySelector('.rm-goal')
+  if(goalButton?.offsetHeight)host.style.height=(gy+goalButton.offsetHeight+18)+'px'
   host.onclick=e=>{
     const n=e.target.closest('.rm-node');
     if(n){rmOpenSheet(n.dataset.id);return;}
@@ -4929,7 +5025,7 @@ function diagSVG(items){
   s+=`<text x="10" y="${T+ph/2}" text-anchor="middle" transform="rotate(-90 10 ${T+ph/2})">Progreso (pp)</text>`;
   items.forEach(i=>{
     const cx=X(i.days),cy=Y(i.delta);
-    s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" style="fill:${colr[i.g.k]};stroke:var(--bg)" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy+3.5).toFixed(1)}" text-anchor="middle" style="fill:#0c0a06;font-weight:700">${i.n}</text>`;
+    s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" style="fill:${colr[i.g.k]};stroke:var(--bg)" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy+3.5).toFixed(1)}" text-anchor="middle" style="fill:var(--on-mark);font-weight:700">${i.n}</text>`;
   });
   return s+'</svg>';
 }
@@ -6915,7 +7011,7 @@ function weeklyChart(mon,td){
  const now=weeks[7],prev=weeks[6],lo=Math.min(0,...weeks.map(w=>w.xp)),hi=Math.max(1,...weeks.map(w=>w.xp))
  const cap=Math.max(1,...weeks.map(w=>w.hits))
  const y=v=>18+116*(hi-v)/(hi-lo),x=i=>48+34*i,py=v=>134-116*v/cap
- const bars=weeks.map((w,i)=>`<rect x="${x(i)-9}" y="${Math.min(y(w.xp),y(0))}" width="18" height="${Math.abs(y(w.xp)-y(0))}" fill="var(--gold)" opacity="${i===7?1:.55}" rx="2"/><text x="${x(i)}" y="151" text-anchor="middle">${w.start.slice(8)}/${w.start.slice(5,7)}</text>`).join('')
+ const bars=weeks.map((w,i)=>`<rect x="${x(i)-9}" y="${Math.min(y(w.xp),y(0))}" width="18" height="${Math.abs(y(w.xp)-y(0))}" fill="var(--gold)" opacity="${i===7?1:.80}" rx="2"/><text x="${x(i)}" y="151" text-anchor="middle">${w.start.slice(8)}/${w.start.slice(5,7)}</text>`).join('')
  const line=weeks.map((w,i)=>x(i)+','+py(w.hits)).join(' ')
  return `<div class="weekTop"><div class="a2Label">XP semanal e hitos logrados</div>
  <div class="weekScore"><strong>${sgn(now.xp)} XP</strong><span>${now.hits} ${now.hits===1?'hito':'hitos'}</span></div>
@@ -7317,6 +7413,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10825" data-build="10825" data-channel="lambda"></script>
+<script src="./update.js?v=10826" data-build="10826" data-channel="lambda"></script>
 </body>
 </html>
