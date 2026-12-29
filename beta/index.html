@@ -1247,42 +1247,33 @@ body.practicing{padding-top:calc(var(--coachH,140px) + 14px)!important;padding-b
 .practicing #node-overlay{top:var(--coachH,140px);padding-top:0}
 .practicing #node-sheet{max-height:calc(100% - 10px);overscroll-behavior:contain}
 .practicing :is(#toast,#rankNotice,#undo-day){display:none!important}
-.practicing .pcMark{outline:3px solid #80e7ff!important;outline-offset:2px;box-shadow:0 0 0 2px #07182b,0 0 0 7px #36bef342!important;border-radius:11px;scroll-margin:12px}
+.practicing .pcMark{outline:3px solid var(--lead-action)!important;outline-offset:2px;box-shadow:0 0 0 2px var(--lead),0 0 0 7px var(--lead-edge)!important;border-radius:11px;scroll-margin:12px}
 .practicing button.pcMark{min-height:44px;min-width:44px}
-.practicing .tabbar button.pcMark{outline-offset:-3px;background:#b5eeff!important;color:#082039!important;box-shadow:inset 0 0 0 4px #082039!important}
+.practicing .tabbar button.pcMark{outline-offset:-3px;background:var(--lead)!important;color:var(--lead-action)!important;box-shadow:inset 0 0 0 4px var(--lead-action)!important}
 .practicing .tile.pcMark{cursor:pointer}
 .practicing :is(.dash-top,.header,.tabbar,.betaBar)>[data-pc-inert]{opacity:.66}
 @media(min-width:640px){.practicing .tabbar{top:var(--coachH,140px)}}
 #practiceCoach{
  box-sizing:border-box;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,670px);z-index:30000;
- padding:calc(env(safe-area-inset-top,0px) + 3px) 14px 9px;background:#dff5ff;color:#09233b;
+ padding:calc(env(safe-area-inset-top,0px) + 3px) 14px 9px;background:var(--lead);color:var(--lead-text);
  border:0;border-radius:0 0 16px 16px;
  box-shadow:none;max-height:46dvh;overflow:auto;overscroll-behavior:contain;
  font-family:system-ui,sans-serif;text-align:left;letter-spacing:normal
 }
 .pcTop,.pcTools{display:flex;align-items:center;gap:6px}
-#pcStep{display:flex;align-items:center;gap:7px;color:#104b70;font-size:13px;font-weight:750}
-#pcStep:before{content:"";width:20px;height:20px;border-radius:50%;background:#0c4b75 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v13M6 12l6 6 6-6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
-#pcText{font-size:clamp(17px,4.8vw,20px);line-height:1.24;outline:0;font-weight:720;color:#071e35;text-wrap:pretty}
-#practiceCoach button{font:650 14px system-ui,sans-serif;line-height:1.1;color:#113c5b;padding:6px 9px;min-height:44px;background:transparent;border:0;cursor:pointer;border-radius:11px}
-#practiceCoach button:focus-visible{outline:2px solid #073b67;outline-offset:1px}
-#practiceCoach #pcNext{background:#093b62;color:#fff;margin-left:auto;padding-inline:15px}
+#pcStep{display:flex;align-items:center;gap:7px;color:var(--lead-key);font-size:13px;font-weight:750}
+#pcStep:before{content:"";width:20px;height:20px;border-radius:50%;background:var(--lead-action) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v13M6 12l6 6 6-6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+#pcText{font-size:clamp(17px,4.8vw,20px);line-height:1.24;outline:0;font-weight:720;color:var(--lead-text);text-wrap:pretty}
+#practiceCoach button{font:650 14px system-ui,sans-serif;line-height:1.1;color:var(--lead-action);padding:6px 9px;min-height:44px;background:transparent;border:0;cursor:pointer;border-radius:11px}
+#practiceCoach button:focus-visible{outline:2px solid var(--lead-action);outline-offset:1px}
+#practiceCoach #pcNext{background:var(--lead-action);color:#fff;margin-left:auto;padding-inline:15px}
 #practiceCoach #pcExit{margin-left:auto;font-size:13px;text-decoration:underline;text-underline-offset:3px}
-#practiceCoach #pcHint{background:#bee6f8}
-#practiceCoach #pcHint[aria-expanded=true]{background:#175577;color:white}
+#practiceCoach #pcHint{background:var(--lead-field)}
+#practiceCoach #pcHint[aria-expanded=true]{background:var(--lead-action);color:white}
 #practiceCoach #pcHelp{font-size:15px;line-height:1.35;padding:8px 0 3px}
 .pcTools{flex-wrap:wrap;margin:8px 0}
-#pcMeter{height:4px;background:#b2d8ea;border-radius:5px;overflow:hidden}
-#pcMeter i{display:block;height:100%;background:#126293;border-radius:inherit}
-:root[data-tone="light"] #practiceCoach{background:#11283e;color:#e1effa}
-:root[data-tone="light"] #pcText{color:#fff}
-:root[data-tone="light"] #pcStep{color:#abddff}
-:root[data-tone="light"] #practiceCoach button{color:#e1effa}
-:root[data-tone="light"] #practiceCoach button:focus-visible{outline-color:#bce6ff}
-:root[data-tone="light"] #practiceCoach #pcHint{background:#294a65}
-:root[data-tone="light"] #practiceCoach :is(#pcNext,#pcHint[aria-expanded=true]){background:#bce6ff;color:#11283e}
-:root[data-tone="light"] #pcMeter{background:#38556d}
-:root[data-tone="light"] #pcMeter i{background:#9cdcff}
+#pcMeter{height:4px;background:var(--lead-line);border-radius:5px;overflow:hidden}
+#pcMeter i{display:block;height:100%;background:var(--lead-action);border-radius:inherit}
 @media(max-width:374px){#practiceCoach{padding-inline:9px}#practiceCoach button,#practiceCoach #pcNext{padding-inline:6px;font-size:13px}.pcTools{gap:2px}}
 @media(max-height:500px){#practiceCoach{padding-bottom:4px;max-height:44dvh}#practiceCoach button{min-height:34px}#pcText{font-size:16px}.pcTools{margin:3px 0}}
 @media(prefers-reduced-motion:no-preference){#pcMeter i{transition:width .23s ease-out}}
@@ -1438,7 +1429,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 /* Beta 3.9 · Jerarquía de lectura sin cambiar el orden de navegación. */
 :root[data-skin=original]{--c-fill:#7eb3e0;--a-fill:#d48aa6;--t-fill:#c9963a}
 :root[data-skin] .header .brandIdentity{color:var(--gold2)}
-:root[data-skin] :is(.dailyMission,.rm-next,.daily-bar,.lookSample,.xpSummary,.statsTop,#todayOnly #focusTabs+.focusRow,#todayOnly #focusTabs+h2+.focusRow[data-task],#tab-home .seasonHub,.weekTop,.planTrend,.weekDays,#tab-week>.dash-tiles){
+:root[data-skin] :is(.firstWelcome,.tourAdvice,.tourDemo,.trialBox,.ascentDemo,.challengeSheet .ascentTitle,#welcomeBack,#journey,.dailyMission,.rm-next,.daily-bar,.lookSample,.xpSummary,.statsTop,#todayOnly #focusTabs+.focusRow,#todayOnly #focusTabs+h2+.focusRow[data-task],#tab-home .seasonHub,.weekTop,.planTrend,.weekDays,#tab-week>.dash-tiles){
  --bg:var(--lead);--bg2:var(--lead-field);--bg3:var(--lead-shade);--bg4:var(--lead-field);
  --text:var(--lead-text);--muted:var(--lead-muted);--muted2:var(--lead-muted);
  --gold:var(--lead-action);--gold2:var(--lead-key);--on-key:#fff;
@@ -1570,6 +1561,85 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 :root[data-skin] .seasonHub .homeSwitch [aria-pressed=false]{color:var(--lead-text)}
 #tab-week .weekTop svg text{fill:var(--text)}
 #tab-week .weekTop table{font-variant-numeric:tabular-nums}
+/* Bienvenida y aprendizaje · una acción principal por pantalla */
+:root{--guide-title:Georgia,'Playfair Display',serif}
+:root:is([data-layout=modern],[data-layout=compact]){--guide-title:Inter,system-ui,sans-serif}
+:is(.tour,.challengeSheet) .dash-kicker{color:var(--gold);font-weight:650;line-height:1.45}
+:is(.tour,.challengeSheet) .dash-top>div{min-width:0}
+#node-sheet:is(.tour,.challengeSheet) .ns-title,.firstWelcome strong,.ascentTitle strong,.trialBox h2,.challengeCard h2,#welcomeBack strong,#introDialog h2,#journey h2{font-family:var(--guide-title);text-wrap:balance;overflow-wrap:anywhere}
+.firstWelcome,.challengeSheet .ascentTitle{display:flex;align-items:center;gap:14px;padding:14px;margin:6px 0 12px}
+.firstWelcome strong{font-size:22px;line-height:1.2}
+.firstWelcome small{font:500 12px system-ui;color:var(--muted)}
+.firstWelcome p{font-size:14px;line-height:1.4;margin:3px 0 0;color:var(--muted)}
+.firstWelcome img,.ascentTitle img{border-radius:11px;flex:none}
+:is(.firstWelcome,.tourAdvice,.tourDemo,.trialBox,.ascentDemo,.challengeSheet .ascentTitle,.challengeCard,#welcomeBack,#journey){border-radius:var(--panel-radius);overflow-wrap:anywhere}
+.tourTrack{background:var(--chart-track);height:5px;margin-bottom:12px}
+.tourTrack i{background:var(--gold)}
+#node-sheet.tour .tourOptions button{position:relative;padding:13px 34px 13px 14px;line-height:1.4;overflow-wrap:anywhere;border-radius:var(--panel-radius);font-weight:550}
+.tourOptions button:after{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:21px}
+.tourOptions button:is(:focus-visible,:active){background:var(--bg4);border-color:var(--gold)}
+:is(.tour,.challengeSheet) :is(.ns-note,.ns-desc),.tourAdvice,.tourDemo,.trialBox p,.ascentDemo{line-height:1.5;text-wrap:pretty}
+:is(.tour,.challengeSheet) .ns-note{font-size:13px}
+:is(.tour,.challengeSheet) .ns-desc{font-size:15px}
+.tourAdvice p,.tourDemo p{margin:6px 0;color:var(--text)}
+.tourAdvice h3,.tourDemo b{margin-block:2px;line-height:1.35;font-size:18px}
+.tour .focusLesson{list-style:decimal;padding:10px 15px 10px 34px;background:var(--bg3);border-radius:var(--panel-radius)}
+.focusLesson li{padding:6px 0;line-height:1.45}
+.focusLesson li::marker{color:var(--gold);font-weight:700}
+.tour .personalContext,.tour .personalHint,.tour .tourReview,.tour .methodSources[open]{background:var(--bg3);padding:12px;border-radius:var(--panel-radius);color:var(--text)}
+.tour .personalHint{padding-block:0}
+.tour .personalHint summary,.tour .tourReview b{color:var(--gold)}
+.tour .methodSources summary,.ascentDemo summary{min-height:44px;line-height:1.45;padding-block:12px}
+.tour .methodSources{padding-block:0}
+.tour .tourReview .pathChips button{text-wrap:balance;white-space:normal}
+.trialXP div{background:var(--lead-field)}
+.trialXP b{color:var(--lead-key)}
+#journey header{gap:8px;flex-wrap:wrap}
+#journey button{min-height:44px}
+#journey h2{font-size:clamp(19px,5.5vw,23px)}
+#journey p{color:var(--lead-muted)}
+#journey progress{appearance:none;background:var(--lead-line);border:0;border-radius:6px;overflow:hidden}
+#journey progress::-webkit-progress-bar{background:var(--lead-line)}
+#journey progress::-webkit-progress-value{background:var(--lead-action)}
+#journey progress::-moz-progress-bar{background:var(--lead-action)}
+:root[data-skin] #journey #journeyNext,:root[data-skin] #welcomeBack #backContinue{background:var(--lead-action);border-color:var(--lead-action);color:white;box-shadow:none}
+#welcomeBack>div button{flex:1 1 140px}
+#welcomeBack #backTour{background:var(--lead-field)}
+#welcomeBack button:focus-visible,#journey button:focus-visible{outline-color:var(--lead-action)}
+/* El indicador del ensayo usa dos bordes para destacar sobre tarjetas claras y oscuras. */
+#practiceCoach{border:1px solid var(--lead-edge);border-top:none;border-radius:0 0 var(--panel-radius) var(--panel-radius);overflow-wrap:anywhere}
+#practiceCoach #pcHelp{border-top:1px solid var(--lead-line);margin-top:6px}
+#practiceCoach .pcTop{justify-content:space-between}
+#pcStep{flex-wrap:wrap}
+/* Identity 30: el reto acompaña a la misión sin competir con ella. */
+:root[data-skin] .challengeCard{background:var(--bg3);background:color-mix(in srgb,var(--bg2),var(--lead) 6%);border-color:var(--border2);padding:14px}
+.challengeIntro #challengeOpen,.challengeTop #challengeOpen{background:var(--lead);color:var(--lead-text);border:1px solid var(--lead-line);border-radius:12px;min-height:44px;padding:9px 14px;font-weight:650}
+.challengeIntro #challengeOpen{flex:1 1 140px}
+.challengeCard .challengeKicker{font-size:11px;letter-spacing:.065em}
+.challengeCard .challengeTop{gap:6px}
+.challengeTop+h2{font-variant-numeric:tabular-nums}
+.challengeCard .challengeDay{font-size:12px;line-height:1;background:var(--bg2);color:var(--muted);opacity:1}
+.challengeCard .challengeDay.hit{background:var(--gold);color:var(--on-key);border-color:var(--gold)}
+.challengeCard .challengeDay.current{border:2px solid var(--gold);color:var(--text);font-weight:700}
+.challengeCard .challengeDay.past{border-style:dashed}
+.challengeTrack{background:var(--chart-track)}
+.challengeTrack i{background:var(--gold)}
+.challengeSheet .ascentTitle strong{font-size:clamp(18px,5vw,23px)}
+.challengeSheet .ascentAwards>div{line-height:1.4;font-size:13px;overflow-wrap:anywhere;padding:13px 6px;color:var(--muted);border-radius:var(--panel-radius)}
+.challengeSheet .ascentAwards .won{background:var(--lead);color:var(--lead-text);border-color:var(--lead-line)}
+.challengeSheet .ascentAwards .won b{color:var(--lead-key)}
+.challengeSheet #challengeDate{width:100%;min-width:0;min-height:48px;color:var(--text);background:var(--bg3)}
+.challengeSheet #ascentResult{padding:12px;background:var(--bg3);border-radius:var(--panel-radius)}
+#ascentResult canvas{margin:0 auto;border:1px solid var(--border2)}
+[data-layout=compact] :is(.firstWelcome,.ascentDemo,.tourAdvice,.trialBox,.challengeSheet .ascentTitle),:root[data-layout=compact] .challengeCard{padding:10px;margin-block:7px}
+[data-layout=compact] .tourOptions{gap:5px}
+@media(max-width:380px){
+ .challengeSheet .ascentAwards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .challengeCard .challengeGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .ascentTitle img,.firstWelcome img{width:40px;height:40px}
+ .firstWelcome,.challengeSheet .ascentTitle,.ascentTitle{gap:10px}
+ .trialXP{gap:6px}.trialXP div{padding:9px}
+}
 </style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./icons/identity-nidea-192.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script>
 <div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
@@ -1651,7 +1721,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>2 · Elegí adónde querés llegar</b><small>En Road map → ＋ Objetivo, escribí qué querés lograr y cómo vas a reconocerlo. Por ejemplo, dar tu primera clase de inglés.</small></div>
     <div><b>3 · Definí qué va a demostrar tu avance</b><small>Tocá ＋ Primer hito. Podés empezar por «Tener lista una clase de prueba». Dividí el trabajo en misiones, como preparar una actividad y ensayarla.</small></div>
     <div><b>4 · Elegí cómo sostener el cambio</b><small>En ese objetivo, tocá ＋ Hábito o vinculá uno que todavía no tenga objetivo. Por ejemplo, practicar la explicación 15 minutos tres veces por semana. Registrá cada práctica y marcá el hito cuando la clase esté lista.</small></div>
-    <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
+    <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará ocho semanas de XP e hitos y abrí Días de actividad para ver tus registros. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" data-go="cmd5">Mis identidades</button><button class="gd-btn" data-go="cmd6">Abrir Road map</button><button class="gd-btn" data-go="cmd7">Revisar semana</button></div>
   <div class="gd-h2">Guía rápida · Beta pública 3.9</div>
@@ -1713,7 +1783,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
   <p>En <b>Elegir mis colores</b> podés cambiar el fondo, el acento y cada identidad. Las señales de calidad y alerta mantienen sus propios colores. La app ajusta el contraste. Tocá <b>Guardar estilo</b> para este perfil o <b>Cancelar</b> para descartar la prueba.</p>
   <p>Para restablecer todo, tocá <b>Volver al diseño original</b> y guardá.</p></div></details>
   <details class="gd-sec"><summary>Editar, duplicar y organizar hábitos</summary><div class="gd-body">
-  <p><b>Gestionar</b> abre Identidades. A la derecha están Hábitos, Hitos y Objetivos. En Identidades, tocá un nombre para editarlo y guardá los cambios. El signo − permite quitar una identidad sin actividad. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>Para los hábitos también podés entrar desde Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
+  <p><b>Gestionar</b> abre Identidades. Desde ahí también podés abrir Hábitos, Hitos, Objetivos y Ajustes. En Ajustes podés cambiar la apariencia, organizar Inicio y configurar descansos, rutina y XP. En Identidades, tocá un nombre para editarlo y guardá los cambios. El signo − permite quitar una identidad sin actividad. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>También podés abrir Hábitos → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
   <p>Al cambiar la frecuencia o los días de descanso, elegí desde hoy o desde el próximo lunes. Los días anteriores mantienen su regla. En los hábitos de rutina, desmarcá la frecuencia automática para elegirla a mano.</p>
   <p>El menú <b>Descansos y XP</b> reúne esos ajustes. Volver conserva tu búsqueda. La app recuerda la última pestaña del perfil.</p></div></details>
   <details class="gd-sec"><summary>Archivar, eliminar y recuperar</summary><div class="gd-body">
@@ -1737,7 +1807,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <details class="gd-sec" id="gd-app"><summary>Acceso desde el celular</summary><div class="gd-body">Abrí la beta en tu navegador habitual y elegí Agregar a la pantalla de inicio en su menú. Necesitás internet para abrirla. Usá el mismo navegador para volver a ver tus datos.</div></details>
   
   <details class="gd-sec" id="gd-rut"><summary><span class="gd-ic">💪</span>Mi rutina del día</summary><div class="gd-body">
-    Armá tu rutina en Inicio › <b>Tu rutina</b> o en Ajustes › Mi rutina. Podés configurar tus sesiones de pesas por día y tu plan de comidas, todo editable. Cada día la tarjeta te muestra qué toca; marcás ejercicios y comidas, anotás el peso que usás y mirás tu progreso.<br><br>
+    Armá tu rutina en Inicio › <b>Tu rutina</b> o en Gestionar › Ajustes › Mi rutina. Podés configurar tus sesiones de pesas por día y tu plan de comidas, todo editable. Cada día la tarjeta te muestra qué toca; marcás ejercicios y comidas, anotás el peso que usás y mirás tu progreso.<br><br>
     Completar todos los ejercicios cuenta como una sesión de <i>Entrenar</i>; marcar al menos 2/3 de las comidas cuenta como <i>Plan de alimentación</i>.
   </div></details>
   <details class="gd-sec" id="gd-sport"><summary><span class="gd-ic">🏐</span>Tu deporte</summary><div class="gd-body">
@@ -1834,4 +1904,4 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
  <div id="returnMethod"></div><button id="introTutorial" type="button" class="ns-btn">Practicar con el tutorial</button><button id="introFocus" type="button" class="ed-add">Retomar con una acción</button><button id="introDismiss" type="button" class="ed-add">Ahora no, ir a Inicio</button>
 </dialog>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
-<script src="./app.js?v=390b"></script><script src="./update.js" data-build="40" data-channel="beta"></script></body></html>
+<script src="./app.js?v=390c"></script><script src="./update.js" data-build="40" data-channel="beta"></script></body></html>

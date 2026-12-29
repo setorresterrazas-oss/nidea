@@ -3455,7 +3455,7 @@ const fastExamples=[
 function identityIntroduction(){
  return `<p class="launchLead">Elegí quién querés ser. Identity te ayuda a convertir esa idea en una acción para hoy y a ver cómo avanzás semana a semana.</p>
  <section class="ascentDemo" aria-label="Ejemplo de lectura">
- <div class="ascentTitle"><img src="./icons/identity-nidea-192.png" width="52" height="52" alt=""><div><small>IDENTIDAD · EJEMPLO</small><strong>Quiero ser lector</strong></div></div>
+ <div class="ascentTitle"><img class="brandMark" src="./icons/identity-nidea-192.png" width="52" height="52" alt=""><div><small>IDENTIDAD · EJEMPLO</small><strong>Quiero ser lector</strong></div></div>
  <dl><dt>Objetivo</dt><dd>Leer 12 libros este año</dd><dt>Primer hito</dt><dd>Terminar el primer libro</dd><dt>Hábito</dt><dd>Leer 10 páginas al día</dd></dl>
  <details><summary>Probar la misión de hoy</summary><p>Imaginá que leíste tus primeras 10 páginas.</p>
  <label><input type="checkbox"> Leí mis 10 páginas</label>
@@ -3567,8 +3567,8 @@ function runTour(first=false,backToStart=null,gradual=false){
  if(first)pendingIdentity=true
  let route=0,topic=0,answerIndex=null
  const exit=()=>first?startIdentities():rmHide()
- function screen(n,title,content,back){
-  const q=betaPanel(title,`<div class="tourTrack" aria-hidden="true"><i style="width:${n===1?50:100}%"></i></div>${content}
+ function screen(n,title,content,back,step=n,total=2){
+  const q=betaPanel(title,`${step<=total?`<div class="tourTrack" aria-hidden="true"><i style="width:${100*step/total}%"></i></div>`:''}${content}
   <div class="tourNav">${back?'<button id="tourBack">‹ Atrás</button>':''}</div>`)
   const sheet=document.getElementById('node-sheet')
   sheet.classList.add('tour')
@@ -3584,10 +3584,12 @@ function runTour(first=false,backToStart=null,gradual=false){
  }
  function problem(){
   const q=screen(1,'¿Qué te está costando últimamente?',`
-   ${document.querySelector('#rules-panel .gamePromise').outerHTML}
+   <div class="firstWelcome"><img class="brandMark" src="./icons/identity-nidea-192.png" width="48" height="48" alt="">
+    <div><strong>Identity <small>by nidea</small></strong><p>Convertite en quien querés ser, un paso a la vez.</p></div></div>
    <div class="tourOptions">${tourRoutes.map((r,i)=>`<button data-problem="${i}">${r.problem}</button>`).join('')}</div>
    <p class="ns-note">${gradual?'Dos preguntas para elegir por dónde empezar. Después vas a practicar sin afectar tus puntos.':'Tu respuesta orienta la práctica. Si tocás Saltar, '+(first?'pasás a elegir tu identidad':'volvés a tu perfil')+'.'}</p>
    <button type="button" class="ed-add" id="focusShortcut" ${gradual?'hidden style="display:none"':''}>Solo quiero concentrarme</button>
+   <details class="methodSources"><summary>¿Cómo funciona Identity?</summary>${document.querySelector('#rules-panel .gamePromise').outerHTML}</details>
    ${first?'<button type="button" class="ed-add install-link" data-go="install" aria-haspopup="dialog">Cómo instalar la app</button><button class="ed-add" id="tourRecover">Abrir perfil o restaurar una copia</button><small class="ns-note">Beta para adultos · Tu plan queda en este navegador.</small>':''}`,backToStart)
   if(first)q('#tourRecover').onclick=profiles
   q('#focusShortcut').onclick=()=>focusLesson(problem)
@@ -3649,7 +3651,7 @@ function runTour(first=false,backToStart=null,gradual=false){
    </form>
    ${i===1?`<div class="personalSamples"><p class="ns-note">¿Preferís un plan listo con tu identidad?</p><div class="pathChips">${['Lectura','Estudio','Deporte'].map((s,j)=>`<button data-plan="${j}">${s}</button>`).join('')}</div></div>`:''}
    <button id="showExamples" class="ed-add">Ver ejemplos completos</button>
-   ${i===0?'<p class="ns-note">Tu borrador se conserva mientras sigas en este tutorial.</p>':''}`,()=>i?personal(i-1):subject())
+   ${i===0?'<p class="ns-note">Tu borrador se conserva mientras sigas en este tutorial.</p>':''}`,()=>i?personal(i-1):subject(),i+1,prompts.length)
   q('.dash-kicker').textContent='MI CAMINO · '+(i+1)+' DE 4'
   const field=q('#personalValue')
   field.oninput=()=>{draft[i]=field.value;q('#personalError').textContent=''}
@@ -3740,7 +3742,7 @@ function runTour(first=false,backToStart=null,gradual=false){
     <button class="ns-btn" id="tourFinish">${custom?'Revisar mi camino':first?'Usar esta identidad':'Abrir '+tourRoutes[route].tool}</button>
     <button class="ed-add" id="tourFree">${first?'Elegir otra identidad':'Volver a la app'}</button>
     ${!custom&&draft.some(v=>v.trim())?'<button class="ed-add" id="resumePath">Retomar mi borrador</button>':''}
-    <div class="tourReview"><b>¿Te quedó alguna duda?</b>
+    <div class="tourReview"><p><b>⚙ Gestionar</b> reúne tus identidades, hábitos, hitos, objetivos y ajustes. Para ocuparte de una sola acción, abrí <b>Concentración</b> desde Inicio.</p><b>¿Te quedó alguna duda?</b>
     <p>En <b>Guía y reglas</b> podés profundizar y ver cómo se arma un proyecto por etapas. Si preferís ver solo qué hacer hoy, probá <b>Concentración</b>.</p>
     <div class="pathChips"><button id="tourRead">Consultar guía</button><button id="tourFocus">Aprender Concentración</button><button id="tourMapExample">Ver un Road map completo</button><button id="tourRestart">Repetir tutorial</button></div>
     <p>Toda crítica es bienvenida. Encontrás <b>Opinar sobre la beta</b> al pie de la app.</p>
@@ -4592,8 +4594,11 @@ function ascentState(st){
  const earned=ascentAwards.filter(([goal])=>n>=goal)
  return {n,pioneer,final,advice,earned,next:ascentAwards[earned.length]}
 }
+function ascentMeter(n){
+ return `<div class="challengeTrack" role="progressbar" aria-label="Días con avance" aria-valuemin="0" aria-valuenow="${n}" aria-valuemax="30"><i style="width:${n/30*100}%"></i></div>`
+}
 function ascentBadges(a){
- return `<div class="ascentAwards">${ascentAwards.map(([goal,name])=>`<div class="${goal<=a.n?'won':''}"><b>${goal<=a.n?'✓ ':''}${goal} ${goal===1?'día':'días'}</b>${name}</div>`).join('')}</div>${a.pioneer?'<p class="ascentPioneer">✦ Identity Pioneer 2027 · Primera edición</p>':''}`
+ return `<div class="ascentAwards" role="list" aria-label="Insignias del reto">${ascentAwards.map(([goal,name])=>`<div role="listitem" class="${goal<=a.n?'won':''}"><b>${goal<=a.n?'✓ ':''}${goal} ${goal===1?'día':'días'}</b>${name}</div>`).join('')}</div>${a.pioneer?'<p class="ascentPioneer">✦ Identity Pioneer 2027 · Primera edición</p>':''}`
 }
 function challengeCard(td){
  const ch=GSTATE.cfg.challenge30
@@ -4602,7 +4607,7 @@ function challengeCard(td){
  const status=st.ended?'Finalizado':!st.elapsed?'Desde '+fmtShort(ch.from):'Día '+st.elapsed+' de 30'
  const grid=st.days.map((d,i)=>`<span class="challengeDay ${activity.has(d)?'hit':d===td?'current':d<td?'past':''}" title="${fmtShort(d)}" aria-label="Día ${i+1}: ${activity.has(d)?'con actividad':d>td?'pendiente':'sin actividad'}">${activity.has(d)?'✓':i+1}</span>`).join('')
  const last=a.earned.at(-1)
- return `<section class="hm-card challengeCard" aria-label="Reto de 30 días"><div class="challengeTop"><span class="challengeKicker">IDENTITY 30 · ${esc(status)}</span><button id="challengeOpen" class="hm-link">${a.final?'Ver mi tarjeta':'Ver reto'}</button></div><h2>${a.n}<small> / 30 días con avance</small></h2><div class="challengeTrack"><i style="width:${a.n/30*100}%"></i></div><div class="challengeGrid">${grid}</div>
+ return `<section class="hm-card challengeCard" aria-label="Reto de 30 días"><div class="challengeTop"><span class="challengeKicker">IDENTITY 30 · ${esc(status)}</span><button id="challengeOpen" class="hm-link">${a.final?'Ver mi tarjeta':'Ver reto'}</button></div><h2>${a.n}<small> / 30 días con avance</small></h2>${ascentMeter(a.n)}<div class="challengeGrid">${grid}</div>
  ${last?`<p class="ascentPioneer">✦ ${esc(last[1])} · ${a.earned.length}/6 insignias</p>`:''}
  <p>${activity.has(td)?'Hoy ya diste un paso. ':''}${a.final?a.advice:a.next?'Próxima insignia: '+a.next[1]+' · '+a.next[0]+' días con avance.':''}</p></section>`
 }
@@ -4610,12 +4615,13 @@ function challengePanel(){
  const td=today(),ch=GSTATE.cfg.challenge30
  if(!ch?.from)return challengeEnroll()
  const st=challengeSummary(ch,td,challengeActivity()),a=ascentState(st)
- const q=betaPanel('Identity 30',`<div class="ascentTitle"><img src="./icons/identity-nidea-192.png" width="56" height="56" alt=""><div><small>${fmtShort(ch.from)} – ${fmtShort(st.days[29])}</small><strong>${a.n} de 30 días con avance</strong></div></div>
- <p class="ns-desc">${a.advice}</p>
+ const q=betaPanel('Identity 30',`<div class="ascentTitle"><img class="brandMark" src="./icons/identity-nidea-192.png" width="56" height="56" alt=""><div><small>${fmtShort(ch.from)} – ${fmtShort(st.days[29])}</small><strong>${a.n} de 30 días con avance</strong></div></div>
+ ${ascentMeter(a.n)}<p class="ns-desc">${a.advice}</p>
  ${a.final?'<div id="ascentResult"></div>':''}
  ${ascentBadges(a)}
  <p class="ns-note">Cada fecha con un hábito, misión, repetición o hito registrado suma un día. No tienen que ser consecutivos. Las insignias reflejan tus registros actuales y no modifican tus XP.</p>
  <button class="ns-btn" id="challengeFocus">Ir a Concentración</button><button class="ed-add" id="challengeBack">Volver</button>${st.ended?'<button class="ed-add" id="challengeRestart">Comenzar otro reto</button>':'<button class="ed-danger" id="challengeLeave">Salir del reto</button>'}`)
+ document.getElementById('node-sheet').classList.add('challengeSheet')
  if(a.final)ascentResult(q('#ascentResult'),a)
  q('#challengeFocus').onclick=()=>{rmHide();openFocus()}
  q('#challengeBack').onclick=rmHide
@@ -4625,24 +4631,50 @@ function challengePanel(){
 function ascentResult(host,a){
  host.innerHTML='<canvas width="1080" height="1350" role="img" aria-label="Tarjeta de resultados de Identity 30"></canvas><p class="ns-note">Solo compartís los totales y las insignias de esta tarjeta. Guardala antes de iniciar otro reto.</p><button class="ns-btn">Compartir tarjeta</button><a class="ed-add" download="Identity-30.png">Descargar PNG</a><p role="status"></p>'
  const canvas=host.querySelector('canvas'),c=canvas.getContext('2d'),link=host.querySelector('a'),button=host.querySelector('button'),status=host.querySelector('[role=status]')
- const label=(str,y,size,color='#f3e6d1',font='sans-serif')=>{c.fillStyle=color;c.font='500 '+size+'px '+font;c.fillText(str,540,y,940)}
- c.fillStyle='#16110b';c.fillRect(0,0,1080,1350);c.textAlign='center'
- const gold='#e9c478'
+ // Capturar la paleta al abrir la tarjeta. Solo se exportan los totales y las insignias.
+ const root=document.documentElement,style=getComputedStyle(root)
+ const tone=key=>style.getPropertyValue('--'+key).trim()
+ const bg=tone('bg'),gold=tone('gold'),ink=tone('text'),paper=tone('lead'),key=tone('lead-text')
+ const custom=root.dataset.skin==='custom'
+ const label=(str,y,size,color=ink,font='sans-serif')=>{c.fillStyle=color;c.font='500 '+size+'px '+font;c.fillText(str,540,y,940)}
+ c.fillStyle=bg;c.fillRect(0,0,1080,1350);c.textAlign='center'
+ c.fillStyle=paper
+ if(c.roundRect){c.beginPath();c.roundRect(70,516,940,272,44);c.fill()}
+ else c.fillRect(70,516,940,272)
  label('I D E N T I T Y   3 0',135,46,gold)
- label(a.n+' / 30',656,168,'#fff3de','Georgia')
- label('días con avance',730,50)
+ label(a.n+' / 30',672,162,key,'Georgia')
+ label('días con avance',742,48,key)
  label(a.earned.length+' de 6 insignias',852,42,gold)
- a.earned.forEach(([,name],i)=>{c.textAlign='center';c.fillStyle='#f3e6d1';c.font='36px sans-serif';c.fillText(name,i%2?775:305,925+Math.floor(i/2)*60,440)})
+ a.earned.forEach(([,name],i)=>{c.textAlign='center';c.fillStyle=ink;c.font='36px sans-serif';c.fillText(name,i%2?775:305,925+Math.floor(i/2)*60,440)})
  if(a.pioneer)label('✦ Identity Pioneer 2027',1150,42,gold)
  label('by nidea',1255,36)
  button.disabled=true;link.hidden=true
  const icon=new Image()
  function ready(){
-  link.href=canvas.toDataURL('image/png');link.hidden=false
+  try{link.href=canvas.toDataURL('image/png');link.hidden=false}
+  catch{status.textContent='Tu navegador no pudo generar el PNG. Podés guardar una captura de la tarjeta.'}
   button.disabled=false
   if(!navigator.share||!navigator.canShare)button.hidden=true
  }
- icon.onload=()=>{c.drawImage(icon,385,196,310,310);ready()}
+ icon.onload=()=>{
+  c.drawImage(icon,385,196,310,310)
+  if(custom){
+   // Aplicar la misma matriz del emblema de la cabecera al PNG.
+   const matrix=tintBrand(bg,gold).split(' ').map(Number)
+   let pixels
+   try{pixels=c.getImageData(385,196,310,310)}catch{ready();return}
+   const data=pixels.data
+   for(let i=0;i<data.length;i+=4){
+    const r=data[i],g=data[i+1],b=data[i+2]
+    for(let j=0;j<3;j++){
+     const p=j*5
+     data[i+j]=matrix[p]*r+matrix[p+1]*g+matrix[p+2]*b+matrix[p+4]*255
+    }
+   }
+   c.putImageData(pixels,385,196)
+  }
+  ready()
+ }
  icon.onerror=()=>{label('Identity',420,118,gold,'Georgia');ready()}
  icon.src='./icons/identity-nidea-512.png'
  button.onclick=async()=>{
@@ -4654,10 +4686,11 @@ function ascentResult(host,a){
  }
 }
 function challengeEnroll(){
- const td=today(),launch=td<='2027-01-01',q=betaPanel('Identity 30 · Un día, un paso',`<p class="ns-desc">Elegí una identidad y un hábito de tu plan para practicar. Cada fecha con una acción registrada en cualquier parte de tu plan cuenta una vez. Si faltás, seguí al día siguiente.</p>
+ const td=today(),launch=td<='2027-01-01',q=betaPanel('Identity 30 · Un día, un paso',`<div class="ascentTitle"><img class="brandMark" src="./icons/identity-nidea-192.png" width="48" height="48" alt=""><div><small>30 DÍAS · 6 INSIGNIAS</small><strong>Avanzá a tu ritmo</strong></div></div><p class="ns-desc">Elegí una identidad y un hábito de tu plan para practicar. Cada fecha con una acción registrada en cualquier parte de tu plan cuenta una vez. Si faltás, seguí al día siguiente.</p>
  ${launch?'<p class="ascentPioneer">✦ Primera edición · 1 al 30 de enero de 2027</p><p class="ns-note">Empezá el 1 de enero y registrá al menos un día de avance para recibir Identity Pioneer 2027. También podés elegir otra fecha.</p>':''}
  ${ascentBadges({n:0})}
  <p class="ns-note">Las seis insignias se desbloquean por días con avance. El día 30 recibís tu tarjeta personal, con cualquier resultado.</p><label class="ed-f"><span>Fecha de inicio</span><input type="date" id="challengeDate" min="${td}" value="${launch?'2027-01-01':td}" required></label><p class="ns-note">Participación privada y opcional. Podés salir cuando quieras sin perder el plan ni tus registros.</p><p id="challengeError" class="ed-msg" role="alert"></p><button class="ns-btn" id="joinChallenge">Empezar mi reto</button><button class="ed-add" id="challengeCancel">Ahora no</button>`)
+ document.getElementById('node-sheet').classList.add('challengeSheet')
  q('#joinChallenge').onclick=()=>{
   const input=q('#challengeDate'),from=input.value
   if(!from||from<td||!input.checkValidity()){q('#challengeError').textContent='Elegí una fecha de inicio válida, desde hoy.';return}
@@ -5355,7 +5388,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
- {id:40,version:'3.9',date:'29 dic 2026',title:'Nuevo diseño de Identity',items:['Gestionar reúne los ajustes. En Hábitos, tocá ••• para editar o ir al objetivo.','Compará identidades en Estadísticas y ocho semanas de XP e hitos en Revisión.','El logo junto a Identity toma los colores de tu paleta.','Probá el nuevo contraste y la tipografía desde Apariencia antes de guardar.']},
+ {id:40,version:'3.9',date:'29 dic 2026',title:'Nuevo diseño de Identity',items:['La bienvenida, la guía paso a paso y la tarjeta de Identity 30 se adaptan a tu apariencia.','Gestionar reúne los ajustes. En Hábitos, tocá ••• para editar o ir al objetivo.','Compará identidades en Estadísticas y ocho semanas de XP e hitos en Revisión.','El logo junto a Identity toma los colores de tu paleta.','Probá el nuevo contraste y la tipografía desde Apariencia antes de guardar.']},
  {id:39,version:'3.8',date:'26 dic 2026',title:'Un paso a la vez',items:['Los perfiles nuevos empiezan con dos preguntas y una práctica sin guardar.','Tu guía avanza con tus registros y te acompaña al volver otro día. Podés retomarla desde Guía.']},
  {id:38,version:'3.7',date:'26 dic 2026',title:'Practicá tu primera misión',items:['Desde Inicio, elegí Practicar sin guardar para probar una misión y un hábito sin cambiar tus registros.']},
  {id:36,version:'3.6',date:'26 dic 2026',title:'Identity 30 · Un día, un paso',items:['Sumate desde Inicio. Desbloqueá seis insignias por días con avance y compartí tu tarjeta el día 30.','La primera edición empieza el 1 de enero. Probá la misión de lectura en la introducción.']},
@@ -5470,7 +5503,7 @@ function paintJourney(){
   if(!box.hidden&&box.dataset.key===key)return
   box.dataset.key=key;box.hidden=false
   box.innerHTML=`<header><strong>GUÍA · ${n} DE 6</strong><button type="button" id="pauseJourney">Pausar guía</button></header>
-   <progress value="${n-1}" max="6"></progress>
+   <progress aria-label="Etapas completadas de la guía" value="${n-1}" max="6"></progress>
    <div aria-live="polite"><h2>${esc(title)}</h2><p>${esc(desc)}</p></div>
    <button type="button" class="ns-btn" id="journeyNext">${esc(label)}</button>`
   box.querySelector('#pauseJourney').onclick=()=>{save({paused:true});document.getElementById('helpTour').focus()}
@@ -5484,7 +5517,7 @@ function paintJourney(){
    if(flag==='finished')document.querySelector('.dailyMission')?.scrollIntoView({block:'center'})
   })
  }
- if(!state.map)return visit(1,'roadmap','Road map','Ubicar tu primer objetivo','Buscá tu objetivo debajo de tu identidad. Cada hito es un paso que podés completar para acercarte a ese objetivo.','map')
+ if(!state.map)return visit(1,'roadmap','Road map','Ubicar tu primer objetivo','Buscá tu objetivo en Objetivos pendientes o Completados. Cada hito es un paso que podés completar para acercarte a ese objetivo.','map')
  if(m&&!rmIsDone(m)&&!days.length)return show(2,m.title,'Es tu primera misión real. Cuando la hagas, registrala en Inicio para ver tus XP. Si querés ensayar, tocá Practicar sin guardar.','Ver mi misión',()=>{
   setTab('home');document.querySelector('.dailyMission')?.scrollIntoView({block:'center'})
  })
@@ -5493,13 +5526,13 @@ function paintJourney(){
   show(n,habitTitle(h),n===3?'En Hábitos, elegí la fecha y tocá Guardar registro cuando lo hayas hecho. Así medís tu constancia.':'Volviste otro día. Registrá el hábito cuando lo hagas para desbloquear tu revisión.','Abrir registro',()=>{setTab('habits');logDay(h.id)})
  }
  if(!logged)return record(3)
- if(!state.stats)return visit(4,'stats','Estadísticas','Ver tu constancia','Buscá el registro de tu hábito. Los hitos muestran cuánto avanzás y los días con actividad muestran con qué frecuencia volvés.','stats')
+ if(!state.stats)return visit(4,'stats','Estadísticas','Ver tu constancia','Tocá el gráfico para comparar tus identidades. Los hitos muestran cuánto avanzás y los días con actividad muestran con qué frecuencia volvés.','stats')
  if(days.length<2){
   if(!days.includes(td)&&h)return record(5)
   if(!h&&!days.includes(td))return show(5,'Retomá tu rutina','Creá un hábito y registralo en otro día para abrir la revisión.','Crear hábito',()=>rmOpenEdHab(''))
   return show(5,'Hoy ya sumaste','Volvé otro día y completá un hábito o una misión para abrir Revisión en la guía. Mientras tanto podés seguir practicando sin sumar XP.','Practicar sin guardar',()=>{setTab('home');document.getElementById('trialAgain')?.click()})
  }
- return visit(6,'week','Revisión','Revisar tu semana','Compará tus acciones con lo que planeaste. Elegí qué repetir mañana. En adelante, Inicio te muestra tu próxima misión.','finished')
+ return visit(6,'week','Revisión','Revisar tu semana','Compará tus XP e hitos con la semana anterior y elegí qué repetir mañana. En adelante, Inicio te muestra tu próxima misión.','finished')
 }
 document.getElementById('resumeJourney').onclick=()=>{
  toggleRules()
