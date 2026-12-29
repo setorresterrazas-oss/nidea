@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.17 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.18 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -821,7 +821,7 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 .betaBar,.recent,.days{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .betaBar button,.quickBtn,.days span,#undo-day{border:1px solid var(--border3);background:var(--bg3);color:var(--text);border-radius:12px;padding:10px 12px;font:500 12px Inter,sans-serif;cursor:pointer}
 .betaBar button{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:11px 4px}
-.betaBar button:last-child,#undo-day{color:var(--on-key,#201706);background:var(--accent-e2bf61,#e2bf61)}
+.betaBar #quickCreate,#undo-day{color:var(--on-key,#201706);background:var(--accent-e2bf61,#e2bf61)}
 .days[hidden]{display:none}.days label{flex:1;position:relative}.days input{position:absolute;opacity:0}.days span{display:block;text-align:center;padding:10px 0}.days input:checked+span{background:var(--accent-e2bf61,#e2bf61);color:var(--on-key,#201706)}.days input:focus-visible+span{outline:2px solid white}
 .quickBtn{margin:6px 5px 0 0;font-size:11px;padding:8px 10px;color:var(--accent-e8ca83,#e8ca83)}
 #save-error,#undo-day{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99999;width:min(92%,420px)}
@@ -918,7 +918,7 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
 [data-layout=compact] .title{font-size:22px}
 [data-layout=compact] .lookSample b{font:600 17px Inter,sans-serif}
 [data-skin=custom] :is(.manager .habitActions [data-action=delete],.manager .habitActions [data-action=purge],.habitActions [data-action=delete],.ed-danger){background:var(--bg2);color:var(--down);border-color:var(--down)}
-[data-skin=custom] :is(.ns-btn,.betaBar button:last-child,#undo-day,.manager #hb-new,.manager .manageTabs button[aria-pressed=true]){background:var(--gold);color:var(--on-key)}
+[data-skin=custom] :is(.ns-btn,.betaBar #quickCreate,#undo-day,.manager #hb-new,.manager .manageTabs button[aria-pressed=true]){background:var(--gold);color:var(--on-key)}
 [data-skin=custom] :is(.hm-card,.dash-card,.dash-h span,.gd-sec summary,.ed-seg button,.tabbar button,.id-card,.title){text-shadow:none!important;box-shadow:none!important}
 #rules-panel,.gd-sec{scroll-margin-top:70px}.gd-body p+p{margin-top:8px}
 #guideFilter{width:100%;min-height:46px;background:var(--bg);color:var(--text);border-radius:10px;border:1px solid var(--border3);padding:10px 12px;font-size:16px;margin-bottom:10px}
@@ -1187,7 +1187,84 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 @keyframes identitySplashContentExit{to{opacity:0;transform:scale(.98)}}
 @keyframes identitySplashFallback{to{visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#identitySplash img,#identitySplash.isReady .identitySplashInner{animation:none}}
-</style></head>
+</style><style>
+/* Lambda · A2 */
+.header{gap:6px;padding-bottom:0;margin-bottom:0;border:0}
+.a2Meta{display:flex;flex-direction:column;align-items:flex-end}
+.a2Meta .headerTools{display:block}
+.a2Meta .headerTools .lookLaunch{min-width:44px!important;padding:0 5px;border:0;background:none;min-height:36px}
+.betaBar{align-items:center;gap:0;margin:4px 0 13px;padding-bottom:6px;border-bottom:1px solid var(--border3)}
+.betaBar button:not(#quickCreate){background:none;border:0;border-radius:0;color:var(--text)}
+.betaBar button{font-size:clamp(11px,3.1vw,13px);padding:5px 2px;min-height:42px}
+.betaBar button:hover{background:var(--bg4)}
+.betaBar #quickCreate{flex:1.18;border-radius:16px}
+.betaBar #rules-btn{flex:.76}
+.betaBar .fullGuide,.betaBar .rb-ic{display:none}
+.betaBar #cloudBadge{flex:0 0 42px;display:flex;align-items:center;justify-content:center;position:relative}
+.betaBar #cloudBadge span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.betaBar #cloudBadge[data-warn=true]:after{content:'!';font-weight:700;color:var(--down)}
+:root[data-skin=original] .betaBar #quickCreate{background:none;border:1px solid #d8a94e;color:#ffdb80}
+:root[data-skin=original] .tabbar{background:#19130e;border-color:#554129}
+:root[data-skin=original] .tabbar button:not([aria-selected=true]){color:#e1d5bf}
+.a2Page,.a2Title,#todayOnly h2.a2Title,#tab-roadmap .rm-next.a2Hero,.a2Next strong{font:600 clamp(20px,5.7vw,26px)/1.21 'Playfair Display',Georgia,serif;letter-spacing:-.018em;color:var(--text);margin:0 0 12px;overflow-wrap:anywhere}
+.a2Page{font-size:26px}
+#tab-home .seasonHub,#tab-home .dailyHub{padding:0;background:none;border:0}
+.a2Hero,#tab-roadmap .rm-next.a2Hero{display:block;border:1px solid var(--border3);border-radius:17px;background:var(--bg4);padding:clamp(13px,4vw,20px);color:var(--text);margin-bottom:12px;overflow-wrap:anywhere}
+:root[data-skin=original] :is(.a2Hero,#tab-roadmap .rm-next.a2Hero){
+ --text:#211509;--muted:#50381e;--muted2:#664927;--gold:#995c00;--gold2:#56340b;--bg2:#fff6df;--bg3:#f6e3bb;--bg4:#eed29b;--border:#56351042;--border2:#c4a36a;--border3:#805825;
+ background:linear-gradient(115deg,#ffedc9,#f2dcaf);border:0;color:#211509}
+.a2Hero .seasonCover{padding:0}
+.a2Hero .seasonCover b{font-size:clamp(20px,5.75vw,26px);letter-spacing:-.025em}
+.a2Hero .seasonDial{width:74px;height:74px}
+.a2Hero .seasonDial:before{inset:5px}
+.a2Hero .seasonStats{padding:4px 0 10px}
+.a2Next{border-top:1px solid var(--border);padding-top:13px;font:500 12px Inter,sans-serif}
+.a2Label,.a2Hero .seasonCover small,.rm-next.a2Hero small{font:700 10.5px/1.4 Inter,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--gold2);margin:0 0 6px}
+.a2Next strong{display:inline;font-size:clamp(18px,5vw,23px)}
+.a2Start{display:block;width:100%;margin-top:14px;min-height:48px;padding:10px 8px;color:var(--on-key);background:var(--gold);border:0;border-radius:12px;font:650 16px Inter,sans-serif;cursor:pointer}
+:root[data-skin=original] .a2Hero .a2Start,#focusLesson .a2Start{color:#fff6df;background:#26180d}
+#focusStart:first-letter{color:inherit}
+:root[data-skin=original] #focusStart:first-letter{color:#ffd15b}
+.a2Start:active{transform:scale(.985)}
+.a2Plan>summary,.a2Choices>summary{font:550 13px/1.5 Inter,sans-serif;color:var(--muted);padding:12px 2px;cursor:pointer}
+.a2Plan>.homeTools button:first-child{background:none!important;color:var(--muted)!important;border:0!important}
+.seasonGoal .hm-t strong{white-space:nowrap}
+.seasonGoal .hm-row{flex:1}
+#todayOnly .a2Hero{margin-top:16px}
+#todayOnly .a2Hero h2.a2Title{margin:6px 0;padding:0}
+.a2Hero p,.a2Hero small,.rm-next.a2Hero span{font:500 13px/1.5 Inter,sans-serif;color:var(--muted)}
+#todayOnly .dailyRoutine{margin-top:20px;border-top:1px solid var(--border2);padding-top:16px}
+.a2Go{display:block;font:650 14px Inter,sans-serif;margin-top:13px}
+.daily-bar.a2Hero .daily-header{gap:6px;flex-wrap:wrap}
+.a2Hero .daily-label{font:600 19px Georgia,serif;color:var(--text)}
+.a2Hero .daily-pb{background:var(--border2);height:7px}
+:root[data-skin=original] .a2Hero .daily-pf{background:#67420a!important}
+.a2Group{margin:17px 0 7px;color:var(--muted)}
+#habits-container .habit-item:not(.done):not(:hover){background:transparent;border-color:transparent;border-bottom-color:var(--border2);border-radius:0}
+#tab-stats>.hm-card,#tab-week>.hm-card{border:0;border-top:1px solid var(--border2);border-radius:0;background:none;padding:18px 2px 6px}
+.a2Hero .dash-h{font-weight:650;gap:6px;flex-wrap:wrap}
+.a2Days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin-top:14px}
+.a2Days span{background:var(--bg2);padding:8px 0;border-radius:9px;font:600 13px Inter,sans-serif}
+.a2Days .active{background:var(--gold);color:var(--on-key)}
+:root[data-skin=original] .a2Days .active{background:#352410;color:#fff4db}
+.a2Days .today{outline:2px solid var(--gold);outline-offset:2px}
+#focusLesson{position:fixed;inset:auto 0;margin:0 auto;padding:19px;width:min(315px,91vw);border:0;border-radius:17px;background:#fff3cf;color:#251908;box-shadow:0 9px 45px #0007;text-align:left}
+#focusLesson::backdrop{background:#0d0804a1}
+#focusLesson form{float:right}
+#focusLesson form button{background:none;color:inherit;border:0;font-size:18px;padding:3px 8px;cursor:pointer}
+#focusLesson .a2Label{color:#724911}
+#focusLesson h2{font:600 22px Georgia,serif;margin:10px 0}
+#focusLesson p{font:500 14px/1.5 Inter,sans-serif}
+#rules-panel>.a2Start{margin:12px 0}
+.betaBar #rules-btn{margin:0;box-shadow:none;justify-content:center}
+.betaBar #a2Sync{flex:0 0 100%;color:var(--gold2);font-size:12px;min-height:34px}
+.betaBar #a2Sync[hidden]{display:none}
+.betaBar #a2Sync:before{content:'Google · '}
+#focusLesson .a2Start{box-shadow:0 0 0 2px #c69039,0 0 18px #f4b13688}
+.a2Hero .chart-tip{background:var(--bg2);color:var(--text)}
+
+</style>
+</head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./lambda-192-f897b009.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
 <div class="dash-overlay" id="dash-overlay" aria-hidden="true">
@@ -1207,16 +1284,12 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.17</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.18</div>
   </div>
-  <div class="date-badge" id="date-badge"></div>
-  <div class="headerTools">
-    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button>
-    <button type="button" id="cloudBadge" aria-haspopup="dialog" onclick="openGoogle()"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.6 9a5 5 0 0 1-.6 10Z"/></svg><span>Google</span></button>
-    <button class="rules-btn" id="rules-btn" aria-label="Guía y reglas" aria-expanded="false" aria-controls="rules-panel" onclick="toggleRules()"><span class="rb-ic" aria-hidden="true">✦</span> Guía<span class="fullGuide"> y reglas</span></button>
-  </div>
+  <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
+
 </div>
-<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button><button onclick="rmOpenIds()">Gestionar</button><button id="quickCreate">＋ Objetivo</button></div><aside id="identityUpdateNotice" class="identityUpdateNotice" hidden aria-live="polite">
+<div class="betaBar"><button id="profileBtn" onclick="profiles()">Perfiles</button>    <button type="button" id="cloudBadge" aria-haspopup="dialog" onclick="openGoogle()"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.6 9a5 5 0 0 1-.6 10Z"/></svg><span>Google</span></button><button onclick="rmOpenIds()">Gestionar</button>    <button class="rules-btn" id="rules-btn" aria-label="Guía y reglas" aria-expanded="false" aria-controls="rules-panel" onclick="toggleRules()"><span class="rb-ic" aria-hidden="true">✦</span> Guía<span class="fullGuide"> y reglas</span></button><button id="quickCreate">＋ Objetivo</button><button type="button" id="a2Sync" onclick="openGoogle()" hidden></button></div><aside id="identityUpdateNotice" class="identityUpdateNotice" hidden aria-live="polite">
  <strong id="identityUpdateTitle">Actualización de Identity</strong>
  <p id="identityUpdateStatus"></p>
  <div><button type="button" id="identityApplyUpdate" hidden>Actualizar ahora</button><button type="button" id="identityUpdateLater">Cerrar</button></div>
@@ -1228,8 +1301,15 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
   <button type="button" role="tab" id="tb-week" data-tab="week" aria-selected="false" aria-controls="tab-week" tabindex="-1" aria-label="Revisión semanal">Revisión</button>
 </div>
 
+<dialog id="focusLesson" aria-labelledby="lessonTitle">
+ <form method="dialog"><button aria-label="Cerrar">✕</button></form>
+ <div class="a2Label">Guía · Inicio</div><h2 id="lessonTitle">Una acción a la vez</h2>
+ <p>Tocá Concentración para ver tu siguiente acción. Con Empezar abrís el hito sin marcarlo como hecho.</p>
+ <button class="a2Start">◎ Concentración</button>
+</dialog>
 <div class="rules-panel" id="rules-panel">
   <div class="gd-top"><div class="rules-title">Guía de Identity</div><button type="button" class="gd-x" onclick="toggleRules()" aria-label="Cerrar la guía">✕</button></div>
+  <button type="button" class="a2Start" onclick="guideFocus()">◎ Aprendé a usar Concentración →</button>
 
   <div class="gamePromise"><p>No es una lista de tareas: es el mapa de <b>quién querés llegar a ser</b> y la prueba, día a día, de que vas en esa dirección.</p>
     <div class="gamePrinciples"><span>Los hábitos son los medios.</span><span>Los hitos son las evidencias.</span><span>Los objetivos son la dirección.</span><span>Las identidades son quién querés llegar a ser.</span></div></div>
@@ -1243,7 +1323,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.17</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.18</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1364,19 +1444,19 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div class="tabpanel" id="tab-home" role="tabpanel" aria-labelledby="tb-home"></div>
 <div class="tabpanel" id="tab-roadmap" role="tabpanel" aria-labelledby="tb-roadmap" hidden></div>
 <div class="tabpanel" id="tab-habits" role="tabpanel" aria-labelledby="tb-habits" hidden>
-<div class="hab-btns"><button type="button" class="hab-open" id="hab-open">Gestionar hábitos ›<small>Editar, archivar o eliminar</small></button><button type="button" class="hab-open" id="rest-open">Descanso y recuperación ›<small>Pausas, descansos y registros anteriores</small></button></div>
-<div class="rest-banner" id="rest-banner" hidden></div>
-<div class="identity-grid" id="identity-grid"></div>
-<div class="id-hint" id="hab-audit" role="status"></div>
-<div class="id-hint">Tocá una identidad o la XP de un hábito para ver su evolución.</div>
-
-<div class="daily-bar">
+<h2 class="a2Page">Hábitos</h2><div class="daily-bar a2Hero">
   <div class="daily-header">
     <span class="daily-label">Progreso de hoy</span>
     <span class="daily-count" id="daily-count"></span>
   </div>
   <div class="daily-pb"><div class="daily-pf" id="daily-pf" style="width:0%"></div></div>
 </div>
+
+<div class="hab-btns"><button type="button" class="hab-open" id="hab-open">Gestionar hábitos ›<small>Editar, archivar o eliminar</small></button><button type="button" class="hab-open" id="rest-open">Descanso y recuperación ›<small>Pausas, descansos y registros anteriores</small></button></div>
+<div class="rest-banner" id="rest-banner" hidden></div>
+<div class="identity-grid" id="identity-grid"></div>
+<div class="id-hint" id="hab-audit" role="status"></div>
+<div class="id-hint">Tocá una identidad o la XP de un hábito para ver su evolución.</div>
 
 <div class="debt-panel" id="debt-panel"></div>
 
@@ -1481,7 +1561,9 @@ function organizeHome(){
 }
 let inFocus=false,focusScroll=0
 let focusPane='map',focusEvents=''
-function openFocus(){
+let focusPreferred=''
+function openFocus(id=''){
+ focusPreferred=typeof id==='string'?id:''
  if(inFocus)return
  focusPane='map';focusScroll=window.scrollY;inFocus=true
  document.body.classList.add('inFocus')
@@ -1508,6 +1590,9 @@ function drawFocus(){
  if(!inFocus)return
  const td=today(),list=focusList(td),done=list.filter(h=>D[h.id].hist.includes(td)),remaining=list.filter(h=>!D[h.id].hist.includes(td))
  const ranked=nextActions(Infinity)
+ const current=ranked.find(x=>x.m.id===focusPreferred)||ranked[0]
+ const alternatives=ranked.filter(x=>x!==current)
+ const mission=current?.m.missions?.find(x=>!PSTATE.mis[x.id])
  const host=document.getElementById('todayOnly')
  const row=(h,checked)=>{
   const m=habMeta(h.id),goal=areaOf(m.goal),slot=GSTATE.cfg.slots?.find(x=>x.id===h.id&&x.date===td),v=D[h.id].entries?.[td]?.amount??(checked?m.target:0)
@@ -1525,17 +1610,29 @@ function drawFocus(){
  const expanded=host.querySelector('#doneFocus')?.open,moreOpen=host.querySelector('#morePlan')?.open
  host.innerHTML=`<div class="focusHead"><span>◎ Concentración</span><button id="endFocus">Salir</button></div>
  <p class="focusDate">${esc(fmtD(td))} · Temporada</p><h1>${esc(seasonNow()?.name||'Sin temporada')}</h1>
- ${dailyRoutine()}
  <div id="focusTabs" role="group" aria-label="Vista de concentración"><button data-pane="map" aria-pressed="${map}">Próximas acciones</button><button data-pane="hab" aria-pressed="${!map}">Hábitos · ${done.length}/${list.length}</button></div>
- ${map?`${focusRanks(ranked)||'<p class="ns-note">Sin hitos pendientes disponibles.</p>'}
+ ${map?`${current?`<section class="a2Hero">
+ <div class="a2Label">Ahora · ${esc(current.g.name)}</div>
+ <h2 class="a2Title">${esc(current.m.title)}</h2>
+ ${mission?`<p>Primer paso pendiente · ${esc(mission.t)}</p>`:''}
+ <small>${esc(current.label)}${current.m.min?' · ~'+current.m.min+' min':''}</small>
+ <button class="a2Start" data-task="${esc(current.m.id)}">Empezar →</button></section>`:'<p class="ns-note">Sin hitos disponibles. Podés revisar tus hábitos o tu rutina.</p>'}
+ ${alternatives.length?`<details class="a2Choices" ${host.querySelector('.a2Choices')?.open?'open':''}><summary>Elegir otra acción · ${alternatives.length}</summary>${focusRanks(alternatives)}</details>`:''}
  ${GG.conn&&GG.cal?`<h2>Compromisos de Google</h2>${commitments.map(rowMarkup).join('')||'<p class="ns-note">Sin compromisos visibles ahora.</p>'}<button class="ed-add agendaStamp" id="focusGoogle">${esc(dayStamp())} · Google ›</button>`:''}
  ${history?`<details id="finishedMap" ${wasOpen?'open':''}><summary>Avances de hoy · ${completed.length}</summary>${history}</details>`:''}`:`
  ${list.length?'<h2>Constancia de hoy</h2>':'<p class="ns-note">Hoy no tenés hábitos programados.</p>'}
  ${list.length?`<div class="focusBar"><i style="width:${100*done.length/list.length}%"></i></div><p class="ns-note">${done.length} de ${list.length} hábitos completados</p>`:''}
  ${remaining.map(h=>row(h,false)).join('')}
  ${list.length&&!remaining.length?'<p class="ns-desc">Completaste tus hábitos de hoy.</p>':''}
- ${done.length?`<details id="doneFocus" ${expanded?'open':''}><summary>Completados hoy · ${done.length}</summary>${done.map(h=>row(h,true)).join('')}</details>`:''}`}`
+ ${done.length?`<details id="doneFocus" ${expanded?'open':''}><summary>Completados hoy · ${done.length}</summary>${done.map(h=>row(h,true)).join('')}</details>`:''}`}
+ ${dailyRoutine()}`
  wireRut(host)
+ host.querySelectorAll('.a2Choices [data-task]').forEach(b=>b.addEventListener('click',()=>{
+   focusPreferred=b.dataset.task
+   host.querySelector('.a2Choices').open=false
+   drawFocus()
+   host.querySelector('.a2Start')?.focus()
+ }))
  host.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{
   focusPane=b.dataset.pane;drawFocus()
   host.querySelector('[aria-pressed=true]').focus({preventScroll:true})
@@ -1551,7 +1648,7 @@ function drawFocus(){
    if(D[id].entries?.[td])return logDay(id)
    toggle(id);drawFocus()
  })
- host.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.task))
+ host.querySelectorAll('[data-task]:not(.a2Choices [data-task])').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.task))
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawFocus()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&inFocus&&!rmSheet&&!dash.k)leaveFocus()},true)
@@ -2159,6 +2256,17 @@ document.getElementById('guideFilter').oninput=e=>{
    if(!d.hidden)found++
  })
  document.getElementById('guideNone').hidden=found!==0
+}
+function guideFocus(){
+ toggleRules()
+ setTab('home')
+ const target=document.getElementById('focusStart'),tip=document.getElementById('focusLesson')
+ target.scrollIntoView({behavior:'instant',block:'center'})
+ const box=target.getBoundingClientRect()
+ tip.showModal()
+ tip.style.top=Math.max(8,box.bottom-tip.offsetHeight+8)+'px'
+ tip.querySelector('.a2Start').onclick=()=>{tip.close();target.click()}
+ tip.onclose=()=>{if(!inFocus)target.focus({preventScroll:true})}
 }
 function toggleRules(){
   const p=document.getElementById('rules-panel'),b=document.getElementById('rules-btn');
@@ -3033,11 +3141,20 @@ function render(){drawFocus();
 
     const standalone=activeHabits().filter(h=>h.k===k&&!h.parent&&(GSTATE.personal===true||!RUT_HABS.includes(h.id)));
     const sorted=[
-      ...standalone.filter(h=>!D[h.id]?.hist?.includes(td)),
+      ...standalone.filter(h=>!D[h.id]?.hist?.includes(td)).sort((a,b)=>Number(!!isOff(a.id,td))-Number(!!isOff(b.id,td))),
       ...standalone.filter(h=> D[h.id]?.hist?.includes(td))
                    .sort((a,b)=>(D[b.id]?.completedAt||0)-(D[a.id]?.completedAt||0)),
     ];
-    sorted.forEach(h=>container.appendChild(habitRow(h,td,k,false)));
+    let section=''
+    sorted.forEach(h=>{
+      const label=D[h.id]?.hist?.includes(td)?'Completados hoy':isOff(h.id,td)?'En descanso':'Pendientes'
+      if(label!==section){
+        const heading=document.createElement('div')
+        heading.className='a2Label a2Group';heading.textContent=section=label
+        container.appendChild(heading)
+      }
+      container.appendChild(habitRow(h,td,k,false))
+    });
     Object.values(PARENTS).filter(p=>p.k===k&&activeHabits().some(h=>h.parent===p.id))
       .forEach(p=>container.appendChild(renderParentBlock(p.id,k,td)));
   });
@@ -3421,9 +3538,9 @@ function renderRoadmap(){
       <div class="xp-card"><small>Discipline XP · constancia</small><b>${dis}</b><span>${disW>=0?'+':''}${disW} esta semana</span></div>
     </div>
     `;
-  const head=`<div class="rm-sum"><span>Avance del plan</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
+  const head=`<h2 class="a2Page">Road map</h2><div class="rm-sum"><span>Avance del plan</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
     <div class="rm-bar" style="--ik:var(--gold)"><i style="width:${tot}%"></i></div>
-    ${nx?`<button type="button" class="rm-next" data-open="${esc(nx.m.id)}"><small>Siguiente acción</small>${esc(nx.m.title)}<span>${esc(nx.g.name)} · ${esc(nx.label)}${nx.m.min?' · ~'+nx.m.min+' min':''}</span></button>`:''}
+    ${nx?`<button type="button" class="rm-next a2Hero" data-open="${esc(nx.m.id)}"><small>Siguiente acción</small>${esc(nx.m.title)}<span>${esc(nx.g.name)} · ${esc(nx.label)}${nx.m.min?' · ~'+nx.m.min+' min':''}</span><b class="a2Go">Abrir hito →</b></button>`:''}
     ${goals.length?`<div class="rm-sum" aria-live="polite"><span>Objetivos pendientes</span><span>${pending.length} de ${goals.length}</span></div>`:''}
     ${pending.length?chips(pending,'Objetivos pendientes'):completed.length?'<p class="ns-note">✓ Completaste todos tus objetivos activos.</p>':''}
     ${completed.length?`<details class="seasonMore" style="margin-bottom:16px" ${roadComplete(a)?'open':''}>
@@ -5398,7 +5515,12 @@ function clock15(t){return t?new Date(t).toLocaleString('es-AR',{day:'numeric',m
 function syncPaint(){
  const b=document.getElementById('cloudBadge')
  if(!b)return
- b.querySelector('span').textContent=syncLabel()
+ const label=syncLabel()
+ b.querySelector('span').textContent=label
+ b.title=label
+ const notice=document.getElementById('a2Sync')
+ notice.hidden=!failed&&!cloudErr&&!ggConflict&&!GG.conflict&&(!GG.conn||tokenLive()&&!GG.pending&&GG.lastSync)
+ if(!notice.hidden&&notice.textContent!==label)notice.textContent=label
  b.dataset.warn=String(!!(failed||cloudErr||ggConflict||GG.conflict))
  const el=document.getElementById('syncDetail')
  if(el)el.textContent=syncLabel()+' · Última copia '+clock15(GG.lastSync)+(cloudErr?' · '+cloudErr:'')
@@ -6016,7 +6138,10 @@ function seasonCard(se,td){
    if(p.total&&p.done===p.total)finished.push(row)
    else goals.push(row)
  }
- const actions=nextActions(Infinity).filter(x=>!se||scope.has(x.m)).map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`)
+ const available=nextActions(Infinity)
+ const scoped=available.filter(x=>!se||scope.has(x.m))
+ const lead=scoped[0]||available[0]
+ const actions=scoped.map(x=>`<button type="button" class="hm-row" data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`)
  let cover='<button class="seasonCover" id="hm-newseason"><span><small>Temporada</small><b>Crear temporada ＋</b></span></button>'
  if(se){
   const total=Math.max(1,daysBetween(se.from,se.to)+1),el=Math.max(0,Math.min(total,daysBetween(se.from,td)+1)),left=Math.max(0,daysBetween(td,se.to))
@@ -6029,7 +6154,10 @@ function seasonCard(se,td){
    <div class="seasonStats"><span><b>${st.expDone}/${st.exp}</b> compromisos</span><span>XP del período <b>${sgn(st.xpTot+st.disc)}</b></span></div>`
  }
  return `<section data-home="season" class="hm-card seasonHub" aria-label="Temporada">
- ${cover}
+ <div class="a2Hero">${cover}
+ ${lead?`<div class="a2Next"><div class="a2Label">${scoped.length?'Siguiente acción':'Disponible fuera de temporada'}</div><strong>${esc(lead.m.title)}</strong>${lead.m.min?' · '+lead.m.min+' min':''}</div>`:''}
+ <button id="focusStart" class="a2Start" data-id="${esc(lead?.m.id||'')}" onclick="openFocus(this.dataset.id)">◎ Concentración</button></div>
+ <details class="a2Plan" data-more="planDetails" ${expandedPanels.has('planDetails')?'open':''}><summary>Compromisos y próximas acciones</summary>
  ${homeSwitch('season','Plan de temporada',[['goals',se?'Compromisos':'Objetivos'],['actions','Próximas acciones']])}
  <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
  ${pri.length?`<div class="dash-h" aria-live="polite"><span>Objetivos pendientes</span><span>${goals.length} de ${pri.length}</span></div>`:''}
@@ -6039,7 +6167,7 @@ function seasonCard(se,td){
  <div id="panel-actions" ${homePanels.season==='actions'?'':'hidden'}>
  ${seasonList(actions,'actions',['acción','acciones'])||'<p class="ns-note">Sin hitos disponibles por ahora.</p>'}
  <button class="hm-link seasonLink" id="hm-exp">Exportar a Notion ›</button></div>
- <div class="homeTools"><button onclick="openFocus()">◎ Concentración</button><button onclick="organizeHome()">Organizar inicio</button></div>
+ <div class="homeTools"><button onclick="organizeHome()">Organizar inicio</button></div></details>
  </section>`
 }
 function dailyCard(){
@@ -6377,7 +6505,9 @@ function renderStats(){
   const xp=xpSum(),lv=xpLevel(xp),dis=disciplineTotal(),sk=streaks(),qc=qualCounts();
   const act=activeGoals(),allMs=act.reduce((s,g)=>s+g.ms.length,0),doneMs=act.reduce((s,g)=>s+g.ms.filter(rmIsDone).length,0);
   const reps=repsUpTo(td);
-  let html=`<div class="dash-tiles">
+  let html=`<h2 class="a2Page">Estadísticas</h2>    <div class="a2Hero"><div class="dash-h"><span>Esfuerzo acumulado</span><span style="text-transform:none;letter-spacing:0">últimos 60 días</span></div>
+      <div class="a2Title">${xp+dis} XP</div><div class="chart-host" id="st-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Esfuerzo acumulado: Progress XP más Discipline XP."></div>
+      <div class="dash-note">Progress XP + Discipline XP acumuladas día a día.</div></div><div class="dash-tiles">
     <div class="tile"><div class="tile-l">Progress XP</div><div class="tile-v">${xp}</div><div class="tile-s">Nivel ${lv.n}</div></div>
     <div class="tile"><div class="tile-l">Discipline XP</div><div class="tile-v">${dis}</div><div class="tile-s">${reps} repeticiones</div></div>
     <div class="tile"><div class="tile-l">Hitos</div><div class="tile-v">${doneMs}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / ${allMs}</span></div><div class="tile-s">${rmTotalPct()}% del plan</div></div>
@@ -6387,9 +6517,7 @@ function renderStats(){
       <div class="qrow"><span class="q-badge q-brilliant big">!!</span><span>Brilliant grande · metas alcanzadas</span><b>${qc.meta}</b></div>
       <div class="qrow"><span class="q-badge q-great">!</span><span>Great · hitos completados</span><b>${qc.great}</b></div>
       <div class="qrow"><span class="q-badge q-good">!?</span><span>Good · repeticiones de hábitos</span><b>${qc.good}</b></div></div>
-    <div class="hm-card"><div class="dash-h"><span>Esfuerzo acumulado</span><span style="text-transform:none;letter-spacing:0">últimos 60 días</span></div>
-      <div class="chart-host" id="st-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Esfuerzo acumulado: Progress XP más Discipline XP."></div>
-      <div class="dash-note">Progress XP + Discipline XP acumuladas día a día.</div></div>`;
+`;
   // semanas
   const mon=weekMonday(td),wk=[];
   for(let i=7;i>=0;i--){const f=addDays(mon,-7*i),t=addDays(f,6);
@@ -6619,11 +6747,14 @@ function renderWeek(){
   }).join('');
   const areaRows=activeGoals().map(a=>{const p=rmAreaProg(a.id);return `<div class="row"><span>${esc(a.name)}</span><div class="rm-bar ${a.k}"><i style="width:${p.pct}%"></i></div><span>${p.pct}%</span></div>`;}).join('');
   host.innerHTML=`
-    <div class="wk-nav">
+    <h2 class="a2Page">Revisión</h2>
+    <div class="a2Hero"><div class="wk-nav">
       <button type="button" id="wk-prev" aria-label="Semana anterior">‹</button>
       <strong>${label}</strong>
       <button type="button" id="wk-next" aria-label="Semana siguiente" ${isCur?'disabled':''}>›</button>
     </div>
+    <div class="a2Title">${act} de 7 días con actividad</div>
+    <div class="a2Days">${days.map((d,i)=>`<span class="${ev[d]?.tasks.length||ev[d]?.habits.length?'active':''} ${d===td?'today':''}" title="${fmtD(d)}">${'LMXJVSD'[i]}</span>`).join('')}</div></div>
     ${balanceHTML(isCur?td:days[6],mon)}
     <div class="dash-tiles">
       <div class="tile"><div class="tile-l">Pasos del plan</div><div class="tile-v">${tk}</div><div class="tile-s">${trendBadge(tk-tkp,true)} vs semana anterior</div></div>
@@ -6782,6 +6913,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10817" data-build="10817" data-channel="lambda"></script>
+<script src="./update.js?v=10818" data-build="10818" data-channel="lambda"></script>
 </body>
 </html>
