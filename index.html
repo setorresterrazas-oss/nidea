@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.19 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.20 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -821,7 +821,7 @@ button.hm-card{cursor:pointer;border-color:var(--border3);-webkit-tap-highlight-
 .betaBar,.recent,.days{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .betaBar button,.quickBtn,.days span,#undo-day{border:1px solid var(--border3);background:var(--bg3);color:var(--text);border-radius:12px;padding:10px 12px;font:500 12px Inter,sans-serif;cursor:pointer}
 .betaBar button{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:11px 4px}
-.betaBar #quickCreate,#undo-day{color:var(--on-key,#201706);background:var(--accent-e2bf61,#e2bf61)}
+#undo-day{color:var(--on-key,#201706);background:var(--accent-e2bf61,#e2bf61)}
 .days[hidden]{display:none}.days label{flex:1;position:relative}.days input{position:absolute;opacity:0}.days span{display:block;text-align:center;padding:10px 0}.days input:checked+span{background:var(--accent-e2bf61,#e2bf61);color:var(--on-key,#201706)}.days input:focus-visible+span{outline:2px solid white}
 .quickBtn{margin:6px 5px 0 0;font-size:11px;padding:8px 10px;color:var(--accent-e8ca83,#e8ca83)}
 #save-error,#undo-day{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99999;width:min(92%,420px)}
@@ -918,7 +918,7 @@ button.cal-c{width:100%;padding:0;color:var(--text);font-size:12px;cursor:pointe
 [data-layout=compact] .title{font-size:22px}
 [data-layout=compact] .lookSample b{font:600 17px Inter,sans-serif}
 [data-skin=custom] :is(.manager .habitActions [data-action=delete],.manager .habitActions [data-action=purge],.habitActions [data-action=delete],.ed-danger){background:var(--bg2);color:var(--down);border-color:var(--down)}
-[data-skin=custom] :is(.ns-btn,.betaBar #quickCreate,#undo-day,.manager #hb-new,.manager .manageTabs button[aria-pressed=true]){background:var(--gold);color:var(--on-key)}
+[data-skin=custom] :is(.ns-btn,#undo-day,.manager #hb-new,.manager .manageTabs button[aria-pressed=true]){background:var(--gold);color:var(--on-key)}
 [data-skin=custom] :is(.hm-card,.dash-card,.dash-h span,.gd-sec summary,.ed-seg button,.tabbar button,.id-card,.title){text-shadow:none!important;box-shadow:none!important}
 #rules-panel,.gd-sec{scroll-margin-top:70px}.gd-body p+p{margin-top:8px}
 #guideFilter{width:100%;min-height:46px;background:var(--bg);color:var(--text);border-radius:10px;border:1px solid var(--border3);padding:10px 12px;font-size:16px;margin-bottom:10px}
@@ -1025,7 +1025,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 :root[data-skin=original] .header{border-image:linear-gradient(90deg,#d9a945,#a47b35 32%,#e7bc552b) 1}
 :root[data-skin=original] .tabbar{background:#211a10;border-color:#765925;box-shadow:none}
 :root[data-skin=original] .tabbar button[aria-selected=true]{background:#443317;color:#ffda7a;box-shadow:inset 0 0 0 1px #b38a38}
-:root[data-skin=original] :is(#quickCreate,#rm-newms,.homeTools button:first-child,.ns-btn:not(.ghost),.supportCard .rm-actions button:first-child){
+:root[data-skin=original] :is(#rm-newms,.ns-btn:not(.ghost),.supportCard .rm-actions button:first-child){
  background:var(--brass);border-color:var(--gold);color:var(--on-key);font-weight:700
 }
 :root[data-skin=original] .rm-next{background:linear-gradient(105deg,#342814,var(--bg2));border-color:#836329;border-left:3px solid var(--gold)}
@@ -1194,16 +1194,14 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 .a2Meta .headerTools{display:block}
 .a2Meta .headerTools .lookLaunch{min-width:44px!important;padding:0 5px;border:0;background:none;min-height:36px}
 .betaBar{align-items:center;gap:0;margin:4px 0 13px;padding-bottom:6px;border-bottom:1px solid var(--border3)}
-.betaBar button:not(#quickCreate){background:none;border:0;border-radius:0;color:var(--text)}
+.betaBar button{background:none;border:0;border-radius:0;color:var(--text)}
 .betaBar button{font-size:clamp(11px,3.1vw,13px);padding:5px 2px;min-height:42px}
 .betaBar button:hover{background:var(--bg4)}
-.betaBar #quickCreate{flex:1.18;border-radius:16px}
 .betaBar #rules-btn{flex:.76}
 .betaBar .fullGuide,.betaBar .rb-ic{display:none}
 .betaBar #cloudBadge{flex:0 0 42px;display:flex;align-items:center;justify-content:center;position:relative}
 .betaBar #cloudBadge span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .betaBar #cloudBadge[data-warn=true]:after{content:'!';font-weight:700;color:var(--down)}
-:root[data-skin=original] .betaBar #quickCreate{background:none;border:1px solid #d8a94e;color:#ffdb80}
 :root[data-skin=original] .tabbar{background:#19130e;border-color:#554129}
 :root[data-skin=original] .tabbar button:not([aria-selected=true]){color:#e1d5bf}
 .a2Page,.a2Title,#todayOnly h2.a2Title,#tab-roadmap .rm-next.a2Hero,.a2Next strong{font:600 clamp(20px,5.7vw,26px)/1.21 'Playfair Display',Georgia,serif;letter-spacing:-.018em;color:var(--text);margin:0 0 12px;overflow-wrap:anywhere}
@@ -1383,7 +1381,7 @@ details.wakeBox{padding:0 10px}
 :root[data-skin=original] #rules-panel.open .gd-sec[open]{background:#ffefcd;padding-inline:10px;border-radius:12px}
 #node-sheet .manageTools,#node-sheet .hubTabs,.seasonHub .hm-row{min-width:0}
 #tab-home .dailyHub .wakeBox{margin-top:3px}
-:root[data-skin=original] .seasonHub .homeTools button:first-child{background:transparent;color:var(--muted);border:0;font-weight:500}
+#tab-home .seasonHub .homeTools button:first-child{background:transparent;color:var(--muted);border:0;font-weight:500}
 :root[data-skin=original] .seasonHub .seasonGoal .rm-bar{background:#ccb083}
 :root[data-skin=original] .roadBottom .rm-chip .mini{background:#bba079}
 :root[data-skin=original] .statsCluster .tile-v span{color:#573b1c!important}
@@ -1408,7 +1406,7 @@ details.wakeBox{padding:0 10px}
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.19</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.20</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1448,7 +1446,7 @@ details.wakeBox{padding:0 10px}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.19</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.20</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -7095,6 +7093,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10819" data-build="10819" data-channel="lambda"></script>
+<script src="./update.js?v=10820" data-build="10820" data-channel="lambda"></script>
 </body>
 </html>
