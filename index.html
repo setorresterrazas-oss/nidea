@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.24 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.25 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1418,14 +1418,33 @@ details.wakeBox{padding:0 10px}
 .lambdaLead .dash-hero{font:650 35px/1.2 Georgia,serif}
 #node-sheet .ed-row>*{min-width:0}
 #node-sheet .ed-row :is(input,select){min-width:0;max-width:100%}
+:root[data-skin=custom]{
+ --ui-bg:var(--bg);
+ --ui-bg3:var(--bg3);
+ --ui-border:var(--border);
+ --ui-border3:var(--border3);
+ --ui-gold:var(--gold);
+ --ui-gold2:var(--gold2);
+ --ui-lead-action:var(--lead-action);
+ --ui-lead-down:var(--lead-down);
+ --ui-lead-field:var(--lead-field);
+ --ui-lead-key:var(--lead-key);
+ --ui-lead-line:var(--lead-line);
+ --ui-lead-muted:var(--lead-muted);
+ --ui-lead-on:white;
+ --ui-lead-text:var(--lead-text);
+ --ui-lead-up:var(--lead-up);
+ --ui-on-key:var(--on-key);
+ --ui-text:var(--text);
+}
 :root[data-skin=original] :is(#node-sheet,#dash-sheet):is(.manager,:has(.lambdaLead)){
  --bg2:#17110d;--bg3:#291f18;--bg4:#392d22;--border:#4a392c;--border2:#62503d;--text:#fff4e2;--muted:#e0ceba;--muted2:#cbb8a1;
  background:var(--bg2);color:var(--text);border-color:var(--border);border-radius:20px 20px 0 0
 }
-:root[data-skin=original] :is(#node-sheet,#dash-sheet):is(.manager,:has(.lambdaLead)) .dash-top{
- background:var(--bg2);border-bottom:1px solid #936f38;align-items:center;padding-bottom:10px;margin-bottom:12px
+:root[data-skin] :is(#node-sheet,#dash-sheet):is(.manager,:has(.lambdaLead)) .dash-top{
+ background:var(--bg2);border-bottom:1px solid var(--ui-border3,#936f38);align-items:center;padding-bottom:10px;margin-bottom:12px
 }
-:root[data-skin=original] :is(#node-sheet,#dash-sheet):has(.lambdaLead) :is(.ns-title,.dash-eyebrow){
+:root[data-skin] :is(#node-sheet,#dash-sheet):has(.lambdaLead) :is(.ns-title,.dash-eyebrow){
  font:600 clamp(22px,6vw,27px)/1.2 'Playfair Display',Georgia,serif;color:var(--text);letter-spacing:0;overflow-wrap:anywhere
 }
 :root[data-skin=original] :is(#node-sheet,#dash-sheet) .lambdaLead,:root[data-skin=original] #todayOnly .a2Hero{
@@ -1433,42 +1452,106 @@ details.wakeBox{padding:0 10px}
  --border:#ac9268;--border2:#927349;--border3:#725635;--gold:#694114;--gold2:#513111;--on-key:#fff4df;--up:#215830;--down:#8f3026;
  background:linear-gradient(115deg,#ffedcb,#f4deb5);color:var(--text);color-scheme:light
 }
-:root[data-skin=original] :is(#node-sheet,#dash-sheet) .lambdaLead :is(.ed-add,.ed-seg button,.hm-link,.re-seg button,input,summary,.ns-pill,.dash-unit,.dash-h span,.ed-f>span,.dash-sub span:not(.trend),.dash-meter-row,.ns-note,.ns-desc,.dash-sub,.iconsPanel small,.trend.flat){
+:root[data-skin] :is(#node-sheet,#dash-sheet) .lambdaLead :is(.ed-add,.ed-seg button,.hm-link,.re-seg button,input,summary,.ns-pill,.dash-unit,.dash-h span,.ed-f>span,.dash-sub span:not(.trend),.dash-meter-row,.ns-note,.ns-desc,.dash-sub,.iconsPanel small,.trend.flat){
  color:var(--text);border-color:var(--border2)
 }
-:root[data-skin=original] #node-sheet .lambdaLead :is(.manageTools input,.ed-f input,.ed-add,.re-seg button,.ed-seg button,.ns-pill){background:var(--bg2)}
-:root[data-skin=original] #node-sheet .lambdaLead input::placeholder{color:#715837}
-:root[data-skin=original] :is(#node-sheet,#dash-sheet) .lambdaLead :is(.ns-btn,#hb-new,.ed-seg button[aria-pressed=true]){
- background:#24170e;color:#fff5e0;border:1px solid #24170e;box-shadow:none;border-radius:10px
+:root[data-skin] #node-sheet .lambdaLead :is(.manageTools input,.ed-f input,.ed-add,.re-seg button,.ed-seg button,.ns-pill){background:var(--bg2)}
+:root[data-skin] #node-sheet .lambdaLead input::placeholder{color:var(--ui-lead-muted,#715837)}
+:root[data-skin] :is(#node-sheet,#dash-sheet) .lambdaLead :is(.ns-btn,#hb-new,.ed-seg button[aria-pressed=true]){
+ background:var(--ui-lead-action,#24170e);color:var(--ui-lead-on,#fff5e0);border:1px solid var(--ui-lead-action,#24170e);box-shadow:none;border-radius:10px
 }
-:root[data-skin=original] .lambdaLead .dash-meter-track{background:#cfb887}
-:root[data-skin=original] .lambdaLead .dash-meter-fill{background:#704910}
-:root[data-skin=original] #node-sheet.manager .hubTabs button,:root[data-skin=original] #todayOnly #focusTabs button{
+:root[data-skin] .lambdaLead .dash-meter-track{background:var(--ui-lead-line,#cfb887)}
+:root[data-skin] .lambdaLead .dash-meter-fill{background:var(--ui-lead-key,#704910)}
+:root[data-skin] #node-sheet.manager .hubTabs button,:root[data-skin] #todayOnly #focusTabs button{
  border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);box-shadow:none
 }
-:root[data-skin=original] #node-sheet.manager .hubTabs button[aria-pressed=true],:root[data-skin=original] #todayOnly #focusTabs button[aria-pressed=true]{color:#ffd472;border-color:#efbf5f}
-:root[data-skin=original] #todayOnly #focusTabs{background:none;padding:0;border-bottom:1px solid var(--border)}
-:root[data-skin=original] #todayOnly :is(.focusRow,details),:root[data-skin=original] :is(#node-sheet,#dash-sheet) :is(.manageItem,.dash-card,.habitExtra,.rut-row,.ns-req,.moreSettings,[data-morning]){
- background:#291f18;border:1px solid #403126;border-radius:12px;padding:10px;margin:5px 0;color:#fff4df
+:root[data-skin] #node-sheet.manager .hubTabs button[aria-pressed=true],:root[data-skin] #todayOnly #focusTabs button[aria-pressed=true]{color:var(--ui-gold2,#ffd472);border-color:var(--ui-gold,#efbf5f)}
+:root[data-skin] #todayOnly #focusTabs{background:none;padding:0;border-bottom:1px solid var(--border)}
+:root[data-skin] #todayOnly :is(.focusRow,details),:root[data-skin] :is(#node-sheet,#dash-sheet) :is(.manageItem,.dash-card,.habitExtra,.rut-row,.ns-req,.moreSettings,[data-morning]){
+ background:var(--ui-bg3,#291f18);border:1px solid var(--ui-border,#403126);border-radius:12px;padding:10px;margin:5px 0;color:var(--ui-text,#fff4df)
 }
-:root[data-skin=original] #node-sheet .manageItem{padding:6px 10px}
-:root[data-skin=original] #node-sheet .manageName b:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;background:var(--dot,var(--gold))}
+:root[data-skin] #node-sheet .manageItem{padding:6px 10px}
+:root[data-skin] #node-sheet .manageName b:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;background:var(--dot,var(--gold))}
 .manageItem.a{--dot:var(--a-fill)}.manageItem.c{--dot:var(--c-fill)}.manageItem.t{--dot:var(--t-fill)}
-:root[data-skin=original] #node-sheet.manager .manageTabs{border-radius:12px;background:#291f18;padding:4px}
-:root[data-skin=original] #node-sheet.manager .manageTabs button[aria-pressed=true]{background:#16100c;color:#fff5df;box-shadow:inset 0 0 0 1px #e4b558}
-:root[data-skin=original] #node-sheet :is(#ns-toggle:not(.ghost),#eh-save,#ns-plus){background:#f6cb69;color:#25180c;border:0;border-radius:12px;margin-bottom:12px}
-:root[data-skin=original] #node-sheet #rut-days button[aria-pressed=true]{background:#efc36b;color:#21160b}
-:root[data-skin=original] #node-sheet :is(.lambdaLead,.manageItem) button:focus-visible{outline:3px solid currentColor;outline-offset:1px}
-@media(min-width:640px){:root[data-skin=original] :is(#node-sheet,#dash-sheet):is(.manager,:has(.lambdaLead)){border-radius:20px}}
-:root[data-skin=original] #node-sheet .lambdaLead .ns-pill.ok{color:#1d5731}
-:root[data-skin=original] #node-sheet .lambdaLead :is(.ns-pill.late,.ns-pill.hi){color:#8b2a1a}
-:root[data-skin=original] #node-sheet .lambdaLead :is(.symbolGrid button,.symbolTools button){background:#f9e8ca;color:#352210}
-:root[data-skin=original] #node-sheet .lambdaLead #eh-k{flex-wrap:wrap}
-:root[data-skin=original] #node-sheet .lambdaLead #eh-k button{min-width:76px;overflow-wrap:anywhere}
-:root[data-skin=original] #node-sheet .lambdaLead #eh-k button[aria-pressed=true]{background:#24170e;color:#fff5e0}
-:root[data-skin=original] #node-sheet .lambdaLead .manageTools{flex-wrap:wrap}
-:root[data-skin=original] #node-sheet .lambdaLead .manageTools input{flex:1 1 130px}
-:root[data-skin=original] #node-sheet .lambdaLead .manageTools button{max-width:100%;white-space:normal}
+:root[data-skin] #node-sheet.manager .manageTabs{border-radius:12px;background:var(--ui-bg3,#291f18);padding:4px}
+:root[data-skin] #node-sheet.manager .manageTabs button[aria-pressed=true]{background:var(--ui-bg,#16100c);color:var(--ui-text,#fff5df);box-shadow:inset 0 0 0 1px var(--ui-gold,#e4b558)}
+:root[data-skin] #node-sheet :is(#ns-toggle:not(.ghost),#eh-save,#ns-plus){background:var(--ui-gold,#f6cb69);color:var(--ui-on-key,#25180c);border:0;border-radius:12px;margin-bottom:12px}
+:root[data-skin] #node-sheet #rut-days button[aria-pressed=true]{background:var(--ui-gold,#efc36b);color:var(--ui-on-key,#21160b)}
+:root[data-skin] #node-sheet :is(.lambdaLead,.manageItem) button:focus-visible{outline:3px solid currentColor;outline-offset:1px}
+@media(min-width:640px){:root[data-skin] :is(#node-sheet,#dash-sheet):is(.manager,:has(.lambdaLead)){border-radius:20px}}
+:root[data-skin] #node-sheet .lambdaLead .ns-pill.ok{color:var(--ui-lead-up,#1d5731)}
+:root[data-skin] #node-sheet .lambdaLead :is(.ns-pill.late,.ns-pill.hi){color:var(--ui-lead-down,#8b2a1a)}
+:root[data-skin] #node-sheet .lambdaLead :is(.symbolGrid button,.symbolTools button){background:var(--ui-lead-field,#f9e8ca);color:var(--ui-lead-text,#352210)}
+:root[data-skin] #node-sheet .lambdaLead #eh-k{flex-wrap:wrap}
+:root[data-skin] #node-sheet .lambdaLead #eh-k button{min-width:76px;overflow-wrap:anywhere}
+:root[data-skin] #node-sheet .lambdaLead #eh-k button[aria-pressed=true]{background:var(--ui-lead-action,#24170e);color:var(--ui-lead-on,#fff5e0)}
+:root[data-skin] #node-sheet .lambdaLead .manageTools{flex-wrap:wrap}
+:root[data-skin] #node-sheet .lambdaLead .manageTools input{flex:1 1 130px}
+:root[data-skin] #node-sheet .lambdaLead .manageTools button{max-width:100%;white-space:normal}
+/* Lambda · paletas alternativas y colores personales */
+:root[data-skin=custom]{--brass:var(--gold);accent-color:var(--gold)}
+:root[data-skin=custom] :is(.header .title,.focusHead span,.lookSample b){color:var(--gold2)}
+:root[data-skin=custom] .ed-chk input{accent-color:var(--gold)}
+:root[data-skin=custom] .tabbar button[aria-selected=true]{outline:1px solid var(--border3);outline-offset:-1px}
+:root[data-skin=custom] :is(#tab-home .seasonHub,.roadTop,.a2Hero,.habBottom,.statsCluster,.lambdaLead,#rules-panel.open,.quietSettings[open],#focusLesson,.lookSample){
+ --bg:var(--lead);--bg2:var(--lead-field);--bg3:var(--lead);--bg4:var(--lead-shade);
+ --text:var(--lead-text);--muted:var(--lead-muted);--muted2:var(--lead-muted);
+ --gold:var(--lead-key);--gold2:var(--lead-key);--on-key:#fff;
+ --border:var(--lead-line);--border2:var(--lead-line);--border3:var(--lead-edge);--grid:var(--lead-grid);
+ --up:var(--lead-up);--down:var(--lead-down);
+ --c-text:var(--lead-c);--a-text:var(--lead-a);--t-text:var(--lead-t);
+ --c-fill:var(--lead-c);--a-fill:var(--lead-a);--t-fill:var(--lead-t);
+ --accent-f3ce78:var(--text);--accent-e9c975:var(--gold);--accent-e3c987:var(--muted);--accent-e9ca83:var(--gold);
+ --accent-e8ca83:var(--gold);--accent-e2bf61:var(--gold);--shade-b9a887:var(--muted);--shade-2a2316:var(--border2);
+ background:var(--lead);color:var(--text);border-color:var(--border);color-scheme:light
+}
+:root[data-skin=custom] :is(#tab-home .seasonHub,.roadTop,.statsCluster) .a2Hero{background:transparent;color:var(--text);border:none}
+:root[data-skin=custom] :is(.habBottom,#rules-panel.open,.quietSettings[open]){background:var(--lead-shade)}
+:root[data-skin=custom] :is(.seasonHub,.habBottom,#rules-panel.open,.quietSettings[open],#focusLesson,.statsCluster,.lambdaLead) :is(.hm-row,.hm-link,.ns-note,.rm-sum,.gd-body,.ed-add,.seasonPen,.ns-title,.idIntro,.rules-title,.dash-close,.gd-x,.dash-h,.hm-s,.hm-d,.gd-sec summary,.gd-btn,.ed-f span,.agendaRow,.agendaRow small,.tile-v,.tile-s,.tile-l,.a2Label){color:var(--text)}
+:root[data-skin=custom] :is(#rules-panel.open,.statsCluster) :is(input,select,.gd-sec[open],.gd-feat,.tile){background:var(--bg2);color:var(--text)}
+:root[data-skin=custom] :is(.a2Hero,#focusLesson,.seasonHub,.habBottom) :is(.a2Start,.a2Days .active,.homeSwitch button[aria-pressed=true],.ns-btn:not(.ghost)){background:var(--lead-action);color:white}
+:root[data-skin=custom] .a2Hero .daily-pf{background:var(--lead-key)!important}
+:root[data-skin=custom] :is(.seasonGoal .rm-bar,.lookTrack){background:var(--lead-line)}
+:root[data-skin=custom] .lookTrack i{background:var(--lead-key)}
+:root[data-skin=custom] .statsCluster .trendPlot{
+ --bg:var(--canvas-bg);--bg2:var(--canvas-bg2);--bg3:var(--canvas-bg3);--gold:var(--canvas-gold);
+ --text:var(--canvas-text);--muted:var(--canvas-muted);--muted2:var(--canvas-muted2);--grid:var(--canvas-grid);
+ --c-text:var(--canvas-c-text);--a-text:var(--canvas-a-text);--t-text:var(--canvas-t-text);
+ background:var(--bg2);color:var(--text);color-scheme:inherit
+}
+:root[data-skin=custom] :is(.joinedRoad,.weekCluster){background:transparent;overflow:visible}
+:root[data-skin=custom] :is(#tab-home .seasonHub,.roadTop,.weekCluster>.a2Hero){border-radius:18px;margin-bottom:5px}
+:root[data-skin=custom] :is(#tab-home .dailyHub,.roadBottom,.weekCluster .insights){background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:16px}
+:root[data-skin=custom] #tab-home .dailyHub :is(.wakeBox,.rut-card,.homeSwitch){background:none;border:none;padding-inline:2px}
+:root[data-skin=custom] #tab-home .dailyHub :is(.homeSwitch,.agendaTabs) button[aria-pressed=true]{background:var(--bg);color:var(--text);box-shadow:inset 0 -3px var(--gold)}
+:root[data-skin=custom] #tab-roadmap .roadBottom .rm-chip[aria-pressed=true]{background:var(--bg);outline:2px solid var(--gold);outline-offset:-2px}
+:root[data-skin=custom] #tab-roadmap .roadBottom .rm-chip[aria-pressed=true] :is(.top,.nm,.ct){color:var(--text)}
+:root[data-skin=custom] #tab-roadmap .roadBottom .rm-chip[aria-pressed=true] .mini i{background:var(--gold)}
+:root[data-skin=custom] :is(.roadBottom,.insights) .dash-h{color:var(--text)}
+:root[data-skin=custom] #rules-btn[aria-expanded=true]{background:var(--gold);color:var(--on-key)}
+
+/* La densidad y tipografía se eligen independientemente del color. */
+:root[data-layout=modern] :is(.a2Page,.a2Title,#todayOnly h2.a2Title,#tab-roadmap .rm-next.a2Hero,.seasonCover b,.a2Next strong,.weekScore strong,.lambdaTitle,.lambdaLead #syncDetail,.lambdaLead .dash-hero,.lambdaLead [data-profile][aria-current=true],#node-sheet .ns-title,#dash-sheet .dash-eyebrow,.a2Hero .daily-label){
+ font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.028em
+}
+:root[data-layout=modern] :is(#node-sheet,#dash-sheet,#todayOnly,#tab-home,#tab-roadmap,#tab-habits,#tab-stats,#tab-week) :is(.lambdaLead,.manageItem,.rut-row,.focusRow,.a2Hero,.seasonHub,.dailyHub,.roadTop,.roadBottom,.insights,.statsCluster,.joinedHab,.dash-card,.habitExtra,.ns-req){border-radius:20px}
+:root[data-layout=modern] :is(#node-sheet,#dash-sheet,#todayOnly) :is(.lambdaLead,.rut-row,.focusRow){padding-block:15px}
+:root[data-layout=modern] :is(#node-sheet,#dash-sheet,#todayOnly,#tab-home) :is(.lambdaLead .ns-btn,.ns-btn,.a2Start,.ed-add,#hb-new){border-radius:28px}
+:root[data-layout=compact] :is(#node-sheet,#dash-sheet,#todayOnly,#tab-home,#tab-roadmap,#tab-habits,#tab-stats,#tab-week) :is(.lambdaLead,.manageItem,.rut-row,.focusRow,.a2Hero,.seasonHub,.dailyHub,.roadTop,.roadBottom,.insights,.statsCluster,.joinedHab,.dash-card,.habitExtra,.ns-req){border-radius:7px;margin-block:4px}
+:root[data-layout=compact] :is(#node-sheet,#dash-sheet,#todayOnly,#tab-home,#tab-week) :is(.lambdaLead,.a2Hero,.dailyHub,.insights){padding:10px}
+:root[data-layout=compact] :is(#node-sheet,#dash-sheet,#todayOnly) :is(.rut-row,.manageItem,.focusRow,.ns-req){padding:4px 7px;min-height:44px}
+:root[data-layout=compact] :is(#node-sheet .ns-title,#dash-sheet .dash-eyebrow,.lambdaTitle,.lambdaLead #syncDetail,.a2Page,.a2Title,#todayOnly h2.a2Title,.a2Hero .seasonCover b){font-size:19px;line-height:1.18}
+:root[data-layout=compact] #todayOnly h1{font-size:24px;margin-bottom:10px}
+:root[data-layout=compact] #todayOnly .focusDate{margin-top:12px}
+:root[data-layout=compact] #todayOnly summary{margin:2px 0;padding-block:8px}
+:root[data-skin=custom] .ns-btn.ghost{background:transparent;color:var(--gold2)}
+:root[data-skin=custom] .rm-node:not(.done) .rm-med.ring{background:conic-gradient(var(--ik) var(--p),var(--bg4) 0)}
+:root[data-skin=custom] .rm-node.cnt:not(.done) .rm-med.ring span:not(.rm-qb){color:var(--text)}
+:root[data-skin=custom] #looks button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:-2px}
+:root[data-layout=modern] :is(#node-sheet,#dash-sheet):has(.lambdaLead) :is(.ns-title,.dash-eyebrow){font-family:Inter,system-ui,sans-serif;font-weight:700}
+:root[data-layout=compact] :is(#node-sheet,#dash-sheet):has(.lambdaLead) :is(.ns-title,.dash-eyebrow){font-size:19px}
+:root[data-layout=modern] :is(#node-sheet,#dash-sheet) .lambdaLead :is(.ns-btn,#hb-new){border-radius:26px}
+:root[data-layout=compact] :is(#node-sheet,#dash-sheet) .lambdaLead :is(.ns-btn,#hb-new){border-radius:7px}
 </style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./lambda-192-f897b009.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
@@ -1489,7 +1572,7 @@ details.wakeBox{padding:0 10px}
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.24</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.25</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1529,7 +1612,7 @@ details.wakeBox{padding:0 10px}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.24</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.25</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -3434,37 +3517,73 @@ function tintHex(a,b,p){
 }
 function lumHex(h){return rgbColor(h).reduce((a,x,i)=>{const s=x/255;return a+[.2126,.7152,.0722][i]*(s<=.04045?s/12.92:((s+.055)/1.055)**2.4)},0)}
 function contrastHex(a,b){const x=lumHex(a)+.05,y=lumHex(b)+.05;return Math.max(x/y,y/x)}
-function applySkin(value){
- const {name,style,colors}=validSkin(value),root=document.documentElement
+// Superficies de énfasis y tarjetas secundarias. Los colores editables
+// del perfil siguen siendo los cinco de palettes, sin migrar datos.
+const themeSurfaces={
+ 'Clásica':['#f9e4bd','#2b2018'],
+ 'Océano':['#c0edea','#172d41'],
+ 'Bosque':['#d9e9bf','#21372c'],
+ 'Órbita':['#e2d5fa','#302744'],
+ 'Grafito':['#d6dae1','#252830'],
+ 'Papel':['#e8c59d','#eee7d9'],
+ 'Aurora':['#c2f1d6','#1e343c'],
+ 'Coral':['#ffd2c3','#402731']
+}
+function skinTokens({name,colors}){
  const [base,accent,...ids]=colors
+ const preset=palettes.find(p=>p[0]===name)
+ const light=lumHex(base)>.179,ink=light?'#000000':'#ffffff'
+ function readable(c,on,end=ink){
+   for(let i=0;i<=100;i+=2){
+     const x=tintHex(c,end,i/100)
+     if(on.every(b=>contrastHex(x,b)>=4.5))return x
+   }
+   return end
+ }
+ const standard=base===preset[1]&&accent===preset[2]
+ const [lead,soft]=standard?themeSurfaces[name]:[
+   tintHex(accent,'#ffffff',light ? .68 : .56),
+   tintHex(base,light?'#ffffff':lumHex(base)>.08?'#000000':'#ffffff',.085)
+ ]
+ const panel=tintHex(base,soft,.53)
+ const raised=standard?tintHex(soft,light?'#ffffff':ink,.045):tintHex(soft,light?'#ffffff':'#000000',.05)
+ const surfaces=[base,panel,soft,raised]
+ const visible=c=>readable(c,surfaces)
+ const key=visible(accent)
+ const v={bg:base,bg2:panel,bg3:soft,bg4:raised,gold:key,gold2:key,'on-key':light?'#ffffff':'#000000','key-rgb':rgbColor(key).join(','),up:visible(light?'#126535':'#81d792'),down:visible(light?'#ad2635':'#ff9991')}
+ // Texto y acciones sobre la tarjeta clara, independientes del fondo general.
+ const dark='#000000',paper='#ffffff'
+ const leadFields=[lead,tintHex(lead,paper,.32),tintHex(lead,dark,.06)]
+ const onLead=c=>readable(c,leadFields,dark)
+ const action=readable(light?accent:base,[...leadFields,paper],dark)
+ Object.assign(v,{'lead':lead,'lead-field':leadFields[1],'lead-shade':leadFields[2],
+   'lead-text':onLead(tintHex(action,dark,.34)),'lead-muted':onLead(tintHex(action,lead,.2)),
+   'lead-key':onLead(accent),'lead-action':action,'lead-up':onLead('#205831'),'lead-down':onLead('#922920'),
+   'lead-line':tintHex(lead,action,.26),'lead-edge':tintHex(lead,action,.55),'lead-grid':tintHex(lead,action,.18)})
+ let adjusted=key!==accent.toLowerCase()
+ for(const [i,k] of ['c','a','t'].entries()){
+   const x=visible(ids[i])
+   if(x!==ids[i].toLowerCase())adjusted=true
+   for(const a of ['text','fill','color'])v[k+'-'+a]=x
+   v[k+'-bg']=tintHex(panel,x,.09);v[k+'-border']=tintHex(base,x,.43)
+   v['lead-'+k]=onLead(ids[i])
+ }
+ for(const [k,p] of [['border',.15],['border2',.28],['border3',.42],['grid',.18]])v[k]=tintHex(base,key,p)
+ for(const [k,c] of [['muted',.74],['muted2',.63],['text',.93]])v[k]=visible(tintHex(base,ink,c))
+ // Conservar el color de las series dentro del gráfico de fondo mate.
+ for(const k of ['bg','bg2','bg3','gold','text','muted','muted2','grid','c-text','a-text','t-text'])v['canvas-'+k]=v[k]
+ return {v,adjusted,light}
+}
+function applySkin(value){
+ const skin=validSkin(value),{name,style,colors}=skin,root=document.documentElement
  const classic=name==='Clásica'&&colors.join()===palettes[0].slice(1).join()
  root.dataset.skin=classic?'original':'custom'
  root.dataset.layout=['classic','modern','compact'][skinStyles.indexOf(style)]
- document.querySelector('meta[name=theme-color]').content=base
+ document.querySelector('meta[name=theme-color]').content=colors[0]
  const target=document.getElementById('skinVars')
  if(classic){target.textContent='';return false}
- const light=lumHex(base)>.179,ink=light?'#000000':'#ffffff'
- const surface=p=>tintHex(base,light?'#ffffff':lumHex(base)>.08?'#000000':ink,p)
- const panel=surface(.045),soft=surface(.085),raised=surface(.13)
- let adjusted=false
- function visible(c,ratio=4.5){
-   for(let i=0;i<=100;i+=2){
-    const x=tintHex(c,ink,i/100)
-    if([base,panel,soft,raised].every(b=>contrastHex(x,b)>=ratio)){if(i)adjusted=true;return x}
-   }
-   adjusted=true;return ink
- }
- const key=visible(accent),v={bg:base,bg2:panel,bg3:soft,bg4:raised,text:ink,gold:key,gold2:key,'on-key':light?'#ffffff':'#000000','key-rgb':rgbColor(key).join(','),up:visible(light?'#126535':'#81d792'),down:visible(light?'#ad2635':'#ff9991')}
- for(const [i,k] of ['c','a','t'].entries()){
-  const x=visible(ids[i])
-  for(const a of ['text','fill','color'])v[k+'-'+a]=x
-  v[k+'-bg']=tintHex(panel,x,.09);v[k+'-border']=tintHex(base,x,.43)
- }
- for(const [k,p] of [['border',.15],['border2',.28],['border3',.42],['grid',.18]])v[k]=tintHex(base,key,p)
- for(const [k,c] of [['muted',.74],['muted2',.63],['text',.93]]){
-  const prior=adjusted;v[k]=visible(tintHex(base,ink,c));adjusted=prior
- }
- target.textContent=':root{'+Object.entries(v).map(([k,x])=>'--'+k+':'+x).join(';')+'}'
+ const {v,adjusted,light}=skinTokens(skin)
+ target.textContent=':root[data-skin=custom]{color-scheme:'+(light?'light':'dark')+';'+Object.entries(v).map(([k,x])=>'--'+k+':'+x).join(';')+'}'
  return adjusted
 }
 function appearance(){
@@ -7198,6 +7317,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10824" data-build="10824" data-channel="lambda"></script>
+<script src="./update.js?v=10825" data-build="10825" data-channel="lambda"></script>
 </body>
 </html>
