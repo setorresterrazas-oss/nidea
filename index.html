@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.20 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.21 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1348,24 +1348,20 @@ details.wakeBox{padding:0 10px}
 #tab-week .reviewNotes.hm-card{padding:14px;background:var(--bg2);border:1px solid var(--border2);border-radius:15px}
 .reviewNotes>p{font:14px/1.5 Inter,sans-serif}
 .reviewNotes>.dash-h:not(:first-child){padding-top:14px;border-top:1px solid var(--border2)}
-:root[data-skin=original] :is(#tab-home .seasonHub,#tab-home .dailyHub,#rules-panel.open,#node-sheet.sandSheet,.joinedRoad,.habBottom,.statsCluster,.quietSettings[open]){
+:root[data-skin=original] :is(#tab-home .seasonHub,#rules-panel.open,#node-sheet.sandSheet,.roadTop,.habBottom,.statsCluster,.quietSettings[open]){
  --text:#25190e;--muted:#533c26;--muted2:#654829;--gold:#76490e;--gold2:#593607;--bg:#e9d3ae;--bg2:#f8e8ca;--bg3:#f3dfbb;--bg4:#ddbf91;--border:#65451f38;--border2:#a18054;--border3:#8e6538;--on-key:#fff7e8;--grid:#99714351;--up:#225633;--down:#902f24;--c-text:#184c79;--a-text:#842d50;--t-text:#774307;--brass:#6c4115;
  background:linear-gradient(118deg,#ffedcc,#efdbb4);color:var(--text);color-scheme:light}
-:root[data-skin=original] :is(#tab-home .dailyHub,.roadBottom,.habBottom,.insights,#node-sheet.sandSheet,#rules-panel.open){background:#e3c89e}
-:root[data-skin=original] :is(.seasonHub,.dailyHub,.insights,.roadBottom,.habBottom,#node-sheet.sandSheet,#rules-panel.open,.quietSettings) :is(.hm-row,.rm-chip,.hm-link,.ns-note,.rm-sum,.gd-body,.ed-add,.seasonPen,.ns-title,.idIntro,.rules-title,.dash-close,.gd-x,.dash-h,.hm-s,.hm-d,.gd-sec summary,.gd-btn,.ed-f span,.rutGrid button,.rm-actions button,.agendaRow,.agendaRow small){color:var(--text)}
+:root[data-skin=original] :is(.habBottom,#node-sheet.sandSheet,#rules-panel.open){background:#e3c89e}
+:root[data-skin=original] :is(.seasonHub,.habBottom,#node-sheet.sandSheet,#rules-panel.open,.quietSettings) :is(.hm-row,.rm-chip,.hm-link,.ns-note,.rm-sum,.gd-body,.ed-add,.seasonPen,.ns-title,.idIntro,.rules-title,.dash-close,.gd-x,.dash-h,.hm-s,.hm-d,.gd-sec summary,.gd-btn,.ed-f span,.rutGrid button,.rm-actions button,.agendaRow,.agendaRow small){color:var(--text)}
 :root[data-skin=original] :is(#rules-panel.open,#node-sheet.sandSheet) :is(input,textarea,select,.dash-top,.gd-sec,.gd-feat,.hm-row,.idIntro){background:var(--bg2);color:var(--text)}
-:root[data-skin=original] :is(.homeSwitch,.agendaTabs) [aria-pressed=true],:root[data-skin=original] .roadBottom .rm-chip[aria-pressed=true],:root[data-skin=original] #rules-btn[aria-expanded=true]{background:#382713;color:#fff3db}
-:root[data-skin=original] .roadBottom .rm-chip[aria-pressed=true] .ct{color:#fff3db}
+:root[data-skin=original] :is(.homeSwitch,.agendaTabs) [aria-pressed=true],:root[data-skin=original] #rules-btn[aria-expanded=true]{background:#382713;color:#fff3db}
 :root[data-skin=original] #tab-home .seasonHub .a2Hero{background:none}
 :root[data-skin=original] .statsCluster .trendPlot{--text:#fff0d2;--muted:#ebddca;--muted2:#ddc09c;--grid:#ffffff26;--bg2:#31251e;--bg3:#211a15;--c-text:#87c8ff;--a-text:#ff97b5;--t-text:#ffcb61;background:#211a15;color:var(--text)}
-:root[data-skin=original] .insights .dist-b{background:#b99769}
-:root[data-skin=original] .insights .dist-b b{background:#25190e}
 :root[data-skin=original] .statsCluster .tile{background:#f9e9c9;color:var(--text)}
 :root[data-skin=original] .statsCluster .tile-v{color:var(--text)}
 :root[data-skin=original] .manager .hubTabs button[aria-pressed=true]{color:#21170c}
 .weekCluster{margin:0 0 14px;border-radius:18px;overflow:hidden}
 .weekCluster>.a2Hero{margin:0;border-radius:0}
-:root[data-skin=original] .weekCluster .insights{--text:#2e200c;--muted:#50381d;--muted2:#553e23;--gold:#77420a;--gold2:#693708;--bg:#f4dcad;--bg2:#fceccd;--bg3:#eedbb9;--border2:#987a53;--border3:#735434;color:var(--text);background:#e3c89e}
 .insights .byGoal summary{padding:12px 0;font-size:13px;cursor:pointer}
 .insights .dgrow .hm-t,.insights .dgrow .hm-s,.insights .dgrow .hm-d{color:var(--text)}
 .insights .dg text{fill:var(--muted)}
@@ -1383,9 +1379,36 @@ details.wakeBox{padding:0 10px}
 #tab-home .dailyHub .wakeBox{margin-top:3px}
 #tab-home .seasonHub .homeTools button:first-child{background:transparent;color:var(--muted);border:0;font-weight:500}
 :root[data-skin=original] .seasonHub .seasonGoal .rm-bar{background:#ccb083}
-:root[data-skin=original] .roadBottom .rm-chip .mini{background:#bba079}
 :root[data-skin=original] .statsCluster .tile-v span{color:#573b1c!important}
 
+
+/* Lambda · Superficies secundarias, paleta clásica */
+:root[data-skin=original] :is(#tab-home .dailyHub,#tab-roadmap .roadBottom,#tab-week .insights){
+ --bg2:#1c1611;--bg3:#241c16;--bg4:#382c21;--text:#fff3df;--muted:#dfcfba;--muted2:#cfbda5;
+ --border:#584534;--border2:#705a44;--border3:#b39776;--gold:#edbf61;--gold2:#f3cd80;
+ background:linear-gradient(160deg,#30251d,#251d17 75%);color:var(--text);color-scheme:dark
+}
+:root[data-skin=original] #tab-home .seasonHub{border-radius:18px;margin-bottom:5px}
+:root[data-skin=original] #tab-home .dailyHub{border:0;border-radius:16px}
+:root[data-skin=original] #tab-home .dailyHub .homeSwitch{background:transparent;border:0;padding:0}
+:root[data-skin=original] #tab-home .dailyHub :is(.homeSwitch,.agendaTabs) button[aria-pressed=true]{
+ color:var(--text);background:#19130f;box-shadow:inset 0 -3px var(--gold);border-color:transparent
+}
+:root[data-skin=original] #tab-home .dailyHub :is(.wakeBox,.rut-card){background:transparent;padding-inline:2px;border:0}
+:root[data-skin=original] :is(.joinedRoad,.weekCluster){background:transparent;overflow:visible}
+:root[data-skin=original] :is(.roadTop,.weekCluster>.a2Hero){border-radius:18px;margin-bottom:5px}
+:root[data-skin=original] :is(.roadBottom,.weekCluster .insights){border-radius:16px}
+:root[data-skin=original] .roadBottom .rm-chip{color:var(--text);background:var(--bg2);border-color:var(--border)}
+:root[data-skin=original] .roadBottom .rm-chip .mini{background:#56483b}
+:root[data-skin=original] #tab-roadmap .roadBottom .rm-chip[aria-pressed=true]{
+ background:#17110d;border-color:transparent;outline:2px solid var(--gold);outline-offset:-1px;color:#fff3df
+}
+:root[data-skin=original] #tab-roadmap .rm-chip[aria-pressed=true] :is(.top,.nm,.ct){color:#fff3df}
+:root[data-skin=original] .roadBottom .rm-chip[aria-pressed=true] .mini i{background:var(--gold)}
+:root[data-skin=original] .weekCluster .insights .dash-h{color:var(--text)}
+:root[data-skin=original] .weekCluster .insights .dist-b{background:#685542}
+:root[data-skin=original] .weekCluster .insights .dist-b b{background:#fff7e7;box-shadow:0 0 0 1px #2b2118;opacity:1}
+:root[data-skin=original] .weekCluster .insights .dg{--border:#877259;--border3:#c4ab8a}
 </style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./lambda-192-f897b009.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
@@ -1406,7 +1429,7 @@ details.wakeBox{padding:0 10px}
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.20</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.21</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1446,7 +1469,7 @@ details.wakeBox{padding:0 10px}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.20</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.21</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -7093,6 +7116,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10820" data-build="10820" data-channel="lambda"></script>
+<script src="./update.js?v=10821" data-build="10821" data-channel="lambda"></script>
 </body>
 </html>
