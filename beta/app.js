@@ -101,7 +101,7 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 4.0.4 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 4.0.5 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
  <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
@@ -139,7 +139,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 4.0.4 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 4.0.5 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -3326,6 +3326,14 @@ function wireGoalHabit(sheet,identity){
   const button=q('ed-add-habit'),panel=q('ed-new-habit')
   let initialized=false
   function refresh(){
+    const count=q('ed-steps-list').childElementCount
+    if(count){
+      const parts=identity.creating?['identidad','objetivo']:['objetivo']
+      parts.push(count===1?'1 hito':count+' hitos')
+      if(!panel.hidden)parts.push('hábito')
+      q('ed-save').textContent='Crear '+parts.slice(0,-1).join(', ')+' y '+parts.at(-1)
+      return
+    }
     q('ed-save').textContent=panel.hidden
       ?(identity.creating?'Crear identidad y objetivo':'Crear objetivo')
       :(identity.creating?'Crear identidad, objetivo y hábito':'Crear objetivo y hábito')
@@ -5461,6 +5469,79 @@ function reviewHTML(mon){
 }
 
 // ── Editor de objetivo ───────────────────────────────────
+function firstStepsHTML(){
+  return `<section class="goalSteps" aria-label="Primeros hitos">
+    <div id="ed-steps" hidden>
+      <p class="ns-note">Un hito es un avance concreto hacia tu objetivo. Si querés correr 5 km, el primero podría ser correr 1 km sin parar.</p>
+      <div id="ed-steps-list"></div>
+      <label class="ed-chk" id="ed-order" hidden><input type="checkbox" id="ed-sequential">Desbloquear cada hito al completar el anterior</label>
+      <div id="ed-steps-error" role="alert"></div>
+    </div>
+    <button type="button" class="ed-add" id="ed-add-step" aria-controls="ed-steps">＋ Agregar un hito</button>
+  </section>`
+}
+function wireFirstSteps(sheet,refresh){
+  const q=id=>sheet.querySelector('#'+id)
+  const rows=[],add=q('ed-add-step'),notice=q('ed-steps-error')
+  const clear=()=>{notice.textContent=''}
+  function update(){
+    clear()
+    q('ed-steps').hidden=!rows.length
+    q('ed-order').hidden=rows.length<2
+    if(rows.length<2)q('ed-sequential').checked=false
+    rows.forEach(({row,remove},i)=>{
+      row.querySelector('span').textContent='Hito '+(i+1)
+      remove.setAttribute('aria-label','Quitar hito '+(i+1))
+      row.querySelector('details summary').setAttribute('aria-label','Prioridad y fecha del hito '+(i+1))
+    })
+    add.textContent=rows.length?'＋ Agregar otro hito':'＋ Agregar un hito'
+    refresh()
+  }
+  add.onclick=()=>{
+    const row=document.createElement('div')
+    row.className='goalStep'
+    row.innerHTML=`<div class="stepTitle"><label class="ed-f"><span></span>
+      <input type="text" maxlength="100" placeholder="Ej. Correr 1 km sin parar" aria-describedby="ed-steps-error"></label>
+      <button type="button" class="ed-add">Quitar</button></div>
+      <details><summary>Prioridad y fecha · Opcional</summary>
+        <div class="ed-row"><label class="ed-f"><span>Prioridad</span><select><option value="1">Alta</option><option value="2" selected>Media</option><option value="3">Baja</option></select></label>
+        <label class="ed-f"><span>Fecha límite</span><input type="date"></label></div>
+      </details>`
+    const input=row.querySelector('input'),remove=row.querySelector('button')
+    const item={row,input,remove}
+    input.oninput=()=>{input.removeAttribute('aria-invalid');clear()}
+    remove.onclick=()=>{
+      const index=rows.indexOf(item)
+      if(index<0)return
+      rows.splice(index,1);row.remove();update()
+      ;(rows[index]?.input||rows[index-1]?.input||add).focus()
+    }
+    rows.push(item)
+    q('ed-steps-list').appendChild(row)
+    update();input.focus()
+  }
+  return ()=>{
+    const list=[]
+    for(const {row,input} of rows){
+      const title=input.value.trim()
+      if(!title||title.length>100){
+        notice.textContent='Escribí el título del hito '+(list.length+1)+' o quitalo para continuar.'
+        input.setAttribute('aria-invalid','true');input.focus()
+        return null
+      }
+      const date=row.querySelector('input[type=date]')
+      if(!date.checkValidity()){
+        row.querySelector('details').open=true
+        date.reportValidity();return null
+      }
+      const previous=list.at(-1)
+      list.push({id:uid('m'),title,label:title.slice(0,18),desc:'',w:1,pri:+row.querySelector('select').value,
+        due:date.value||'',req:previous&&q('ed-sequential').checked?[previous.id]:[],
+        count:0,unit:null,locked:false,missions:[],min:0,linked:''})
+    }
+    return list
+  }
+}
 function rmRenderEdGoal(sheet){
   const isNew=!rmSheet.id,se=seasonNow();
   const g=isNew?{name:'',k:activeKeys()[0],goal:'',ctx:'',prio:2,due:'',archived:false,ms:[]}:areaOf(rmSheet.id);
@@ -5473,22 +5554,26 @@ function rmRenderEdGoal(sheet){
     <label class="ed-f"><span>Nombre</span><input id="ed-name" maxlength="60" value="${esc(g.name)}" placeholder="Ej. Profesor de inglés"></label>
     ${identity.html}
     ${goalDetails(g,se,isNew)}
-    ${isNew?goalHabitForm():''}
+    ${isNew?firstStepsHTML()+goalHabitForm():''}
     <div class="ed-msg" id="ed-msg" role="alert"></div>
     <button class="ns-btn" id="ed-save">${isNew?'Crear objetivo':'Guardar cambios'}</button>
     ${isNew?'':`<button type="button" class="ed-danger" id="ed-arch">${g.archived?'Restaurar objetivo':'Archivar objetivo'}</button>
     <button type="button" class="ed-danger" id="ed-del">Eliminar objetivo</button>`}`;
   sheet.querySelector('#ns-close').onclick=rmHide;
   const inlineHabit=isNew?wireGoalHabit(sheet,identity):null
+  const readSteps=isNew?wireFirstSteps(sheet,inlineHabit.refresh):null
   identity.bind(sheet,inlineHabit?.refresh)
   sheet.querySelector('#ed-save').onclick=()=>{
     const name=sheet.querySelector('#ed-name').value.trim();
     if(!name){sheet.querySelector('#ed-msg').textContent='Poné un nombre al objetivo.';return;}
+    const steps=readSteps?readSteps():[]
+    if(!steps)return
     const habit=inlineHabit?inlineHabit.read():null
     if(habit===undefined)return
     const k=identity.commit()
     if(!k)return
     const o=writeGoal(sheet,name,k,se,isNew?null:g)
+    if(isNew)o.ms=steps
     if(habit){
       writeHabit(sheet,habit,k,o)
       saveData(D)
@@ -5808,6 +5893,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:47,version:'4.0.5',date:'30 dic 2026',title:'Tus primeros hitos en Nuevo objetivo',items:['Tocá «Agregar un hito» para sumar los primeros pasos sin salir del formulario. Podés elegir prioridad, fecha y si se desbloquean en orden.']},
  {id:46,version:'4.0.4',date:'30 dic 2026',title:'Sumá un hábito a tu nuevo objetivo',items:['En Nuevo objetivo, tocá «Crear un hábito». Elegí la frecuencia y guardá ambos juntos. El hábito aparecerá en Hábitos y en el Road map del objetivo.']},
  {id:45,version:'4.0.3',date:'30 dic 2026',title:'Creá un objetivo desde tu hábito',items:['En Nuevo hábito, tocá «Crear un objetivo» debajo de Objetivo asociado. Al guardar, ambos quedan vinculados a la misma identidad.']},
  {id:44,version:'4.0.2',date:'30 dic 2026',title:'Nueva identidad al crear un objetivo',items:['En Nuevo objetivo, tocá «Crear otra identidad». Podés guardar las dos cosas juntas sin perder lo que escribiste.']},
