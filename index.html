@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.33 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.34 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1718,6 +1718,12 @@ body.inFocus>#sectionXP{display:none}
 .lmGrowth{font:500 13px/1.4 Inter,sans-serif;margin:12px 0 16px;color:var(--text)}
 .lmGrowth>div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
 .lmGrowth b{color:var(--it)}
+.lmGrowth.lmAwardInfo b{color:var(--lmGold,#dfb662)}
+.lmAwardInfo small{display:block;margin-top:4px}
+@media(prefers-reduced-motion:no-preference){
+ .lmAwarded .lmAwards>g:last-child{animation:lmReveal 1.1s ease-out}
+ @keyframes lmReveal{from{opacity:.2}45%{filter:drop-shadow(0 0 2px currentColor)}to{opacity:1;filter:none}}
+}
 .lmGrowth small{font-size:12px;color:var(--muted)}
 .lmRule{height:3px;background:var(--border2);margin:7px 0;border-radius:6px}
 .lmRule i{display:block;height:100%;background:var(--it);border-radius:inherit}
@@ -1747,7 +1753,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.33</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.34</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1787,7 +1793,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.33</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.34</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -3078,7 +3084,7 @@ function renderDash(){
       </div>
       <button class="dash-close" id="dash-close" aria-label="Cerrar dashboard">✕</button>
     </div>
-    ${whole?`<div class="lmHero">${markSVG(markName(k),markStage(summary.total),summary.d)}</div>${lmReadout(summary.d)}`:''}
+    ${whole?`<div class="lmHero">${markSVG(markName(k),markStage(summary.total),summary.d,summary.p)}</div>${metric==='d'?lmReadout(summary.d):metric==='p'?lmAwardInfo(summary.p):lmReadout(summary.d)+lmAwardInfo(summary.p)}`:''}
     ${whole||isP?`<div class="dash-meter">
       <div class="dash-meter-row">${rankLine}</div>
       <div class="dash-meter-track"><div class="dash-meter-fill" style="width:${pr}%"></div></div>
@@ -3719,7 +3725,21 @@ function lmReadout(d){
  const {level,percent,left}=lmGrowth(d)
  return `<div class="lmGrowth"><div><b>Constancia · ${level}/${lmSteps.length-1}</b><span>${d} Discipline XP</span></div><div class="lmRule" aria-hidden="true"><i style="width:${percent}%"></i></div><small>${left?'El contorno crece con tu práctica. '+(left===1?'Falta 1 XP':'Faltan '+left+' XP')+' para el próximo trazo.':'Contorno completo. Tu constancia sigue sumando XP.'}</small></div>`
 }
-function markSVG(name,stage,d=0){
+// Insignias calculadas sobre el saldo de Progress XP de cada identidad.
+const lmAwards=[50,400,2100]
+function lmCount(p){return lmAwards.filter(x=>p>=x).length}
+function lmBadges(name,p){
+ const count=lmCount(p)
+ if(!count)return ''
+ const icon=name==='Pulse'?'<path d="M0 -5C-1 -2 -5 0 -3 3C0 7 6 2 0 -5Z"/>':
+  name==='Constellation'?'<path d="M0 -5L1.6 -1.6L5 0L1.6 1.6L0 5L-1.6 1.6L-5 0L-1.6 -1.6Z"/>':'<path d="M-5 3L0 -4L5 3Z"/>'
+ return '<g class="lmGold lmAwards" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">'+Array.from({length:count},(_,i)=>`<g transform="translate(${32+16*(i-(count-1)/2)} 77)">${icon}</g>`).join('')+'</g>'
+}
+function lmAwardInfo(p){
+ const n=lmCount(p),left=lmAwards[n]-p
+ return `<div class="lmGrowth lmAwardInfo"><div><b>Insignias · ${n}/${lmAwards.length}</b><span>${p} Progress XP</span></div><small>${n===lmAwards.length?'Conseguiste las tres insignias doradas.':(left===1?'Falta 1 XP':'Faltan '+left+' XP')+' para la próxima insignia dorada.'}</small></div>`
+}
+function markSVG(name,stage,d=0,p=0){
  const mid=stage>0,high=stage===2
  let line,gold='',lights
  if(name==='Pulse'){
@@ -3750,22 +3770,22 @@ function markSVG(name,stage,d=0){
  const route=name==='Summit'&&mid?routes[1]:routes[0]
  const sweep=`<g class="lmSweep">${['lmAura','lmTrail','lmPoint'].map(cls=>`<path class="${cls}" d="${route}" pathLength="100"/>`).join('')}</g>`
  const star=(x,y,r,g=false)=>`<g transform="translate(${x} ${y})" fill="currentColor" ${g?'class="lmGold"':''}><circle r="${r*.65}" class="lmHalo"/><path transform="scale(${r/4})" d="M0 -5Q.55 -.55 4 0Q.55 .55 0 5Q-.55 .55 -4 0Q-.55 -.55 0 -5"/></g>`
- return `<svg class="lmMark lm${stage}" viewBox="-5 -5 74 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${line}"/><path class="lmGold" d="${gold}"/></g>${lmEtch(name,d)}${sweep}${lights.map(([x,y])=>star(x,y,[2.5,3.1,3.5][stage])).join('')}${high?star(32,name==='Pulse'?57:name==='Summit'?10:5,4,true):''}</svg>`
+ return `<svg class="lmMark lm${stage}" viewBox="-5 -5 74 90" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${line}"/><path class="lmGold" d="${gold}"/></g>${lmEtch(name,d)}${sweep}${lights.map(([x,y])=>star(x,y,[2.5,3.1,3.5][stage])).join('')}${high?star(32,name==='Pulse'?57:name==='Summit'?10:5,4,true):''}${lmBadges(name,p)}</svg>`
 }
-function markEditor(k,stage,d){
+function markEditor(k,stage,d,p){
  return `<details class="lmEdit" data-art="${k}"><summary><span class="lmMini"></span><span>Diseño y color<small></small></span></summary>
- <div class="lmChoices">${markStyles.map(n=>`<button type="button" data-design="${n}">${markSVG(n,stage,d)}${n}</button>`).join('')}</div>
+ <div class="lmChoices">${markStyles.map(n=>`<button type="button" data-design="${n}">${markSVG(n,stage,d,p)}${n}</button>`).join('')}</div>
  <div class="lmColors">${markSwatches.map(hex=>`<button type="button" data-tone="${hex}" aria-label="Color ${hex}" style="--tone:${hex}"></button>`).join('')}</div>
  <div class="lmTools"><label>Otro color <input type="color"></label><button type="button">Usar color del tema</button></div>
  <small class="lmNote"></small></details>`
 }
-function wireMark(box,skin,marks,stage,d){
+function wireMark(box,skin,marks,stage,d,p){
  const k=box.dataset.art,i=xpKeys.indexOf(k),field=box.querySelector('input'),auto=box.querySelector('.lmTools button')
  function preview(){
   const name=markName(k,marks),tone=skin.colors[i+2],visible=skinTokens(skin).v[k+'-text']
   box.style.setProperty('--lmInk',visible)
   box.previousElementSibling.style.setProperty('--identity',visible)
-  box.querySelector('.lmMini').innerHTML=markSVG(name,stage,d)
+  box.querySelector('.lmMini').innerHTML=markSVG(name,stage,d,p)
   box.querySelector('summary small').textContent=name+' · '+(skin.pins[i]?'Personalizado':'Del tema')
   box.querySelectorAll('[data-design]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.design===name))
   box.querySelectorAll('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tone===tone.toLowerCase()))
@@ -4528,7 +4548,8 @@ function syncXPStrip(section){
   labels.push(ID_CFG[k].label+' '+amount+' XP')
   return `<span style="color:var(--${k}-text);background:var(--${k}-bg);border-color:var(--${k}-border)">${amount} <small>XP</small></span>`
  }).join('')
- const previous=root.lmScores
+ const previous=root.lmScores,awards=root.lmAwards
+ root.lmAwards=Object.fromEntries(keys.map(k=>[k,lmCount(read(k).p)]))
  root.lmScores=Object.fromEntries(keys.map(k=>[k,read(k).d]))
  if(!root.firstElementChild){
   root.innerHTML=`<button type="button" class="xpSwitch" aria-controls="${root.id}Body"></button><div class="xpFold" id="${root.id}Body"><div class="xpContent"></div></div>`
@@ -4546,6 +4567,7 @@ function syncXPStrip(section){
    box.innerHTML=html;box._previous=html
    box.querySelectorAll('.xpMini').forEach((card,i)=>{
     const k=keys[i],before=previous?.[k]
+    if(root.lmAwards[k]>awards?.[k])card.classList.add('lmAwarded')
     if(root.lmScores[k]>before){
      card.style.setProperty('--lmBefore',lmGrowth(before).percent.toFixed(3))
      card.classList.add('lmGained')
@@ -4568,7 +4590,7 @@ function identityCards(only=false){
   const done=habits.filter(h=>D[h.id]?.hist?.includes(td)).length
   const label=only?v.d+' Discipline XP':rank+', '+v.p+' Progress XP y '+v.d+' Discipline XP'
   return `<button type="button" class="xpMini" style="--idColor:var(--${k}-text);--idBg:var(--${k}-bg);--idBorder:var(--${k}-border)" onclick="openDash('${k}',${only})" aria-label="${name}, ${label}. Ver evolución">
-    ${markSVG(markName(k),markStage(v.total),v.d)}<span class="xpName">${name}</span><strong>${num} <small>XP</small></strong>
+    ${markSVG(markName(k),markStage(v.total),v.d,v.p)}<span class="xpName">${name}</span><strong>${num} <small>XP</small></strong>
     <span class="xpRank">${only?done+'/'+habits.length+' hoy':rank}</span>
     ${identityGraph(points,only)}
     ${only?'':`<span class="xpPair"><span>${v.p}</span><span>${v.d}</span></span>`}
@@ -5326,7 +5348,7 @@ function rmRenderIds(sheet,first=false){
  const used=new Set([...GSTATE.goals,...GSTATE.cust,...habitBin().map(x=>x.c),...Object.values(PSTATE.xp)].map(x=>x.k))
  const art=()=>({skin:validSkin(GSTATE.cfg.appearance),marks:{...GSTATE.cfg.identityMarks}})
  const {skin,marks}=first?art():(manager.artDraft??=art())
- const artStats=k=>first?[0,0]:[markStage(read(k).total),read(k).d]
+ const artStats=k=>first?[0,0,0]:[markStage(read(k).total),read(k).d,read(k).p]
  const examples={c:'Lector curioso',a:'Docente creativo',t:'Deportista constante'}
  const keys=()=>xpKeys.filter(k=>Object.hasOwn(draft,k))
  const read=first?null:xpReader()
@@ -7663,6 +7685,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10833" data-build="10833" data-channel="lambda"></script>
+<script src="./update.js?v=10834" data-build="10834" data-channel="lambda"></script>
 </body>
 </html>
