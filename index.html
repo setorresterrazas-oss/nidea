@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.28 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.29 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1647,6 +1647,31 @@ details.wakeBox{padding:0 10px}
  opacity:1;color:var(--muted);background:transparent;border:1px dashed var(--muted);cursor:default
 }
 :root[data-skin] .wk-nav button:enabled{border-color:var(--gold);color:var(--gold);font-weight:700}
+/* Un solo destello por turno. Las vistas de edición conservan el emblema quieto. */
+.lmSweep{display:none;pointer-events:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-dasharray:1 110;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .xpMini:nth-child(2){--lmDelay:4.8s}
+ .xpMini:nth-child(3){--lmDelay:8.8s}
+ .xpStrip:has(>.xpMini:only-child),.lmHero{--lmPeriod:7s}
+ .xpStrip:has(>.xpMini:nth-child(2):last-child){--lmPeriod:9s}
+ body:not(.dash-open) .allIdentityXP .lmSweep,
+ #dash-overlay.open .lmHero .lmSweep{
+  display:inline;animation:lmTraverse var(--lmPeriod,12s) linear var(--lmDelay,.8s) infinite
+ }
+ .lmSweep .lmTrail{stroke-width:2.2;stroke-dasharray:7 110;opacity:.5}
+ .lmSweep .lmAura{stroke-width:6;filter:blur(1.8px);opacity:.75}
+ .lmSweep .lmPoint{stroke-width:3;stroke:#fff}
+ .lm1 .lmPoint{stroke-width:3.6}
+ .lm2 .lmPoint{stroke-width:4.1}
+ .lm2 .lmAura{stroke-width:8}
+ .lm0{--lmPeak:.72}
+ .lm1{--lmPeak:.86}
+ @keyframes lmTraverse{
+  0%{opacity:0;stroke-dashoffset:0}
+  4%,21%{opacity:var(--lmPeak,1)}
+  25%,100%{opacity:0;stroke-dashoffset:-99}
+ }
+}
 .lmMark{display:block;width:clamp(40px,12vw,56px);height:auto;flex:none;margin:2px auto 4px;overflow:visible}
 .lmMark .lmGold{color:var(--lmGold,#dfb662)}
 .lmHalo{filter:blur(1.5px);opacity:.55}
@@ -1693,7 +1718,7 @@ details.wakeBox{padding:0 10px}
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.28</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.29</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1733,7 +1758,7 @@ details.wakeBox{padding:0 10px}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.28</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.29</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -3663,8 +3688,12 @@ function markSVG(name,stage){
   if(high){line+=' M7 33V18L32 4L57 18V33M7 43V47L32 61L57 47V43';gold='M22 50L32 55L42 50'}
   lights=high?[[32,4],[17,27],[47,27],[32,29]]:mid?[[32,15],[17,27],[47,27]]:[[20,31.5]]
  }
+ // Usar un tramo continuo del propio dibujo evita saltos entre subtrazos.
+ const routes=line.split(/(?=M)/).map(part=>part.trim())
+ const route=name==='Summit'&&mid?routes[1]:routes[0]
+ const sweep=`<g class="lmSweep">${['lmAura','lmTrail','lmPoint'].map(cls=>`<path class="${cls}" d="${route}" pathLength="100"/>`).join('')}</g>`
  const star=(x,y,r,g=false)=>`<g transform="translate(${x} ${y})" fill="currentColor" ${g?'class="lmGold"':''}><circle r="${r*.65}" class="lmHalo"/><path transform="scale(${r/4})" d="M0 -5Q.55 -.55 4 0Q.55 .55 0 5Q-.55 .55 -4 0Q-.55 -.55 0 -5"/></g>`
- return `<svg class="lmMark lm${stage}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${line}"/><path class="lmGold" d="${gold}"/></g>${lights.map(([x,y])=>star(x,y,[2.5,3.1,3.5][stage])).join('')}${high?star(32,name==='Pulse'?57:name==='Summit'?10:5,4,true):''}</svg>`
+ return `<svg class="lmMark lm${stage}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${line}"/><path class="lmGold" d="${gold}"/></g>${sweep}${lights.map(([x,y])=>star(x,y,[2.5,3.1,3.5][stage])).join('')}${high?star(32,name==='Pulse'?57:name==='Summit'?10:5,4,true):''}</svg>`
 }
 function markEditor(k,stage){
  return `<details class="lmEdit" data-art="${k}"><summary><span class="lmMini"></span><span>Diseño y color<small></small></span></summary>
@@ -7528,6 +7557,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10828" data-build="10828" data-channel="lambda"></script>
+<script src="./update.js?v=10829" data-build="10829" data-channel="lambda"></script>
 </body>
 </html>
