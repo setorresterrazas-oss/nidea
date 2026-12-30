@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.31 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.32 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1735,7 +1735,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.31</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.32</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1775,7 +1775,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.31</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.32</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1900,7 +1900,7 @@ body.inFocus>#sectionXP{display:none}
 <div class="tabpanel" id="tab-habits" role="tabpanel" aria-labelledby="tb-habits" hidden>
 <h2 class="a2Page">Hábitos</h2>
 <div class="id-hint" id="hab-audit" role="status"></div>
-<div class="id-hint">Tocá los XP de arriba para desplegar tus identidades. En Hábitos se muestra la constancia.</div>
+<div class="id-hint">Tocá los XP y elegí una identidad. Se abre en Discipline XP y podés cambiar a Progress o Total.</div>
 
 <div class="joinedHab"><div class="daily-bar a2Hero">
   <div class="daily-header">
@@ -2978,7 +2978,7 @@ function dashDates(){
   return dateRange(addDays(td,-(dash.range==='30'?30:7)),td);
 }
 
-function openDash(k,only=false){dash.only=only;dash.metric=only?"d":"total";dash.type='id';dash.id=null;dash.k=k;dash.prev=null;showDash();}
+function openDash(k,disciplineFirst=false){dash.metric=disciplineFirst?"d":"total";dash.type='id';dash.id=null;dash.k=k;dash.prev=null;showDash();}
 function openParentDash(pid){dash.type='parent';dash.id=pid;dash.k=PARENTS[pid].k;dash.prev=null;showDash();}
 function openHabitDash(id,fromDash){
   const h=HABITS.find(x=>x.id===id);if(!h)return;
@@ -3011,7 +3011,7 @@ function renderDash(){
   const k=dash.k,isP=dash.type==='parent';
   const td=today(),cfg=ID_CFG[k];
   const title=isP?PARENTS[dash.id].name:cfg.label;
-  const read=xpReader(),whole=!isP&&!dash.only,metric=whole?dash.metric:'d'
+  const read=xpReader(),whole=!isP,metric=whole?dash.metric:'d'
   const label={p:'Progress XP',d:'Discipline XP',total:'XP total'}[metric]
   const valAt=isP?(ds=>parentPtsAt(dash.id,ds)):(ds=>read(k,ds)[metric])
   const summary=read(k,td)
@@ -7617,6 +7617,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10831" data-build="10831" data-channel="lambda"></script>
+<script src="./update.js?v=10832" data-build="10832" data-channel="lambda"></script>
 </body>
 </html>
