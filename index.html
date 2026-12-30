@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.27 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.28 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1647,6 +1647,32 @@ details.wakeBox{padding:0 10px}
  opacity:1;color:var(--muted);background:transparent;border:1px dashed var(--muted);cursor:default
 }
 :root[data-skin] .wk-nav button:enabled{border-color:var(--gold);color:var(--gold);font-weight:700}
+.lmMark{display:block;width:clamp(40px,12vw,56px);height:auto;flex:none;margin:2px auto 4px;overflow:visible}
+.lmMark .lmGold{color:var(--lmGold,#dfb662)}
+.lmHalo{filter:blur(1.5px);opacity:.55}
+.lm1 .lmHalo{opacity:.8;filter:blur(2px)}
+.lm2 .lmHalo{opacity:1;filter:blur(2.4px)}
+.lmHero{color:var(--it);padding:0 0 4px}
+.lmHero .lmMark{width:86px}
+#idForm .lmEdit{border:1px solid var(--border2);border-radius:12px;margin:-4px 0 16px;padding:7px 9px;color:var(--text)}
+.lmEdit summary,.lmTools,.lmTools label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px}
+.lmEdit summary{list-style:none;min-height:46px}
+.lmEdit summary::-webkit-details-marker{display:none}
+.lmEdit summary:after{content:'＋';margin-left:auto}
+.lmEdit[open] summary:after{content:'−'}
+.lmEdit small{display:block;font:12px/1.45 Inter,sans-serif;color:var(--muted)}
+.lmMini,.lmChoices{color:var(--lmInk)}
+.lmMini .lmMark{width:42px;margin:0}
+.lmChoices,.lmColors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0}
+.lmEdit button{background:transparent;color:inherit;border:1px solid var(--border2);border-radius:10px;min-width:0;min-height:42px;padding:4px 1px;font:500 12px Inter,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+.lmEdit button[aria-pressed=true]{border-color:var(--lmInk);box-shadow:inset 0 0 0 1px var(--lmInk);background:var(--bg3)}
+.lmChoices .lmMark{width:min(58px,90%)}
+.lmColors{grid-template-columns:repeat(6,minmax(0,1fr))}
+.lmColors button{border-color:transparent}
+.lmColors button:before{content:'';display:block;width:24px;height:24px;margin:auto;border-radius:50%;background:var(--tone);border:1px solid var(--border2)}
+.lmTools{justify-content:space-between;margin:8px 0}
+.lmTools input{width:44px;height:42px;border:0;background:none}
+.lmTools button{padding:4px 7px}
 </style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./lambda-192-f897b009.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
@@ -1667,7 +1693,7 @@ details.wakeBox{padding:0 10px}
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.27</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.28</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1707,7 +1733,7 @@ details.wakeBox{padding:0 10px}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.27</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.28</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -2993,6 +3019,7 @@ function renderDash(){
       </div>
       <button class="dash-close" id="dash-close" aria-label="Cerrar dashboard">✕</button>
     </div>
+    ${whole?`<div class="lmHero">${markSVG(markName(k),markStage(summary.total))}</div>`:''}
     ${whole||isP?`<div class="dash-meter">
       <div class="dash-meter-row">${rankLine}</div>
       <div class="dash-meter-track"><div class="dash-meter-fill" style="width:${pr}%"></div></div>
@@ -3601,9 +3628,74 @@ const palettes=[
  ['Coral','#25171e','#ffb09c','#9fd8f8','#f9a2bf','#e5cb90']
 ]
 const skinStyles=['Clásico','Moderno','Compacto']
+// Los emblemas son presentación. Nunca modifican los contadores de XP.
+const markStyles=['Summit','Pulse','Constellation']
+const markSwatches=['89bde0','56b6ec','769aff','9694ed','bb9cea','d498e3','db97ba','f18fa2','ed8675','edab77','dfbb76','d6ce82','b5cd79','80cd8a','65c39f','8acbbb','50caca','84c9d9','d6d9de','a8b1c3','698ca6','9874b7','ad6072','508975'].map(x=>'#'+x)
+function markName(k,marks=GSTATE.cfg.identityMarks){
+ return markStyles.includes(marks?.[k])?marks[k]:markStyles[['c','a','t'].indexOf(k)]||'Summit'
+}
+function markStage(xp){
+ return xp>=ID_RANKS[5].m?2:xp>=ID_RANKS[2].m?1:0
+}
+function markSVG(name,stage){
+ const mid=stage>0,high=stage===2
+ let line,gold='',lights
+ if(name==='Pulse'){
+  line='M30 56C4 40 48 28 35 6C60 32 21 35 30 56'
+  if(mid)line+=' M30 56C27 39 57 38 44 20'
+  if(stage===1)line+=' M19 34C-8 58 70 32 54 25Q51 23 48 24'
+  if(high){
+   line+=' M34 53Q63 42 50 29 M23 13C7 18 3 39 16 49 M46 12Q68 28 51 47'
+   gold='M17 52L25 56M39 56L47 52'
+  }
+  lights=high?[[35,6],[13,20],[50,29],[51,47]]:mid?[[35,6],[54,25],[26,41]]:[[35,6]]
+ }else if(name==='Constellation'){
+  line=mid?'M11 28L30 12L52 24L43 41L22 49Z M11 28Q37 40 52 24':'M46 15L13 30L31 47'
+  const nodes=mid?[[11,28],[30,12],[52,24],[43,41],[22,49]]:[[46,15],[13,30],[31,47]]
+  if(high){
+   line+=' M30 12L31 31L52 24M22 49L31 31L43 41M11 28L31 31 M6 43C-1 29 57 5 59 20S13 59 6 43Z'
+   nodes.push([31,31])
+  }
+  line+=nodes.map(([x,y])=>' M'+(x-2.7)+' '+y+'a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0').join('')
+  lights=high?[[30,9],[11,25],[31,31],[43,44]]:mid?[[30,9],[52,21],[22,46]]:[[46,15]]
+ }else{
+  line=mid?'M5 46L17 27L21 33M12 47L32 15L52 47L32 29L12 47M32 15V29M43 33L47 27L59 46':'M8 51L32 12L56 51L35 33L38 43'
+  if(high){line+=' M7 33V18L32 4L57 18V33M7 43V47L32 61L57 47V43';gold='M22 50L32 55L42 50'}
+  lights=high?[[32,4],[17,27],[47,27],[32,29]]:mid?[[32,15],[17,27],[47,27]]:[[20,31.5]]
+ }
+ const star=(x,y,r,g=false)=>`<g transform="translate(${x} ${y})" fill="currentColor" ${g?'class="lmGold"':''}><circle r="${r*.65}" class="lmHalo"/><path transform="scale(${r/4})" d="M0 -5Q.55 -.55 4 0Q.55 .55 0 5Q-.55 .55 -4 0Q-.55 -.55 0 -5"/></g>`
+ return `<svg class="lmMark lm${stage}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${line}"/><path class="lmGold" d="${gold}"/></g>${lights.map(([x,y])=>star(x,y,[2.5,3.1,3.5][stage])).join('')}${high?star(32,name==='Pulse'?57:name==='Summit'?10:5,4,true):''}</svg>`
+}
+function markEditor(k,stage){
+ return `<details class="lmEdit" data-art="${k}"><summary><span class="lmMini"></span><span>Diseño y color<small></small></span></summary>
+ <div class="lmChoices">${markStyles.map(n=>`<button type="button" data-design="${n}">${markSVG(n,stage)}${n}</button>`).join('')}</div>
+ <div class="lmColors">${markSwatches.map(hex=>`<button type="button" data-tone="${hex}" aria-label="Color ${hex}" style="--tone:${hex}"></button>`).join('')}</div>
+ <div class="lmTools"><label>Otro color <input type="color"></label><button type="button">Usar color del tema</button></div>
+ <small class="lmNote"></small></details>`
+}
+function wireMark(box,skin,marks,stage){
+ const k=box.dataset.art,i=xpKeys.indexOf(k),field=box.querySelector('input'),auto=box.querySelector('.lmTools button')
+ function preview(){
+  const name=markName(k,marks),tone=skin.colors[i+2],visible=skinTokens(skin).v[k+'-text']
+  box.style.setProperty('--lmInk',visible)
+  box.previousElementSibling.style.setProperty('--identity',visible)
+  box.querySelector('.lmMini').innerHTML=markSVG(name,stage)
+  box.querySelector('summary small').textContent=name+' · '+(skin.pins[i]?'Personalizado':'Del tema')
+  box.querySelectorAll('[data-design]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.design===name))
+  box.querySelectorAll('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tone===tone.toLowerCase()))
+  field.value=tone
+  box.querySelector('.lmNote').textContent=visible.toLowerCase()!==tone.toLowerCase()?'Tono ajustado para mejorar el contraste.':'El diseño y el color se guardan con tus identidades.'
+ }
+ function choose(color,pin=true){skin.colors[i+2]=color;skin.pins[i]=pin;preview()}
+ box.querySelectorAll('[data-design]').forEach(b=>b.onclick=()=>{marks[k]=b.dataset.design;preview()})
+ box.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>choose(b.dataset.tone))
+ field.oninput=()=>choose(field.value)
+ auto.onclick=()=>choose(palettes.find(p=>p[0]===skin.name)[i+3],false)
+ preview()
+}
 function validSkin(v){
  const p=palettes.find(a=>a[0]===v?.name)||palettes[0]
- return {name:p[0],style:skinStyles.includes(v?.style)?v.style:skinStyles[0],colors:p.slice(1).map((c,i)=>/^#[a-f\d]{6}$/i.test(v?.colors?.[i])?v.colors[i]:c)}
+ return {pins:[0,1,2].map(i=>v?.pins?.[i]===true||(/^#[a-f0-9]{6}$/i.test(v?.colors?.[i+2])&&v.colors[i+2].toLowerCase()!==p[i+3])),name:p[0],style:skinStyles.includes(v?.style)?v.style:skinStyles[0],colors:p.slice(1).map((c,i)=>/^#[a-f\d]{6}$/i.test(v?.colors?.[i])?v.colors[i]:c)}
 }
 function rgbColor(h){return h.slice(1).match(/../g).map(x=>parseInt(x,16))}
 function tintHex(a,b,p){
@@ -3663,7 +3755,8 @@ function skinTokens({name,colors}){
    'lead-line':tintHex(lead,action,.26),'lead-edge':tintHex(lead,action,.55),'lead-grid':tintHex(lead,action,.18)})
  let adjusted=key!==accent.toLowerCase()
  for(const [i,k] of ['c','a','t'].entries()){
-   const x=readable(ids[i],[...surfaces,tintHex(panel,ids[i],.09)])
+   let x=readable(ids[i],[...surfaces,tintHex(panel,ids[i],.09)])
+   for(let step=0;step<50&&contrastHex(x,tintHex(panel,x,.09))<4.5;step++)x=tintHex(x,ink,.05)
    if(x!==ids[i].toLowerCase())adjusted=true
    for(const a of ['text','fill','color'])v[k+'-'+a]=x
    v[k+'-bg']=tintHex(panel,x,.09);v[k+'-border']=tintHex(base,x,.43)
@@ -3684,6 +3777,7 @@ function applySkin(value){
  const target=document.getElementById('skinVars')
  if(classic){target.textContent='';return false}
  const {v,adjusted,light}=skinTokens(skin)
+ v.lmGold=light?"#835008":"#dfb662"
  target.textContent=':root[data-skin=custom]{color-scheme:'+(light?'light':'dark')+';'+Object.entries(v).map(([k,x])=>'--'+k+':'+x).join(';')+'}'
  return adjusted
 }
@@ -3699,17 +3793,17 @@ function appearance(){
  const all=s=>document.querySelectorAll('#node-sheet '+s)
  const draw=()=>{
    const adjusted=applySkin(draft)
-   all('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',palettes[+b.dataset.palette].slice(1).join()===draft.colors.join()))
+   all('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',palettes[+b.dataset.palette][0]===draft.name))
    all('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===draft.style))
    all('[data-emblem]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.emblem===avatar)))
    all('[data-pick]').forEach(b=>b.value=draft.colors[+b.dataset.pick])
    q('#contrastNote').textContent=adjusted?'Ajustamos el contraste para que puedas leer los textos.':'La vista previa no cambia tu perfil hasta que guardes.'
  }
- all('[data-palette]').forEach(b=>b.onclick=()=>{const p=palettes[+b.dataset.palette];draft.name=p[0];draft.colors=p.slice(1);draw()})
+ all('[data-palette]').forEach(b=>b.onclick=()=>{const p=palettes[+b.dataset.palette];draft.name=p[0];draft.colors=p.slice(1).map((x,i)=>draft.pins[i-2]?draft.colors[i]:x);draw()})
  all('[data-look]').forEach(b=>b.onclick=()=>{draft.style=b.dataset.look;draw()})
  all('[data-emblem]').forEach(b=>b.onclick=()=>{avatar=b.dataset.emblem;draw()})
- all('[data-pick]').forEach(b=>b.oninput=()=>{draft.colors[+b.dataset.pick]=b.value;draw()})
- q('#resetLook').onclick=()=>{draft=validSkin(null);avatar='◉';draw()}
+ all('[data-pick]').forEach(b=>b.oninput=()=>{const i=+b.dataset.pick;draft.colors[i]=b.value;if(i>=2)draft.pins[i-2]=true;draw()})
+ q('#resetLook').onclick=()=>{const previous=draft;draft=validSkin(null);previous.pins.forEach((on,i)=>{if(on){draft.pins[i]=true;draft.colors[i+2]=previous.colors[i+2]}});avatar='◉';draw()}
  q('#cancelLook').onclick=rmHide
  q('#saveLook').onclick=()=>{
    const prev=GSTATE.cfg.appearance,oldAvatar=GSTATE.cfg.avatar;GSTATE.cfg.avatar=avatar
@@ -4342,7 +4436,7 @@ function identityCards(only=false){
   const done=habits.filter(h=>D[h.id]?.hist?.includes(td)).length
   const label=only?v.d+' Discipline XP':rank+', '+v.p+' Progress XP y '+v.d+' Discipline XP'
   return `<button type="button" class="xpMini" style="--idColor:var(--${k}-text);--idBg:var(--${k}-bg);--idBorder:var(--${k}-border)" onclick="openDash('${k}',${only})" aria-label="${name}, ${label}. Ver evolución">
-    <span class="xpName">${name}</span><strong>${num} <small>XP</small></strong>
+    ${only?'':markSVG(markName(k),markStage(v.total))}<span class="xpName">${name}</span><strong>${num} <small>XP</small></strong>
     <span class="xpRank">${only?done+'/'+habits.length+' hoy':rank}</span>
     ${identityGraph(points,only)}
     ${only?'':`<span class="xpPair"><span>${v.p}</span><span>${v.d}</span></span>`}
@@ -5098,6 +5192,9 @@ function rmRenderWelcome(sheet){rmRenderIds(sheet,true)}
 function rmRenderIds(sheet,first=false){
  const draft=first?(identityDraft??={c:''}):(manager.idDraft??=Object.fromEntries(activeKeys().map(k=>[k,ID_CFG[k].label])))
  const used=new Set([...GSTATE.goals,...GSTATE.cust,...habitBin().map(x=>x.c),...Object.values(PSTATE.xp)].map(x=>x.k))
+ const art=()=>({skin:validSkin(GSTATE.cfg.appearance),marks:{...GSTATE.cfg.identityMarks}})
+ const {skin,marks}=first?art():(manager.artDraft??=art())
+ const stage=k=>markStage(first?0:read(k).total)
  const examples={c:'Lector curioso',a:'Docente creativo',t:'Deportista constante'}
  const keys=()=>xpKeys.filter(k=>Object.hasOwn(draft,k))
  const read=first?null:xpReader()
@@ -5114,7 +5211,8 @@ function rmRenderIds(sheet,first=false){
  function paint(focus){
   const list=keys()
   if(!first)q('#idCount').textContent=list.length+' de 3'
-  q('#idFields').innerHTML=list.map((k,i)=>`<div class="identityInput" style="--identity:var(--${k}-text)"><label class="ed-f"><span>Identidad ${i+1}${first?'':`<small aria-hidden="true">${read(k).total} XP</small>`}</span><input data-id="${k}" required maxlength="22" autocomplete="off" value="${esc(draft[k])}" placeholder="Ej. ${examples[k]}"></label>${list.length>1&&!used.has(k)?`<button type="button" aria-label="Quitar identidad ${i+1}" data-remove="${k}" title="Quitar identidad">−</button>`:''}</div>`).join('')
+  q('#idFields').innerHTML=list.map((k,i)=>`<div class="identityInput" style="--identity:var(--${k}-text)"><label class="ed-f"><span>Identidad ${i+1}${first?'':`<small aria-hidden="true">${read(k).total} XP</small>`}</span><input data-id="${k}" required maxlength="22" autocomplete="off" value="${esc(draft[k])}" placeholder="Ej. ${examples[k]}"></label>${list.length>1&&!used.has(k)?`<button type="button" aria-label="Quitar identidad ${i+1}" data-remove="${k}" title="Quitar identidad">−</button>`:''}</div>${markEditor(k,stage(k))}`).join('')
+  sheet.querySelectorAll('[data-art]').forEach(box=>wireMark(box,skin,marks,stage(box.dataset.art)))
   q('#idAdd').style.display=list.length===3?'none':''
   q('#idError').textContent=''
   sheet.querySelectorAll('[data-id]').forEach(el=>el.oninput=()=>{draft[el.dataset.id]=el.value;q('#idError').textContent=''})
@@ -5138,10 +5236,20 @@ function rmRenderIds(sheet,first=false){
    }
    names.add(value);ids[k]=name
   }
-  GSTATE.cfg.ids=ids;GSTATE.cfg.activeIds=keys();GSTATE.onboarded=true
-  if(!first){manager.idDraft=null;manager.scroll=0}
+  const nextCfg={...GSTATE.cfg,ids:{...GSTATE.cfg.ids,...ids},activeIds:keys(),identityMarks:marks}
+  const prevSkin=validSkin(GSTATE.cfg.appearance)
+  if(JSON.stringify(skin)!==JSON.stringify(prevSkin))nextCfg.appearance={...GSTATE.cfg.appearance,...skin}
+  try{db.setItem(GOALS_KEY,JSON.stringify({...GSTATE,cfg:nextCfg,onboarded:true}))}
+  catch{q('#idError').textContent='No se pudieron guardar los cambios. Revisá el espacio disponible.';return}
+  Object.assign(GSTATE.cfg,nextCfg);GSTATE.onboarded=true
+  applySkin(GSTATE.cfg.appearance)
+  if(!first){manager.idDraft=null;manager.artDraft=null;manager.scroll=0}
   pendingIdentity=false;identityDraft=null
-  applyIds();saveGoals();finishHabitChange()
+  applyIds()
+  // La configuración visual ya se guardó. No recalcular XP al personalizar.
+  if(first)saveGoals()
+  else{try{ggDirty()}catch{}window.lambdaReminderChanged?.()}
+  finishHabitChange()
   if(!first){
    const notice=document.querySelector('#idForm .ns-btn')
    if(notice){notice.textContent='✓ Guardado';setTimeout(()=>notice.textContent='Guardar identidades',1500)}
@@ -7420,6 +7528,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10827" data-build="10827" data-channel="lambda"></script>
+<script src="./update.js?v=10828" data-build="10828" data-channel="lambda"></script>
 </body>
 </html>
