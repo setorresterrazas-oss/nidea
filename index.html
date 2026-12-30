@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.38 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.39 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1032,6 +1032,7 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
  body:not(.dash-open) .lw .lmSweep{display:inline;animation:lmTraverse 12s linear var(--lmDelay) infinite}
 }
 .lwSelected{margin-top:14px;display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap;color:var(--tone)}
+.lwSelected button{color:var(--tone);font:600 13px/1.4 system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere;text-align:left;background:none;padding:9px 0;border:0}
 .lwSelected span{background:var(--bg3);border-radius:16px;padding:3px 10px;font-size:12px}
 .lwPair{padding-top:5px}
 .lwTile strong{overflow-wrap:anywhere;min-width:0}
@@ -1833,7 +1834,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.38</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.39</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1873,7 +1874,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.38</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.39</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -4793,16 +4794,18 @@ function syncXPStrip(section){
   root.innerHTML=`<button type="button" class="xpSwitch" aria-controls="${root.id}Body"></button><div class="xpFold" id="${root.id}Body"><div class="xpContent"></div></div>`
  }
  const toggle=root.firstElementChild,fold=toggle.nextElementSibling,box=fold.firstElementChild
- const label=only?'XP de constancia':'XP totales'
+ const label=only?'XP de constancia':section==='week'?'Resumen semanal · XP totales':'XP totales'
  toggle.setAttribute('aria-label',open?'Minimizar identidades':'Desplegar identidades · '+label+' · '+labels.join(', '))
  toggle.setAttribute('aria-expanded',String(open))
  toggle.innerHTML=open?'<span class="xpClose">Minimizar identidades ⌃</span>':cells
  fold.toggleAttribute('inert',!open)
  fold.setAttribute('aria-hidden',String(!open))
  if(open){
-  const html=identityCards(only)
+  const weekly=section==='week'
+  const html=weekly?lmWeekFold():identityCards(only)
   if(box._previous!==html){
    box.innerHTML=html;box._previous=html
+   if(weekly)lmWeekWire(box)
    box.querySelectorAll('.xpMini').forEach((card,i)=>{
     const k=keys[i],before=previous?.[k]
     if(root.lmAwards[k]>awards?.[k])card.classList.add('lmAwarded')
@@ -7780,6 +7783,10 @@ function lmWeekModel(mon,end,ev,read){
  const quiet=rows.filter(r=>r.count===minDays&&rows.some(x=>x.count>minDays))
  return {rows,top,quiet,days}
 }
+function lmWeekFold(){
+ const td=today(),mon=addDays(weekMonday(td),wkOff*7)
+ return lmWeekCard(mon,wkOff===0?td:addDays(mon,6),wkEvents())
+}
 function lmWeekCard(mon,end,ev){
  const {rows,top,quiet,days}=lmWeekModel(mon,end,ev,xpReader())
  if(!rows.length)return ''
@@ -7803,7 +7810,7 @@ function lmWeekCard(mon,end,ev){
   const practice=habit?`<li><span><small>Práctica más frecuente</small>${esc(habit[0])}</span><b>${habit[1]} ${habit[1]===1?'día':'días'}</b></li>`:''
   const selected=r===picked
   return `<div data-lw-info="${r.k}" style="--tone:var(--${r.k}-text)" ${selected?'':'hidden'}>
-  <div class="lwSelected"><strong>${esc(r.name)}</strong><span>${rank.n}</span></div>
+  <div class="lwSelected"><button type="button" data-lw-dash="${r.k}" aria-label="Ver evolución de ${esc(r.name)}">${esc(r.name)} · Ver evolución ›</button><span>${rank.n}</span></div>
   <div class="lwPair"><span>Progress <b>${sgn(r.p)}</b></span><span>Discipline <b>${sgn(r.d)}</b></span></div>
   ${newRank||badges>0?`<div class="lwPrize">✦ ${[newRank?'Ascenso a '+rank.n:'',badges>0?badges+(badges===1?' insignia nueva':' insignias nuevas'):''].filter(Boolean).join(' · ')}</div>`:''}
   <ul>${items.slice(0,2).join('')}${practice}</ul>
@@ -7813,10 +7820,11 @@ function lmWeekCard(mon,end,ev){
   </div>`
  }).join('')
  const note=quiet.length?`<b>Menos días activos</b> ${names(quiet)} · ${quiet[0].count} de ${days.filter(d=>d<=end).length}`:!active?'Elegí una identidad y registrá una acción cuando la completes.':rows.length>1?'Todas tus identidades tuvieron la misma cantidad de días activos.':'Cada día con actividad se cuenta una sola vez.'
- return `<section class="lw" aria-label="Resumen semanal de identidades"><div class="lwHead"><span>Identidades · ${lead}</span><h3>${headline}</h3></div>
+ return `<section class="lw" aria-label="Resumen semanal de identidades"><div class="lwHead"><span>${fmtShort(mon)} – ${fmtShort(days[6])} · ${lead}</span><h3>${headline}</h3></div>
  <div class="lwTiles">${cards}</div><div id="lwPanel" aria-live="polite">${panels}</div><div class="lwNote">${note}</div></section>`
 }
 function lmWeekWire(host){
+ host.querySelectorAll('[data-lw-dash]').forEach(b=>b.onclick=()=>openDash(b.dataset.lwDash))
  const tiles=host.querySelectorAll('[data-lw]')
  tiles.forEach(b=>b.onclick=()=>{
   tiles.forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
@@ -7850,13 +7858,11 @@ function renderWeek(){
       <strong>${label}</strong>
       <button type="button" id="wk-next" aria-label="Semana siguiente" ${isCur?'disabled':''}>›</button>
     </div>
-    ${lmWeekCard(mon,end,ev)}
     <div class="weekCluster"><div class="a2Hero">${weeklyChart(mon,td)}<div class="a2Title">${act} de 7 días con actividad</div>
     <div class="a2Days">${days.map((d,i)=>`<span class="${hasActivity(d)?'active':''} ${d===td?'today':''}" title="${fmtD(d)}">${'LMXJVSD'[i]}</span>`).join('')}</div></div>
     ${insightsHTML(se&&se.to>end?{...se,to:end}:se,end)}</div>
     ${reviewHTML(mon)}
     <details class="weekDays"><summary>Detalle por día</summary>${dayHTML}</details>`;
-  lmWeekWire(host)
   host.querySelectorAll('.rv').forEach(t=>t.oninput=()=>{const r=GSTATE.reviews[mon]||(GSTATE.reviews[mon]={});r[t.dataset.f]=t.value;saveGoals();});
   const ss=host.querySelector('#st-season');if(ss)ss.onclick=()=>rmOpenSeason(se.id);
   const th=host.querySelector('#hm-thr')
@@ -7992,6 +7998,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10838" data-build="10838" data-channel="lambda"></script>
+<script src="./update.js?v=10839" data-build="10839" data-channel="lambda"></script>
 </body>
 </html>
