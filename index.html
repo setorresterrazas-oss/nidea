@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.37 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.38 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -997,6 +997,44 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .focusRow{display:flex;align-items:center;gap:14px;background:none;width:100%;text-align:left;color:var(--text);border:0;border-bottom:1px solid var(--border2);padding:17px 0;cursor:pointer;font:500 17px/1.4 Inter,sans-serif;overflow-wrap:anywhere}
 .focusRow small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .focusCheck{flex:none;border:1.5px solid var(--muted);display:grid;place-items:center;width:25px;height:25px;border-radius:50%}
+.lw{border:1px solid var(--border);background:var(--bg2);border-radius:20px;padding:14px;margin-bottom:16px;color:var(--text);font:500 13px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+.lwHead>span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.lwHead h3{font:600 23px/1.18 Georgia,serif;margin:5px 0 14px}
+.lwTiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.lwTile{cursor:pointer;color:var(--tone);background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:8px 4px;display:flex;align-items:center;flex-direction:column;min-width:0;gap:3px;font:inherit}
+.lwTile[aria-pressed=true]{border-color:currentColor;background:radial-gradient(ellipse at top,color-mix(in srgb,currentColor 12%,transparent),transparent 75%),var(--bg3)}
+.lwTile strong{color:var(--text);max-width:100%;font-size:12px;margin-bottom:auto}
+.lwTile>b{font-size:15px;font-variant-numeric:tabular-nums}
+.lwTile .lmMark{width:clamp(44px,13vw,60px);margin:1px auto}
+.lwChart{display:flex;justify-content:space-between;gap:2px;width:min(94%,126px);font:600 9px/1.5 system-ui}
+.lwChart span{flex:1;min-width:0;color:var(--muted)}
+.lwChart .active{color:var(--tone)}
+.lwChart i{height:27px;display:flex;align-items:end;margin:3px auto;width:76%;max-width:8px;background:var(--border);border-radius:4px}
+.lwChart b{background:var(--tone);width:100%;border-radius:4px}
+.lwChart .minus{background:repeating-linear-gradient(-45deg,var(--down) 0 2px,transparent 2px 4px);outline:1px solid var(--down)}
+.lwChart .future i{background:transparent;border:1px dotted var(--border)}
+.lw small,.lw p,.lwNote{color:var(--muted);font-size:12px}
+.lwTile small{font-size:11px}
+.lwPair,.lwDays{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:12px 0 4px}
+.lwPair b,.lwDays b,.lw li b,.lw summary{color:var(--tone)}
+.lwPrize{color:var(--lmGold,#dfb662);margin-top:5px}
+.lw ul{list-style:none;padding:0;margin:0}
+.lw li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--border);margin-top:6px}
+.lw li small,.lwNote b{display:block}
+.lw li b{flex:none}
+.lw summary{cursor:pointer;padding:8px 0;font-size:12px}
+.lwDays{justify-content:flex-start;gap:12px;font-size:12px}
+.lwNote{padding:10px 12px;background:var(--bg3);border-radius:12px;margin-top:6px}
+.lwNote b{color:var(--text)}
+@media(prefers-reduced-motion:no-preference){
+ .lwChart b{transform-origin:bottom;animation:lwGrow .6s ease-out}
+ @keyframes lwGrow{from{transform:scaleY(0)}}
+ body:not(.dash-open) .lw .lmSweep{display:inline;animation:lmTraverse 12s linear var(--lmDelay) infinite}
+}
+.lwSelected{margin-top:14px;display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap;color:var(--tone)}
+.lwSelected span{background:var(--bg3);border-radius:16px;padding:3px 10px;font-size:12px}
+.lwPair{padding-top:5px}
+.lwTile strong{overflow-wrap:anywhere;min-width:0}
 .lmJourney{margin:14px 0;border:1px solid var(--border);border-radius:14px;background:var(--bg2);padding:0 13px;color:var(--text);font:500 13px/1.4 system-ui,sans-serif}
 .lmJourney summary{cursor:pointer;padding:13px 0;color:var(--it);font-weight:650}
 .lmJourney label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
@@ -1795,7 +1833,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.37</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.38</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1835,7 +1873,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.37</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.38</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -7721,11 +7759,77 @@ function planPctAt(ds){
   });
   return W?Math.round(s/W*1000)/10:0;
 }
+function lmWeekModel(mon,end,ev,read){
+ const days=datesInWeek(mon),events=Object.entries(PSTATE.xp).filter(([,e])=>e.d>=mon&&e.d<=end)
+ const rows=xpBalance(read,end,mon).rows.filter(r=>r.k!=='other').map(r=>{
+  const k=r.k,now=read(k,end),old=read(k,addDays(mon,-1))
+  const wins=events.filter(([,e])=>e.k===k).sort((a,b)=>b[1].d.localeCompare(a[1].d))
+  const habits=new Map()
+  const daily=days.map(d=>{
+   if(d>end)return null
+   const names=new Set((ev[d]?.habits||[]).filter(h=>h.k===k).map(h=>h.name))
+   for(const name of names)habits.set(name,(habits.get(name)||0)+1)
+   const active=names.size>0||wins.some(([,e])=>e.d===d)||!!ev[d]?.tasks.some(t=>t.k===k&&t.rep)
+   return {active,delta:read(k,d).total-read(k,addDays(d,-1)).total}
+  })
+  const count=daily.filter(x=>x?.active).length
+  return {...r,now,old,wins,habits,daily,count}
+ })
+ const max=Math.max(0,...rows.map(r=>r.total)),minDays=Math.min(...rows.map(r=>r.count))
+ const top=rows.filter(r=>r.total===max&&max>0)
+ const quiet=rows.filter(r=>r.count===minDays&&rows.some(x=>x.count>minDays))
+ return {rows,top,quiet,days}
+}
+function lmWeekCard(mon,end,ev){
+ const {rows,top,quiet,days}=lmWeekModel(mon,end,ev,xpReader())
+ if(!rows.length)return ''
+ const active=rows.some(r=>r.count),peak=Math.max(1,...rows.flatMap(r=>r.daily.map(x=>Math.abs(x?.delta||0))))
+ const names=list=>list.map(r=>esc(r.name)).join(' · ')
+ const lead=top.length>1?'Avance compartido':top.length?'Mayor avance':active?'Actividad registrada':'Semana sin registros'
+ const headline=top.length?names(top):active?'Cada día cuenta':'Tu primer paso'
+ const picked=top[0]||rows.find(x=>x.count)||rows[0]
+ const cards=rows.map((r,i)=>{
+  const v=r.now,selected=r===picked
+  const chart=r.daily.map((x,j)=>`<span class="${!x?'future':x.active?'active':''}"><i><b class="${x?.delta<0?'minus':''}" style="height:${x?.delta?Math.max(2,Math.abs(x.delta)/peak*26):0}px"></b></i>${'LMXJVSD'[j]}</span>`).join('')
+  return `<button type="button" class="lwTile" style="--tone:var(--${r.k}-text);--lmDelay:${i*4+.5}s" aria-controls="lwPanel" aria-pressed="${selected}" data-lw="${r.k}">
+  ${markSVG(markName(r.k),markStage(v.total),v.d,v.p)}<strong>${esc(r.name)}</strong><b>${sgn(r.total)} XP</b>
+  <span class="lwChart" aria-hidden="true">${chart}</span><small>${r.count} ${r.count===1?'día activo':'días activos'}</small></button>`
+ }).join('')
+ const panels=rows.map(r=>{
+  const rank=getRank(r.now.total,ID_RANKS),newRank=rank.m>getRank(r.old.total,ID_RANKS).m
+  const badges=lmCount(r.now.p)-lmCount(r.old.p)
+  const items=r.wins.map(([id,e])=>`<li><span><small>${fmtShort(e.d)} · ${XP_TXT[e.t]}</small>${esc(xpLabel(id))}</span><b>+${xpAmt(e)} XP</b></li>`)
+  const habit=[...r.habits].sort((a,b)=>b[1]-a[1])[0]
+  const practice=habit?`<li><span><small>Práctica más frecuente</small>${esc(habit[0])}</span><b>${habit[1]} ${habit[1]===1?'día':'días'}</b></li>`:''
+  const selected=r===picked
+  return `<div data-lw-info="${r.k}" style="--tone:var(--${r.k}-text)" ${selected?'':'hidden'}>
+  <div class="lwSelected"><strong>${esc(r.name)}</strong><span>${rank.n}</span></div>
+  <div class="lwPair"><span>Progress <b>${sgn(r.p)}</b></span><span>Discipline <b>${sgn(r.d)}</b></span></div>
+  ${newRank||badges>0?`<div class="lwPrize">✦ ${[newRank?'Ascenso a '+rank.n:'',badges>0?badges+(badges===1?' insignia nueva':' insignias nuevas'):''].filter(Boolean).join(' · ')}</div>`:''}
+  <ul>${items.slice(0,2).join('')}${practice}</ul>
+  ${items.length>2?`<details><summary>Ver otros resultados (${items.length-2})</summary><ul>${items.slice(2).join('')}</ul></details>`:''}
+  ${!items.length&&!practice?`<p>${r.count?'Registraste repeticiones esta semana.':'Sin actividad registrada en estas fechas.'}</p>`:''}
+  <details><summary>XP por día</summary><div class="lwDays">${r.daily.map((x,j)=>x?`<span>${fmtShort(days[j])} <b>${sgn(x.delta)}</b></span>`:'').join('')}</div><p>Las barras comparan cambios netos de XP. Las rayadas indican pérdidas. Los días activos incluyen hábitos, repeticiones y resultados.</p></details>
+  </div>`
+ }).join('')
+ const note=quiet.length?`<b>Menos días activos</b> ${names(quiet)} · ${quiet[0].count} de ${days.filter(d=>d<=end).length}`:!active?'Elegí una identidad y registrá una acción cuando la completes.':rows.length>1?'Todas tus identidades tuvieron la misma cantidad de días activos.':'Cada día con actividad se cuenta una sola vez.'
+ return `<section class="lw" aria-label="Resumen semanal de identidades"><div class="lwHead"><span>Identidades · ${lead}</span><h3>${headline}</h3></div>
+ <div class="lwTiles">${cards}</div><div id="lwPanel" aria-live="polite">${panels}</div><div class="lwNote">${note}</div></section>`
+}
+function lmWeekWire(host){
+ const tiles=host.querySelectorAll('[data-lw]')
+ tiles.forEach(b=>b.onclick=()=>{
+  tiles.forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+  host.querySelectorAll('[data-lw-info]').forEach(p=>p.hidden=p.dataset.lwInfo!==b.dataset.lw)
+ })
+}
 function renderWeek(){
   syncXPStrip('week')
   const host=document.getElementById('tab-week'),td=today(),ev=wkEvents();
   const mon=addDays(weekMonday(td),wkOff*7),days=datesInWeek(mon),pmon=addDays(mon,-7),pdays=datesInWeek(pmon);
-  const act=days.filter(d=>ev[d]&&(ev[d].tasks.length||ev[d].habits.length)).length;
+  const wins=new Set(Object.values(PSTATE.xp).map(e=>e.d))
+  const hasActivity=d=>d<=td&&!!(wins.has(d)||ev[d]?.tasks.length||ev[d]?.habits.length)
+  const act=days.filter(hasActivity).length;
   const isCur=wkOff===0,end=isCur?td:days[6]
   const se=GSTATE.seasons.find(x=>end>=x.from&&mon<=x.to)||null
   const label=fmtShort(days[0])+' – '+fmtShort(days[6])+(isCur?' · esta semana':'');
@@ -7741,16 +7845,18 @@ function renderWeek(){
   }).join('');
   host.innerHTML=`
     <h2 class="a2Page">Revisión</h2>
-    <div class="weekCluster"><div class="a2Hero"><div class="wk-nav">
+    <div class="wk-nav">
       <button type="button" id="wk-prev" aria-label="Semana anterior">‹</button>
       <strong>${label}</strong>
       <button type="button" id="wk-next" aria-label="Semana siguiente" ${isCur?'disabled':''}>›</button>
     </div>
-    ${weeklyChart(mon,td)}<div class="a2Title">${act} de 7 días con actividad</div>
-    <div class="a2Days">${days.map((d,i)=>`<span class="${ev[d]?.tasks.length||ev[d]?.habits.length?'active':''} ${d===td?'today':''}" title="${fmtD(d)}">${'LMXJVSD'[i]}</span>`).join('')}</div></div>
+    ${lmWeekCard(mon,end,ev)}
+    <div class="weekCluster"><div class="a2Hero">${weeklyChart(mon,td)}<div class="a2Title">${act} de 7 días con actividad</div>
+    <div class="a2Days">${days.map((d,i)=>`<span class="${hasActivity(d)?'active':''} ${d===td?'today':''}" title="${fmtD(d)}">${'LMXJVSD'[i]}</span>`).join('')}</div></div>
     ${insightsHTML(se&&se.to>end?{...se,to:end}:se,end)}</div>
     ${reviewHTML(mon)}
     <details class="weekDays"><summary>Detalle por día</summary>${dayHTML}</details>`;
+  lmWeekWire(host)
   host.querySelectorAll('.rv').forEach(t=>t.oninput=()=>{const r=GSTATE.reviews[mon]||(GSTATE.reviews[mon]={});r[t.dataset.f]=t.value;saveGoals();});
   const ss=host.querySelector('#st-season');if(ss)ss.onclick=()=>rmOpenSeason(se.id);
   const th=host.querySelector('#hm-thr')
@@ -7886,6 +7992,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10837" data-build="10837" data-channel="lambda"></script>
+<script src="./update.js?v=10838" data-build="10838" data-channel="lambda"></script>
 </body>
 </html>
