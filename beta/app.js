@@ -101,7 +101,7 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 4.0 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 4.0.1 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
  <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
@@ -139,7 +139,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 4.0 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 4.0.1 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -3147,6 +3147,8 @@ function rmRenderEdHab(sheet){
   const isNew=!rmSheet.id;
   const c=isNew?{name:'',k:areaOf(rmSheet.goalId)?.k||activeKeys()[0],f:'Diario',pen:'',roots:[]}:GSTATE.cust.find(x=>x.id===rmSheet.id);
   if(!c){rmHide();return;}
+  const keys=activeKeys()
+  const slot=isNew&&xpKeys.find(x=>!keys.includes(x)&&!Object.hasOwn(manager?.idDraft||{},x))
   let k=c.k;sheet.className='dash-sheet '+k;
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">${isNew?'NUEVO HÁBITO':'EDITAR HÁBITO'}</div><div class="ns-title" id="ns-title">${isNew?'Hábito':esc(c.name)}</div></div>
@@ -3154,6 +3156,12 @@ function rmRenderEdHab(sheet){
     <label class="ed-f"><span>Nombre</span><input id="eh-name" maxlength="40" value="${esc(c.name)}" placeholder="Ej. Meditar, Leer, Entrenar"></label>
     ${iconPickerHTML(c.id)}
     <div class="ed-f"><span>Identidad</span><div class="ed-seg" id="eh-k">${activeKeys().map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${esc(ID_CFG[x].label)}</button>`).join('')}</div></div>
+    ${isNew?(slot?`<button type="button" id="eh-add-id" class="ed-add" aria-expanded="false" aria-controls="eh-new-id">＋ Crear otra identidad</button>
+    <div id="eh-new-id" hidden style="--identity:var(--${slot}-text)">
+      <label class="ed-f"><span>Nueva identidad</span><input id="eh-identity" maxlength="22" autocomplete="off" placeholder="Ej. Deportista" aria-describedby="eh-id-help eh-id-error"></label>
+      <p class="ns-note" id="eh-id-help">Este hábito sumará XP a la nueva identidad. Tus otras identidades se mantienen.${rmSheet.goalId?' El objetivo anterior queda sin vincular.':''}</p>
+      <div id="eh-id-error" role="alert"></div>
+    </div>`:`<p class="ns-note">${keys.length===3?'Ya tenés 3 de 3 identidades. Elegí una para este hábito o revisalas en Gestionar → Identidades.':'Hay cambios pendientes en Gestionar → Identidades. Guardalos antes de agregar otra.'}</p>`):''}
     <label class="ed-f"><span>Frecuencia</span><select id="eh-f">${Object.keys(FREQ_NUM).map(f=>`<option value="${f}"${f===c.f?' selected':''}>${f==='Diario'?'Todos los días':f==='Semanal'?'1 vez por semana':f.replace('x/sem',' veces por semana')}</option>`).join('')}</select></label>
     ${editFields(c,isNew)}
     <label class="ed-f"><span>Penalidad si cortás la racha</span><input id="eh-pen" maxlength="90" value="${esc(c.pen||'')}" placeholder="Ej. 10 min extra del hábito, sin celular"></label></details>
@@ -3163,7 +3171,33 @@ function rmRenderEdHab(sheet){
     <div class="habitActions"><button id="eh-arch">Archivar</button><button id="eh-del" data-action="delete">Eliminar</button></div>`}
     <button class="ns-btn" id="eh-save">${isNew?'Crear hábito':'Guardar cambios'}</button>`;
   sheet.querySelector('#ns-close').onclick=rmHide;
-  sheet.querySelectorAll('#eh-k button').forEach(b=>b.onclick=()=>{k=b.dataset.k;sheet.className='dash-sheet '+k;sheet.querySelectorAll('#eh-k button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+  const q=s=>sheet.querySelector(s),add=q('#eh-add-id'),field=q('#eh-identity')
+  let creating=false,priorGoal=''
+  function selectIdentity(next,create=false){
+    if(creating!==create){
+      if(create){
+        priorGoal=q('#assoc').value
+        q('#assoc').value=''
+      }else if(!q('#assoc').value)q('#assoc').value=priorGoal
+    }
+    creating=create
+    k=next
+    sheet.className='dash-sheet '+(creating?slot:k)
+    sheet.querySelectorAll('#eh-k button').forEach(btn=>btn.setAttribute('aria-pressed',String(!creating&&btn.dataset.k===k)))
+    q('#eh-msg').textContent=''
+    if(!add)return
+    add.setAttribute('aria-expanded',String(creating))
+    add.textContent=creating?'Cancelar nueva identidad':'＋ Crear otra identidad'
+    q('#eh-new-id').hidden=!creating
+    q('#eh-save').textContent=creating?'Crear identidad y hábito':'Crear hábito'
+    q('#eh-id-error').textContent=''
+    if(creating)field.focus()
+  }
+  sheet.querySelectorAll('#eh-k button').forEach(b=>b.onclick=()=>selectIdentity(b.dataset.k))
+  if(add){
+    add.onclick=()=>selectIdentity(k,!creating)
+    field.oninput=()=>{q('#eh-id-error').textContent='';field.removeAttribute('aria-invalid')}
+  }
   wireEdit(sheet,c,isNew);wireIconPicker(sheet);
   sheet.querySelector('#eh-save').onclick=()=>{
     const name=sheet.querySelector('#eh-name').value.trim();
@@ -3172,6 +3206,23 @@ function rmRenderEdHab(sheet){
     const q=s=>sheet.querySelector(s),f=q('#eh-f').value
     const days=q('#customRest').checked?[...sheet.querySelectorAll('.days input:checked')].map(x=>+x.value):null
     if(days?.length===7||!q('#target').checkValidity()){q('#eh-msg').textContent='Revisá la meta y dejá al menos un día activo.';return}
+    if(creating){
+      const label=field.value.trim().replace(/\s+/g,' ')
+      const normalized=v=>v.trim().replace(/\s+/g,' ').normalize().toLocaleLowerCase('es')
+      const duplicate=keys.some(x=>[ID_CFG[x].label,manager?.idDraft?.[x]||''].some(v=>normalized(v)===normalized(label)))
+      if(!label||label.length>22||duplicate){
+        q('#eh-id-error').textContent=!label?'Escribí un nombre para la identidad.':duplicate?'Esa identidad ya existe. Elegila arriba o usá otro nombre.':'Usá hasta 22 caracteres.'
+        field.setAttribute('aria-invalid','true');field.focus();return
+      }
+      k=slot
+      GSTATE.cfg.ids={...GSTATE.cfg.ids,[slot]:label}
+      GSTATE.cfg.activeIds=xpKeys.filter(x=>keys.includes(x)||x===slot)
+      if(manager?.idDraft){
+        for(const x of keys)if(!Object.hasOwn(manager.idDraft,x))manager.idDraft[x]=ID_CFG[x].label
+        manager.idDraft[slot]=label
+      }
+      applyIds()
+    }
     const m=habMeta(o.id),last=m.rules?.at(-1)
     if(isNew)o.f=f
     if(f!==(last?.f||o.f)||JSON.stringify(days)!==JSON.stringify(last?.days??null)){
@@ -3183,7 +3234,7 @@ function rmRenderEdHab(sheet){
     if(isNew)GSTATE.cust.push(o);
     regHabit(o);saveData(D);saveGoals();if(manager){manager.notice=isNew?'Hábito creado · '+name:'Cambios guardados · '+name;finishHabitChange()}
     else{rmHide();render();rmRefresh();if(isNew&&curTab!=='roadmap')setTab('habits')}
-    if(!manager)showToast(name,0,isNew?'Hábito creado':'Cambios guardados');
+    if(!manager)showToast(name,0,creating?'Hábito creado · '+ID_CFG[k].label:isNew?'Hábito creado':'Cambios guardados');
   };
   if(!isNew){
     sheet.querySelector('#eh-arch').onclick=()=>manageHabit('archive',[c.id])
@@ -5615,6 +5666,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:43,version:'4.0.1',date:'30 dic 2026',title:'Una identidad para cada hábito',items:['En Nuevo hábito, tocá «Crear otra identidad» para sumar una sin salir del formulario.','Por ejemplo, podés guardar Entrenar con Deportista y mantener tus lecturas en Lector.']},
  {id:42,version:'4.0',date:'30 dic 2026',title:'New Year Edition · Identity 30',items:['Ahora podés sumarte al reto al terminar la práctica o desde Inicio. Tu plan actual se conserva.','Un día con una acción real suma un día de avance. Si faltás, retomá cuando puedas.','Podés compartir estadísticas de los pasos de la guía y del reto. Decidilo en Tus datos.']},
  {id:41,version:'3.9',date:'29 dic 2026',title:'Nuevo diseño y guía paso a paso',items:['La bienvenida, el logo y el reto Identity 30 se adaptan a tu apariencia.','La guía distingue el ensayo de una acción real. Si marcás algo muy rápido, podés confirmar o volver sin guardar.','Gestionar reúne los ajustes. En Hábitos, tocá ••• para editar o ir al objetivo.','Compará identidades en Estadísticas y ocho semanas de XP e hitos en Revisión.']},
  {id:39,version:'3.8',date:'26 dic 2026',title:'Un paso a la vez',items:['Los perfiles nuevos empiezan con dos preguntas y una práctica sin guardar.','Tu guía avanza con tus registros y te acompaña al volver otro día. Podés retomarla desde Guía.']},
