@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.36 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.37 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -997,6 +997,20 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .focusRow{display:flex;align-items:center;gap:14px;background:none;width:100%;text-align:left;color:var(--text);border:0;border-bottom:1px solid var(--border2);padding:17px 0;cursor:pointer;font:500 17px/1.4 Inter,sans-serif;overflow-wrap:anywhere}
 .focusRow small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .focusCheck{flex:none;border:1.5px solid var(--muted);display:grid;place-items:center;width:25px;height:25px;border-radius:50%}
+.lmJourney{margin:14px 0;border:1px solid var(--border);border-radius:14px;background:var(--bg2);padding:0 13px;color:var(--text);font:500 13px/1.4 system-ui,sans-serif}
+.lmJourney summary{cursor:pointer;padding:13px 0;color:var(--it);font-weight:650}
+.lmJourney label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.lmJourney select,.lmJourney .jtMore{color:var(--text);background:var(--bg3);border:1px solid var(--border);font:inherit;border-radius:9px;padding:9px;max-width:100%}
+.lmJourney .jtMore{width:100%;margin-bottom:14px;cursor:pointer}
+.jtList h4{margin:15px 0 9px;font-size:12px;color:var(--muted)}
+.jtList ul{padding:0;margin:0 0 12px 5px;list-style:none}
+.jtList li{position:relative;padding:0 0 13px 16px;border-left:1px solid var(--border);overflow-wrap:anywhere}
+.jtList li:last-child{border-color:transparent;padding-bottom:4px}
+.jtList li:before{position:absolute;content:'';left:-4px;top:5px;background:var(--it);width:7px;height:7px;border-radius:50%}
+.jtList .jtGold:before{background:var(--lmGold,#dfb662);transform:rotate(45deg);border-radius:1px}
+.jtList .jtGold strong{color:var(--lmGold,#dfb662)}
+.jtList .jtRank strong,.jtList .jtInk strong{color:var(--it)}
+.jtList small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .lmRoad{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;padding:10px 12px;margin:10px 0 14px;border:1px solid var(--border);border-radius:14px;background:var(--bg2);color:var(--text);font:500 13px/1.45 system-ui,sans-serif}
 button.lmRoad{cursor:pointer}
 .lmRoad .lmMark{color:var(--route);margin:0;width:46px}
@@ -1781,7 +1795,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.36</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.37</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1821,7 +1835,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.36</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.37</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -3087,6 +3101,88 @@ function closeDash(){
   dash.k=null;dash.prev=null;
 }
 
+// El historial lee el mismo saldo que el gráfico, solo cuando se abre.
+function lmTimeline(k,read,td){
+ const days=new Map()
+ const valid=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
+ function add(d,item){
+  if(!valid(d))d=''
+  if(d>td)return
+  if(!days.has(d))days.set(d,[])
+  if(item)days.get(d).push(item)
+ }
+ for(const [id,e] of Object.entries(PSTATE.xp)){
+  if(e.k!==k)continue
+  add(e.d,{id,e})
+ }
+ for(const h of HABITS)if(h.k===k){
+  const data=D[h.id]
+  for(const d of data?.hist||[])if(valid(d)&&hRef(h.id,d)===d)add(d)
+ }
+ for(const [id,dates] of Object.entries(PSTATE.count)){
+  if((areaOf(PTASK[id]?.area)?.k||PSTATE.xp['ms:'+id]?.k)===k)for(const d of dates)if(valid(d))add(d)
+ }
+ const cache=new Map()
+ function day(d){
+  if(cache.has(d))return cache.get(d)
+  const entries=days.get(d),items=[]
+  function row(kind,title,detail){
+   items.push(`<li class="${kind}"><strong>${esc(title)}</strong><small>${esc(detail)}</small></li>`)
+  }
+  if(d){
+   const v=read(k,d),prev=read(k,addDays(d,-1)),diff=v.d-prev.d
+   const rank=getRank(v.total,ID_RANKS)
+   if(rank.m>getRank(prev.total,ID_RANKS).m)row('jtRank','Ascenso a '+rank.n,v.total+' XP totales')
+   for(let i=lmCount(prev.p);i<lmCount(v.p);i++)row('jtGold','Insignia dorada '+(i+1)+' de '+lmAwards.length,lmAwards[i]+' Progress XP')
+   const level=lmGrowth(v.d).level
+   if(level>lmGrowth(prev.d).level)row('jtInk','Trazo de constancia '+level+' de '+(lmSteps.length-1),v.d+' Discipline XP')
+   if(diff>0)row('jtPractice','Constancia del día','+'+diff+' Discipline XP')
+  }
+  for(const {id,e} of entries){
+   const goal=areaOf(e.g)
+   row('jtResult',e.t==='goal'&&goal?goal.name:xpLabel(id),(XP_TXT[e.t]||'Logro')+' · +'+xpAmt(e)+' Progress XP'+(goal&&e.t!=='goal'?' · '+goal.name:''))
+  }
+  const date=d?new Date(d+'T12:00:00').toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'}):'Sin fecha'
+  const html=items.length?`<section><h4>${date}</h4><ul>${items.join('')}</ul></section>`:''
+  cache.set(d,html)
+  return html
+ }
+ return {dates:[...days.keys()].filter(Boolean).sort(),undated:days.has(''),day}
+}
+function lmWireTimeline(sheet,k,read,td){
+ const el=sheet.querySelector('.lmJourney'),list=el.querySelector('.jtList'),more=el.querySelector('.jtMore'),order=el.querySelector('select')
+ let log,dates,pos,frame
+ function append(){
+  more.disabled=true
+  let shown=0
+  function batch(){
+   if(!el.isConnected||!el.open)return
+   const start=performance.now()
+   let html=''
+   while(pos<dates.length&&shown<10){
+    const group=log.day(dates[pos++])
+    if(group){shown++;html+=group}
+    if(performance.now()-start>10)break
+   }
+   if(html)list.insertAdjacentHTML('beforeend',html)
+   if(pos<dates.length&&shown<10){frame=requestAnimationFrame(batch);return}
+   more.hidden=pos>=dates.length
+   more.disabled=false
+   if(!list.childElementCount)list.innerHTML='<p class="ns-note">Tu historia empieza al completar un hábito, una misión o un hito de esta identidad.</p>'
+  }
+  batch()
+ }
+ function reset(){
+  cancelAnimationFrame(frame)
+  log??=lmTimeline(k,read,td)
+  dates=log.dates.slice()
+  if(order.value==='recent')dates.reverse()
+  if(log.undated)dates.push('')
+  pos=0;list.replaceChildren();append()
+ }
+ el.ontoggle=()=>{if(el.open){if(!log||more.disabled)reset()}else cancelAnimationFrame(frame)}
+ more.onclick=append;order.onchange=reset
+}
 function renderDash(){
   if(!dash.k)return;
   if(dash.type==='habit')return renderHabitDash();
@@ -3153,7 +3249,11 @@ function renderDash(){
       <div class="dash-meter-row">${rankLine}</div>
       <div class="dash-meter-track"><div class="dash-meter-fill" style="width:${pr}%"></div></div>
     </div>`:''}
-    ${whole?`<div class="xpBreakdown" role="group" aria-label="Tipo de XP">${[['total','Total'],['p','Progress'],['d','Discipline']].map(([id,name])=>`<button data-xp-view="${id}" aria-pressed="${metric===id}">${name}<b>${summary[id]} XP</b></button>`).join('')}</div><p class="ns-note">Tu rango usa la XP total de esta identidad en todas las temporadas.</p>`:''}
+    ${whole?`<div class="xpBreakdown" role="group" aria-label="Tipo de XP">${[['total','Total'],['p','Progress'],['d','Discipline']].map(([id,name])=>`<button data-xp-view="${id}" aria-pressed="${metric===id}">${name}<b>${summary[id]} XP</b></button>`).join('')}</div><p class="ns-note">Tu rango usa la XP total de esta identidad en todas las temporadas.</p>
+    <details class="lmJourney"><summary>Mi evolución · ${esc(title)}</summary>
+    <label>Todo el historial<select aria-label="Orden del historial"><option value="recent">Más reciente primero</option><option value="first">Desde el inicio</option></select></label>
+    <p class="ns-note">Los ascensos, las insignias y los trazos se reconstruyen con el saldo al cierre de cada día y las reglas actuales. Si editás registros, la historia puede cambiar.</p>
+    <div class="jtList"></div><button type="button" class="jtMore" hidden>Ver más fechas</button></details>`:''}
     <div class="dash-range" role="group" aria-label="Rango de tiempo">
       <button data-r="7" aria-pressed="${dash.range==='7'}">7 días</button>
       <button data-r="30" aria-pressed="${dash.range==='30'}">30 días</button>
@@ -3218,6 +3318,7 @@ function renderDash(){
   `;
 
   // eventos
+  if(whole)lmWireTimeline(sheet,k,read,td)
   sheet.querySelector('#dash-close').onclick=closeDash;
   sheet.querySelectorAll('.dash-range button').forEach(b=>b.onclick=()=>{dash.range=b.dataset.r;renderDash();});
   sheet.querySelectorAll('[data-xp-view]').forEach(b=>b.onclick=()=>{dash.metric=b.dataset.xpView;renderDash()})
@@ -7785,6 +7886,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10836" data-build="10836" data-channel="lambda"></script>
+<script src="./update.js?v=10837" data-build="10837" data-channel="lambda"></script>
 </body>
 </html>
