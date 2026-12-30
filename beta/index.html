@@ -1247,42 +1247,33 @@ body.practicing{padding-top:calc(var(--coachH,140px) + 14px)!important;padding-b
 .practicing #node-overlay{top:var(--coachH,140px);padding-top:0}
 .practicing #node-sheet{max-height:calc(100% - 10px);overscroll-behavior:contain}
 .practicing :is(#toast,#rankNotice,#undo-day){display:none!important}
-.practicing .pcMark{outline:3px solid #80e7ff!important;outline-offset:2px;box-shadow:0 0 0 2px #07182b,0 0 0 7px #36bef342!important;border-radius:11px;scroll-margin:12px}
+.practicing .pcMark{outline:3px solid var(--lead-action)!important;outline-offset:2px;box-shadow:0 0 0 2px var(--lead),0 0 0 7px var(--lead-edge)!important;border-radius:11px;scroll-margin:12px}
 .practicing button.pcMark{min-height:44px;min-width:44px}
-.practicing .tabbar button.pcMark{outline-offset:-3px;background:#b5eeff!important;color:#082039!important;box-shadow:inset 0 0 0 4px #082039!important}
+.practicing .tabbar button.pcMark{outline-offset:-3px;background:var(--lead)!important;color:var(--lead-action)!important;box-shadow:inset 0 0 0 4px var(--lead-action)!important}
 .practicing .tile.pcMark{cursor:pointer}
 .practicing :is(.dash-top,.header,.tabbar,.betaBar)>[data-pc-inert]{opacity:.66}
 @media(min-width:640px){.practicing .tabbar{top:var(--coachH,140px)}}
 #practiceCoach{
  box-sizing:border-box;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,670px);z-index:30000;
- padding:calc(env(safe-area-inset-top,0px) + 3px) 14px 9px;background:#dff5ff;color:#09233b;
+ padding:calc(env(safe-area-inset-top,0px) + 3px) 14px 9px;background:var(--lead);color:var(--lead-text);
  border:0;border-radius:0 0 16px 16px;
  box-shadow:none;max-height:46dvh;overflow:auto;overscroll-behavior:contain;
  font-family:system-ui,sans-serif;text-align:left;letter-spacing:normal
 }
 .pcTop,.pcTools{display:flex;align-items:center;gap:6px}
-#pcStep{display:flex;align-items:center;gap:7px;color:#104b70;font-size:13px;font-weight:750}
-#pcStep:before{content:"";width:20px;height:20px;border-radius:50%;background:#0c4b75 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v13M6 12l6 6 6-6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
-#pcText{font-size:clamp(17px,4.8vw,20px);line-height:1.24;outline:0;font-weight:720;color:#071e35;text-wrap:pretty}
-#practiceCoach button{font:650 14px system-ui,sans-serif;line-height:1.1;color:#113c5b;padding:6px 9px;min-height:44px;background:transparent;border:0;cursor:pointer;border-radius:11px}
-#practiceCoach button:focus-visible{outline:2px solid #073b67;outline-offset:1px}
-#practiceCoach #pcNext{background:#093b62;color:#fff;margin-left:auto;padding-inline:15px}
+#pcStep{display:flex;align-items:center;gap:7px;color:var(--lead-key);font-size:13px;font-weight:750}
+#pcStep:before{content:"";width:20px;height:20px;border-radius:50%;background:var(--lead-action) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v13M6 12l6 6 6-6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+#pcText{font-size:clamp(17px,4.8vw,20px);line-height:1.24;outline:0;font-weight:720;color:var(--lead-text);text-wrap:pretty}
+#practiceCoach button{font:650 14px system-ui,sans-serif;line-height:1.1;color:var(--lead-action);padding:6px 9px;min-height:44px;background:transparent;border:0;cursor:pointer;border-radius:11px}
+#practiceCoach button:focus-visible{outline:2px solid var(--lead-action);outline-offset:1px}
+#practiceCoach #pcNext{background:var(--lead-action);color:#fff;margin-left:auto;padding-inline:15px}
 #practiceCoach #pcExit{margin-left:auto;font-size:13px;text-decoration:underline;text-underline-offset:3px}
-#practiceCoach #pcHint{background:#bee6f8}
-#practiceCoach #pcHint[aria-expanded=true]{background:#175577;color:white}
+#practiceCoach #pcHint{background:var(--lead-field)}
+#practiceCoach #pcHint[aria-expanded=true]{background:var(--lead-action);color:white}
 #practiceCoach #pcHelp{font-size:15px;line-height:1.35;padding:8px 0 3px}
 .pcTools{flex-wrap:wrap;margin:8px 0}
-#pcMeter{height:4px;background:#b2d8ea;border-radius:5px;overflow:hidden}
-#pcMeter i{display:block;height:100%;background:#126293;border-radius:inherit}
-:root[data-tone="light"] #practiceCoach{background:#11283e;color:#e1effa}
-:root[data-tone="light"] #pcText{color:#fff}
-:root[data-tone="light"] #pcStep{color:#abddff}
-:root[data-tone="light"] #practiceCoach button{color:#e1effa}
-:root[data-tone="light"] #practiceCoach button:focus-visible{outline-color:#bce6ff}
-:root[data-tone="light"] #practiceCoach #pcHint{background:#294a65}
-:root[data-tone="light"] #practiceCoach :is(#pcNext,#pcHint[aria-expanded=true]){background:#bce6ff;color:#11283e}
-:root[data-tone="light"] #pcMeter{background:#38556d}
-:root[data-tone="light"] #pcMeter i{background:#9cdcff}
+#pcMeter{height:4px;background:var(--lead-line);border-radius:5px;overflow:hidden}
+#pcMeter i{display:block;height:100%;background:var(--lead-action);border-radius:inherit}
 @media(max-width:374px){#practiceCoach{padding-inline:9px}#practiceCoach button,#practiceCoach #pcNext{padding-inline:6px;font-size:13px}.pcTools{gap:2px}}
 @media(max-height:500px){#practiceCoach{padding-bottom:4px;max-height:44dvh}#practiceCoach button{min-height:34px}#pcText{font-size:16px}.pcTools{margin:3px 0}}
 @media(prefers-reduced-motion:no-preference){#pcMeter i{transition:width .23s ease-out}}
@@ -1379,7 +1370,7 @@ body:is(.inFocus,.practicing,.dash-open) #helpTour,body:has(#rules-panel.open) #
 #identityCheckUpdate{margin:10px auto;display:block}
 body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,.practicing) #identityCheckUpdate{display:none!important}
 </style>
-<link rel="preload" as="image" href="./icons/identity-nidea-192.png"><style>
+<style>
 #identitySplash{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:#16110b;color:#e2c45a;isolation:isolate;animation:identitySplashFallback 1ms steps(1,end) 3s forwards}
 #identitySplash .identitySplashInner{display:grid;justify-items:center;gap:12px;text-align:center;padding:24px}
 #identitySplash img{width:clamp(104px,32vw,148px);height:auto;display:block;border-radius:22%;opacity:1}
@@ -1431,8 +1422,235 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 #journey button{min-height:42px;margin:0}
 #journey header button{color:var(--muted);background:none;border:none;font-size:13px;padding:5px}
 #journey progress{display:block;width:100%;height:5px;accent-color:var(--gold2)}
+
+:root[data-skin=custom] .brandMark{filter:url("#brandInk")}
+.lookBrand{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bg);color:var(--gold2);padding:9px;border-radius:12px;margin-bottom:10px;font:700 21px Georgia,serif}
+.lookBrand img{border-radius:7px}
+/* Beta 3.9 · Jerarquía de lectura sin cambiar el orden de navegación. */
+:root[data-skin=original]{--c-fill:#7eb3e0;--a-fill:#d48aa6;--t-fill:#c9963a}
+:root[data-skin] .header .brandIdentity{color:var(--gold2)}
+:root[data-skin] :is(.firstWelcome,.tourAdvice,.tourDemo,.trialBox,.ascentDemo,.challengeSheet .ascentTitle,#welcomeBack,#journey,.dailyMission,.rm-next,.daily-bar,.lookSample,.xpSummary,.statsTop,#todayOnly #focusTabs+.focusRow,#todayOnly #focusTabs+h2+.focusRow[data-task],#tab-home .seasonHub,.weekTop,.planTrend,.weekDays,#tab-week>.dash-tiles){
+ --bg:var(--lead);--bg2:var(--lead-field);--bg3:var(--lead-shade);--bg4:var(--lead-field);
+ --text:var(--lead-text);--muted:var(--lead-muted);--muted2:var(--lead-muted);
+ --gold:var(--lead-action);--gold2:var(--lead-key);--on-key:#fff;
+ --border:var(--lead-line);--border2:var(--lead-line);--border3:var(--lead-edge);
+ --up:var(--lead-up);--down:var(--lead-down);--grid:var(--lead-grid);
+ --a-text:var(--lead-a);--c-text:var(--lead-c);--t-text:var(--lead-t);
+ --a-fill:var(--lead-a);--c-fill:var(--lead-c);--t-fill:var(--lead-t);
+ background:var(--lead);color:var(--lead-text);border-color:var(--lead-line);text-shadow:none
+}
+:root[data-skin] :is(.dailyMission,.seasonHub) .ns-btn:not(.ghost){
+ background:var(--gold);color:var(--on-key);border-color:var(--gold);box-shadow:none
+}
+:root[data-skin] :is(.dailyMission,.rm-next,.daily-bar,.xpSummary,.seasonHub,.dailyHub,.lookSample,.statsTop,#todayOnly .focusRow[data-task]){border-radius:var(--panel-radius,15px)}
+[data-layout=modern]{--panel-radius:20px}
+[data-layout=compact]{--panel-radius:9px}
+:root[data-skin] :is(.dailyHub,.rm-chip,.gd-sec[open],.manageTabs){background:var(--bg3);color:var(--text);border-color:var(--border2)}
+:root[data-skin] .rm-chip[aria-pressed=true]{background:var(--bg4);border-color:var(--ik);color:var(--text);box-shadow:inset 0 0 0 1px var(--ik)}
+.rm-chip[aria-pressed=true] :is(.nm,.ct){color:var(--text);font-weight:650}
+.rm-chip .mini{background:var(--chart-track)}
+.daily-bar .daily-pb{background:var(--lead-line)}
+:root[data-skin] .cal-c[data-logday][style*="background"]{color:var(--on-mark)}
+.statsTop{padding:9px;gap:6px}
+.statsTop .tile{background:var(--lead-field);border-color:var(--lead-line)}
+#tab-stats .tile-s{white-space:normal;line-height:1.4}
+:root[data-skin] :is(.tile-s,.tile-l,.rm-next span,.daily-label,.lookSample span,.rm-next small,.rm-chip .ct){font-size:12px;line-height:1.45}
+:root[data-skin] .rm-next{padding:15px;font-size:17px;line-height:1.4;font-weight:600}
+.rm-next :is(span,small){font-weight:500}
+#todayOnly #focusTabs+.focusRow,#todayOnly #focusTabs+h2+.focusRow[data-task]{padding-inline:14px}
+:root[data-layout=classic] :is(.dailyMission h2,.rm-next,.tile-v){font-family:'Playfair Display',Georgia,serif;font-weight:700}
+:root[data-layout=modern] :is(.dailyMission h2,.rm-next,.lookBrand,.tile-v){font-family:Inter,system-ui,sans-serif;letter-spacing:-.025em;font-weight:700}
+:root[data-layout=compact] :is(.dailyMission,.rm-next,.daily-bar,.xpSummary){padding:10px}
+:root[data-layout=compact] :is(.dailyMission h2,.rm-next){font:600 16px/1.35 Inter,system-ui,sans-serif}
+:root[data-skin] :is(.daily-count,.tile-v,.id-pts,.xpSummary){font-variant-numeric:tabular-nums}
+:root[data-skin] :is(.ns-in,input:not([type=checkbox],[type=radio],[type=range],[type=color]),textarea,select){border-color:var(--field-edge)}
+:root[data-skin] :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:380px){
+ .statsTop .tile{padding:9px 7px}
+ .xpSummary :is(th,td){font-size:11px}
+ .missionTop>span{letter-spacing:.035em}
+}
+/* 3.9 · Secciones y controles. El recorrido guiado conserva sus destinos. */
+:root{--panel-radius:15px}
+.header{gap:8px;margin-bottom:8px;padding-bottom:8px}
+.betaBar{margin:6px 0 12px;display:grid;grid-template-columns:1fr 1.32fr 1fr 1.1fr;gap:5px}
+:root[data-skin] .betaBar #quickCreate{color:var(--gold);background:var(--bg2);box-shadow:none;border-color:var(--border3)}
+:root[data-skin] .betaBar button[data-go=cmd4]{background:var(--gold);color:var(--on-key);font-weight:700}
+:root[data-skin] .headerTools #rules-btn{color:var(--gold);background:var(--bg4)}
+:root[data-skin] .headerTools #rules-btn[aria-expanded=true],:root[data-skin] .manager .hubTabs button[data-hub][aria-pressed=true]{background:var(--lead);color:var(--lead-text)}
+.manager .hubTop .hubTabs{grid-template-columns:1.28fr 1fr .7fr 1.1fr .95fr;gap:2px}
+.manager .hubTop .hubTabs button[data-hub]{padding:6px 0;font-size:clamp(10px,2.85vw,14px);border-radius:9px 9px 0 0;min-height:44px}
+.manager [data-setting]{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+:is(.quietSettings,.habitFold,.secondary,.reviewGoals,.weekDays,.nextList,.weekTop details)>summary{cursor:pointer;padding:13px 2px;min-height:44px;font:600 14px/1.45 Inter,system-ui,sans-serif;color:var(--text)}
+:root[data-skin] .quietSettings{padding:2px 12px;background:transparent;border-color:var(--border)}
+.quietSettings>summary{color:var(--muted)}
+:root[data-skin] :is(.quietSettings,.secondary,.habitFold)[open],:root[data-skin] #node-sheet.manager{background:var(--bg3)}
+:root[data-skin] :is(.dailyHub,.mapPlan,.habitFold,.weekAnalysis){background:var(--bg3);background:color-mix(in srgb,var(--bg2),var(--lead) 6%);border:1px solid var(--border2);color:var(--text)}
+#tab-home:not(.essentialHome)>.seasonHub{margin-bottom:0;border-radius:var(--panel-radius) var(--panel-radius) 0 0}
+#tab-home:not(.essentialHome)>.seasonHub+.dailyHub{margin-top:0;border-radius:0 0 var(--panel-radius) var(--panel-radius)}
+:root[data-skin] .seasonHub .homeTools button:first-child,.seasonHub .homeSwitch button[aria-pressed=true]{background:var(--lead-action);color:white;box-shadow:none}
+.seasonHub .homeSwitch,.seasonHub .rm-bar,.weekDays .rm-bar{background:var(--lead-line)}
+.seasonHub .hm-s,.seasonHub .hm-d,.seasonCover small{font-size:12px;line-height:1.45}
+.seasonHub .seasonGoal .hm-t{font-weight:600}
+:root[data-skin] .dailyHub .homeSwitch [aria-pressed=true]{background:var(--bg4);color:var(--gold);box-shadow:inset 0 0 0 1px var(--border3)}
+.mapPlan,.weekAnalysis,.secondary{padding:12px;margin-bottom:16px;border-radius:var(--panel-radius)}
+.mapList h3,.weekAnalysis>h3,.weeklyLabel{font:650 12px/1.4 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+.mapList+.mapList{border-top:1px solid var(--border2);margin-top:12px;padding-top:12px}
+.mapPlan .rm-chips{margin-bottom:0;gap:7px}
+:root[data-skin] .mapList .rm-chip[aria-pressed=false]{background:var(--bg2);color:var(--text)}
+.mapList .rm-chip .nm{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.mapList .rm-chip .ct{flex:none}
+#tab-roadmap .rm-wrap{background:var(--bg)}
+.secondary{padding:2px 12px;background:var(--bg2);border:1px solid var(--border)}
+#tab-habits .daily-bar{margin-bottom:0;border-radius:var(--panel-radius) var(--panel-radius) 0 0;padding:15px}
+#tab-habits .daily-label{font-weight:650;color:var(--text);font-size:15px}
+#tab-habits .hab-btns{gap:0;margin:0;grid-template-columns:1.3fr 1fr}
+.hab-btns #rest-open{grid-column:1;grid-row:1}
+#tab-habits .hab-open{border-radius:0;background:var(--bg3);color:var(--text);overflow-wrap:anywhere;line-height:1.4;font-size:13px}
+.habitFold{padding:0 12px}
+.habitFold+.habitFold{border-radius:0 0 var(--panel-radius) var(--panel-radius);margin-bottom:16px}
+.habitFold .debt-h{display:none}
+.habitFold .debt-panel{padding:0;border:none;background:none}
+#tab-habits .habit-item{padding:8px 10px;gap:8px;border-radius:12px;margin-bottom:5px;align-items:center}
+.habit-item .habit-meta{flex-wrap:wrap;gap:3px 7px}
+.habit-item .habit-info{overflow-wrap:anywhere}
+.habit-item .habit-info .quickBtn{font-size:12px;min-height:44px;min-width:44px;margin:4px 4px 0 0;padding:5px 9px;background:var(--bg2);color:var(--text)}
+.habit-item .habit-right{padding-left:8px;min-height:44px}
+.inlineOptions .quickBtn{margin:0}
+#tab-stats .statsTop,#tab-week .weekTop{padding:15px;border-radius:var(--panel-radius) var(--panel-radius) 0 0;margin:0}
+#tab-stats .statsTop .dash-tiles{margin:10px 0 0}
+.statsTop .tile-v,#tab-week .tile-v{overflow-wrap:anywhere;white-space:normal}
+.statsTop .dash-note,#tab-week .dash-note,.weekTop small{font-size:12px;line-height:1.5}
+.statsTop .totalXP,.weekScore strong{font-size:clamp(24px,7vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.trendPlot{border-radius:12px;margin:10px 0;padding:5px 0 10px;background:var(--lead-field);overflow-wrap:anywhere}
+.trendLabels{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center;font:600 12px Inter,system-ui,sans-serif}
+.trendLabels span:before{content:'';display:inline-block;width:14px;border-top:2px solid currentColor;vertical-align:middle;margin-right:4px}
+.trendLabels span:nth-child(3):before{border-top-style:dashed}
+.trendLabels span:nth-child(4):before{border-top-style:dotted}
+.trendPlot .chart-tip,.trendPlot .tip-s{max-width:95%;white-space:normal;overflow-wrap:anywhere}
+.weekScore{display:flex;align-items:baseline;justify-content:space-between;font-size:16px;gap:6px;flex-wrap:wrap}
+.weekTop svg{display:block;width:100%;margin:6px 0;fill:var(--text);font:10px Inter,system-ui,sans-serif}
+.weekTop details{overflow-x:auto;font-size:13px}
+.weekTop summary{text-align:center}
+.weekTop table{width:100%;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.weekTop td{padding-block:6px;border-top:1px solid var(--border)}
+:root[data-skin] #tab-stats>.xpSummary{border-radius:0 0 var(--panel-radius) var(--panel-radius);border-top:1px solid var(--lead-line);padding:12px;margin:0 0 16px}
+:root[data-skin] #tab-week>:is(.xpSummary,.dash-tiles,.planTrend,.weekDays){padding:10px 12px;margin:0;border:none;border-top:1px solid var(--lead-line);border-radius:0}
+#tab-week>.dash-tiles .tile{background:var(--lead-field)}
+#tab-week>.dash-tiles .tile-s{white-space:normal;line-height:1.4}
+:root[data-skin] #tab-week>.weekDays{padding-block:0;border-radius:0 0 var(--panel-radius) var(--panel-radius);margin-bottom:12px}
+#tab-week:has(.weekAnalysis)>.weekDays{border-radius:0;margin-bottom:0}
+.weekAnalysis{border-radius:0 0 var(--panel-radius) var(--panel-radius)}
+:root[data-skin] .weekAnalysis .hm-card{padding:8px 0;margin:0;background:none;border:none}
+.weekAnalysis .hm-card+.hm-card{border-top:1px solid var(--border2);padding-top:14px}
+.weekAnalysis .dist-b{background:var(--chart-track)}
+.dgrow .dgn{color:var(--on-mark)}
+.reviewGoals,.nextList{border-top:1px solid var(--border2)}
+[data-layout=compact] :is(.mapPlan,.weekAnalysis),[data-layout=compact] #tab-stats .statsTop,[data-layout=compact] #tab-week .weekTop{padding:9px}
+@media(max-width:375px){
+ .betaBar{grid-template-columns:1fr 1fr}
+ .betaBar button{font-size:12px}
+ .mapPlan .rm-chips{grid-template-columns:1fr}
+ .manager .hubTop .hubTabs{grid-template-columns:repeat(3,1fr)}
+ #tab-habits .habit-item{gap:6px;padding:7px}
+}
+.habitActions.inlineOptions{flex-wrap:wrap}
+.habitActions.inlineOptions .goalJump{flex:1 0 100%;padding:8px}
+#tab-stats .statsTop .tile{padding:10px 8px}
+:root[data-skin] .betaBar button{min-height:44px}
+:root[data-skin] .seasonHub .homeSwitch [aria-pressed=false]{color:var(--lead-text)}
+#tab-week .weekTop svg text{fill:var(--text)}
+#tab-week .weekTop table{font-variant-numeric:tabular-nums}
+/* Bienvenida y aprendizaje · una acción principal por pantalla */
+:root{--guide-title:Georgia,'Playfair Display',serif}
+:root:is([data-layout=modern],[data-layout=compact]){--guide-title:Inter,system-ui,sans-serif}
+:is(.tour,.challengeSheet) .dash-kicker{color:var(--gold);font-weight:650;line-height:1.45}
+:is(.tour,.challengeSheet) .dash-top>div{min-width:0}
+#node-sheet:is(.tour,.challengeSheet) .ns-title,.firstWelcome strong,.ascentTitle strong,.trialBox h2,.challengeCard h2,#welcomeBack strong,#introDialog h2,#journey h2{font-family:var(--guide-title);text-wrap:balance;overflow-wrap:anywhere}
+.firstWelcome,.challengeSheet .ascentTitle{display:flex;align-items:center;gap:14px;padding:14px;margin:6px 0 12px}
+.firstWelcome strong{font-size:22px;line-height:1.2}
+.firstWelcome small{font:500 12px system-ui;color:var(--muted)}
+.firstWelcome p{font-size:14px;line-height:1.4;margin:3px 0 0;color:var(--muted)}
+.firstWelcome img,.ascentTitle img{border-radius:11px;flex:none}
+:is(.firstWelcome,.tourAdvice,.tourDemo,.trialBox,.ascentDemo,.challengeSheet .ascentTitle,.challengeCard,#welcomeBack,#journey){border-radius:var(--panel-radius);overflow-wrap:anywhere}
+.tourTrack{background:var(--chart-track);height:5px;margin-bottom:12px}
+.tourTrack i{background:var(--gold)}
+#node-sheet.tour .tourOptions button{position:relative;padding:13px 34px 13px 14px;line-height:1.4;overflow-wrap:anywhere;border-radius:var(--panel-radius);font-weight:550}
+.tourOptions button:after{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:21px}
+.tourOptions button:is(:focus-visible,:active){background:var(--bg4);border-color:var(--gold)}
+:is(.tour,.challengeSheet) :is(.ns-note,.ns-desc),.tourAdvice,.tourDemo,.trialBox p,.ascentDemo{line-height:1.5;text-wrap:pretty}
+:is(.tour,.challengeSheet) .ns-note{font-size:13px}
+:is(.tour,.challengeSheet) .ns-desc{font-size:15px}
+.tourAdvice p,.tourDemo p{margin:6px 0;color:var(--text)}
+.tourAdvice h3,.tourDemo b{margin-block:2px;line-height:1.35;font-size:18px}
+.tour .focusLesson{list-style:decimal;padding:10px 15px 10px 34px;background:var(--bg3);border-radius:var(--panel-radius)}
+.focusLesson li{padding:6px 0;line-height:1.45}
+.focusLesson li::marker{color:var(--gold);font-weight:700}
+.tour .personalContext,.tour .personalHint,.tour .tourReview,.tour .methodSources[open]{background:var(--bg3);padding:12px;border-radius:var(--panel-radius);color:var(--text)}
+.tour .personalHint{padding-block:0}
+.tour .personalHint summary,.tour .tourReview b{color:var(--gold)}
+.tour .methodSources summary,.ascentDemo summary{min-height:44px;line-height:1.45;padding-block:12px}
+.tour .methodSources{padding-block:0}
+.tour .tourReview .pathChips button{text-wrap:balance;white-space:normal}
+.trialXP div{background:var(--lead-field)}
+.trialXP b{color:var(--lead-key)}
+#journey header{gap:8px;flex-wrap:wrap}
+#journey button{min-height:44px}
+#journey h2{font-size:clamp(19px,5.5vw,23px)}
+#journey p{color:var(--lead-muted)}
+#journey progress{appearance:none;background:var(--lead-line);border:0;border-radius:6px;overflow:hidden}
+#journey progress::-webkit-progress-bar{background:var(--lead-line)}
+#journey progress::-webkit-progress-value{background:var(--lead-action)}
+#journey progress::-moz-progress-bar{background:var(--lead-action)}
+:root[data-skin] #journey #journeyNext,:root[data-skin] #welcomeBack #backContinue{background:var(--lead-action);border-color:var(--lead-action);color:white;box-shadow:none}
+#welcomeBack>div button{flex:1 1 140px}
+#welcomeBack #backTour{background:var(--lead-field)}
+#welcomeBack button:focus-visible,#journey button:focus-visible{outline-color:var(--lead-action)}
+/* El indicador del ensayo usa dos bordes para destacar sobre tarjetas claras y oscuras. */
+#practiceCoach{border:1px solid var(--lead-edge);border-top:none;border-radius:0 0 var(--panel-radius) var(--panel-radius);overflow-wrap:anywhere}
+#practiceCoach #pcHelp{border-top:1px solid var(--lead-line);margin-top:6px}
+#practiceCoach .pcTop{justify-content:space-between}
+#pcStep{flex-wrap:wrap}
+/* Identity 30: el reto acompaña a la misión sin competir con ella. */
+:root[data-skin] .challengeCard{background:var(--bg3);background:color-mix(in srgb,var(--bg2),var(--lead) 6%);border-color:var(--border2);padding:14px}
+.challengeIntro #challengeOpen,.challengeTop #challengeOpen{background:var(--lead);color:var(--lead-text);border:1px solid var(--lead-line);border-radius:12px;min-height:44px;padding:9px 14px;font-weight:650}
+.challengeIntro #challengeOpen{flex:1 1 140px}
+.challengeCard .challengeKicker{font-size:11px;letter-spacing:.065em}
+.challengeCard .challengeTop{gap:6px}
+.challengeTop+h2{font-variant-numeric:tabular-nums}
+.challengeCard .challengeDay{font-size:12px;line-height:1;background:var(--bg2);color:var(--muted);opacity:1}
+.challengeCard .challengeDay.hit{background:var(--gold);color:var(--on-key);border-color:var(--gold)}
+.challengeCard .challengeDay.current{border:2px solid var(--gold);color:var(--text);font-weight:700}
+.challengeCard .challengeDay.past{border-style:dashed}
+.challengeTrack{background:var(--chart-track)}
+.challengeTrack i{background:var(--gold)}
+.challengeSheet .ascentTitle strong{font-size:clamp(18px,5vw,23px)}
+.challengeSheet .ascentAwards>div{line-height:1.4;font-size:13px;overflow-wrap:anywhere;padding:13px 6px;color:var(--muted);border-radius:var(--panel-radius)}
+.challengeSheet .ascentAwards .won{background:var(--lead);color:var(--lead-text);border-color:var(--lead-line)}
+.challengeSheet .ascentAwards .won b{color:var(--lead-key)}
+.challengeSheet #challengeDate{width:100%;min-width:0;min-height:48px;color:var(--text);background:var(--bg3)}
+.challengeSheet #ascentResult{padding:12px;background:var(--bg3);border-radius:var(--panel-radius)}
+#ascentResult canvas{margin:0 auto;border:1px solid var(--border2)}
+[data-layout=compact] :is(.firstWelcome,.ascentDemo,.tourAdvice,.trialBox,.challengeSheet .ascentTitle),:root[data-layout=compact] .challengeCard{padding:10px;margin-block:7px}
+[data-layout=compact] .tourOptions{gap:5px}
+@media(max-width:380px){
+ .challengeSheet .ascentAwards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .challengeCard .challengeGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .ascentTitle img,.firstWelcome img{width:40px;height:40px}
+ .firstWelcome,.challengeSheet .ascentTitle,.ascentTitle{gap:10px}
+ .trialXP{gap:6px}.trialXP div{padding:9px}
+}
+
+#realCheck{max-width:26rem;overflow-wrap:anywhere}
+#realCheck::backdrop{background:rgba(0,0,0,.68)}
+#realAction,.realHint{background:var(--lead);color:var(--lead-text);padding:12px 14px;border-radius:var(--panel-radius);font:600 15px/1.45 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+#realAction{max-height:23dvh;overflow:auto}
+#realCheck button{min-height:48px;white-space:normal;height:auto;line-height:1.4}
+#realCheck #realYes{color:var(--text);border:1px solid var(--border3);margin-bottom:0}
+#realCheck #realWhy{line-height:1.5;font-size:15px}
+#journey .realStep{font-weight:650;color:var(--lead-text);margin-top:10px}
 </style></head>
-<body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./icons/identity-nidea-192.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script>
+<body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="data:image/png;base64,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" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script>
 <div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
 <div class="dash-overlay" id="dash-overlay" aria-hidden="true">
@@ -1451,8 +1669,13 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
-    <div class="title brandIdentity"><img src="./icons/identity-nidea-192.png" width="34" height="34" alt=""><span>Identity <small class="byNidea">by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Beta pública 3.8 · GitHub</div>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+      <defs><filter id="brandInk" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feColorMatrix id="brandTone" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+      </filter></defs>
+    </svg>
+    <div class="title brandIdentity"><img class="brandMark" src="data:image/png;base64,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" width="34" height="34" alt=""><span>Identity <small class="byNidea">by nidea</small></span></div>
+    <div class="subtitle">Convertite en quien querés ser · Beta pública 3.9 · GitHub</div>
   </div>
   <div class="date-badge" id="date-badge"></div>
   <div class="headerTools">
@@ -1461,7 +1684,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <button class="rules-btn" id="rules-btn" aria-label="Guía y reglas" aria-expanded="false" aria-controls="rules-panel" data-go="cmd2"><span class="rb-ic" aria-hidden="true">✦</span> Guía<span class="fullGuide"> y reglas</span></button>
   </div>
 </div>
-<div class="betaBar"><button id="profileBtn" data-go="cmd3">Perfiles</button><button data-go="cmd4">Gestionar</button><button id="newsLaunch" type="button" aria-haspopup="dialog">Novedades</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
+<div class="betaBar"><button id="profileBtn" data-go="cmd3">Perfiles</button><button data-go="cmd4"><span aria-hidden="true">⚙ </span>Gestionar</button><button id="newsLaunch" type="button" aria-haspopup="dialog">Novedades</button><button id="quickCreate">＋ Objetivo</button></div><div class="tabbar" role="tablist" aria-label="Secciones">
   <button type="button" role="tab" id="tb-home" data-tab="home" aria-selected="true" aria-controls="tab-home">Inicio</button>
   <button type="button" role="tab" id="tb-roadmap" data-tab="roadmap" aria-selected="false" aria-controls="tab-roadmap" tabindex="-1">Road map</button>
   <button type="button" role="tab" id="tb-habits" data-tab="habits" aria-selected="false" aria-controls="tab-habits" tabindex="-1">Hábitos</button>
@@ -1507,10 +1730,10 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
     <div><b>2 · Elegí adónde querés llegar</b><small>En Road map → ＋ Objetivo, escribí qué querés lograr y cómo vas a reconocerlo. Por ejemplo, dar tu primera clase de inglés.</small></div>
     <div><b>3 · Definí qué va a demostrar tu avance</b><small>Tocá ＋ Primer hito. Podés empezar por «Tener lista una clase de prueba». Dividí el trabajo en misiones, como preparar una actividad y ensayarla.</small></div>
     <div><b>4 · Elegí cómo sostener el cambio</b><small>En ese objetivo, tocá ＋ Hábito o vinculá uno que todavía no tenga objetivo. Por ejemplo, practicar la explicación 15 minutos tres veces por semana. Registrá cada práctica y marcá el hito cuando la clase esté lista.</small></div>
-    <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
+    <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará ocho semanas de XP e hitos y abrí Días de actividad para ver tus registros. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" data-go="cmd5">Mis identidades</button><button class="gd-btn" data-go="cmd6">Abrir Road map</button><button class="gd-btn" data-go="cmd7">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Beta pública 3.8</div>
+  <div class="gd-h2">Guía rápida · Beta pública 3.9</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -1569,7 +1792,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
   <p>En <b>Elegir mis colores</b> podés cambiar el fondo, el acento y cada identidad. Las señales de calidad y alerta mantienen sus propios colores. La app ajusta el contraste. Tocá <b>Guardar estilo</b> para este perfil o <b>Cancelar</b> para descartar la prueba.</p>
   <p>Para restablecer todo, tocá <b>Volver al diseño original</b> y guardá.</p></div></details>
   <details class="gd-sec"><summary>Editar, duplicar y organizar hábitos</summary><div class="gd-body">
-  <p><b>Gestionar</b> abre Identidades. A la derecha están Hábitos, Hitos y Objetivos. En Identidades, tocá un nombre para editarlo y guardá los cambios. El signo − permite quitar una identidad sin actividad. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>Para los hábitos también podés entrar desde Ajustes → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
+  <p><b>Gestionar</b> abre Identidades. Desde ahí también podés abrir Hábitos, Hitos, Objetivos y Ajustes. En Ajustes podés cambiar la apariencia, organizar Inicio y configurar descansos, rutina y XP. En Identidades, tocá un nombre para editarlo y guardá los cambios. El signo − permite quitar una identidad sin actividad. En Objetivos, tocá el nombre para editarlo o Hitos para ver sus pasos. En Hitos, filtrá por objetivo y tocá un hito para cambiar su prioridad, requisitos o misiones. Guardar y Volver te devuelven a la lista.</p><p>También podés abrir Hábitos → Gestionar hábitos. Buscá por nombre. Tocá el nombre de un hábito activo para ver el registro o <b>Editar</b> para modificarlo. Duplicar crea una copia sin historial.</p>
   <p>Al cambiar la frecuencia o los días de descanso, elegí desde hoy o desde el próximo lunes. Los días anteriores mantienen su regla. En los hábitos de rutina, desmarcá la frecuencia automática para elegirla a mano.</p>
   <p>El menú <b>Descansos y XP</b> reúne esos ajustes. Volver conserva tu búsqueda. La app recuerda la última pestaña del perfil.</p></div></details>
   <details class="gd-sec"><summary>Archivar, eliminar y recuperar</summary><div class="gd-body">
@@ -1593,7 +1816,7 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <details class="gd-sec" id="gd-app"><summary>Acceso desde el celular</summary><div class="gd-body">Abrí la beta en tu navegador habitual y elegí Agregar a la pantalla de inicio en su menú. Necesitás internet para abrirla. Usá el mismo navegador para volver a ver tus datos.</div></details>
   
   <details class="gd-sec" id="gd-rut"><summary><span class="gd-ic">💪</span>Mi rutina del día</summary><div class="gd-body">
-    Armá tu rutina en Inicio › <b>Tu rutina</b> o en Ajustes › Mi rutina. Podés configurar tus sesiones de pesas por día y tu plan de comidas, todo editable. Cada día la tarjeta te muestra qué toca; marcás ejercicios y comidas, anotás el peso que usás y mirás tu progreso.<br><br>
+    Armá tu rutina en Inicio › <b>Tu rutina</b> o en Gestionar › Ajustes › Mi rutina. Podés configurar tus sesiones de pesas por día y tu plan de comidas, todo editable. Cada día la tarjeta te muestra qué toca; marcás ejercicios y comidas, anotás el peso que usás y mirás tu progreso.<br><br>
     Completar todos los ejercicios cuenta como una sesión de <i>Entrenar</i>; marcar al menos 2/3 de las comidas cuenta como <i>Plan de alimentación</i>.
   </div></details>
   <details class="gd-sec" id="gd-sport"><summary><span class="gd-ic">🏐</span>Tu deporte</summary><div class="gd-body">
@@ -1639,7 +1862,6 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 <div class="tabpanel" id="tab-home" role="tabpanel" aria-labelledby="tb-home"></div>
 <div class="tabpanel" id="tab-roadmap" role="tabpanel" aria-labelledby="tb-roadmap" hidden></div>
 <div class="tabpanel" id="tab-habits" role="tabpanel" aria-labelledby="tb-habits" hidden>
-<div class="hab-btns"><button type="button" class="hab-open" id="hab-open">Gestionar hábitos ›<small>Editar, archivar o eliminar</small></button><button type="button" class="hab-open" id="rest-open">Descanso y recuperación ›<small>Domingos libres, pausas y retomar</small></button></div>
 <div class="rest-banner" id="rest-banner" hidden></div>
 <div class="identity-grid" id="identity-grid"></div>
 <div class="id-hint" id="hab-audit" role="status"></div>
@@ -1653,7 +1875,9 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
   <div class="daily-pb"><div class="daily-pf" id="daily-pf" style="width:0%"></div></div>
 </div>
 
-<div class="debt-panel" id="debt-panel"></div>
+<div class="hab-btns"><button type="button" class="hab-open" id="rest-open">Descanso y recuperación ›<small>Domingos libres, pausas y retomar</small></button><button type="button" class="hab-open" id="hab-open">Gestionar hábitos ›<small>Editar, archivar o eliminar</small></button></div>
+<details class="habitFold"><summary id="penaltyLabel">Penalidades</summary><div class="debt-panel" id="debt-panel"></div></details>
+<details class="habitFold"><summary>Tu rutina</summary><div id="routineToday"></div></details>
 
 <div id="habits-container"></div>
 </div>
@@ -1689,4 +1913,12 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
  <div id="returnMethod"></div><button id="introTutorial" type="button" class="ns-btn">Practicar con el tutorial</button><button id="introFocus" type="button" class="ed-add">Retomar con una acción</button><button id="introDismiss" type="button" class="ed-add">Ahora no, ir a Inicio</button>
 </dialog>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
-<script src="./app.js?v=380"></script><script src="./update.js" data-build="39" data-channel="beta"></script></body></html>
+<dialog id="realCheck" class="productDialog" aria-labelledby="realTitle" aria-describedby="realAction realWhy">
+ <div class="productKicker">GUÍA · REGISTRO REAL</div>
+ <h2 id="realTitle">¿Ya lo hiciste?</h2>
+ <p id="realAction"></p>
+ <p id="realWhy">Marcá solo lo que hiciste de verdad. Convertirte en quien querés ser empieza con una acción real.</p>
+ <button type="button" id="realLater" class="ns-btn" autofocus>Ok, no lo hice. Ahora lo hago</button>
+ <button type="button" id="realYes" class="ed-add">Sí, lo hice. No me retes</button>
+</dialog>
+<script src="./app.js?v=390d"></script><script src="./update.js" data-build="41" data-channel="beta"></script></body></html>
