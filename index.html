@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.34 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.35 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -997,6 +997,21 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .focusRow{display:flex;align-items:center;gap:14px;background:none;width:100%;text-align:left;color:var(--text);border:0;border-bottom:1px solid var(--border2);padding:17px 0;cursor:pointer;font:500 17px/1.4 Inter,sans-serif;overflow-wrap:anywhere}
 .focusRow small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .focusCheck{flex:none;border:1.5px solid var(--muted);display:grid;place-items:center;width:25px;height:25px;border-radius:50%}
+#rankNotice.lmWin{width:min(322px,92vw);box-sizing:border-box;padding:12px 16px;text-align:left;box-shadow:0 8px 26px #0002}
+.lmRise{display:flex;align-items:center;gap:14px;font:500 13px/1.35 system-ui,sans-serif}
+.lmRise+.lmRise{margin-top:8px}
+.lmRise small,.lmRise span,#rankNotice.lmWin footer{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.lmRise strong{display:block;color:var(--rise);font:600 21px/1.3 Georgia,serif}
+.lmRiseIcon{position:relative;color:var(--rise);flex:none}
+.lmRiseIcon .lmMark{width:56px;margin:0}
+#rankNotice.lmWin footer:not(:empty){margin-top:8px;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+ .lmRiseIcon{animation:lmAscend .8s cubic-bezier(.2,.72,.25,1)}
+ .lmRiseIcon:after{content:'';position:absolute;inset:4px 0 auto;height:56px;border-radius:50%;border:1px solid currentColor;animation:lmRipple 1.35s ease-out both}
+ .lmRise strong{animation:lmAscend .68s .14s ease-out both}
+ @keyframes lmAscend{from{opacity:0;transform:translateY(6px) scale(.91)}to{opacity:1;transform:none}}
+ @keyframes lmRipple{from{opacity:.55;transform:scale(.55)}to{opacity:0;transform:scale(1.34)}}
+}
 #rankNotice{position:fixed;top:calc(env(safe-area-inset-top) + 20px);left:50%;transform:translateX(-50%);border:1px solid var(--border3);color:var(--text);background:var(--bg3);border-radius:16px;padding:15px 22px;z-index:11000;pointer-events:none;max-width:92%;width:max-content;text-align:center}
 @media(prefers-reduced-motion:no-preference){#rankNotice:not([hidden]){animation:rankRise .48s ease-out}@keyframes rankRise{from{transform:translate(-50%,12px) scale(.94);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}}
 .focusHead{position:sticky;top:0;background:var(--bg);z-index:2;padding-top:calc(10px + env(safe-area-inset-top))}
@@ -1750,10 +1765,10 @@ body.inFocus>#sectionXP{display:none}
   <div class="t-rank" id="t-rank"></div>
 </div>
 
-<div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
+<div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.34</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.35</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1793,7 +1808,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.34</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.35</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -2143,9 +2158,45 @@ function rewardPanel(){
  return `<button data-emblem="${x}" ${rewardXP()<amount?'disabled':''} aria-label="Avatar ${x} · ${amount} XP">${x}<small>${i===0?'Original':amount?amount+' XP':'Libre'}</small></button>`
  }).join('')}</div></details>`
 }
+// Una acción puede completar un hábito, su hito y su objetivo en el mismo turno.
+let lmPending=false
+const lmSeen=new Map()
+function lmWatch(){
+ if(lmPending||failed||document.readyState==='loading')return
+ const read=xpReader(),before=new Map(activeKeys().map(k=>[k,getRank(read(k).total,ID_RANKS)]))
+ lmPending=true
+ queueMicrotask(()=>{
+  lmPending=false
+  if(failed)return
+  const after=xpReader(),rows=[]
+  for(const k of activeKeys()){
+   const prev=before.get(k),v=after(k),next=getRank(v.total,ID_RANKS)
+   if(!prev||next.m<=prev.m||next.m<=(lmSeen.get(k)||0))continue
+   lmSeen.set(k,next.m)
+   rows.push(lmPromotion(k,prev,next,v))
+  }
+  if(rows.length)lmShow(rows)
+ })
+}
+function lmPromotion(k,prev,next,v){
+ return `<div class="lmRise" style="--rise:var(--${k}-text)">
+ <div class="lmRiseIcon">${markSVG(markName(k),markStage(v.total),v.d,v.p)}</div>
+ <div><small>Nuevo rango · ${esc(ID_CFG[k].label)}</small><strong>${next.n}</strong><span>Desde ${prev.n} · ${v.total} XP</span></div></div>`
+}
+function lmShow(rows){
+ const el=document.getElementById('rankNotice')
+ const note=el.hidden?'':el.classList.contains('lmWin')?el.querySelector('footer')?.textContent:el.textContent
+ clearTimeout(el.timer)
+ el.classList.add('lmWin')
+ el.innerHTML=rows.join('')+'<footer></footer>'
+ el.querySelector('footer').textContent=note||''
+ el.hidden=false
+ el.timer=setTimeout(()=>{el.hidden=true;el.classList.remove('lmWin');el.replaceChildren()},3800+900*(rows.length-1))
+}
 function levelNotice(label){
  if(inFocus||failed)return
  const el=document.getElementById('rankNotice')
+ if(el.classList.contains('lmWin')){el.querySelector('footer').textContent='✦  '+label;return}
  el.textContent='✦  '+label;el.hidden=false
  clearTimeout(el.timer);el.timer=setTimeout(()=>el.hidden=true,2500)
 }
@@ -2277,7 +2328,7 @@ function logDay(id,ds=today()){
  if(amt&&!clear&&(!amt.value||!amt.checkValidity())){amt.required=true;amt.reportValidity();return}
  const on=!clear&&(!amt||+amt.value>=m.target)
  if(!done&&on&&isLocked(id))return showToast(h.name,0,'Saldá una penalidad para continuar')
- const prev=JSON.stringify([D,PSTATE]),oldRankXP=habitXP(h)
+ lmWatch();const prev=JSON.stringify([D,PSTATE]),oldRankXP=habitXP(h)
  d.entries??={}
  if(clear)delete d.entries[ds];else d.entries[ds]={amount:amt?+amt.value:null,note:q('#note').value.trim(),target:m.target||0}
  d.hist=d.hist.filter(x=>x!==ds)
@@ -2700,7 +2751,7 @@ function toggle(id){
 function applyQuality(id,qualityId){
   const td=today(),d=D[id],h=HABITS.find(x=>x.id===id);
   if(isLocked(id))return;
-  const oldRankXP=habitXP(h);
+  lmWatch();const oldRankXP=habitXP(h);
   if(!d.hist.includes(td)){
     d.hist.push(td);d.completedAt=Date.now();
     // sin recorte de 150 días: el dashboard necesita todo el historial
@@ -3972,13 +4023,13 @@ function rmTotalPct(){return wpct(activeMs());}
 function rmToggleDone(id){
   const t=PTASK[id],k=planKey(t);
   if(summerStep(t)&&rmStatus(t)==='lock')return false
-  if(PSTATE.done[k])delete PSTATE.done[k];else PSTATE.done[k]={d:today(),t:Date.now()};
+  lmWatch();if(PSTATE.done[k])delete PSTATE.done[k];else PSTATE.done[k]={d:today(),t:Date.now()};
   savePlan();
 }
 function rmCountAdd(id,delta){
   const t=PTASK[id],hid=habOfMs(t),a=PSTATE.count[id]||(PSTATE.count[id]=[]);
   if(delta>0&&hid&&isLocked(hid)&&!D[hid].hist.includes(today())){showToast(HABITS.find(x=>x.id===hid).name,0,'🔒 Bloqueado: saldá una penalidad para seguir');return false;}
-  if(delta>0&&a.length<t.count)a.push(today());else if(delta<0&&a.length)a.pop();
+  lmWatch();if(delta>0&&a.length<t.count)a.push(today());else if(delta<0&&a.length)a.pop();
   savePlan();
   if(hid)habSyncFromChain(hid);
   return true;
@@ -4414,7 +4465,7 @@ function rmRenderSheet(){
       <button class="ns-btn ghost" id="ns-edit" style="margin-top:10px">Editar hito</button>`;
     sheet.querySelector('#ns-edit').onclick=()=>rmOpenEdMs(t.id);
     sheet.querySelector('#ns-evid').oninput=e=>{const v=e.target.value.trim();if(v)PSTATE.ev[t.id]=v;else delete PSTATE.ev[t.id];savePlan();};
-    sheet.querySelectorAll('[data-mis]').forEach(b=>b.onclick=()=>{const id=b.dataset.mis;if(PSTATE.mis[id])delete PSTATE.mis[id];else PSTATE.mis[id]=today();savePlan();rmRefresh();});
+    sheet.querySelectorAll('[data-mis]').forEach(b=>b.onclick=()=>{lmWatch();const id=b.dataset.mis;if(PSTATE.mis[id])delete PSTATE.mis[id];else PSTATE.mis[id]=today();savePlan();rmRefresh();});
   }
   sheet.querySelector('#ns-close').onclick=rmHide;
   sheet.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
@@ -4836,7 +4887,7 @@ function openRecovery(){
   q('#recEdit').onclick=edit
   q('#recApply').onclick=()=>{
    if(today()!==td||snapshot!==recoveryState()){q('#recMsg').textContent='El día o los registros cambiaron. Volvé a abrir la recuperación.';return}
-   try{recoveryCommit(result)}catch{q('#recMsg').textContent='No se pudo guardar. Revisá el espacio disponible.';return}
+   lmWatch();try{recoveryCommit(result)}catch{q('#recMsg').textContent='No se pudo guardar. Revisá el espacio disponible.';return}
    const after=recoveryState()
    const a=betaPanel('Listo para retomar',`<p class="ns-desc">Tus registros están al día para las fechas elegidas. Podés terminar las pausas desde Hábitos → Descanso y recuperación.</p><button id="recFocus" class="ns-btn">Ver hábitos de hoy</button><button id="recUndo" class="ed-add">Deshacer estos cambios</button><p class="ns-note" id="recUndoNote">Podés deshacer antes de salir de esta pantalla.</p>`)
    a('#recFocus').onclick=()=>{rmHide();openFocus();focusPane='hab';drawFocus()}
@@ -6390,7 +6441,7 @@ function openCommitment(x){
   if(old.k==='h')return logDay(old.id)
   const m=plResolve(old)
   if(!m||m.done||rmStatus(PTASK[m.hid])!=='avail')return rmOpenSheet(m?.hid)
-  PSTATE.mis[old.id]=today();savePlan();rmHide();rmRefresh()
+  lmWatch();PSTATE.mis[old.id]=today();savePlan();rmHide();rmRefresh()
  }
 }
 function dayStamp(){
@@ -7117,6 +7168,7 @@ function habSyncFromChain(hid){
   if(reps&&!done){habMark(hid);habSyncToChain(hid,true);}else if(!reps&&done)habUnmark(hid);
 }
 function habSyncToChain(hid,on,td=today(),draft=false){
+  if(on&&!draft)lmWatch()
   const ch=habChain(hid);if(!ch)return;
   if(on){
     habRoots(hid).forEach(r=>{
@@ -7685,6 +7737,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10834" data-build="10834" data-channel="lambda"></script>
+<script src="./update.js?v=10835" data-build="10835" data-channel="lambda"></script>
 </body>
 </html>
