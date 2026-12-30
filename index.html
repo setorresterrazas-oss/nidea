@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.35 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.36 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -997,6 +997,19 @@ body.inFocus>:is(.header,.betaBar,.tabbar,.tabpanel,.backup,.rules-panel){displa
 .focusRow{display:flex;align-items:center;gap:14px;background:none;width:100%;text-align:left;color:var(--text);border:0;border-bottom:1px solid var(--border2);padding:17px 0;cursor:pointer;font:500 17px/1.4 Inter,sans-serif;overflow-wrap:anywhere}
 .focusRow small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .focusCheck{flex:none;border:1.5px solid var(--muted);display:grid;place-items:center;width:25px;height:25px;border-radius:50%}
+.lmRoad{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;padding:10px 12px;margin:10px 0 14px;border:1px solid var(--border);border-radius:14px;background:var(--bg2);color:var(--text);font:500 13px/1.45 system-ui,sans-serif}
+button.lmRoad{cursor:pointer}
+.lmRoad .lmMark{color:var(--route);margin:0;width:46px}
+.lmRoad>span:first-of-type{flex:1;min-width:0;overflow-wrap:anywhere}
+.lmRoad b,.lmRoad small{display:block}
+.lmRoad b{color:var(--route);font-size:14px}
+.lmRoad small,.lmRouteLabel{color:var(--muted);font-size:12px}
+.lmRouteLabel{overflow-wrap:anywhere;text-align:left;line-height:1.3}
+.lmRoad>span[aria-hidden]{font-size:21px;color:var(--route)}
+.rm-node .lmCredit{display:table;padding:1px 3px;margin:1px auto;background:var(--bg2);position:relative;color:var(--muted);font:600 11px/1.2 system-ui,sans-serif;overflow-wrap:anywhere;max-width:100%;border-radius:4px}
+.rm-node.done .lmCredit{color:var(--route)}
+.rm-wrap .rm-goal .lmFinish{color:var(--route);font:600 12px/1.4 system-ui,sans-serif;letter-spacing:0;display:block;margin-top:5px}
+.rm-wrap .rm-lbl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-height:3.75em;overflow-wrap:anywhere}
 #rankNotice.lmWin{width:min(322px,92vw);box-sizing:border-box;padding:12px 16px;text-align:left;box-shadow:0 8px 26px #0002}
 .lmRise{display:flex;align-items:center;gap:14px;font:500 13px/1.35 system-ui,sans-serif}
 .lmRise+.lmRise{margin-top:8px}
@@ -1768,7 +1781,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.35</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.36</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1808,7 +1821,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.35</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.36</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -4177,7 +4190,36 @@ function wireSupport(host,g){
   saveGoals();renderRoadmap()
  })
 }
+// Solo se leen los eventos ya contabilizados por xpSync, sin generar recompensas.
+function lmRoadTotals(){
+ const totals=new Map(),td=today()
+ for(const e of Object.values(PSTATE.xp)){
+  if(e.d&&e.d>td)continue
+  if(!totals.has(e.g))totals.set(e.g,new Map())
+  const row=totals.get(e.g)
+  row.set(e.k,(row.get(e.k)||0)+xpAmt(e))
+ }
+ return a=>totals.get(a.id)?.get(a.k)||0
+}
+function lmRoadCredit(a,t){
+ if(t?.linked)return 'Compartido'
+ if(t?.locked)return 'Previo'
+ const e=PSTATE.xp[t?'ms:'+t.id:'goal:'+a.id]
+ if(e&&e.g===a.id&&e.k===a.k&&(!e.d||e.d<=today()))return '✓ '+xpAmt(e)+' XP'
+ return '+'+xpAmt(t?{t:'ms',w:t.w}:{t:'goal'})+' XP'
+}
+function lmRoadIdentity(a,earned,t=null){
+ const k=a.k,v=xpReader()(k),rank=getRank(v.total,ID_RANKS).n
+ const next=lmAwards[lmCount(v.p)],left=next-v.p
+ const text=t?(t.linked?'Hito compartido. Los XP del hito se cuentan una sola vez en el objetivo original.':t.locked?'Hito previo al plan, sin XP adicionales.':
+  (rmIsDone(t)?'Hito completado · ':'Al completar este hito · ')+lmRoadCredit(a,t)):
+  (next?'Próxima insignia a '+left+' XP de progreso':'Tres insignias conseguidas')
+ const inner=`${markSVG(markName(k),markStage(v.total),v.d,v.p)}<span><b>${esc(ID_CFG[k].label)} · ${rank}</b><span>${earned} Progress XP de este objetivo</span><small>${text}</small></span>`
+ const attr=`class="lmRoad" style="--route:var(--${k}-text)"`
+ return t?`<div ${attr}>${inner}</div>`:`<button type="button" id="lmRoadOpen" ${attr}>${inner}<span aria-hidden="true">›</span></button>`
+}
 function renderRoadmap(){
+  const earned=lmRoadTotals()
   syncXPStrip('roadmap')
   const host=document.getElementById('tab-roadmap');
   const goals=activeGoals();
@@ -4210,7 +4252,7 @@ function renderRoadmap(){
       ${chips(completed,'Objetivos completados')}
     </details>`:''}</div></section>`;
   function chips(rows,title){
-    return `<div class="rm-chips" role="group" aria-label="${title}">${rows.map(x=>{const p=rmAreaProg(x.id);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}</div>`;
+    return `<div class="rm-chips" role="group" aria-label="${title}">${rows.map(x=>{const p=rmAreaProg(x.id);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="lmRouteLabel">${esc(ID_CFG[x.k].label)} · ${earned(x)} Progress XP</span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}</div>`;
   }
   let body='';
   if(!a){
@@ -4222,11 +4264,12 @@ function renderRoadmap(){
     <div class="rm-bar ${a.k}"><i style="width:${ap.pct}%"></i></div>
     ${dl?`<div class="rm-sum" style="margin-top:-6px"><span class="${dl.late?'':''}" style="${dl.late?'color:var(--down)':''}">${dl.txt}</span><span>Prioridad ${['','alta','media','baja'][a.prio]}</span></div>`:''}
     ${a.goal?`<p class="mapTarget">Meta · ${esc(a.goal)}</p>`:''}
+    ${lmRoadIdentity(a,earned(a))}
     ${parallelRoad(a)}
     ${summerSteps(a)}
     <div class="rm-actions"><button type="button" id="rm-newms">${a.ms.length?'＋ Hito':'＋ Primer hito'}</button><button type="button" id="rm-editgoal">Editar objetivo</button></div>
     ${a.ms.length?`<div class="rm-wrap ${a.k}" id="rm-graph"></div>
-    <p class="rm-legend">Tocá un hito para ver sus misiones y registrar el resultado. ▶ indica que ya podés avanzar.</p>`
+    <p class="rm-legend">Cada hito muestra sus Progress XP. + indica puntos por ganar y ✓ los ya sumados. La meta da un bono aparte. Tocá un hito para ver sus misiones.</p>`
     :`<div class="rm-empty">¿Qué resultado concreto te indicaría que avanzaste? Tocá ＋ Primer hito.</div>`}`;
   }
   const archHTML=arch.length?`<div class="rm-arch"><button type="button" id="rm-archtg" aria-expanded="${rmShowArch}">Archivados (${arch.length}) ${rmShowArch?'▴':'▾'}</button>${rmShowArch?arch.map(g=>`<button type="button" class="row" data-arch="${esc(g.id)}"><span>${esc(g.name)}</span><small>${rmAreaProg(g.id).pct}%</small></button>`).join(''):''}</div>`:'';
@@ -4234,7 +4277,7 @@ function renderRoadmap(){
   host.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.route))
   const peer=host.querySelector('#parallelRoad')
   if(peer)peer.onclick=()=>{const {finance,imports}=financePair(GSTATE);const other=a===finance?imports:finance;if(other)goRoadmap(other.id)}
-  if(a)wireSupport(host,a)
+  if(a){wireSupport(host,a);host.querySelector('#lmRoadOpen').onclick=()=>openDash(a.k)}
   wireHabCard(host);
   host.querySelectorAll('.rm-chip[data-area]').forEach(b=>b.onclick=()=>{rmPick(rmArea===b.dataset.area?'':b.dataset.area);renderRoadmap();});
   host.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.open));
@@ -4271,6 +4314,7 @@ function rmDrawGraph(){
   host.style.overflowX=W>vw?'auto':'hidden';host.style.overflowY='hidden';
   const cs=K>=5?38:44,TY=K>=5?120:126,Y0=64,nodeW=Math.max(40,Math.min(84,Math.floor(W/(K+1))-2));
   host.style.setProperty('--cs',cs+'px');
+  host.style.setProperty('--route','var(--'+a.k+'-text)');
   const x={};const lv=Object.keys(rows).map(Number).sort((p,q)=>p-q);
   const mean=(ids,def)=>ids.length?ids.reduce((s,id)=>s+(x[id]!==undefined?x[id]:W/2),0)/ids.length:def;
   lv.forEach(tr=>rows[tr].forEach((t,i)=>{x[t.id]=W*(i+1)/(rows[tr].length+1);}));
@@ -4283,15 +4327,18 @@ function rmDrawGraph(){
       r.sort((p,q)=>p._bc-q._bc);r.forEach((t,i)=>{x[t.id]=W*(i+1)/(r.length+1);});});
   }
   tasks.forEach(t=>{delete t._bc;});
-  const top=t=>Y0+(tierOf[t.id]-1)*TY, out=t=>top(t)+cs+32;
-  const gy=Y0+(gTier-1)*TY+4,H=gy+108;
+  const height=t=>cs+28+(t.count?14:0)+Math.min(3,Math.ceil((String(t.label).length||1)*6/(nodeW-6)))*14
+  const yRows=[0,Y0]
+  for(const l of lv)yRows[l+1]=yRows[l]+Math.max(TY,...rows[l].map(t=>height(t)+30))
+  const top=t=>yRows[tierOf[t.id]],out=t=>top(t)+height(t);
+  const gy=yRows[gTier]+4,H=gy+108;
   host.style.height=H+'px';
   let svg=`<svg width="${W}" height="${H}" aria-hidden="true"><defs>
-    <marker id="rmah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--gold)"/></marker>
+    <marker id="rmah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--route)"/></marker>
     <marker id="rmad" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--muted2)"/></marker></defs>`;
   const edge=(x1,y1,x2,y2,on)=>{
     const m=(y1+y2)/2;
-    svg+=`<path d="M${x1.toFixed(1)},${y1} C${x1.toFixed(1)},${m} ${x2.toFixed(1)},${m} ${x2.toFixed(1)},${y2}" fill="none" stroke="${on?'var(--gold)':'var(--muted2)'}" stroke-width="${on?2.4:1.6}" ${on?'':'stroke-dasharray="4 4"'} marker-end="url(#${on?'rmah':'rmad'})"/>`;
+    svg+=`<path d="M${x1.toFixed(1)},${y1} C${x1.toFixed(1)},${m} ${x2.toFixed(1)},${m} ${x2.toFixed(1)},${y2}" fill="none" stroke="${on?'var(--route)':'var(--muted2)'}" stroke-width="${on?2.4:1.6}" ${on?'':'stroke-dasharray="4 4"'} marker-end="url(#${on?'rmah':'rmad'})"/>`;
   };
   tasks.forEach(t=>{
     const ps=inReq(t);
@@ -4308,10 +4355,10 @@ function rmDrawGraph(){
       ?`<span class="rm-med ring" style="--p:${Math.round(rmFrac(t)*100)}%"><span>${st==='done'?Q_SYM.good:n+'/'+t.count}</span>${st==='done'?'':'<i class="rm-qb">!?</i>'}</span>`
       :`<span class="rm-med">${st==='done'?(t.locked?'✓':Q_SYM[msQual(t)]):st==='avail'?'▶':'·'}</span>`;
     const aria=t.count?`${t.label}: ${n} de ${t.count}`:`${t.label}: ${stTxt[st]}`;
-    html+=`<button type="button" class="rm-node ${st}${t.count?' cnt':''}${st==='done'&&!t.locked?' q-'+msQual(t):''}" data-id="${esc(t.id)}" style="left:${x[t.id].toFixed(1)}px;top:${top(t)}px;width:${nodeW}px" aria-label="${esc(aria)}">${med}<span class="rm-lbl">${esc(t.label)}</span>${t.count?'<span class="rm-tag">hábito</span>':''}</button>`;
+    html+=`<button type="button" class="rm-node ${st}${t.count?' cnt':''}${st==='done'&&!t.locked?' q-'+msQual(t):''}" data-id="${esc(t.id)}" style="left:${x[t.id].toFixed(1)}px;top:${top(t)}px;width:${nodeW}px" aria-label="${esc(aria+' · '+lmRoadCredit(a,t))}">${med}<span class="rm-lbl">${esc(t.label)}</span>${t.count?'<span class="rm-tag">hábito</span>':''}<span class="lmCredit">${lmRoadCredit(a,t)}</span></button>`;
   });
   const reached=tasks.every(rmIsDone),ap=rmAreaProg(a.id),gl=a.goal||a.name;
-  html+=`<button type="button" class="rm-goal${reached?' ok':''}" style="top:${gy}px;left:${W/2}px;width:${Math.min(80*W/100,Math.max(220,vw*.8))}px" data-goal="1" aria-label="${esc('Meta: '+gl+'. '+ap.done+' de '+ap.total+' hitos')}">${reached?'!! ¡META!':'GOAL'}<small>${esc(gl)}</small></button>`;
+  html+=`<button type="button" class="rm-goal${reached?' ok':''}" style="top:${gy}px;left:${W/2}px;width:${Math.min(80*W/100,Math.max(220,vw*.8))}px" data-goal="1" aria-label="${esc('Meta: '+gl+'. '+ap.done+' de '+ap.total+' hitos · '+lmRoadCredit(a))}">${reached?'¡META!':'META'}<small>${esc(gl)}</small><span class="lmFinish">${lmRoadCredit(a)} · ${esc(ID_CFG[a.k].label)}</span></button>`;
   host.innerHTML=html;
   const goalButton=host.querySelector('.rm-goal')
   if(goalButton?.offsetHeight)host.style.height=(gy+goalButton.offsetHeight+18)+'px'
@@ -4400,7 +4447,8 @@ function rmRenderSheet(){
       <div class="dash-top"><div><div class="dash-kicker">META · ${esc(a.name.toUpperCase())}</div><div class="ns-title" id="ns-title">${esc(a.goal||a.name)}</div></div>
       <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
       ${a.ctx?`<p class="ns-desc">${esc(a.ctx)}</p>`:''}
-      <div class="ns-meta"><span class="ns-pill${reached?' ok':''}">${reached?'<span class="q-badge q-brilliant">!!</span> Meta alcanzada':ap.done+' de '+ap.total+' hitos'}</span><span class="ns-pill">${ap.pct}% del camino</span>${dl?`<span class="ns-pill${dl.late?' late':''}">${dl.txt}</span>`:''}<span class="ns-pill">Progress XP ${xpSum(e=>e.g===a.id)}</span></div>
+      <div class="ns-meta"><span class="ns-pill${reached?' ok':''}">${reached?'<span class="q-badge q-brilliant">!!</span> Meta alcanzada':ap.done+' de '+ap.total+' hitos'}</span><span class="ns-pill">${ap.pct}% del camino</span>${dl?`<span class="ns-pill${dl.late?' late':''}">${dl.txt}</span>`:''}</div>
+      <div class="ns-note"><b>${esc(ID_CFG[a.k].label)} · ${lmRoadTotals()(a)} Progress XP</b><br>Incluye hitos, misiones y bonos ya ganados.${L.length?'<br>Bono de meta · '+lmRoadCredit(a):''}</div>
       ${lw.length?`<div class="dash-h" style="margin-top:14px"><span>Hábitos que lo sostienen</span><span style="text-transform:none;letter-spacing:0">Discipline XP ${lw.reduce((s,x)=>s+x.w.pts,0)>=0?'+':''}${lw.reduce((s,x)=>s+x.w.pts,0)} esta semana</span></div>`+lw.map(x=>`<div class="ns-hist"><span>${esc(habitTitle(x.h))}</span><span>${x.w.n}/${x.w.of} esta semana</span></div>`).join(''):''}
       ${pend.length?`<div class="dash-h" style="margin-top:14px"><span>Lo que falta</span></div>`+pend.map(t=>`<button type="button" class="ns-req" data-open="${esc(t.id)}"><span class="ck"></span><span>${esc(t.title)}</span><small>${rmStatus(t)==='avail'?'disponible':'bloqueado'}</small></button>`).join(''):''}
       ${hist.length?`<div class="dash-h" style="margin-top:14px"><span>Historial de avances</span></div>`+hist.map(t=>`<div class="ns-hist"><span>${esc(t.title)}</span><span>${fmtShort(PSTATE.done[planKey(t)].d)}</span></div>`).join(''):''}
@@ -4437,7 +4485,6 @@ function rmRenderSheet(){
       (done&&!t.locked)?`<span class="ns-pill q"><span class="q-badge q-${msQual(t)}">${Q_SYM[msQual(t)]}</span> ${Q_LBL[msQual(t)]}</span>`:'',
       t.min?`<span class="ns-pill">~${t.min} min</span>`:'',
       t.w>1?`<span class="ns-pill">Peso ×${t.w}</span>`:'',
-      (!t.locked&&!t.linked)?`<span class="ns-pill">+${GSTATE.cfg.xp.milestone*t.w} XP</span>`:'',
       dl?`<span class="ns-pill${dl.late?' late':''}">${dl.txt}</span>`:'',
       `<span class="ns-pill ${priCls}">${pri}</span>`
     ].join('');
@@ -4457,6 +4504,7 @@ function rmRenderSheet(){
       <div class="lambdaLead"><div class="lambdaTag">${esc(a.name)} · ${esc(ID_CFG[a.k].label)}</div><div class="lambdaTitle">${esc(t.title)}</div>${t.desc?`<p class="ns-desc">${esc(t.desc)}</p>`:''}
       ${summerStep(t)&&GSTATE.cfg.summer27.ids[6]===t.id?'<p class="ns-note">Terminá este paso cuando hayas enviado o programado la invitación. Revisá los resultados cuando el piloto esté abierto.</p>':''}
       ${summerStep(t)&&GSTATE.cfg.summer27.ids[14]===t.id?'<p class="ns-note">Dá las clases de prueba agendadas y ofrecé continuidad. Registrá las respuestas, aunque todavía no haya ventas.</p>':''}
+      ${lmRoadIdentity(a,lmRoadTotals()(a),t)}
       <div class="ns-meta">${pills}</div>
       </div>${reqs}${mis}${notes}${summerPath(t)}
       <div class="dash-h" style="margin-top:14px"><span>Evidencia o resultado</span></div>
@@ -7737,6 +7785,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10835" data-build="10835" data-channel="lambda"></script>
+<script src="./update.js?v=10836" data-build="10836" data-channel="lambda"></script>
 </body>
 </html>
