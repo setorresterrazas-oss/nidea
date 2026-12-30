@@ -101,13 +101,15 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 3.9 · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 4.0 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
- <p>Esta copia no envía estadísticas de uso a nidea. El progreso queda en este navegador y no se sincroniza con el otro enlace de la beta. Para cambiar de enlace usá una copia cifrada.</p>
- <p><b>Vos decidís.</b> Solo se cifran los archivos .tg2. Si copiás o compartís un resumen, revisá su contenido y el destino. La app no envía opiniones automáticamente.</p>
+ <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
+ <button class="ed-add" id="usageToggle">${measurement.enabled()?'Desactivar':'Activar'} estadísticas de uso</button>
+ <p>Tu progreso queda en este navegador y no se sincroniza con el otro enlace. Para cambiar de enlace usá una copia cifrada.</p><p><b>Vos decidís.</b> Solo se cifran los archivos .tg2. Si copiás o compartís un resumen, revisá su contenido y el destino. La app no envía opiniones automáticamente.</p>
  <button class="ns-btn" id="copies">Copias cifradas</button><button class="ed-add" id="opinions">Opinar sobre la beta</button>
  <button class="ed-danger" id="erase">Borrar mis datos locales</button></div>`)
+ q('#usageToggle').onclick=()=>{measurement.choose(!measurement.enabled());privacyPanel()}
  q('#copies').onclick=backupPanel;q('#opinions').onclick=feedbackPanel;q('#erase').onclick=erasePanel
 }
 function erasePanel(){
@@ -137,7 +139,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 3.9 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 4.0 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -2351,7 +2353,12 @@ function rmShow(){
     c.focus({preventScroll:true})
   }
 }
-function rmHide(){document.querySelectorAll('#node-sheet input[type=password]').forEach(el=>el.value='');if(pendingIdentity){if(document.getElementById('node-sheet').classList.contains('surveyStep'))return;startIdentities();return}drawFocus();
+function rmHide(){
+ if(rmSheet?.trialOffer&&!GSTATE.cfg.challenge30?.from){
+  milestone(rmSheet.trialOffer===3?'trial_done':'trial_left');challengeEnroll(true);return
+ }
+ if(rmSheet?.introOffer){milestone('dismissed');window.scrollTo(0,0)}
+ document.querySelectorAll('#node-sheet input[type=password]').forEach(el=>el.value='');if(pendingIdentity){if(document.getElementById('node-sheet').classList.contains('surveyStep'))return;startIdentities();return}drawFocus();
   if(rmSheet?.skin)applySkin(GSTATE.cfg.appearance)
   if(manager&&!rmSheet?.habs){showManager();return}
   const anchor=manager?.anchor
@@ -3553,7 +3560,7 @@ function tryMission(step,habit,goal,weight=1,auto=false){
  const p=xpAmt({t:'ms',w:weight}),d=dMult()
  function draw(i){
   const headings=['Tu próximo paso','Completá una misión','Registrá un hábito','Así se ve un día de avance']
-  const action=['Probar sin guardar','Marcar como hecha en práctica','Registrar en práctica','Volver a mi plan']
+  const action=['Probar sin guardar','Marcar como hecha en práctica','Registrar en práctica',auto?'Conocer el reto de 30 días':'Volver a mi plan']
   const n=i>1?p:0,disc=i>2?d:0
   const q=betaPanel(headings[i],`
    <div class="trialBox">
@@ -3567,7 +3574,15 @@ function tryMission(step,habit,goal,weight=1,auto=false){
    <button class="ns-btn" id="trialNext">${action[i]}</button>
    <button class="ed-add" id="trialExit">${i===3?'Repetir práctica':i?'Salir de la práctica':'Ir a mi plan'}</button>`)
   q('.dash-kicker').textContent=i?'IDENTITY · SIMULACIÓN':'IDENTITY · PLAN LISTO'
-  const leave=()=>{rmHide();document.querySelector(auto?'#journey':'#tab-home .dailyMission')?.scrollIntoView({block:'center'})}
+  if(auto)rmSheet.trialOffer=i
+  const leave=()=>{
+   if(auto&&!GSTATE.cfg.challenge30?.from){
+    milestone(i===3?'trial_done':'trial_left')
+    challengeEnroll(true)
+    return
+   }
+   rmHide();document.querySelector(auto?'#journey':'#tab-home .dailyMission')?.scrollIntoView({block:'center'})
+  }
   q('#ns-close').onclick=leave
   q('#trialNext').onclick=()=>i===3?leave():draw(i+1)
   q('#trialExit').onclick=()=>i===3?draw(1):leave()
@@ -3615,6 +3630,7 @@ function fastStart(draft,back=null){
   GSTATE.onboarded=true
   pendingIdentity=false;identityDraft=null;pendingPath=null
   reindex();saveData(D);saveGoals();rmPick(g.id);rmHide();afterBulk();setTab('home')
+  if(back)milestone('plan_saved')
   tryMission(step,habit,name,1,!!back)
  }
 }
@@ -3638,14 +3654,28 @@ function runTour(first=false,backToStart=null,gradual=false){
   return q
  }
  function problem(){
+  const ask=gradual&&typeof measurement!=='undefined'&&measurement.pending()
   const q=screen(1,'¿Qué te está costando últimamente?',`
    <div class="firstWelcome"><img class="brandMark" src="${identityMark}" width="48" height="48" alt="">
-    <div><strong>Identity <small>by nidea</small></strong><p>Convertite en quien querés ser, un paso a la vez.</p></div></div>
+    <div><strong>Identity <small>by nidea</small></strong><p>${gradual?'New Year Edition · Identity 30':'Convertite en quien querés ser, un paso a la vez.'}</p></div></div>
+   ${gradual?`<div class="nyIntro"><b>${today()<='2027-01-01'?'Del 1 al 30 de enero':'Tu reto de 30 días'}</b><span>Una acción por día para convertirte en quien querés ser. Al terminar el ensayo, decidís si te sumás.</span></div>`:''}
    <div class="tourOptions">${tourRoutes.map((r,i)=>`<button data-problem="${i}">${r.problem}</button>`).join('')}</div>
    <p class="ns-note">${gradual?'Dos preguntas para elegir por dónde empezar. Después vas a practicar sin afectar tus puntos.':'Tu respuesta orienta la práctica. Si tocás Saltar, '+(first?'pasás a elegir tu identidad':'volvés a tu perfil')+'.'}</p>
    <button type="button" class="ed-add" id="focusShortcut" ${gradual?'hidden style="display:none"':''}>Solo quiero concentrarme</button>
+   ${ask?`<div id="surveyChoice" class="usageAsk"><b>¿Compartís estadísticas opcionales?</b><p>Enviamos a Identity en ChatGPT Sites solo el día y etapas de uso, tiempo por tramos, regreso, guía y reto. Sin respuestas, nombres, metas ni identificadores personales. Podés cambiarlo en Tus datos.</p><div><button id="surveyNo">No, gracias</button><button id="surveyYes">Aceptar</button></div></div>`:''}
    <details class="methodSources"><summary>¿Cómo funciona Identity?</summary>${document.querySelector('#rules-panel .gamePromise').outerHTML}</details>
    ${first?'<button type="button" class="ed-add install-link" data-go="install" aria-haspopup="dialog">Cómo instalar la app</button><button class="ed-add" id="tourRecover">Abrir perfil o restaurar una copia</button><small class="ns-note">Beta para adultos · Tu plan queda en este navegador.</small>':''}`,backToStart)
+  if(ask){
+   const decide=allow=>{
+    measurement.choose(allow,true)
+    if(allow)measurement.stage('survey')
+    q('#surveyChoice').hidden=false
+    q('#surveyChoice').textContent=measurement.enabled()?'Gracias. Podés desactivarlas en Tus datos.':'Estadísticas desactivadas.'
+   }
+   q('#surveyYes').onclick=()=>decide(true)
+   q('#surveyNo').onclick=()=>decide(false)
+  }
+  if(gradual&&typeof measurement!=='undefined')measurement.stage('survey')
   if(first)q('#tourRecover').onclick=profiles
   q('#focusShortcut').onclick=()=>focusLesson(problem)
   tourRoutes.forEach((_,i)=>q('[data-problem="'+i+'"]').onclick=()=>{route=i;answerIndex=null;followup()})
@@ -3668,6 +3698,7 @@ function runTour(first=false,backToStart=null,gradual=false){
   }
  }
  function followup(){
+  if(gradual&&typeof measurement!=='undefined')measurement.stage('question_two')
   const {title,help,question,options}=tourRoutes[route]
   const q=screen(2,question,`
    <div class="tourAdvice"><h3>${title}</h3><p>${help}</p></div>
@@ -3725,10 +3756,12 @@ function runTour(first=false,backToStart=null,gradual=false){
   }
  }
  function review(values){
+  if(typeof measurement!=='undefined')measurement.stage('plan_review')
   fastStart(values,fields=>{draft.splice(0,4,...fields);position=0;subject()})
  }
  function subject(){
   if(gradual){
+   if(typeof measurement!=='undefined')measurement.stage('answers')
    const r=tourRoutes[route],tip=r.options[answerIndex]?.[1]||r.help
    const q=screen(2,'¿Qué querés empezar hoy?',`
     <div class="tourAdvice"><h3>${r.title}</h3><p>${tip}</p></div>
@@ -4764,18 +4797,34 @@ function ascentResult(host,a){
   }catch(e){if(e.name!=='AbortError')status.textContent='Descargá el PNG para compartirlo desde tu galería.'}
  }
 }
-function challengeEnroll(){
- const td=today(),launch=td<='2027-01-01',q=betaPanel('Identity 30 · Un día, un paso',`<div class="ascentTitle"><img class="brandMark" src="${identityMark}" width="48" height="48" alt=""><div><small>30 DÍAS · 6 INSIGNIAS</small><strong>Avanzá a tu ritmo</strong></div></div><p class="ns-desc">Elegí una identidad y un hábito de tu plan para practicar. Cada fecha con una acción registrada en cualquier parte de tu plan cuenta una vez. Si faltás, seguí al día siguiente.</p>
+function challengeEnroll(intro=false){
+ intro=intro===true
+ if(intro)milestone('offer')
+ const td=today(),launch=td<='2027-01-01',q=betaPanel('Identity 30 · Un día, un paso',`<div class="ascentTitle"><img class="brandMark" src="${identityMark}" width="48" height="48" alt=""><div><small>30 DÍAS · 6 INSIGNIAS</small><strong>¿Te sumás al reto?</strong></div></div>
+ ${intro?`<div class="nyIntro"><b>Tu plan ya está guardado</b><span>${esc(dailyMission(td)?.m?.title||'Elegí una acción pequeña para hoy')}. La práctica no suma puntos.</span></div>`:''}
+ <p class="ns-desc">Registrá una misión o un hábito real por día. Cada fecha cuenta una vez. Si faltás, podés retomar sin empezar de cero.</p>
  ${launch?'<p class="ascentPioneer">✦ Primera edición · 1 al 30 de enero de 2027</p><p class="ns-note">Empezá el 1 de enero y registrá al menos un día de avance para recibir Identity Pioneer 2027. También podés elegir otra fecha.</p>':''}
  ${ascentBadges({n:0})}
- <p class="ns-note">Las seis insignias se desbloquean por días con avance. El día 30 recibís tu tarjeta personal, con cualquier resultado.</p><label class="ed-f"><span>Fecha de inicio</span><input type="date" id="challengeDate" min="${td}" value="${launch?'2027-01-01':td}" required></label><p class="ns-note">Participación privada y opcional. Podés salir cuando quieras sin perder el plan ni tus registros.</p><p id="challengeError" class="ed-msg" role="alert"></p><button class="ns-btn" id="joinChallenge">Empezar mi reto</button><button class="ed-add" id="challengeCancel">Ahora no</button>`)
+ <p class="ns-note">Las seis insignias se desbloquean por días con avance. El día 30 recibís tu tarjeta personal, con cualquier resultado.</p><label class="ed-f"><span>Fecha de inicio</span><input type="date" id="challengeDate" min="${td}" value="${launch?'2027-01-01':td}" required></label><p class="ns-note">Participación privada y opcional. Podés salir cuando quieras sin perder el plan ni tus registros.</p><p id="challengeError" class="ed-msg" role="alert"></p><button class="ns-btn" id="joinChallenge">Sumarme al reto</button><button class="ed-add" id="challengeCancel">${intro?'Seguir con mi plan sin el reto':'Ahora no'}</button>`)
  document.getElementById('node-sheet').classList.add('challengeSheet')
+ if(intro){
+  q('.dash-kicker').textContent='IDENTITY · NEW YEAR EDITION'
+  rmSheet.introOffer=true
+  q('#ns-title').tabIndex=-1;q('#ns-title').focus({preventScroll:true})
+ }
  q('#joinChallenge').onclick=()=>{
   const input=q('#challengeDate'),from=input.value
   if(!from||from<td||!input.checkValidity()){q('#challengeError').textContent='Elegí una fecha de inicio válida, desde hoy.';return}
-  GSTATE.cfg.challenge30={from};saveGoals();rmHide();rmRefresh();showToast(from>td?'¡Reto programado!':'¡Reto iniciado!',0,'Comienza el '+fmtShort(from),'good')
+  GSTATE.cfg.challenge30={from};saveGoals()
+  if(intro){rmSheet.introOffer=false;milestone('accepted')}
+  measurement.stage('challenge_join')
+  rmHide();rmRefresh();if(intro)window.scrollTo(0,0)
+  showToast(from>td?'¡Reto programado!':'¡Reto iniciado!',0,'Comienza el '+fmtShort(from),'good')
  }
- q('#challengeCancel').onclick=rmHide
+ q('#challengeCancel').onclick=()=>{
+  if(intro){rmSheet.introOffer=false;milestone('declined')}
+  rmHide();if(intro)window.scrollTo(0,0)
+ }
 }
 function openThresholds(){rmSheet={thr:true};rmRenderSheet();rmShow()}
 function strategyCard(se){
@@ -5440,7 +5489,105 @@ function renderWeek(){
 }
 
 // Anonymous daily totals only. Never pass application data to this endpoint.
-const measurement={once(){},init(){}}
+function milestone(event){
+ if(!document.body.classList.contains('practicing'))measurement.stage(event)
+}
+const measurement=(()=>{
+ const key=prefix+'usageV2'
+ // New scope requires a fresh opt-in. Preserve an earlier refusal.
+ const refused=()=>{try{return JSON.parse(nativeStore.getItem(prefix+'usageV1')||'{}')?.allow===false}catch{return false}}
+ const read=()=>{try{return JSON.parse(nativeStore.getItem(key)||'{}')||{}}catch{return {}}}
+ const write=value=>{try{nativeStore.setItem(key,JSON.stringify(value));return true}catch{return false}}
+ let began=null,elapsed=0,hiddenAt=0,interval,firstPage=false
+ const day=()=>new Date().toISOString().slice(0,10)
+ function send(event,cohort){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(cohort))return
+   fetch('https://the-game-identidades.awaredough32.chatgpt.site/usage',{redirect:'error',method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,cohort}),keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{})
+ }
+ function pending(){return !memoryOnly&&typeof read().allow!=='boolean'&&!refused()}
+ function stage(event){
+   const data=read()
+   if(data.allow!==true||!data.first||data[event]||daysBetween(data.first,day())>30)return
+   // Never infer onboarding from existing records or count events before consent.
+   if(event!=='survey'&&!data.survey&&!event.startsWith('challenge_'))return
+   if(event==='survey'&&data.existing)return
+   if((event==='challenge_day'||event==='challenge_week')&&!data.challenge_join)return
+   if(event!=='survey'&&!event.startsWith('challenge_')&&!data.plan_saved&&
+      !['question_two','answers','plan_review','plan_saved'].includes(event))return
+   data[event]=true
+   if(write(data))send(event,data.first)
+ }
+ function once(event){
+   const data=read()
+   if(data.allow!==true||!data.first)return
+   if(event==='invited'||event==='replay'){
+     if(data[event]===day())return
+     data[event]=day()
+     if(write(data))send(event,data[event])
+     return
+   }
+   if(data[event]||daysBetween(data.first,day())>7)return
+   data[event]=true
+   if(write(data))send(event,data.first)
+ }
+ function active(){
+   const data=read(),now=day()
+   if(document.hidden||data.allow!==true||data.last===now)return
+   const debut=!data.first
+   if(debut)data.first=now
+   data.last=now
+   if(!write(data))return
+   send('active',now)
+   if(debut){
+     send('joined',now)
+     firstPage=true;began=performance.now();elapsed=0
+     interval=setInterval(tick,1000)
+   }else if(now>data.first)once('returned')
+ }
+ const thresholds=[15,30,60,180,300,600]
+ function stop(){clearInterval(interval);firstPage=false;began=null}
+ function tick(){
+   if(!firstPage||began===null)return
+   if(!read().allow){stop();return}
+   const seconds=(elapsed+performance.now()-began)/1000
+   for(const n of thresholds)if(seconds>=n)once('s'+n)
+   if(seconds>=600)stop()
+ }
+ function visibility(){
+   if(document.hidden){
+     if(began!==null){tick();if(firstPage){elapsed+=performance.now()-began;began=null;hiddenAt=Date.now()}}
+   }else{
+     if(hiddenAt&&Date.now()-hiddenAt>=1800000)stop()
+     if(firstPage&&began===null)began=performance.now()
+     active()
+   }
+ }
+ function choose(allow,intro=false){
+   if(!allow)stop()
+   const data=read()
+   if(!write({...data,allow,existing:data.existing??(allow?!intro:undefined)}))return
+   try{nativeStore.setItem(prefix+'usageV1',JSON.stringify({allow:false}))}catch{}
+   document.querySelectorAll('.usageAsk').forEach(node=>node.hidden=true)
+   if(allow){
+     active()
+     if(!document.getElementById('welcomeBack').hidden)once('invited')
+   }
+ }
+ function init(){
+   const holder=document.getElementById('usagePrompt')
+   if(pending()&&!document.getElementById('surveyChoice')&&!document.querySelector?.('.surveyStep')){
+     holder.hidden=false
+   }
+   document.getElementById('usageYes').onclick=()=>choose(true)
+   document.getElementById('usageNo').onclick=()=>choose(false)
+   document.addEventListener('visibilitychange',visibility)
+   window.addEventListener('pagehide',()=>{tick();stop()})
+   window.addEventListener('storage',e=>{if(e.key===key&&!read().allow)stop()})
+   active()
+ }
+ return {init,choose,once,stage,pending,enabled:()=>read().allow===true}
+})()
+
 let agendaDate=today()
 function publicRefresh(){if(document.body.classList.contains('practicing')||document.hidden)return;if(agendaDate!==today()){agendaDate=today();rmRefresh()}else repaintAgenda()}
 setInterval(()=>{if(today()!==agendaDate)publicRefresh()},60000)
@@ -5468,6 +5615,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:42,version:'4.0',date:'30 dic 2026',title:'New Year Edition · Identity 30',items:['Ahora podés sumarte al reto al terminar la práctica o desde Inicio. Tu plan actual se conserva.','Un día con una acción real suma un día de avance. Si faltás, retomá cuando puedas.','Podés compartir estadísticas de los pasos de la guía y del reto. Decidilo en Tus datos.']},
  {id:41,version:'3.9',date:'29 dic 2026',title:'Nuevo diseño y guía paso a paso',items:['La bienvenida, el logo y el reto Identity 30 se adaptan a tu apariencia.','La guía distingue el ensayo de una acción real. Si marcás algo muy rápido, podés confirmar o volver sin guardar.','Gestionar reúne los ajustes. En Hábitos, tocá ••• para editar o ir al objetivo.','Compará identidades en Estadísticas y ocho semanas de XP e hitos en Revisión.']},
  {id:39,version:'3.8',date:'26 dic 2026',title:'Un paso a la vez',items:['Los perfiles nuevos empiezan con dos preguntas y una práctica sin guardar.','Tu guía avanza con tus registros y te acompaña al volver otro día. Podés retomarla desde Guía.']},
  {id:38,version:'3.7',date:'26 dic 2026',title:'Practicá tu primera misión',items:['Desde Inicio, elegí Practicar sin guardar para probar una misión y un hábito sin cambiar tus registros.']},
@@ -5504,6 +5652,11 @@ function initProductNews(){
   const seen=read(),unread=new Set(newsUnread(seen).map(r=>r.id))
   document.getElementById('newsHeading').textContent=automatic?'Qué hay de nuevo':'Novedades de Identity'
   document.getElementById('newsEntries').innerHTML=RELEASES.map(r=>`<article class="releaseEntry"><div class="releaseMeta">Beta ${esc(r.version)} · ${esc(r.date)}${unread.has(r.id)?' · Nuevo':''}</div><h3>${esc(r.title)}</h3><ul>${r.items.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></article>`).join('')
+  const invite=document.getElementById('newsChallenge')
+  if(invite){
+   invite.hidden=!GSTATE.onboarded||!!GSTATE.cfg?.challenge30?.from
+   invite.onclick=()=>{autoIntroPending=false;dialog.close();challengePanel()}
+  }
   if(!dialog.open)dialog.showModal()
  }
  dialog.addEventListener('close',()=>{
@@ -5571,6 +5724,17 @@ function paintJourney(){
  const box=document.getElementById('journey')
  if(!box||document.body.classList.contains('practicing'))return
  const state=readJourney(),td=today()
+ if(GSTATE.onboarded&&typeof measurement!=='undefined'&&measurement.enabled()){
+  const activity=challengeActivity(),dates=[...activity].filter(d=>d<=td)
+  if(dates.length)measurement.stage('first_action')
+  if(dates.length>=2)measurement.stage('second_day')
+  const ch=GSTATE.cfg.challenge30
+  if(ch?.from){
+   const count=challengeSummary(ch,td,activity).active.length
+   if(count)measurement.stage('challenge_day')
+   if(count>=7)measurement.stage('challenge_week')
+  }
+ }
  const save=patch=>{Object.assign(state,patch);db.setItem('journeyV1',JSON.stringify(state));paintJourney()}
  if(!GSTATE.onboarded||state.paused||state.finished){guideStep=0;box.hidden=true;box.dataset.key='';return}
  const days=[...challengeActivity()].filter(d=>d<=td)
@@ -5579,6 +5743,7 @@ function paintJourney(){
  const h=activeHabits()[0],m=dailyMission(td)?.m
  const logged=HABITS.some(x=>D[x.id]?.hist?.some(d=>d<=td))
  function show(n,title,desc,label,go,requiresAction=false){
+  if(typeof measurement!=='undefined'&&!rmSheet)measurement.stage('guide'+n)
   if(n!==guideStep){guideStep=n;guideSince=Date.now()}
   const key=JSON.stringify([td,n,title,desc,label,m?.id,h?.id,curTab])
   if(!box.hidden&&box.dataset.key===key)return
@@ -5587,13 +5752,14 @@ function paintJourney(){
    <progress aria-label="Etapas completadas de la guía" value="${n-1}" max="6"></progress>
    <div aria-live="polite">${requiresAction?'<p class="realStep">Para avanzar, hacelo primero y registralo después.</p>':''}<h2>${esc(title)}</h2><p>${esc(desc)}</p></div>
    <button type="button" class="ns-btn" id="journeyNext">${esc(label)}</button>`
-  box.querySelector('#pauseJourney').onclick=()=>{save({paused:true});document.getElementById('helpTour').focus()}
+  box.querySelector('#pauseJourney').onclick=()=>{if(typeof measurement!=='undefined')measurement.stage('paused');save({paused:true});document.getElementById('helpTour').focus()}
   box.querySelector('#journeyNext').onclick=go
  }
  function visit(n,tab,name,title,desc,flag){
   const here=curTab===tab
   show(n,title,here?desc:'Entrá en '+name+' para '+title.toLowerCase()+'.',here?(flag==='finished'?'Terminar guía y volver a Inicio':'Ya lo encontré · Continuar'):'Ir a '+name,()=>{
    if(!here){setTab(tab);return}
+   if(flag==='finished'&&typeof measurement!=='undefined')measurement.stage('completed')
    save({[flag]:true});setTab('home')
    if(flag==='finished')document.querySelector('.dailyMission')?.scrollIntoView({block:'center'})
   })
