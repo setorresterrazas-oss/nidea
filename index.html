@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.32 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.33 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1715,6 +1715,18 @@ body.inFocus>#sectionXP{display:none}
  .xpFold{transition:grid-template-rows .24s ease,opacity .2s ease,visibility 0s .24s}
  .xpSwitch[aria-expanded=true]+.xpFold{transition-delay:0s}
 }
+.lmGrowth{font:500 13px/1.4 Inter,sans-serif;margin:12px 0 16px;color:var(--text)}
+.lmGrowth>div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.lmGrowth b{color:var(--it)}
+.lmGrowth small{font-size:12px;color:var(--muted)}
+.lmRule{height:3px;background:var(--border2);margin:7px 0;border-radius:6px}
+.lmRule i{display:block;height:100%;background:var(--it);border-radius:inherit}
+@media(prefers-reduced-motion:no-preference){
+ .lmGained .lmEtch{animation:lmInk 1.3s ease-out}
+ .lmGained .lmEtch path{animation:lmDraw 1s ease-out}
+ @keyframes lmInk{35%{opacity:1;filter:drop-shadow(0 0 1.2px currentColor)}}
+ @keyframes lmDraw{from{stroke-dasharray:var(--lmBefore) 105}}
+}
 </style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./lambda-192-f897b009.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
@@ -1735,7 +1747,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.32</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.33</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1775,7 +1787,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.32</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.33</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -3066,7 +3078,7 @@ function renderDash(){
       </div>
       <button class="dash-close" id="dash-close" aria-label="Cerrar dashboard">✕</button>
     </div>
-    ${whole?`<div class="lmHero">${markSVG(markName(k),markStage(summary.total))}</div>`:''}
+    ${whole?`<div class="lmHero">${markSVG(markName(k),markStage(summary.total),summary.d)}</div>${lmReadout(summary.d)}`:''}
     ${whole||isP?`<div class="dash-meter">
       <div class="dash-meter-row">${rankLine}</div>
       <div class="dash-meter-track"><div class="dash-meter-fill" style="width:${pr}%"></div></div>
@@ -3684,7 +3696,30 @@ function markName(k,marks=GSTATE.cfg.identityMarks){
 function markStage(xp){
  return xp>=ID_RANKS[5].m?2:xp>=ID_RANKS[2].m?1:0
 }
-function markSVG(name,stage){
+// La silueta conserva el rango total. El contorno solo lee la constancia actual.
+const lmSteps=[0,5,35,75,165,330,500,750,1250,1900]
+function lmGrowth(d){
+ const xp=Math.max(0,Number(d)||0)
+ const next=lmSteps.findIndex(x=>x>xp)
+ if(next<0)return {xp,level:lmSteps.length-1,percent:100,left:0}
+ const level=next-1,part=(xp-lmSteps[level])/(lmSteps[next]-lmSteps[level])
+ return {xp,level,percent:100*(level+part)/(lmSteps.length-1),left:lmSteps[next]-d}
+}
+function lmEtch(name,d){
+ const {percent,level}=lmGrowth(d)
+ if(!percent)return ''
+ const track=name==='Pulse'?'M31 67C5 65 -9 39 1 16Q4 9 13 5':
+  name==='Constellation'?'M31 67L12 60L-2 42L-2 21L11 6':'M31 67L0 51V14L22 1'
+ const side=`<path d="${track}" pathLength="100" stroke-dasharray="${percent.toFixed(3)} 105"/>`
+ const dots=name==='Constellation'?[[12,60,3],[-2,42,5],[-2,21,8],[11,6,9]]:[]
+ const detail=side+dots.filter(x=>level>=x[2]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.9" fill="currentColor" stroke="none"/>`).join('')
+ return `<g class="lmEtch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="${1.1+level*.065}" opacity="${.52+level*.045}">${detail}<g transform="translate(64 0) scale(-1 1)">${detail}</g></g>`
+}
+function lmReadout(d){
+ const {level,percent,left}=lmGrowth(d)
+ return `<div class="lmGrowth"><div><b>Constancia · ${level}/${lmSteps.length-1}</b><span>${d} Discipline XP</span></div><div class="lmRule" aria-hidden="true"><i style="width:${percent}%"></i></div><small>${left?'El contorno crece con tu práctica. '+(left===1?'Falta 1 XP':'Faltan '+left+' XP')+' para el próximo trazo.':'Contorno completo. Tu constancia sigue sumando XP.'}</small></div>`
+}
+function markSVG(name,stage,d=0){
  const mid=stage>0,high=stage===2
  let line,gold='',lights
  if(name==='Pulse'){
@@ -3715,22 +3750,22 @@ function markSVG(name,stage){
  const route=name==='Summit'&&mid?routes[1]:routes[0]
  const sweep=`<g class="lmSweep">${['lmAura','lmTrail','lmPoint'].map(cls=>`<path class="${cls}" d="${route}" pathLength="100"/>`).join('')}</g>`
  const star=(x,y,r,g=false)=>`<g transform="translate(${x} ${y})" fill="currentColor" ${g?'class="lmGold"':''}><circle r="${r*.65}" class="lmHalo"/><path transform="scale(${r/4})" d="M0 -5Q.55 -.55 4 0Q.55 .55 0 5Q-.55 .55 -4 0Q-.55 -.55 0 -5"/></g>`
- return `<svg class="lmMark lm${stage}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${line}"/><path class="lmGold" d="${gold}"/></g>${sweep}${lights.map(([x,y])=>star(x,y,[2.5,3.1,3.5][stage])).join('')}${high?star(32,name==='Pulse'?57:name==='Summit'?10:5,4,true):''}</svg>`
+ return `<svg class="lmMark lm${stage}" viewBox="-5 -5 74 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${line}"/><path class="lmGold" d="${gold}"/></g>${lmEtch(name,d)}${sweep}${lights.map(([x,y])=>star(x,y,[2.5,3.1,3.5][stage])).join('')}${high?star(32,name==='Pulse'?57:name==='Summit'?10:5,4,true):''}</svg>`
 }
-function markEditor(k,stage){
+function markEditor(k,stage,d){
  return `<details class="lmEdit" data-art="${k}"><summary><span class="lmMini"></span><span>Diseño y color<small></small></span></summary>
- <div class="lmChoices">${markStyles.map(n=>`<button type="button" data-design="${n}">${markSVG(n,stage)}${n}</button>`).join('')}</div>
+ <div class="lmChoices">${markStyles.map(n=>`<button type="button" data-design="${n}">${markSVG(n,stage,d)}${n}</button>`).join('')}</div>
  <div class="lmColors">${markSwatches.map(hex=>`<button type="button" data-tone="${hex}" aria-label="Color ${hex}" style="--tone:${hex}"></button>`).join('')}</div>
  <div class="lmTools"><label>Otro color <input type="color"></label><button type="button">Usar color del tema</button></div>
  <small class="lmNote"></small></details>`
 }
-function wireMark(box,skin,marks,stage){
+function wireMark(box,skin,marks,stage,d){
  const k=box.dataset.art,i=xpKeys.indexOf(k),field=box.querySelector('input'),auto=box.querySelector('.lmTools button')
  function preview(){
   const name=markName(k,marks),tone=skin.colors[i+2],visible=skinTokens(skin).v[k+'-text']
   box.style.setProperty('--lmInk',visible)
   box.previousElementSibling.style.setProperty('--identity',visible)
-  box.querySelector('.lmMini').innerHTML=markSVG(name,stage)
+  box.querySelector('.lmMini').innerHTML=markSVG(name,stage,d)
   box.querySelector('summary small').textContent=name+' · '+(skin.pins[i]?'Personalizado':'Del tema')
   box.querySelectorAll('[data-design]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.design===name))
   box.querySelectorAll('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tone===tone.toLowerCase()))
@@ -4493,6 +4528,8 @@ function syncXPStrip(section){
   labels.push(ID_CFG[k].label+' '+amount+' XP')
   return `<span style="color:var(--${k}-text);background:var(--${k}-bg);border-color:var(--${k}-border)">${amount} <small>XP</small></span>`
  }).join('')
+ const previous=root.lmScores
+ root.lmScores=Object.fromEntries(keys.map(k=>[k,read(k).d]))
  if(!root.firstElementChild){
   root.innerHTML=`<button type="button" class="xpSwitch" aria-controls="${root.id}Body"></button><div class="xpFold" id="${root.id}Body"><div class="xpContent"></div></div>`
  }
@@ -4505,7 +4542,16 @@ function syncXPStrip(section){
  fold.setAttribute('aria-hidden',String(!open))
  if(open){
   const html=identityCards(only)
-  if(box._previous!==html){box.innerHTML=html;box._previous=html}
+  if(box._previous!==html){
+   box.innerHTML=html;box._previous=html
+   box.querySelectorAll('.xpMini').forEach((card,i)=>{
+    const k=keys[i],before=previous?.[k]
+    if(root.lmScores[k]>before){
+     card.style.setProperty('--lmBefore',lmGrowth(before).percent.toFixed(3))
+     card.classList.add('lmGained')
+    }
+   })
+  }
  }
  toggle.onclick=()=>{
   xpOpenSection=open?'':section
@@ -4522,7 +4568,7 @@ function identityCards(only=false){
   const done=habits.filter(h=>D[h.id]?.hist?.includes(td)).length
   const label=only?v.d+' Discipline XP':rank+', '+v.p+' Progress XP y '+v.d+' Discipline XP'
   return `<button type="button" class="xpMini" style="--idColor:var(--${k}-text);--idBg:var(--${k}-bg);--idBorder:var(--${k}-border)" onclick="openDash('${k}',${only})" aria-label="${name}, ${label}. Ver evolución">
-    ${markSVG(markName(k),markStage(v.total))}<span class="xpName">${name}</span><strong>${num} <small>XP</small></strong>
+    ${markSVG(markName(k),markStage(v.total),v.d)}<span class="xpName">${name}</span><strong>${num} <small>XP</small></strong>
     <span class="xpRank">${only?done+'/'+habits.length+' hoy':rank}</span>
     ${identityGraph(points,only)}
     ${only?'':`<span class="xpPair"><span>${v.p}</span><span>${v.d}</span></span>`}
@@ -5280,7 +5326,7 @@ function rmRenderIds(sheet,first=false){
  const used=new Set([...GSTATE.goals,...GSTATE.cust,...habitBin().map(x=>x.c),...Object.values(PSTATE.xp)].map(x=>x.k))
  const art=()=>({skin:validSkin(GSTATE.cfg.appearance),marks:{...GSTATE.cfg.identityMarks}})
  const {skin,marks}=first?art():(manager.artDraft??=art())
- const stage=k=>markStage(first?0:read(k).total)
+ const artStats=k=>first?[0,0]:[markStage(read(k).total),read(k).d]
  const examples={c:'Lector curioso',a:'Docente creativo',t:'Deportista constante'}
  const keys=()=>xpKeys.filter(k=>Object.hasOwn(draft,k))
  const read=first?null:xpReader()
@@ -5297,8 +5343,8 @@ function rmRenderIds(sheet,first=false){
  function paint(focus){
   const list=keys()
   if(!first)q('#idCount').textContent=list.length+' de 3'
-  q('#idFields').innerHTML=list.map((k,i)=>`<div class="identityInput" style="--identity:var(--${k}-text)"><label class="ed-f"><span>Identidad ${i+1}${first?'':`<small aria-hidden="true">${read(k).total} XP</small>`}</span><input data-id="${k}" required maxlength="22" autocomplete="off" value="${esc(draft[k])}" placeholder="Ej. ${examples[k]}"></label>${list.length>1&&!used.has(k)?`<button type="button" aria-label="Quitar identidad ${i+1}" data-remove="${k}" title="Quitar identidad">−</button>`:''}</div>${markEditor(k,stage(k))}`).join('')
-  sheet.querySelectorAll('[data-art]').forEach(box=>wireMark(box,skin,marks,stage(box.dataset.art)))
+  q('#idFields').innerHTML=list.map((k,i)=>`<div class="identityInput" style="--identity:var(--${k}-text)"><label class="ed-f"><span>Identidad ${i+1}${first?'':`<small aria-hidden="true">${read(k).total} XP</small>`}</span><input data-id="${k}" required maxlength="22" autocomplete="off" value="${esc(draft[k])}" placeholder="Ej. ${examples[k]}"></label>${list.length>1&&!used.has(k)?`<button type="button" aria-label="Quitar identidad ${i+1}" data-remove="${k}" title="Quitar identidad">−</button>`:''}</div>${markEditor(k,...artStats(k))}`).join('')
+  sheet.querySelectorAll('[data-art]').forEach(box=>wireMark(box,skin,marks,...artStats(box.dataset.art)))
   q('#idAdd').style.display=list.length===3?'none':''
   q('#idError').textContent=''
   sheet.querySelectorAll('[data-id]').forEach(el=>el.oninput=()=>{draft[el.dataset.id]=el.value;q('#idError').textContent=''})
@@ -7617,6 +7663,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10832" data-build="10832" data-channel="lambda"></script>
+<script src="./update.js?v=10833" data-build="10833" data-channel="lambda"></script>
 </body>
 </html>
