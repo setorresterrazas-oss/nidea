@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.42 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.43 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1834,7 +1834,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.42</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.43</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1875,7 +1875,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.42</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.43</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -8098,14 +8098,31 @@ function render(keep=false){
  case 0:title='¿Qué te está costando últimamente?';body='<p>Dos preguntas para elegir por dónde empezar. Vas a ensayar con un plan temporal y después podés probar el reto de 30 días.</p>'+tourRoutes.map((x,i)=>btn('r'+i,x.problem)).join('');next='';break
  case 1:title=route.question;body='<p>'+route.title+'.</p>'+route.options.map(([s],i)=>btn('a'+i,s)).join('')+btn('a2','Otra situación','lite');next='';break
  case 15:{
- const messages=[
- ['Cuando cuesta arrancar, hasta abrir el cuaderno puede ser un primer paso. Cada vez que lo hacés, te demostrás que podés empezar.','Si lo urgente siempre gana, reservar unos minutos para lo tuyo es una forma de empezar a darle prioridad.','Cada vez que das un primer paso, por pequeño que sea, practicás empezar.'],
- ['Elegir qué va primero es más fácil cuando sabés qué parte de vos querés cuidar.','Tu horario puede cambiar. Lo que querés construir puede seguir guiando tu próxima decisión.','Para elegir entre tantos pendientes, ayuda tener claro qué querés desarrollar.'],
- ['Si el hábito te exige demasiado, probá con una versión más pequeña. Una página también cuenta para alguien que quiere ser lector.','Una pausa no borra lo que construiste. Cada vez que volvés, practicás ser alguien que sabe retomar.','La constancia también se construye volviendo después de una pausa.'],
- ['Una meta lejana puede ocultar lo que ya cambió. El primer hito te va a mostrar cuánto avanzaste.','Tus hábitos muestran el esfuerzo. Un hito concreto te permite ver qué cambió gracias a ese esfuerzo.','Vamos a hacer visible lo que ya estás construyendo con tu esfuerzo.']
+ const bridges=[
+  [
+   ['Si te cuesta arrancar, elegir quién querés ser te da una pregunta más fácil de responder. ¿Qué haría hoy esa persona durante dos minutos?','Si querés ser escritor, podés empezar con una sola frase. Ya sabés por dónde arrancar.'],
+   ['Si siempre aparece algo urgente, lo que querés hacer puede quedar para después. Elegir quién querés ser te ayuda a decidir a qué reservarle tiempo hoy.','Si querés ser músico, quizá valga la pena guardar diez minutos para tocar antes de abrir los mensajes.'],
+   ['Cuando venís postergando algo, pensar en quién querés ser puede ayudarte a encontrar un primer paso que tenga sentido para vos.','Si querés ser alguien que cuida sus vínculos, hoy podés empezar por escribirle a un amigo.']
+  ],
+  [
+   ['Cuando todo parece igual de importante, elegir quién querés ser te da un criterio para ordenar tus pendientes. ¿Cuál de ellos te acerca más a esa persona?','Si querés ser un amigo más presente, devolver esa llamada puede ir primero.'],
+   ['Si el día cambia, también puede cambiar tu plan. Tener claro quién querés ser te ayuda a decidir qué conservar y qué adaptar.','Si querés ser alguien activo y se canceló tu entrenamiento, una caminata corta sigue teniendo sentido.'],
+   ['Con tantos pendientes, es fácil llenar el día y dejar de lado lo que te importa. Elegir quién querés ser te ayuda a hacerle lugar a una prioridad.','Si querés ser artista, podés reservar un rato para dibujar y dejar algo menos importante para mañana.']
+  ],
+  [
+   ['Si tu hábito te exige demasiado, separar quién querés ser de cuánto hacés cada día te permite bajar la exigencia sin perder el rumbo.','Si querés ser lector, una página en un día difícil también cuenta.'],
+   ['Cuando cuesta retomar, una racha cortada puede sentirse como empezar de cero. Por eso te proponemos elegir quién querés ser. Esa elección sigue en pie aunque ayer hayas hecho una pausa.','Si querés ser lector, hoy podés volver con una página. No tenés que recuperar las de ayer.'],
+   ['Si solés abandonar, tener claro quién querés ser te da una razón para volver incluso cuando se te pasan las ganas del principio.','Si querés ser músico, volver a practicar un acorde después de una pausa también es parte del camino.']
+  ],
+  [
+   ['Cuando tu meta queda lejos, elegir quién querés ser te ayuda a reconocer avances que ya podés ver antes de llegar.','Si querés ser corredor y tu meta son cinco kilómetros, completar el primero ya muestra un cambio.'],
+   ['Si hacés muchas cosas y dudás de si te acercan a tu meta, pensar en quién querés ser te ayuda a elegir qué progreso medir. ¿Qué podrías hacer que antes te costaba?','Si querés ser un estudiante más autónomo, resolver un ejercicio sin ayuda muestra algo que las horas de estudio por sí solas no te dicen.'],
+   ['Cuando tu esfuerzo pasa desapercibido, elegir quién querés ser te permite buscar señales concretas de que estás avanzando.','Si querés ser fotógrafo, comparar dos retratos puede mostrarte cómo mejoró tu manejo de la luz.']
+  ]
  ]
+ const [why,example]=bridges[r][a]
  title=['Empezar en pequeño','Una prioridad tuya','Volver también cuenta','Hacé visible tu avance'][r]
- body='<p>'+messages[r][a]+'</p><svg class="thread" viewBox="0 0 320 72" aria-hidden="true"><path d="M4 54 Q70 60 103 36 T160 32 T226 32 T316 13" fill="none" stroke="currentColor" stroke-width="1.2"/>'+[[4,54],[103,36],[160,32],[226,32],[316,13]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===2?3:2)+'" fill="currentColor" style="--i:'+i+'"/>').join('')+'</svg><h2>¿Y si empezamos por quién querés ser?</h2><p>En Identity, una identidad es una parte de vos que elegís desarrollar. La fortalecés con hábitos y ves tu avance en los objetivos que alcanzás.</p><p class="tag">Tu emblema va a mostrar esa evolución.</p>'
+ body='<p>'+why+'</p><p>'+example+'</p><svg class="thread" viewBox="0 0 320 72" aria-hidden="true"><path d="M4 54 Q70 60 103 36 T160 32 T226 32 T316 13" fill="none" stroke="currentColor" stroke-width="1.2"/>'+[[4,54],[103,36],[160,32],[226,32],[316,13]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===2?3:2)+'" fill="currentColor" style="--i:'+i+'"/>').join('')+'</svg><h2>¿Y si empezamos por quién querés ser?</h2><p>En Identity llamamos <strong>identidad</strong> a esa parte de vos que querés desarrollar.</p><p class="tag">Primero elegí un emblema que te guste. Después decidís qué significa para vos.</p>'
  next='Construir mi primera identidad →'
  break}
  case 2:
@@ -8185,6 +8202,6 @@ direct()
 })()
 </script>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10842" data-build="10842" data-channel="lambda"></script>
+<script src="./update.js?v=10843" data-build="10843" data-channel="lambda"></script>
 </body>
 </html>

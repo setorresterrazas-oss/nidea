@@ -1,5 +1,5 @@
 // Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE.
-const release=10842
+const release=10843
 const cacheName='identity-lambda-'+release+'-shell'
 const home=new URL('./index.html',self.location.href).href
 const moduleURL=new URL('./lambda-reminders.js',self.location.href).href
