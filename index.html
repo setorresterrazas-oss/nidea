@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.46 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.47 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1814,6 +1814,24 @@ body.inFocus>#sectionXP{display:none}
  @keyframes lmInk{35%{opacity:1;filter:drop-shadow(0 0 1.2px currentColor)}}
  @keyframes lmDraw{from{stroke-dasharray:var(--lmBefore) 105}}
 }
+
+#tab-week .planTrend{border-radius:16px;padding:2px;margin:0 0 6px}
+#tab-week .planHeader{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;line-height:1.3}
+#tab-week .planHeader strong{font-size:clamp(24px,7vw,32px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#tab-week .planTrend .dash-note{color:var(--muted);font-size:13px;line-height:1.45}
+#tab-week .planTrend .chart-host{margin:8px auto;max-width:740px}
+#tab-week .weeklyMetrics{margin:8px 0;border:1px solid var(--border2);background:var(--bg2);color:var(--text);border-radius:14px;padding:0 13px}
+#tab-week .weeklyMetrics>summary{padding:14px 0;font-size:14px;font-weight:600;cursor:pointer}
+#tab-week .weeklyMetrics>summary small{display:block;margin-top:4px;color:var(--muted);font-weight:500;font-size:13px}
+#tab-week .weeklyMetrics .weekTop{border-radius:12px;margin-bottom:12px;padding:10px;overflow-x:auto}
+:root[data-skin] .tabbar [role=tab][aria-selected=true]{background:var(--lead,#f3dfbb);color:var(--lead-text,#302316);box-shadow:inset 0 0 0 1px var(--lead-edge,#ab8957);font-weight:750}
+@media(max-width:639px){
+ :root[data-skin] .tabbar [role=tab][aria-selected=true]::before{background:var(--lead-text,#302316);color:var(--lead,#f3dfbb);border-radius:20px;width:38px;line-height:25px;margin:0 auto 2px;font-weight:700}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tabbar [aria-selected=true]::before{animation:sectionCue .32s ease-out}
+ @keyframes sectionCue{0%{transform:scale(.86)}55%{transform:scale(1.09)}100%{transform:scale(1)}}
+}
 </style></head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./lambda-192-f897b009.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
@@ -1834,7 +1852,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.46</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.47</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1874,7 +1892,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.46</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.47</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -4272,6 +4290,7 @@ function setTab(name,noScroll){
   syncTabs();
   if(!tabOrder().includes(name))name='home';
   if(curTab!==name)xpOpenSection=name==='home'?'home':''
+  const previousTab=curTab
   curTab=name;try{db.setItem('lastTab',name)}catch{}
   TAB_IDS.forEach(t=>{
     document.getElementById('tab-'+t).hidden=(t!==name);
@@ -4279,6 +4298,12 @@ function setTab(name,noScroll){
     b.setAttribute('aria-selected',String(t===name));b.tabIndex=(t===name)?0:-1;
   });
   if(name==='home')renderHome();else if(name==='roadmap')renderRoadmap();else if(name==='stats')renderStats();else if(name==='week')renderWeek();else render();
+  if(!noScroll&&previousTab!==name&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const panel=document.getElementById('tab-'+name)
+    const offset=tabOrder().indexOf(name)>tabOrder().indexOf(previousTab)?34:-34
+    panel.slideIn?.cancel()
+    panel.slideIn=panel.animate?.([{transform:'translateX('+offset+'px)',opacity:.6},{transform:'translateX(0)',opacity:1}],{duration:245,easing:'cubic-bezier(.2,.8,.2,1)'})
+  }
   if(!noScroll)window.scrollTo(0,0);
 }
 function initTabs(){
@@ -7533,7 +7558,7 @@ function weeklyChart(mon,td){
  const y=v=>18+116*(hi-v)/(hi-lo),x=i=>48+34*i,py=v=>134-116*v/cap
  const bars=weeks.map((w,i)=>`<rect x="${x(i)-9}" y="${Math.min(y(w.xp),y(0))}" width="18" height="${Math.abs(y(w.xp)-y(0))}" fill="var(--gold)" opacity="${i===7?1:.80}" rx="2"/><text x="${x(i)}" y="151" text-anchor="middle">${w.start.slice(8)}/${w.start.slice(5,7)}</text>`).join('')
  const line=weeks.map((w,i)=>x(i)+','+py(w.hits)).join(' ')
- return `<div class="weekTop"><div class="a2Label">XP semanal e hitos logrados</div>
+ return `<details class="weeklyMetrics"><summary>XP semanal e hitos logrados<small>${sgn(now.xp)} XP · ${now.hits} ${now.hits===1?'hito':'hitos'} · Ver 8 semanas</small></summary><div class="weekTop">
  <div class="weekScore"><strong>${sgn(now.xp)} XP</strong><span>${now.hits} ${now.hits===1?'hito':'hitos'}</span></div>
  <small>${now.end<addDays(mon,6)?'Semana en curso · ':''}Semana anterior · ${sgn(prev.xp)} XP · ${prev.hits} ${prev.hits===1?'hito':'hitos'}</small>
  <svg viewBox="0 0 336 161" role="img" aria-label="Ocho semanas. Barras de XP semanal y línea de hitos completados. Valores en el detalle.">
@@ -7544,7 +7569,7 @@ function weeklyChart(mon,td){
  ${weeks.map((w,i)=>`<circle cx="${x(i)}" cy="${py(w.hits)}" r="3" fill="var(--text)"/>`).join('')}</svg>
  <details><summary>▮ XP semanal　 ━ Hitos logrados</summary>
  <table><thead><tr><th>Desde</th><th>Progress</th><th>Discipline</th><th>XP</th><th>Hitos</th></tr></thead><tbody>${weeks.map(w=>`<tr><td>${fmtShort(w.start)}</td><td>${w.period.p}</td><td>${w.period.d}</td><td>${w.xp}</td><td>${w.hits}</td></tr>`).join('')}</tbody></table>
- <p>Cada hito cuenta una vez al completarlo. Los hitos con contador cuentan cuando alcanzás la meta.</p></details></div>`
+ <p>Cada hito cuenta una vez al completarlo. Los hitos con contador cuentan cuando alcanzás la meta.</p></details></div></details>`
 }
 function renderStats(){
   syncXPStrip('stats')
@@ -7848,6 +7873,9 @@ function renderWeek(){
   const act=days.filter(hasActivity).length;
   const isCur=wkOff===0,end=isCur?td:days[6]
   const se=GSTATE.seasons.find(x=>end>=x.from&&mon<=x.to)||null
+  const planEnd=isCur?td:days[6]
+  const oldest=Object.keys(ev).filter(d=>d<=planEnd).sort()[0]
+  const planStart=[addDays(planEnd,-59),[oldest||planEnd,addDays(planEnd,-6)].sort()[0]].sort()[1]
   const label=fmtShort(days[0])+' – '+fmtShort(days[6])+(isCur?' · esta semana':'');
   const dayHTML=days.map(ds=>{
     const e=ev[ds]||{tasks:[],habits:[]},fut=ds>td;
@@ -7866,8 +7894,15 @@ function renderWeek(){
       <strong>${label}</strong>
       <button type="button" id="wk-next" aria-label="Semana siguiente" ${isCur?'disabled':''}>›</button>
     </div>
-    <div class="weekCluster"><div class="a2Hero">${weeklyChart(mon,td)}<div class="a2Title">${act} de 7 días con actividad</div>
+    <div class="weekCluster"><div class="a2Hero">
+    <div class="planTrend">
+      <div class="planHeader"><b>Avance del plan en el tiempo</b><strong>${planPctAt(planEnd)}%</strong></div>
+      <div class="chart-host wk-chart" id="wk-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Avance acumulado del plan hasta ${fmtShort(planEnd)}. Usá las flechas para recorrer los días."></div>
+      <div class="dash-note">${fmtShort(planStart)} – ${fmtShort(planEnd)} · Tocá la curva para ver cómo sumaron tus hitos y las repeticiones de tus contadores.</div>
+    </div>
+    <div class="a2Title">${act} de 7 días con actividad</div>
     <div class="a2Days">${days.map((d,i)=>`<span class="${hasActivity(d)?'active':''} ${d===td?'today':''}" title="${fmtD(d)}">${'LMXJVSD'[i]}</span>`).join('')}</div></div>
+    ${weeklyChart(mon,td)}
     ${insightsHTML(se&&se.to>end?{...se,to:end}:se,end)}</div>
     ${reviewHTML(mon)}
     <details class="weekDays"><summary>Detalle por día</summary>${dayHTML}</details>`;
@@ -7881,6 +7916,12 @@ function renderWeek(){
   host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.m];if(m){if(!GSTATE.personal){rmPick(m.area);setTab('roadmap');}rmOpenSheet(m.id);}});
   document.getElementById('wk-prev').onclick=()=>{wkOff--;renderWeek();};
   document.getElementById('wk-next').onclick=()=>{if(wkOff<0){wkOff++;renderWeek();}};
+  const dates=dateRange(planStart,planEnd),vals=dates.map(planPctAt)
+  drawLine(document.getElementById('wk-chart'),dates,vals,i=>{
+    if(!i)return 'Punto de partida'
+    const delta=Math.round((vals[i]-vals[i-1])*10)/10
+    return delta>0?'+'+delta+' puntos de avance':'Sin cambios ese día'
+  },null,'%')
 
 }
 
@@ -8006,6 +8047,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10846" data-build="10846" data-channel="lambda"></script>
+<script src="./update.js?v=10847" data-build="10847" data-channel="lambda"></script>
 </body>
 </html>
