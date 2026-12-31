@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.41 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.42 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1834,7 +1834,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.41</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.42</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1875,7 +1875,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.41</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.42</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -8031,6 +8031,23 @@ button{overflow-wrap:anywhere}
 .evo svg{width:24%}
 details{padding:10px 0}summary{color:var(--gold);cursor:pointer}
 .mini{font-size:14px;margin:4px 0}
+.thread{width:100%;height:70px;color:var(--ink)}
+.thread circle{fill:var(--gold)}
+.emblem{font:21px Georgia;text-align:left}
+.emblem svg{width:54px}
+.birth{display:flex;align-items:center;gap:10px;font:24px Georgia;color:var(--ink)}
+.birth svg{width:85px}
+.birth button{margin-left:auto;width:auto}
+@media(prefers-reduced-motion:no-preference){
+.thread path,.emblem svg>g:first-child>path{stroke-dasharray:430;animation:trace 1.45s ease-out calc(var(--i,0)*.14s) backwards}
+.thread circle{animation:light .75s ease-out calc(var(--i)*.22s) backwards}
+.birth svg{animation:light 1.45s ease-out}
+.evo svg{animation:up .5s ease-out backwards}
+.evo svg:nth-child(2){animation-delay:.18s}
+.evo svg:nth-child(3){animation-delay:.36s}
+@keyframes trace{from{stroke-dashoffset:430}to{stroke-dashoffset:0}}
+@keyframes light{0%{opacity:.3}47%{opacity:1;filter:drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px var(--gold))}}
+}
 </style><main></main>`
  box.showModal()
 const tourRoutes=[
@@ -8075,14 +8092,28 @@ function render(keep=false){
  const badge='<div class="badge">'+svg()+'<span>'+name+'</span>'+(editing===null?btn('edit','Editar','lite'):'')+'</div>'
  const inputs=(i,t,ph)=>'<label>'+t+'<input data-id="'+i+'" maxlength="'+(i?70:22)+'" value="'+esc(plan[i])+'" placeholder="'+ph+'"></label>'
  const path='<div class="line"><div class="node"><small>Hoy · '+freq+'</small>'+habit+'</div><div class="node"><small>Primer hito</small>'+mile+'</div><div class="node"><small>Objetivo</small>'+goal+'</div></div>'
- const stages=['Encuesta','Encuesta','Emblema','Identidad','Hábito','Objetivo','Tu plan','Práctica','Identity 30','Inicio','Road map','Hábitos','Estadísticas','Revisión','Primera semana']
+ const stages=['Encuesta','Encuesta','Emblema','Identidad','Hábito','Objetivo','Tu plan','Práctica','Identity 30','Inicio','Road map','Hábitos','Estadísticas','Revisión','Primera semana','Tu identidad']
  let title,body='',next='Continuar →',extra=''
  switch(step){
  case 0:title='¿Qué te está costando últimamente?';body='<p>Dos preguntas para elegir por dónde empezar. Vas a ensayar con un plan temporal y después podés probar el reto de 30 días.</p>'+tourRoutes.map((x,i)=>btn('r'+i,x.problem)).join('');next='';break
  case 1:title=route.question;body='<p>'+route.title+'.</p>'+route.options.map(([s],i)=>btn('a'+i,s)).join('')+btn('a2','Otra situación','lite');next='';break
- case 2:title='Elegí tu emblema';body='<div class="card"><span class="tag">'+route.tool+'</span><br>'+tip+'</div><p>Ahora elegí un símbolo que te guste. Después decidís qué representa.</p>'+styles.map((n,i)=>btn('d'+i,'<span class="row" style="--ink:'+colors[i]+'">'+markSVG(n,0)+n+(i===art?' ✓':'')+'</span>',i===art?'sel':'')).join('');next='Personalizar emblema →';break
- case 3:title='¿En quién querés convertirte?';body='<div class="hero">'+svg()+'</div><div class="row">'+colors.map((x,i)=>btn('c'+i,'<span aria-label="'+['Celeste','Rosa','Menta','Dorado','Lavanda','Coral'][i]+'" class="dot" style="background:'+x+'">'+(i===(c<0?art:c)?'✓':'')+'</span>','lite')).join('')+'</div>'+inputs(0,'Tu identidad','Escribí un nombre')+'<details><summary>Ver ejemplos editables</summary><small>O cargá un ejemplo editable. Reemplaza los textos del borrador y conserva tu diseño.</small><div class="grid">'+fastExamples.map(([s],i)=>btn('p'+i,s)).join('')+'</div></details>';next='Elegir un hábito →';break
- case 4:title='¿Qué harías un día difícil?';body=badge+'<p>Una acción pequeña que puedas repetir fortalece tu identidad. Cada registro suma Discipline XP.</p>'+inputs(3,'Mi hábito','Ej. Leer una página')+'<div class="row">'+['Cada día','3 veces por semana'].map((s,i)=>btn('f'+i,s,freq===s?'sel':'')).join('')+'</div><small>'+tip+'</small>';next='Ver hacia dónde voy →';break
+ case 15:{
+ const messages=[
+ ['Cuando cuesta arrancar, hasta abrir el cuaderno puede ser un primer paso. Cada vez que lo hacés, te demostrás que podés empezar.','Si lo urgente siempre gana, reservar unos minutos para lo tuyo es una forma de empezar a darle prioridad.','Cada vez que das un primer paso, por pequeño que sea, practicás empezar.'],
+ ['Elegir qué va primero es más fácil cuando sabés qué parte de vos querés cuidar.','Tu horario puede cambiar. Lo que querés construir puede seguir guiando tu próxima decisión.','Para elegir entre tantos pendientes, ayuda tener claro qué querés desarrollar.'],
+ ['Si el hábito te exige demasiado, probá con una versión más pequeña. Una página también cuenta para alguien que quiere ser lector.','Una pausa no borra lo que construiste. Cada vez que volvés, practicás ser alguien que sabe retomar.','La constancia también se construye volviendo después de una pausa.'],
+ ['Una meta lejana puede ocultar lo que ya cambió. El primer hito te va a mostrar cuánto avanzaste.','Tus hábitos muestran el esfuerzo. Un hito concreto te permite ver qué cambió gracias a ese esfuerzo.','Vamos a hacer visible lo que ya estás construyendo con tu esfuerzo.']
+ ]
+ title=['Empezar en pequeño','Una prioridad tuya','Volver también cuenta','Hacé visible tu avance'][r]
+ body='<p>'+messages[r][a]+'</p><svg class="thread" viewBox="0 0 320 72" aria-hidden="true"><path d="M4 54 Q70 60 103 36 T160 32 T226 32 T316 13" fill="none" stroke="currentColor" stroke-width="1.2"/>'+[[4,54],[103,36],[160,32],[226,32],[316,13]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===2?3:2)+'" fill="currentColor" style="--i:'+i+'"/>').join('')+'</svg><h2>¿Y si empezamos por quién querés ser?</h2><p>En Identity, una identidad es una parte de vos que elegís desarrollar. La fortalecés con hábitos y ves tu avance en los objetivos que alcanzás.</p><p class="tag">Tu emblema va a mostrar esa evolución.</p>'
+ next='Construir mi primera identidad →'
+ break}
+ case 2:
+ title='Dale forma a tu evolución'
+ body='<p>Tu constancia le da brillo al emblema. Tus logros le suman insignias doradas.</p><p>Elegí el que más te guste. Después le das tu propio significado.</p>'+styles.map((n,i)=>btn('d'+i,'<span class="row emblem" style="--ink:'+colors[i]+';--i:'+i+'">'+markSVG(n,0)+n+(i===art?' ✓':'')+'</span>',i===art?'sel':'')).join('')+(art<0?'':'<div class="evo">'+svg()+' → '+markSVG(styles[art],1,165,50)+' → '+markSVG(styles[art],2,1900,2100)+'</div><small>Así puede evolucionar '+styles[art]+' con el tiempo.</small>')
+ next='Personalizar emblema →';break
+ case 3:title='¿En quién querés convertirte?';body='<div class="hero">'+svg()+'</div><div class="row">'+colors.map((x,i)=>btn('c'+i,'<span aria-label="'+['Celeste','Rosa','Menta','Dorado','Lavanda','Coral'][i]+'" class="dot" style="background:'+x+'">'+(i===(c<0?art:c)?'✓':'')+'</span>','lite')).join('')+'</div>'+inputs(0,'Tu identidad','Escribí un nombre')+'<details><summary>Ver ejemplos editables</summary><small>O cargá un ejemplo editable. Reemplaza los textos del borrador y conserva tu diseño.</small><div class="grid">'+fastExamples.map(([s],i)=>btn('p'+i,s)).join('')+'</div></details>';next='Dar vida a mi identidad →';break
+ case 4:title=editing===null?'Tu identidad acaba de nacer':'Ajustá tu hábito';body=(editing===null?badge.replace('class="badge"','class="badge birth"'):badge)+'<p>Ahora dale vida con una acción pequeña. ¿Qué podrías repetir incluso en un día difícil?</p><small>El destello es simbólico. En tu perfil, la práctica real suma Discipline XP.</small>'+inputs(3,'Mi hábito','Ej. Leer una página')+'<div class="row">'+['Cada día','3 veces por semana'].map((s,i)=>btn('f'+i,s,freq===s?'sel':'')).join('')+'</div><small>'+tip+'</small>';next='Ver hacia dónde voy →';break
  case 5:title='¿Qué querés lograr con ese hábito?';body=badge+'<p>'+habit+' · '+freq+'</p>'+inputs(1,'Objetivo · el resultado que querés alcanzar','Ej. Terminar mi primer libro')+inputs(2,'Primer hito · una señal de avance','Ej. Terminar el primer capítulo')+'<small>Al completar hitos sumás Progress XP y desbloqueás insignias.</small>';next='Ver mi Road map →';break
  case 6:title='Así se conecta tu plan';body=badge+path+btn('habit','Editar hábito','lite')+btn('goal','Editar objetivo e hito','lite');next='Ensayar mi primer día →';break
  case 7:{
@@ -8102,7 +8133,8 @@ function render(keep=false){
  case 14:title='Tu primera semana';body=badge+'<div class="card"><small>Resumen simulado · 7 días</small><h2>7 días activos · 1 hito</h2>✓ '+mile+'<p>Tu próximo objetivo · '+goal+'</p>'+(challenge?'<span class="tag">✦ Primera semana · 7 de 30</span>':'')+'</div><p>Los días de práctica hacen crecer el contorno. Los hitos suman Progress XP para tus insignias.</p><div class="evo">'+svg()+' → '+markSVG(styles[art],1,165,50)+' → '+markSVG(styles[art],2,1900,2100)+'</div><small>Ejemplo de evolución a largo plazo. Al cerrar, todo este ensayo se descarta.</small>';next='Volver a Lambda';extra=btn('again','Repetir desde la encuesta','lite');break
  }
  if(editing!==null&&step!==2)next='Aplicar al ensayo'
- app.innerHTML='<header>'+(past.length?btn('back','← Atrás'):'Ⅰ Identity')+'<small>Prueba · Sin guardar</small>'+btn('close','Cerrar')+'</header><progress aria-label="Avance" max="'+(step<9?9:6)+'" value="'+(step<9?step+1:step-8)+'"></progress><section><span class="tag">'+(step<9?(step+1)+' / 9':'Guía '+(step-8)+' / 6')+' · '+stages[step]+'</span><h1 tabindex="-1">'+title+'</h1>'+body+'</section><footer>'+(next?btn('next',next,'go'):'')+extra+'<small>Modo de prueba · Tus datos y XP quedan intactos</small></footer>'
+ const pos=step===15?3:step<2?step+1:step+2
+ app.innerHTML='<header>'+(past.length?btn('back','← Atrás'):'Ⅰ Identity')+'<small>Prueba · Sin guardar</small>'+btn('close','Cerrar')+'</header><progress aria-label="Avance" max="'+(pos<=10?10:6)+'" value="'+(pos<=10?pos:step-8)+'"></progress><section><span class="tag">'+(pos<=10?pos+' / 10':'Guía '+(step-8)+' / 6')+' · '+stages[step]+'</span><h1 tabindex="-1">'+title+'</h1>'+body+'</section><footer>'+(next?btn('next',next,'go'):'')+extra+'<small>Modo de prueba · Tus datos y XP quedan intactos</small></footer>'
  validate()
  if(!keep){box.scrollTop=0;app.querySelector('h1').focus({preventScroll:true})}
 }
@@ -8128,12 +8160,12 @@ app.onclick=e=>{
  }
  if(step===8)challenge=k==='next'
  if(editing!==null){if(step===2)step=3;else{step=editing;editing=null;practice=false}}
- else go(step+1)
+ else go(step===15?2:step+1)
  }else if(['edit','habit','goal'].includes(k)){
  if(editing===null){editing=step;snapshot={plan:plan.slice(),art,c,freq}}
  step={edit:2,habit:4,goal:5}[k]
  }else if(k[0]==='r'){r=i;go(1)}
- else if(k[0]==='a'){a=i;go(2)}
+ else if(k[0]==='a'){a=i;go(15)}
  else if(k[0]==='d')art=i
  else if(k[0]==='c')c=i
  else if(k[0]==='p')plan=fastExamples[i].slice(1)
@@ -8153,6 +8185,6 @@ direct()
 })()
 </script>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10841" data-build="10841" data-channel="lambda"></script>
+<script src="./update.js?v=10842" data-build="10842" data-channel="lambda"></script>
 </body>
 </html>
