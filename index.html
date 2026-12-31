@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.43 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.44 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1834,7 +1834,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.43</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.44</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1875,7 +1875,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.43</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.44</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -8048,6 +8048,65 @@ details{padding:10px 0}summary{color:var(--gold);cursor:pointer}
 @keyframes trace{from{stroke-dashoffset:430}to{stroke-dashoffset:0}}
 @keyframes light{0%{opacity:.3}47%{opacity:1;filter:drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px var(--gold))}}
 }
+:host{display:block;min-height:100%;background:transparent}
+main{min-height:min(100dvh,880px)}
+main.inside{background:var(--bg);color:var(--text);--gold:var(--accent)}
+.inside header{background:var(--bg);color:var(--gold)}
+.inside :is(small,p,.lite,header button){color:var(--muted)}
+.inside :is(.card,.badge,button,input){background:var(--bg2);color:var(--text);border-color:var(--border3)}
+.inside :is(.lite,header button){background:transparent;color:var(--text)}
+.inside .go{background:var(--gold);color:var(--on-key)}
+.inside .badge,.inside .node small,.inside .lmMark{color:var(--ink)}
+.inside .sel{border-color:var(--ink)}
+.inside .birth{display:grid}
+main.home{padding-inline:clamp(12px,4vw,20px);background:radial-gradient(ellipse at 95% 20%,color-mix(in srgb,var(--ink) 6%,transparent),transparent 45%),var(--bg)}
+.home header{flex-wrap:wrap}
+.home strong{font:25px Georgia;color:var(--text)}
+.home strong i{color:var(--gold);font-style:normal}
+.home header button{font-size:13px}
+.home nav{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid var(--border2)}
+.home nav button{background:none;border-radius:0;padding:0 1px;white-space:nowrap;font:500 clamp(11px,3vw,14px) system-ui;margin:0;width:auto;color:var(--muted)}
+.home nav button[aria-current]{color:var(--gold);border-bottom:2px solid var(--gold)}
+.home h1{font-size:clamp(28px,7.7vw,36px);margin:16px 0;letter-spacing:-.8px}
+.home .emblemCard{background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--ink) 11%,transparent),transparent 62%),var(--bg2);padding:10px 14px 14px;border:1px solid var(--border3);border-radius:20px;text-align:center}
+.home .emblemCard svg{width:clamp(65px,12dvh,105px);margin:auto}
+.home .emblemCard b{font:28px Georgia;display:block;margin:-8px 0 12px}
+.home .meters{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border2);padding-top:10px;font:20px Georgia}
+.meters small{display:block;font:13px system-ui;margin-bottom:3px}
+.meters span+span{border-left:1px solid var(--border2)}
+.hint{margin:18px 2px 14px;position:relative;padding-left:26px}
+.hint:before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:22px}
+.hint b{font:21px Georgia}
+.hint p{margin:4px 0;font-size:15px}
+.home .card{border:1px solid var(--border2);margin:0;padding:14px 16px}
+.home .card h2{margin:0 0 8px}
+.home .card button{margin-bottom:0}
+.home footer{margin-top:8px}
+.home .links{display:flex;justify-content:space-between}
+.home .links button{padding:5px 0;margin:0;width:auto}
+@media(prefers-reduced-motion:no-preference){
+.home .emblemCard .lmMark{animation:light 1.3s .44s ease-out}
+.home .hint{animation:up .55s .55s backwards}
+.home .card .go{animation:invite 2s .9s ease-out}
+@keyframes invite{50%{box-shadow:0 0 16px color-mix(in srgb,var(--gold) 38%,transparent)}}
+}
+.home h1{text-wrap:balance}
+.home .hint svg{position:absolute;right:10px;top:8px;width:32px;color:var(--gold);pointer-events:none;filter:none}
+.home .hint{padding-right:32px}
+.home section{flex:none}
+@media(max-height:730px){
+ .home h1{font-size:26px;margin:10px 0}
+ .home .emblemCard svg{width:60px}
+ .home .emblemCard b{font-size:24px;margin-bottom:6px}
+ .home .emblemCard{padding-block:5px 9px}
+ .home .hint{margin:10px 0}
+ .home .card{padding-block:9px}
+ .home .card button{padding:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .home .hint path{stroke-dasharray:430;animation:trace 1.2s .55s backwards}
+ .home.arriving header,.home.arriving h1,.home.arriving .meters,.home.arriving .emblemCard b{animation:up .6s .12s backwards}
+}
 </style><main></main>`
  box.showModal()
 const tourRoutes=[
@@ -8083,10 +8142,54 @@ fastExamples.unshift(['Economía','Economista','Publicar mi primer informe','Exp
 let editing=null,practice=false,step=0,r=0,a=0,art=-1,c=-1,plan=['','','',''],freq='Cada día',challenge=false,past=[]
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(k,t,cl='')=>'<button data-key="'+k+'" class="'+cl+'">'+t+'</button>'
+let view=0
+const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches
+const theme=validSkin(GSTATE.cfg.appearance)
+function home(name,habit,svg,challenge,returning){
+ const tabs=['Inicio','Road map','Hábitos','Estadísticas','Revisión']
+ const panels=[
+ ['Te damos la bienvenida a Identity','Tu primer paso','¿Qué podrías hacer hoy para fortalecer esta identidad?'],
+ ['Road map','De la práctica al objetivo','Después de crear tu hábito, vas a poder vincularlo con un objetivo y un primer hito.'],
+ ['Hábitos','Empezá en pequeño','Elegí una acción que puedas repetir incluso en un día difícil.'],
+ ['Estadísticas','Dos formas de avanzar','Repetir un hábito suma Disciplina. Alcanzar un hito suma Progreso. Probá un registro para ver la diferencia.'],
+ ['Revisión','Tu primera semana','La guía de Revisión se abre cuando simulás actividad en dos fechas distintas.']
+ ]
+ if(returning){panels[1][2]='Tu objetivo ya está listo. Abrí el mapa para ubicar tu primer hito.';panels[2][2]='Tu hábito ya está listo. Ahora descubrí cómo se conecta con tu objetivo.'}
+ const [heading,hint,detail]=panels[view]
+ const mark='<div class="emblemCard">'+svg()+'<b>'+name+'</b><div class="meters"><span><small>Disciplina</small>0 XP</span><span><small>Progreso</small>0 XP</span></div></div>'
+ const nav=tabs.map((tab,i)=>'<button data-key="tab'+i+'" '+(i===view?'aria-current="page"':'')+'>'+tab+'</button>').join('')
+ const title=returning&&view===0?'Tu siguiente paso':heading
+ const card=returning?'<p>'+habit+' · '+freq+'</p>'+btn('next','Abrir Road map →','go'):btn('next','＋ Crear hábito','go')
+ return '<header><strong><i>Ⅰ</i> Identity</strong><small>Prueba · Sin guardar</small>'+btn('close','Cerrar')+'<nav aria-label="Secciones de práctica">'+nav+'</nav></header><section><h1 tabindex="-1">'+title+'</h1>'+mark+'<div class="hint"><svg viewBox="0 0 36 68" aria-hidden="true"><path d="M2 4Q46 17 24 60L19 49M24 60L33 54" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><b>'+(returning&&view===0?(challenge?'Identity 30 · Día 1':'Tu primer camino'):hint)+'</b><p>'+(returning&&view===0?'Buscá tu primer hito en el Road map.':detail)+'</p></div><div class="card"><h2>Tu día</h2>'+card+'</div></section><footer><div class="links">'+btn('back','← Atrás','lite')+btn('edit','Editar identidad','lite')+'</div><small>Ensayo sin XP · Al cerrar volvés a tu perfil.</small></footer>'
+}
+function arrive(from){
+ if(!motion())return
+ const dest=app.querySelector('.emblemCard svg')
+ if(!dest?.animate)return
+ const to=dest.getBoundingClientRect()
+ const inView=from&&from.top>=0&&from.bottom<=innerHeight
+ const dx=inView?from.left+from.width/2-to.left-to.width/2:0
+ const dy=inView?from.top+from.height/2-to.top-to.height/2:0
+ const scale=inView?from.width/to.width:1.45
+ dest.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.75,.2,1)'})
+ app.classList.add('arriving')
+ app.animate([{opacity:.35},{opacity:1}],{duration:450})
+}
+
 function render(keep=false){
+ const origin=app.querySelector('.hero svg')?.getBoundingClientRect()
+ const welcome=step===16, atHome=welcome||step===9
+ const inside=step>=4&&step!==15
+ app.className=inside?(atHome?'inside home':'inside'):''
+
  const route=tourRoutes[r],tip=route.options[a]?.[1]||route.help
  const ink=colors[c]||colors[art]||colors[0]
- app.style.setProperty('--ink',ink)
+ const colorsNow=theme.colors.slice()
+ colorsNow[2]=ink
+ const palette=skinTokens({...theme,colors:colorsNow}).v
+ for(const k of ['bg','bg2','text','muted','border2','border3','on-key'])app.style.setProperty('--'+k,palette[k])
+ app.style.setProperty('--accent',palette.gold)
+ app.style.setProperty('--ink',inside?palette['c-text']:ink)
  const svg=(stage=0)=>markSVG(styles[art]||styles[0],stage)
  const [name,goal,mile,habit]=plan.map(esc)
  const badge='<div class="badge">'+svg()+'<span>'+name+'</span>'+(editing===null?btn('edit','Editar','lite'):'')+'</div>'
@@ -8130,7 +8233,7 @@ function render(keep=false){
  body='<p>Tu constancia le da brillo al emblema. Tus logros le suman insignias doradas.</p><p>Elegí el que más te guste. Después le das tu propio significado.</p>'+styles.map((n,i)=>btn('d'+i,'<span class="row emblem" style="--ink:'+colors[i]+';--i:'+i+'">'+markSVG(n,0)+n+(i===art?' ✓':'')+'</span>',i===art?'sel':'')).join('')+(art<0?'':'<div class="evo">'+svg()+' → '+markSVG(styles[art],1,165,50)+' → '+markSVG(styles[art],2,1900,2100)+'</div><small>Así puede evolucionar '+styles[art]+' con el tiempo.</small>')
  next='Personalizar emblema →';break
  case 3:title='¿En quién querés convertirte?';body='<div class="hero">'+svg()+'</div><div class="row">'+colors.map((x,i)=>btn('c'+i,'<span aria-label="'+['Celeste','Rosa','Menta','Dorado','Lavanda','Coral'][i]+'" class="dot" style="background:'+x+'">'+(i===(c<0?art:c)?'✓':'')+'</span>','lite')).join('')+'</div>'+inputs(0,'Tu identidad','Escribí un nombre')+'<details><summary>Ver ejemplos editables</summary><small>O cargá un ejemplo editable. Reemplaza los textos del borrador y conserva tu diseño.</small><div class="grid">'+fastExamples.map(([s],i)=>btn('p'+i,s)).join('')+'</div></details>';next='Dar vida a mi identidad →';break
- case 4:title=editing===null?'Tu identidad acaba de nacer':'Ajustá tu hábito';body=(editing===null?badge.replace('class="badge"','class="badge birth"'):badge)+'<p>Ahora dale vida con una acción pequeña. ¿Qué podrías repetir incluso en un día difícil?</p><small>El destello es simbólico. En tu perfil, la práctica real suma Discipline XP.</small>'+inputs(3,'Mi hábito','Ej. Leer una página')+'<div class="row">'+['Cada día','3 veces por semana'].map((s,i)=>btn('f'+i,s,freq===s?'sel':'')).join('')+'</div><small>'+tip+'</small>';next='Ver hacia dónde voy →';break
+ case 4:title=editing===null?'Tu primer hábito':'Ajustá tu hábito';body=(editing===null?badge:badge)+'<p>Ahora dale vida con una acción pequeña. ¿Qué podrías repetir incluso en un día difícil?</p><small>En tu perfil, la práctica real suma Discipline XP.</small>'+inputs(3,'Mi hábito','Ej. Leer una página')+'<div class="row">'+['Cada día','3 veces por semana'].map((s,i)=>btn('f'+i,s,freq===s?'sel':'')).join('')+'</div><small>'+tip+'</small>';next='Ver hacia dónde voy →';break
  case 5:title='¿Qué querés lograr con ese hábito?';body=badge+'<p>'+habit+' · '+freq+'</p>'+inputs(1,'Objetivo · el resultado que querés alcanzar','Ej. Terminar mi primer libro')+inputs(2,'Primer hito · una señal de avance','Ej. Terminar el primer capítulo')+'<small>Al completar hitos sumás Progress XP y desbloqueás insignias.</small>';next='Ver mi Road map →';break
  case 6:title='Así se conecta tu plan';body=badge+path+btn('habit','Editar hábito','lite')+btn('goal','Editar objetivo e hito','lite');next='Ensayar mi primer día →';break
  case 7:{
@@ -8142,7 +8245,7 @@ function render(keep=false){
  next=practice?'Conocer Identity 30 →':choices[r][slot]
  break}
  case 8:title='Un día, un paso';body=badge+'<p>Ya ensayaste en '+route.tool+'. Si te sumás al reto, un día con actividad cuenta una vez. Podés volver después de una pausa.</p><div class="line">'+[1,3,7,15,21,30].map((d,i)=>'<div class="node"><small>Día '+d+'</small>'+['Primer paso','En movimiento','Primera semana','Mitad del ascenso','Constancia','La cima'][i]+'</div>').join('')+'</div>';next='Probar el reto';extra=btn('skip','Seguir sin el reto','lite');break
- case 9:title='Tu siguiente paso';body=badge+'<p>'+(challenge?'Identity 30 · Día 1 · ':'')+'Inicio</p><div class="card"><small>Hoy · '+freq+'</small><h2>'+habit+'</h2>Tu primer hito es «'+mile+'».</div><p>¿Dónde se ve el camino hasta tu objetivo? Abrí el Road map para encontrarlo.</p>';next='Abrir Road map →';break
+ case 9:case 16:break
  case 10:title='Encontrá tu primer hito';body=badge+'<p>El hábito te ayuda a avanzar. El hito te muestra qué cambió. Tocá el hito para ver cómo llegar.</p><div class="line"><div class="node"><small>Hábito</small>'+habit+'</div><div class="node"><small>Primer hito</small>'+btn('next',mile+' →','sel')+'</div><div class="node"><small>Objetivo</small>'+goal+'</div></div>';next='';break
  case 11:title='Registrá una práctica';body=badge+'<p>Para acercarte a «'+mile+'», repetí tu hábito. En Hábitos elegís la fecha y guardás al terminar.</p><div class="card"><small>Hoy · '+freq+'</small><h2>'+habit+'</h2></div><small>En esta prueba podés simularlo sin hacerlo. En tu perfil, solo registrá acciones reales.</small>';next='Simular registro de hoy';break
  case 12:title='Tu primera práctica';body=badge+'<div class="card">Disciplina · 1 día de práctica<br>Progreso · 0 hitos</div><p>La práctica suma Discipline XP. El primer hito sigue pendiente hasta que consigas «'+mile+'».</p><p>La guía de Revisión se abre con actividad en dos fechas distintas.</p>'+(challenge?'<div class="tag">✦ Primer paso · 1 de 30</div>':'');next='Simular otra fecha con actividad';break
@@ -8151,9 +8254,10 @@ function render(keep=false){
  }
  if(editing!==null&&step!==2)next='Aplicar al ensayo'
  const pos=step===15?3:step<2?step+1:step+2
- app.innerHTML='<header>'+(past.length?btn('back','← Atrás'):'Ⅰ Identity')+'<small>Prueba · Sin guardar</small>'+btn('close','Cerrar')+'</header><progress aria-label="Avance" max="'+(pos<=10?10:6)+'" value="'+(pos<=10?pos:step-8)+'"></progress><section><span class="tag">'+(pos<=10?pos+' / 10':'Guía '+(step-8)+' / 6')+' · '+stages[step]+'</span><h1 tabindex="-1">'+title+'</h1>'+body+'</section><footer>'+(next?btn('next',next,'go'):'')+extra+'<small>Modo de prueba · Tus datos y XP quedan intactos</small></footer>'
+ app.innerHTML=atHome?home(name,habit,svg,challenge,step===9):'<header>'+(past.length?btn('back','← Atrás'):'Ⅰ Identity')+'<small>Prueba · Sin guardar</small>'+btn('close','Cerrar')+'</header><progress aria-label="Avance" max="'+(pos<=10?10:6)+'" value="'+(pos<=10?pos:step-8)+'"></progress><section><span class="tag">'+(pos<=10?pos+' / 10':'Guía '+(step-8)+' / 6')+' · '+stages[step]+'</span><h1 tabindex="-1">'+title+'</h1>'+body+'</section><footer>'+(next?btn('next',next,'go'):'')+extra+'<small>Modo de prueba · Tus datos y XP quedan intactos</small></footer>'
  validate()
  if(!keep){box.scrollTop=0;app.querySelector('h1').focus({preventScroll:true})}
+ if(welcome&&origin)arrive(origin)
 }
 function validate(){const b=app.querySelector('.go');if(b)b.disabled=step===2&&art<0||[...app.querySelectorAll('input')].some(x=>!x.value.trim())}
 app.oninput=e=>{plan[e.target.dataset.id]=e.target.value;validate()}
@@ -8170,14 +8274,16 @@ app.onclick=e=>{
  }else step=past.pop()
  practice=false
  }else if(k==='next'||k==='skip'){
+ if(step===16)view=0
  if(step===7&&!practice){practice=true;render();return}
  if(step===3&&!plan[1]){
  const ex=fastExamples.find(x=>x[1].toLowerCase()===plan[0].trim().toLowerCase())
  if(ex){plan[1]=ex[2];plan[2]=ex[3];plan[3]=plan[3]||ex[4]}
  }
- if(step===8)challenge=k==='next'
+ if(step===8){challenge=k==='next';view=0}
  if(editing!==null){if(step===2)step=3;else{step=editing;editing=null;practice=false}}
- else go(step===15?2:step+1)
+ else if(step===3){view=0;go(16)}
+ else go(step===15?2:step===16?4:step+1)
  }else if(['edit','habit','goal'].includes(k)){
  if(editing===null){editing=step;snapshot={plan:plan.slice(),art,c,freq}}
  step={edit:2,habit:4,goal:5}[k]
@@ -8202,6 +8308,6 @@ direct()
 })()
 </script>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10843" data-build="10843" data-channel="lambda"></script>
+<script src="./update.js?v=10844" data-build="10844" data-channel="lambda"></script>
 </body>
 </html>
