@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.44 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.45 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1834,7 +1834,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.44</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.45</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1859,7 +1859,6 @@ body.inFocus>#sectionXP{display:none}
 </dialog>
 <div class="rules-panel" id="rules-panel">
   <div class="gd-top"><div class="rules-title">Guía de Identity</div><button type="button" class="gd-x" onclick="toggleRules()" aria-label="Cerrar la guía">✕</button></div>
-  <button id="trialLaunch" type="button" class="a2Start" aria-haspopup="dialog">✦ Probar tutorial · Encuesta y guía</button>
   <div class="manageLesson"><b>⚙ Gestionar · Tu centro de edición</b><p>Elegí Identidades, Hábitos, Hitos u Objetivos para crear y editar. Abrí Ajustes para cambiar tu rutina, apariencia y conexión con Google.</p><button class="ns-btn" onclick="toggleRules();rmOpenIds()">Explorar Gestionar →</button></div>
   <button type="button" class="a2Start" onclick="guideFocus()">◎ Aprendé a usar Concentración →</button>
 
@@ -1875,7 +1874,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.44</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.45</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -7998,316 +7997,7 @@ if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceW
 document.addEventListener('click',e=>{const u=document.getElementById('undo-day');if(e.target!==u)u.hidden=true},true)
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
-<style>
-body:has(#idTrial[open]){overflow:hidden}
-#idTrial{width:min(460px,100%);height:min(100dvh,880px);max-width:100%;max-height:100%;background:#0b0b10;color:#fcf6e9;border:0;border-radius:20px;padding:0;margin:auto;overscroll-behavior:contain;position:fixed;inset:0;overflow:auto;color-scheme:dark}
-#idTrial::backdrop{background:#040408e8}
-@media(max-width:470px){#idTrial{border-radius:0}}
-</style>
-<dialog id="idTrial" aria-label="Tutorial de Identity en modo de prueba"><div></div></dialog>
-<script>
-;(()=>{
-const box=document.getElementById('idTrial'),root=box.firstElementChild.attachShadow({mode:'open'})
-function start(){
- if(box.open)return
- root.innerHTML=`<style>
-*{box-sizing:border-box}:host{margin:0;background:#050608;color:#fcf6e9;font:16px/1.48 system-ui;--gold:#ffcf77}main{max-width:460px;margin:auto;padding:0 18px 14px;min-height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse at 100% 0,#191924,transparent 55%),#0b0b10}header,.row,.badge{display:flex;align-items:center;gap:10px}header{justify-content:space-between;font:24px Georgia;color:var(--gold)}small,p{color:#babac6}small{font:13px/1.45 system-ui}h1{font:36px/1.09 Georgia;letter-spacing:-1px;margin:18px 0}h2{font:23px Georgia}button,input,textarea{display:block;border:1px solid #393943;color:inherit;background:#15151c;border-radius:15px;text-align:left;width:100%;font:inherit;padding:14px;margin:10px 0;cursor:pointer;min-height:48px}textarea,input{background:#07070b;cursor:text;resize:vertical}button:hover,button:focus-visible,input:focus,textarea:focus,.sel{outline:1px solid var(--ink);border-color:var(--ink)}.go{background:var(--gold);color:#170f04;text-align:center;font-weight:700}.lite{background:none;border:0;text-align:center;color:#ddd;font-size:14px}.row button{flex:1;padding:9px;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{margin:0;padding:10px;font-size:15px}.card,.badge{background:#16161f;border-radius:16px;padding:16px;margin:12px 0}.badge{color:var(--ink);font:22px Georgia;overflow-wrap:anywhere;padding:6px 12px}.badge button{width:auto;margin-left:auto}.tag,label{color:var(--gold);font-size:13px;letter-spacing:.04em}label{display:block;margin:15px 0}label input,label textarea{font-size:16px;color:white;letter-spacing:normal}svg{color:var(--ink);width:62px;flex:none;display:block;filter:drop-shadow(0 0 5px currentColor)}.hero svg{width:130px;margin:auto}.lmHalo{opacity:.3}.lmGold{color:var(--gold)}.lmSweep{stroke-dasharray:2 110;opacity:0}.lmTrail{stroke-width:3}.lmAura{opacity:.25;stroke-width:5}.lmPoint{stroke:white}.dot{height:30px;width:30px;display:block;margin:auto;border-radius:50%;color:#17151e;font-weight:bold}.line{border-left:1px solid var(--ink);margin:20px 8px;padding-left:20px}.node{margin:16px 0;position:relative;overflow-wrap:anywhere}.node:before{content:"";width:9px;height:9px;background:var(--ink);border-radius:100%;position:absolute;left:-25px;top:7px}.node small{display:block;color:var(--ink)}progress{width:100%;height:5px;accent-color:var(--gold);margin:18px 0}section{flex:1;overflow-wrap:anywhere}footer{text-align:center}button:disabled{opacity:.42}
-@media(prefers-reduced-motion:no-preference){section{animation:up .32s ease-out}.lmSweep{animation:spark 5s infinite}button:nth-child(2) .lmSweep{animation-delay:1s}button:nth-child(3) .lmSweep{animation-delay:2s}@keyframes up{from{opacity:.1;transform:translateY(9px)}}@keyframes spark{0%,48%,100%{opacity:0}12%,35%{opacity:1}48%{stroke-dashoffset:-100}}}
-
-main{display:flex;flex-direction:column}
-header{position:sticky;top:0;background:#101017;z-index:2;padding: max(6px,env(safe-area-inset-top)) 0 5px;gap:4px}
-header button{margin:0;width:auto;font-size:14px;padding:6px;min-height:44px;background:transparent;border:0;color:#f7dfb1;font-family:system-ui}
-header small{font-size:12px}
-h1{font-size:clamp(29px,8vw,36px);outline:none}
-progress{margin:8px 0 14px}
-.lmSweep{fill:none;stroke:currentColor;stroke-linecap:round}
-svg{filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 45%,transparent))}
-.row button{min-width:0;padding:8px 0}
-footer{padding-bottom:env(safe-area-inset-bottom)}
-button{overflow-wrap:anywhere}
-.badge{display:grid;grid-template-columns:auto 1fr auto}
-.badge button{padding:4px}
-.evo{display:flex;justify-content:space-around;align-items:center;color:var(--gold)}
-.evo svg{width:24%}
-details{padding:10px 0}summary{color:var(--gold);cursor:pointer}
-.mini{font-size:14px;margin:4px 0}
-.thread{width:100%;height:70px;color:var(--ink)}
-.thread circle{fill:var(--gold)}
-.emblem{font:21px Georgia;text-align:left}
-.emblem svg{width:54px}
-.birth{display:flex;align-items:center;gap:10px;font:24px Georgia;color:var(--ink)}
-.birth svg{width:85px}
-.birth button{margin-left:auto;width:auto}
-@media(prefers-reduced-motion:no-preference){
-.thread path,.emblem svg>g:first-child>path{stroke-dasharray:430;animation:trace 1.45s ease-out calc(var(--i,0)*.14s) backwards}
-.thread circle{animation:light .75s ease-out calc(var(--i)*.22s) backwards}
-.birth svg{animation:light 1.45s ease-out}
-.evo svg{animation:up .5s ease-out backwards}
-.evo svg:nth-child(2){animation-delay:.18s}
-.evo svg:nth-child(3){animation-delay:.36s}
-@keyframes trace{from{stroke-dashoffset:430}to{stroke-dashoffset:0}}
-@keyframes light{0%{opacity:.3}47%{opacity:1;filter:drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px var(--gold))}}
-}
-:host{display:block;min-height:100%;background:transparent}
-main{min-height:min(100dvh,880px)}
-main.inside{background:var(--bg);color:var(--text);--gold:var(--accent)}
-.inside header{background:var(--bg);color:var(--gold)}
-.inside :is(small,p,.lite,header button){color:var(--muted)}
-.inside :is(.card,.badge,button,input){background:var(--bg2);color:var(--text);border-color:var(--border3)}
-.inside :is(.lite,header button){background:transparent;color:var(--text)}
-.inside .go{background:var(--gold);color:var(--on-key)}
-.inside .badge,.inside .node small,.inside .lmMark{color:var(--ink)}
-.inside .sel{border-color:var(--ink)}
-.inside .birth{display:grid}
-main.home{padding-inline:clamp(12px,4vw,20px);background:radial-gradient(ellipse at 95% 20%,color-mix(in srgb,var(--ink) 6%,transparent),transparent 45%),var(--bg)}
-.home header{flex-wrap:wrap}
-.home strong{font:25px Georgia;color:var(--text)}
-.home strong i{color:var(--gold);font-style:normal}
-.home header button{font-size:13px}
-.home nav{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid var(--border2)}
-.home nav button{background:none;border-radius:0;padding:0 1px;white-space:nowrap;font:500 clamp(11px,3vw,14px) system-ui;margin:0;width:auto;color:var(--muted)}
-.home nav button[aria-current]{color:var(--gold);border-bottom:2px solid var(--gold)}
-.home h1{font-size:clamp(28px,7.7vw,36px);margin:16px 0;letter-spacing:-.8px}
-.home .emblemCard{background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--ink) 11%,transparent),transparent 62%),var(--bg2);padding:10px 14px 14px;border:1px solid var(--border3);border-radius:20px;text-align:center}
-.home .emblemCard svg{width:clamp(65px,12dvh,105px);margin:auto}
-.home .emblemCard b{font:28px Georgia;display:block;margin:-8px 0 12px}
-.home .meters{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border2);padding-top:10px;font:20px Georgia}
-.meters small{display:block;font:13px system-ui;margin-bottom:3px}
-.meters span+span{border-left:1px solid var(--border2)}
-.hint{margin:18px 2px 14px;position:relative;padding-left:26px}
-.hint:before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:22px}
-.hint b{font:21px Georgia}
-.hint p{margin:4px 0;font-size:15px}
-.home .card{border:1px solid var(--border2);margin:0;padding:14px 16px}
-.home .card h2{margin:0 0 8px}
-.home .card button{margin-bottom:0}
-.home footer{margin-top:8px}
-.home .links{display:flex;justify-content:space-between}
-.home .links button{padding:5px 0;margin:0;width:auto}
-@media(prefers-reduced-motion:no-preference){
-.home .emblemCard .lmMark{animation:light 1.3s .44s ease-out}
-.home .hint{animation:up .55s .55s backwards}
-.home .card .go{animation:invite 2s .9s ease-out}
-@keyframes invite{50%{box-shadow:0 0 16px color-mix(in srgb,var(--gold) 38%,transparent)}}
-}
-.home h1{text-wrap:balance}
-.home .hint svg{position:absolute;right:10px;top:8px;width:32px;color:var(--gold);pointer-events:none;filter:none}
-.home .hint{padding-right:32px}
-.home section{flex:none}
-@media(max-height:730px){
- .home h1{font-size:26px;margin:10px 0}
- .home .emblemCard svg{width:60px}
- .home .emblemCard b{font-size:24px;margin-bottom:6px}
- .home .emblemCard{padding-block:5px 9px}
- .home .hint{margin:10px 0}
- .home .card{padding-block:9px}
- .home .card button{padding:11px}
-}
-@media(prefers-reduced-motion:no-preference){
- .home .hint path{stroke-dasharray:430;animation:trace 1.2s .55s backwards}
- .home.arriving header,.home.arriving h1,.home.arriving .meters,.home.arriving .emblemCard b{animation:up .6s .12s backwards}
-}
-</style><main></main>`
- box.showModal()
-const tourRoutes=[
- {problem:'Dejo lo importante para después',tool:'Concentración',title:'Empecemos por una acción pequeña',question:'¿Qué te frena al momento de empezar?',options:[
-  ['No sé por dónde arrancar','En Concentración, elegí una acción de dos minutos. Si vas a estudiar, probá con leer la primera consigna.'],
-  ['Siempre aparece algo más urgente','En Tu día, reservá diez minutos para tu prioridad antes de llenar el resto de la agenda.'],
- ],help:'En <b>Concentración</b> vas a elegir una primera acción y reservarle un rato. Por ejemplo, si venís postergando estudiar, podés empezar por leer la primera consigna.',result:'Cuando te cueste arrancar, abrí Concentración y dedicá dos minutos a la primera acción.'},
- {problem:'Tengo demasiados pendientes',tool:'Tu día',title:'Elijamos qué merece tu tiempo hoy',question:'¿Qué hace que se te acumulen los pendientes?',options:[
-  ['Me cuesta decidir qué va primero','Elegí una tarea que acerque un objetivo y ponela primero en Tu día. Dejá el resto para revisarlo después.'],
-  ['Armo un plan, pero el día cambia','Reservá un bloque corto en Tu día. Si aparece un imprevisto, mové el bloque a otro horario que sí puedas cumplir.'],
- ],help:'En <b>Tu día</b> vas a ver qué tenés previsto y elegir qué hacer primero. Podés reservarle un horario a esa acción y moverlo si cambia tu día.',result:'En Tu día podés mover una actividad de hora sin cambiar la fecha límite del objetivo.'},
- {problem:'Empiezo y después abandono',tool:'Hábitos',title:'Busquemos un ritmo que puedas sostener',question:'¿En qué momento solés perder el ritmo?',options:[
-  ['El hábito me exige demasiado','Reducí el hábito a una versión fácil de repetir. Diez páginas pueden convertirse en una sola y podés registrar esa versión en Hábitos.'],
-  ['Si paso un día sin hacerlo, me cuesta retomar','Elegí la próxima ocasión realista para repetir el hábito. Registrá ese día en Hábitos y retomá desde ahí.'],
- ],help:'En <b>Hábitos</b> vas a registrar una acción corta que puedas repetir. Si el ritmo te queda grande, podés ajustar la frecuencia y retomar con tu historial.',result:'Si perdés el ritmo, ajustá la frecuencia en Gestionar → Hábitos. Podés retomar sin empezar de cero.'},
- {problem:'Me esfuerzo y no veo avances',tool:'Road map',title:'Hagamos visible tu avance',question:'¿Qué te cuesta ver de tu progreso?',options:[
-  ['Mi meta está demasiado lejos','En Road map, elegí un hito que puedas alcanzar pronto. Si querés correr 5 km, probá primero con completar 1 km.'],
-  ['Hago cosas, pero no sé si me acercan a mi meta','Elegí una evidencia concreta para tu próximo hito. Si estudiás para un parcial, resolver un simulacro te da algo que podés revisar.'],
- ],help:'En <b>Road map</b> vas a definir un hito que te muestre cuánto avanzaste. Por ejemplo, si querés correr 5 km, completar el primer kilómetro ya te da una señal concreta.',result:'Si un hito te queda lejos, dividilo en misiones más pequeñas en el Road map.'}
-]
-const fastExamples=[
- ['Lectura','Lector','Leer 12 libros este año','Leer las primeras 10 páginas','Leer 10 páginas'],
- ['Estudio','Estudiante','Aprobar el próximo parcial','Repasar una consigna','Estudiar 15 minutos'],
- ['Deporte','Deportista constante','Completar una carrera de 5 km','Caminar cinco minutos','Caminar 10 minutos'],
- ['Carrera profesional','Profesional activo','Completar una certificación','Elegir el primer curso','Aprender 15 minutos'],
- ['Idiomas','Aprendiz de idiomas','Mantener una conversación en otro idioma','Elegir un tema de conversación','Practicar 10 minutos'],
- ['Emprendimiento','Emprendedor','Validar una idea de negocio','Escribir el problema que quiero resolver','Investigar 10 minutos'],
- ['Creatividad','Artista constante','Terminar una pieza creativa','Hacer un primer boceto','Crear 10 minutos'],
- ['Organización','Persona organizada','Organizar mi semana','Elegir tres prioridades','Planificar 5 minutos']
-]
-const app=root.querySelector('main'),styles=['Summit','Pulse','Constellation'],colors=['#89d8fe','#ff98c3','#8fe5be','#ffda80','#c99af8','#ff987f']
-fastExamples.unshift(['Economía','Economista','Publicar mi primer informe','Explicar un gráfico con mis palabras','Leer un artículo durante 10 minutos'])
-let editing=null,practice=false,step=0,r=0,a=0,art=-1,c=-1,plan=['','','',''],freq='Cada día',challenge=false,past=[]
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const btn=(k,t,cl='')=>'<button data-key="'+k+'" class="'+cl+'">'+t+'</button>'
-let view=0
-const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches
-const theme=validSkin(GSTATE.cfg.appearance)
-function home(name,habit,svg,challenge,returning){
- const tabs=['Inicio','Road map','Hábitos','Estadísticas','Revisión']
- const panels=[
- ['Te damos la bienvenida a Identity','Tu primer paso','¿Qué podrías hacer hoy para fortalecer esta identidad?'],
- ['Road map','De la práctica al objetivo','Después de crear tu hábito, vas a poder vincularlo con un objetivo y un primer hito.'],
- ['Hábitos','Empezá en pequeño','Elegí una acción que puedas repetir incluso en un día difícil.'],
- ['Estadísticas','Dos formas de avanzar','Repetir un hábito suma Disciplina. Alcanzar un hito suma Progreso. Probá un registro para ver la diferencia.'],
- ['Revisión','Tu primera semana','La guía de Revisión se abre cuando simulás actividad en dos fechas distintas.']
- ]
- if(returning){panels[1][2]='Tu objetivo ya está listo. Abrí el mapa para ubicar tu primer hito.';panels[2][2]='Tu hábito ya está listo. Ahora descubrí cómo se conecta con tu objetivo.'}
- const [heading,hint,detail]=panels[view]
- const mark='<div class="emblemCard">'+svg()+'<b>'+name+'</b><div class="meters"><span><small>Disciplina</small>0 XP</span><span><small>Progreso</small>0 XP</span></div></div>'
- const nav=tabs.map((tab,i)=>'<button data-key="tab'+i+'" '+(i===view?'aria-current="page"':'')+'>'+tab+'</button>').join('')
- const title=returning&&view===0?'Tu siguiente paso':heading
- const card=returning?'<p>'+habit+' · '+freq+'</p>'+btn('next','Abrir Road map →','go'):btn('next','＋ Crear hábito','go')
- return '<header><strong><i>Ⅰ</i> Identity</strong><small>Prueba · Sin guardar</small>'+btn('close','Cerrar')+'<nav aria-label="Secciones de práctica">'+nav+'</nav></header><section><h1 tabindex="-1">'+title+'</h1>'+mark+'<div class="hint"><svg viewBox="0 0 36 68" aria-hidden="true"><path d="M2 4Q46 17 24 60L19 49M24 60L33 54" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><b>'+(returning&&view===0?(challenge?'Identity 30 · Día 1':'Tu primer camino'):hint)+'</b><p>'+(returning&&view===0?'Buscá tu primer hito en el Road map.':detail)+'</p></div><div class="card"><h2>Tu día</h2>'+card+'</div></section><footer><div class="links">'+btn('back','← Atrás','lite')+btn('edit','Editar identidad','lite')+'</div><small>Ensayo sin XP · Al cerrar volvés a tu perfil.</small></footer>'
-}
-function arrive(from){
- if(!motion())return
- const dest=app.querySelector('.emblemCard svg')
- if(!dest?.animate)return
- const to=dest.getBoundingClientRect()
- const inView=from&&from.top>=0&&from.bottom<=innerHeight
- const dx=inView?from.left+from.width/2-to.left-to.width/2:0
- const dy=inView?from.top+from.height/2-to.top-to.height/2:0
- const scale=inView?from.width/to.width:1.45
- dest.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.75,.2,1)'})
- app.classList.add('arriving')
- app.animate([{opacity:.35},{opacity:1}],{duration:450})
-}
-
-function render(keep=false){
- const origin=app.querySelector('.hero svg')?.getBoundingClientRect()
- const welcome=step===16, atHome=welcome||step===9
- const inside=step>=4&&step!==15
- app.className=inside?(atHome?'inside home':'inside'):''
-
- const route=tourRoutes[r],tip=route.options[a]?.[1]||route.help
- const ink=colors[c]||colors[art]||colors[0]
- const colorsNow=theme.colors.slice()
- colorsNow[2]=ink
- const palette=skinTokens({...theme,colors:colorsNow}).v
- for(const k of ['bg','bg2','text','muted','border2','border3','on-key'])app.style.setProperty('--'+k,palette[k])
- app.style.setProperty('--accent',palette.gold)
- app.style.setProperty('--ink',inside?palette['c-text']:ink)
- const svg=(stage=0)=>markSVG(styles[art]||styles[0],stage)
- const [name,goal,mile,habit]=plan.map(esc)
- const badge='<div class="badge">'+svg()+'<span>'+name+'</span>'+(editing===null?btn('edit','Editar','lite'):'')+'</div>'
- const inputs=(i,t,ph)=>'<label>'+t+'<input data-id="'+i+'" maxlength="'+(i?70:22)+'" value="'+esc(plan[i])+'" placeholder="'+ph+'"></label>'
- const path='<div class="line"><div class="node"><small>Hoy · '+freq+'</small>'+habit+'</div><div class="node"><small>Primer hito</small>'+mile+'</div><div class="node"><small>Objetivo</small>'+goal+'</div></div>'
- const stages=['Encuesta','Encuesta','Emblema','Identidad','Hábito','Objetivo','Tu plan','Práctica','Identity 30','Inicio','Road map','Hábitos','Estadísticas','Revisión','Primera semana','Tu identidad']
- let title,body='',next='Continuar →',extra=''
- switch(step){
- case 0:title='¿Qué te está costando últimamente?';body='<p>Dos preguntas para elegir por dónde empezar. Vas a ensayar con un plan temporal y después podés probar el reto de 30 días.</p>'+tourRoutes.map((x,i)=>btn('r'+i,x.problem)).join('');next='';break
- case 1:title=route.question;body='<p>'+route.title+'.</p>'+route.options.map(([s],i)=>btn('a'+i,s)).join('')+btn('a2','Otra situación','lite');next='';break
- case 15:{
- const bridges=[
-  [
-   ['Si te cuesta arrancar, elegir quién querés ser te da una pregunta más fácil de responder. ¿Qué haría hoy esa persona durante dos minutos?','Si querés ser escritor, podés empezar con una sola frase. Ya sabés por dónde arrancar.'],
-   ['Si siempre aparece algo urgente, lo que querés hacer puede quedar para después. Elegir quién querés ser te ayuda a decidir a qué reservarle tiempo hoy.','Si querés ser músico, quizá valga la pena guardar diez minutos para tocar antes de abrir los mensajes.'],
-   ['Cuando venís postergando algo, pensar en quién querés ser puede ayudarte a encontrar un primer paso que tenga sentido para vos.','Si querés ser alguien que cuida sus vínculos, hoy podés empezar por escribirle a un amigo.']
-  ],
-  [
-   ['Cuando todo parece igual de importante, elegir quién querés ser te da un criterio para ordenar tus pendientes. ¿Cuál de ellos te acerca más a esa persona?','Si querés ser un amigo más presente, devolver esa llamada puede ir primero.'],
-   ['Si el día cambia, también puede cambiar tu plan. Tener claro quién querés ser te ayuda a decidir qué conservar y qué adaptar.','Si querés ser alguien activo y se canceló tu entrenamiento, una caminata corta sigue teniendo sentido.'],
-   ['Con tantos pendientes, es fácil llenar el día y dejar de lado lo que te importa. Elegir quién querés ser te ayuda a hacerle lugar a una prioridad.','Si querés ser artista, podés reservar un rato para dibujar y dejar algo menos importante para mañana.']
-  ],
-  [
-   ['Si tu hábito te exige demasiado, separar quién querés ser de cuánto hacés cada día te permite bajar la exigencia sin perder el rumbo.','Si querés ser lector, una página en un día difícil también cuenta.'],
-   ['Cuando cuesta retomar, una racha cortada puede sentirse como empezar de cero. Por eso te proponemos elegir quién querés ser. Esa elección sigue en pie aunque ayer hayas hecho una pausa.','Si querés ser lector, hoy podés volver con una página. No tenés que recuperar las de ayer.'],
-   ['Si solés abandonar, tener claro quién querés ser te da una razón para volver incluso cuando se te pasan las ganas del principio.','Si querés ser músico, volver a practicar un acorde después de una pausa también es parte del camino.']
-  ],
-  [
-   ['Cuando tu meta queda lejos, elegir quién querés ser te ayuda a reconocer avances que ya podés ver antes de llegar.','Si querés ser corredor y tu meta son cinco kilómetros, completar el primero ya muestra un cambio.'],
-   ['Si hacés muchas cosas y dudás de si te acercan a tu meta, pensar en quién querés ser te ayuda a elegir qué progreso medir. ¿Qué podrías hacer que antes te costaba?','Si querés ser un estudiante más autónomo, resolver un ejercicio sin ayuda muestra algo que las horas de estudio por sí solas no te dicen.'],
-   ['Cuando tu esfuerzo pasa desapercibido, elegir quién querés ser te permite buscar señales concretas de que estás avanzando.','Si querés ser fotógrafo, comparar dos retratos puede mostrarte cómo mejoró tu manejo de la luz.']
-  ]
- ]
- const [why,example]=bridges[r][a]
- title=['Empezar en pequeño','Una prioridad tuya','Volver también cuenta','Hacé visible tu avance'][r]
- body='<p>'+why+'</p><p>'+example+'</p><svg class="thread" viewBox="0 0 320 72" aria-hidden="true"><path d="M4 54 Q70 60 103 36 T160 32 T226 32 T316 13" fill="none" stroke="currentColor" stroke-width="1.2"/>'+[[4,54],[103,36],[160,32],[226,32],[316,13]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===2?3:2)+'" fill="currentColor" style="--i:'+i+'"/>').join('')+'</svg><h2>¿Y si empezamos por quién querés ser?</h2><p>En Identity llamamos <strong>identidad</strong> a esa parte de vos que querés desarrollar.</p><p class="tag">Primero elegí un emblema que te guste. Después decidís qué significa para vos.</p>'
- next='Construir mi primera identidad →'
- break}
- case 2:
- title='Dale forma a tu evolución'
- body='<p>Tu constancia le da brillo al emblema. Tus logros le suman insignias doradas.</p><p>Elegí el que más te guste. Después le das tu propio significado.</p>'+styles.map((n,i)=>btn('d'+i,'<span class="row emblem" style="--ink:'+colors[i]+';--i:'+i+'">'+markSVG(n,0)+n+(i===art?' ✓':'')+'</span>',i===art?'sel':'')).join('')+(art<0?'':'<div class="evo">'+svg()+' → '+markSVG(styles[art],1,165,50)+' → '+markSVG(styles[art],2,1900,2100)+'</div><small>Así puede evolucionar '+styles[art]+' con el tiempo.</small>')
- next='Personalizar emblema →';break
- case 3:title='¿En quién querés convertirte?';body='<div class="hero">'+svg()+'</div><div class="row">'+colors.map((x,i)=>btn('c'+i,'<span aria-label="'+['Celeste','Rosa','Menta','Dorado','Lavanda','Coral'][i]+'" class="dot" style="background:'+x+'">'+(i===(c<0?art:c)?'✓':'')+'</span>','lite')).join('')+'</div>'+inputs(0,'Tu identidad','Escribí un nombre')+'<details><summary>Ver ejemplos editables</summary><small>O cargá un ejemplo editable. Reemplaza los textos del borrador y conserva tu diseño.</small><div class="grid">'+fastExamples.map(([s],i)=>btn('p'+i,s)).join('')+'</div></details>';next='Dar vida a mi identidad →';break
- case 4:title=editing===null?'Tu primer hábito':'Ajustá tu hábito';body=(editing===null?badge:badge)+'<p>Ahora dale vida con una acción pequeña. ¿Qué podrías repetir incluso en un día difícil?</p><small>En tu perfil, la práctica real suma Discipline XP.</small>'+inputs(3,'Mi hábito','Ej. Leer una página')+'<div class="row">'+['Cada día','3 veces por semana'].map((s,i)=>btn('f'+i,s,freq===s?'sel':'')).join('')+'</div><small>'+tip+'</small>';next='Ver hacia dónde voy →';break
- case 5:title='¿Qué querés lograr con ese hábito?';body=badge+'<p>'+habit+' · '+freq+'</p>'+inputs(1,'Objetivo · el resultado que querés alcanzar','Ej. Terminar mi primer libro')+inputs(2,'Primer hito · una señal de avance','Ej. Terminar el primer capítulo')+'<small>Al completar hitos sumás Progress XP y desbloqueás insignias.</small>';next='Ver mi Road map →';break
- case 6:title='Así se conecta tu plan';body=badge+path+btn('habit','Editar hábito','lite')+btn('goal','Editar objetivo e hito','lite');next='Ensayar mi primer día →';break
- case 7:{
- title=route.tool
- const choices=[['Reservar 2 minutos','Reservar 10 minutos'],['Elegir como prioridad','Mover a la tarde'],['Probar la versión mínima','Retomar mañana'],['Ver el primer hito','Ver la evidencia']]
- const result=[['2 minutos para empezar','10 minutos para empezar'],['Primera prioridad de hoy','Reprogramado para la tarde'],['Versión mínima · 2 minutos','Próxima práctica · mañana'],['Tu primer hito','Tu evidencia de progreso']]
- const slot=a===1?1:0
- body=badge+'<p>'+tip+'</p>'+(r===3&&!practice?path:'<div class="card"><small>'+(practice?'✓ '+result[r][slot]:'Tu acción')+'</small><h2>'+(r===3?mile:habit)+'</h2>'+(r===3?goal:freq)+'</div>')+'<small>Ensayo sin XP. En tu plan real, registrá solo lo que hiciste.</small>'
- next=practice?'Conocer Identity 30 →':choices[r][slot]
- break}
- case 8:title='Un día, un paso';body=badge+'<p>Ya ensayaste en '+route.tool+'. Si te sumás al reto, un día con actividad cuenta una vez. Podés volver después de una pausa.</p><div class="line">'+[1,3,7,15,21,30].map((d,i)=>'<div class="node"><small>Día '+d+'</small>'+['Primer paso','En movimiento','Primera semana','Mitad del ascenso','Constancia','La cima'][i]+'</div>').join('')+'</div>';next='Probar el reto';extra=btn('skip','Seguir sin el reto','lite');break
- case 9:case 16:break
- case 10:title='Encontrá tu primer hito';body=badge+'<p>El hábito te ayuda a avanzar. El hito te muestra qué cambió. Tocá el hito para ver cómo llegar.</p><div class="line"><div class="node"><small>Hábito</small>'+habit+'</div><div class="node"><small>Primer hito</small>'+btn('next',mile+' →','sel')+'</div><div class="node"><small>Objetivo</small>'+goal+'</div></div>';next='';break
- case 11:title='Registrá una práctica';body=badge+'<p>Para acercarte a «'+mile+'», repetí tu hábito. En Hábitos elegís la fecha y guardás al terminar.</p><div class="card"><small>Hoy · '+freq+'</small><h2>'+habit+'</h2></div><small>En esta prueba podés simularlo sin hacerlo. En tu perfil, solo registrá acciones reales.</small>';next='Simular registro de hoy';break
- case 12:title='Tu primera práctica';body=badge+'<div class="card">Disciplina · 1 día de práctica<br>Progreso · 0 hitos</div><p>La práctica suma Discipline XP. El primer hito sigue pendiente hasta que consigas «'+mile+'».</p><p>La guía de Revisión se abre con actividad en dos fechas distintas.</p>'+(challenge?'<div class="tag">✦ Primer paso · 1 de 30</div>':'');next='Simular otra fecha con actividad';break
- case 13:title='Revisión desbloqueada';body=badge+'<div class="card">2 días de práctica · 0 hitos<br>'+habit+'</div><p>¿Te resultó fácil volver? Podés ajustar la frecuencia sin cambiar el objetivo.</p>'+btn('habit','Ajustar hábito')+'<p>Ahora imaginá que al cerrar la semana completaste tu primer hito.</p>';next='Simular una semana y un hito';break
- case 14:title='Tu primera semana';body=badge+'<div class="card"><small>Resumen simulado · 7 días</small><h2>7 días activos · 1 hito</h2>✓ '+mile+'<p>Tu próximo objetivo · '+goal+'</p>'+(challenge?'<span class="tag">✦ Primera semana · 7 de 30</span>':'')+'</div><p>Los días de práctica hacen crecer el contorno. Los hitos suman Progress XP para tus insignias.</p><div class="evo">'+svg()+' → '+markSVG(styles[art],1,165,50)+' → '+markSVG(styles[art],2,1900,2100)+'</div><small>Ejemplo de evolución a largo plazo. Al cerrar, todo este ensayo se descarta.</small>';next='Volver a Lambda';extra=btn('again','Repetir desde la encuesta','lite');break
- }
- if(editing!==null&&step!==2)next='Aplicar al ensayo'
- const pos=step===15?3:step<2?step+1:step+2
- app.innerHTML=atHome?home(name,habit,svg,challenge,step===9):'<header>'+(past.length?btn('back','← Atrás'):'Ⅰ Identity')+'<small>Prueba · Sin guardar</small>'+btn('close','Cerrar')+'</header><progress aria-label="Avance" max="'+(pos<=10?10:6)+'" value="'+(pos<=10?pos:step-8)+'"></progress><section><span class="tag">'+(pos<=10?pos+' / 10':'Guía '+(step-8)+' / 6')+' · '+stages[step]+'</span><h1 tabindex="-1">'+title+'</h1>'+body+'</section><footer>'+(next?btn('next',next,'go'):'')+extra+'<small>Modo de prueba · Tus datos y XP quedan intactos</small></footer>'
- validate()
- if(!keep){box.scrollTop=0;app.querySelector('h1').focus({preventScroll:true})}
- if(welcome&&origin)arrive(origin)
-}
-function validate(){const b=app.querySelector('.go');if(b)b.disabled=step===2&&art<0||[...app.querySelectorAll('input')].some(x=>!x.value.trim())}
-app.oninput=e=>{plan[e.target.dataset.id]=e.target.value;validate()}
-app.onclick=e=>{
- const k=e.target.closest('button')?.dataset.key;if(!k)return
- const i=+k.slice(1)
- function go(n){past.push(step);step=n;practice=false}
- if(k==='close'||k==='next'&&step===14)return box.close()
- if(k==='again'){box.close();start();return}
- if(k==='back'){
- if(editing!==null){
- if(step===3)step=2
- else {step=editing;editing=null;plan=snapshot.plan;freq=snapshot.freq;art=snapshot.art;c=snapshot.c}
- }else step=past.pop()
- practice=false
- }else if(k==='next'||k==='skip'){
- if(step===16)view=0
- if(step===7&&!practice){practice=true;render();return}
- if(step===3&&!plan[1]){
- const ex=fastExamples.find(x=>x[1].toLowerCase()===plan[0].trim().toLowerCase())
- if(ex){plan[1]=ex[2];plan[2]=ex[3];plan[3]=plan[3]||ex[4]}
- }
- if(step===8){challenge=k==='next';view=0}
- if(editing!==null){if(step===2)step=3;else{step=editing;editing=null;practice=false}}
- else if(step===3){view=0;go(16)}
- else go(step===15?2:step===16?4:step+1)
- }else if(['edit','habit','goal'].includes(k)){
- if(editing===null){editing=step;snapshot={plan:plan.slice(),art,c,freq}}
- step={edit:2,habit:4,goal:5}[k]
- }else if(k[0]==='r'){r=i;go(1)}
- else if(k[0]==='a'){a=i;go(15)}
- else if(k[0]==='d')art=i
- else if(k[0]==='c')c=i
- else if(k[0]==='p')plan=fastExamples[i].slice(1)
- else if(k[0]==='f')freq=i?'3 veces por semana':'Cada día'
- render(/^[dcf]\d$/.test(k))
- if(/^[dcf]\d$/.test(k))app.querySelector('[data-key="'+k+'"]').focus({preventScroll:true})
-}
-let snapshot
-render()
-
-}
-box.onclose=()=>{if(!box.open)root.replaceChildren()}
-document.getElementById('trialLaunch').onclick=start
-function direct(){if(location.hash==='#tutorial'){history.replaceState(history.state,'',location.pathname+location.search);start()}}
-window.addEventListener('hashchange',direct)
-direct()
-})()
-</script>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10844" data-build="10844" data-channel="lambda"></script>
+<script src="./update.js?v=10845" data-build="10845" data-channel="lambda"></script>
 </body>
 </html>
