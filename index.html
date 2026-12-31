@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.39 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.40 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1834,7 +1834,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.39</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.40</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1859,6 +1859,7 @@ body.inFocus>#sectionXP{display:none}
 </dialog>
 <div class="rules-panel" id="rules-panel">
   <div class="gd-top"><div class="rules-title">Guía de Identity</div><button type="button" class="gd-x" onclick="toggleRules()" aria-label="Cerrar la guía">✕</button></div>
+  <button id="trialLaunch" type="button" class="a2Start" aria-haspopup="dialog">✦ Probar tutorial · 6 pasos</button>
   <div class="manageLesson"><b>⚙ Gestionar · Tu centro de edición</b><p>Elegí Identidades, Hábitos, Hitos u Objetivos para crear y editar. Abrí Ajustes para cambiar tu rutina, apariencia y conexión con Google.</p><button class="ns-btn" onclick="toggleRules();rmOpenIds()">Explorar Gestionar →</button></div>
   <button type="button" class="a2Start" onclick="guideFocus()">◎ Aprendé a usar Concentración →</button>
 
@@ -1874,7 +1875,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.39</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.40</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -7997,7 +7998,145 @@ if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceW
 document.addEventListener('click',e=>{const u=document.getElementById('undo-day');if(e.target!==u)u.hidden=true},true)
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
+<style>
+body:has(#idTrial[open]){overflow:hidden}
+#idTrial{--sun:#ffcf71;position:fixed;inset:0;margin:auto;padding:0;width:min(100%,440px);height:min(100dvh,850px);max-width:100%;max-height:100%;border:1px solid #343239;border-radius:22px;background:#09090d;color:#fff5e1;font:16px/1.4 system-ui;box-sizing:border-box;color-scheme:dark}
+#idTrial::backdrop{background:#05050bea}
+#idTrial[open]{display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 5px max(14px,env(safe-area-inset-bottom))}
+#idTrial *{box-sizing:border-box}
+#idTrial button,#idTrial input{color:inherit;background:transparent;font:inherit;min-height:44px;border:0;padding:6px;cursor:pointer;touch-action:manipulation}
+#idTrial :focus-visible{outline:2px solid var(--sun);outline-offset:1px}
+#idTrial header,#idTrial footer,#idTrial article{padding:0 16px;flex:none}
+#idTrial header,#idTrial .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#idTrial header{color:var(--sun);font-size:14px}
+#idTrial header strong{font:22px Georgia;margin-right:auto}
+#idTrial nav{display:flex;gap:5px;margin:4px 16px 0}
+#idTrial nav i{height:3px;background:#393740;flex:1;border-radius:5px}
+#idTrial nav i.on,#idTrial .go{background:var(--sun);color:#14100b}
+#idTrial article{flex:1;overflow:auto;overscroll-behavior:contain;padding-block:18px;overflow-wrap:anywhere}
+#idTrial h2{font:normal clamp(31px,8.8vw,42px)/1.07 Georgia;color:inherit;letter-spacing:-.03em;margin:0 0 13px;outline:none}
+#idTrial p,#idTrial small{color:#d2cdd6;font:15px/1.45 system-ui;margin:8px 0 15px}
+#idTrial small{font-size:12px;display:block;text-align:center;margin:6px 0}
+#idTrial footer{text-align:center}
+#idTrial .go{width:100%;border-radius:14px;font-weight:700;min-height:51px}
+#idTrial button:disabled{opacity:.46}
+#idTrial .card,#idTrial input{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #514f58;border-radius:15px;padding:12px;margin:10px 0;text-align:left;min-height:54px}
+#idTrial input{font-size:16px;cursor:text;background:#111117}
+#idTrial .card[aria-pressed=true]{border-color:var(--tone);box-shadow:inset 0 0 18px color-mix(in srgb,var(--tone) 13%,transparent)}
+#idTrial .card[aria-pressed=true]:after{content:'✓';margin-left:auto;color:var(--tone)}
+#idTrial .lmMark{width:68px;margin:0;color:var(--tone);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--tone) 48%,transparent))}
+#idTrial .hero{background:radial-gradient(ellipse,color-mix(in srgb,var(--tone) 10%,transparent),transparent 70%);text-align:center}
+#idTrial .hero svg{width:min(50%,22dvh);margin:auto}
+#idTrial .welcome svg{width:min(87%,38dvh)}
+#idTrial .card b,#idTrial .name{font:23px Georgia}
+#idTrial .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+#idTrial .grid button{margin:0;font-size:14px;padding:8px}
+#idTrial .sw{min-width:0;flex:1;display:grid;place-items:center;padding:0}
+#idTrial .sw i{width:clamp(27px,8vw,36px);aspect-ratio:1;border-radius:100%;background:var(--tone);color:#16141b;font:700 19px/1.5 system-ui;text-align:center}
+#idTrial .sw[aria-pressed=true] i{outline:1px solid white;outline-offset:3px}
+#idTrial .stage svg{margin:auto}
+#idTrial .stage{flex:1}
+#idTrial .link{text-decoration:underline;text-underline-offset:4px;font-size:14px}
+#idTrial .path{margin:18px 10px;padding:0 0 0 20px;border-left:1px solid var(--tone);list-style:none}
+#idTrial li{display:flex;align-items:center;gap:12px;min-height:clamp(42px,7dvh,62px);position:relative}
+#idTrial li:before{content:'';position:absolute;left:-26px;border:1px solid var(--tone);border-radius:50%;background:#09090d;width:9px;height:9px}
+#idTrial li b{color:var(--sun);min-width:56px}
+@media(prefers-reduced-motion:no-preference){
+ #idTrial .lmSweep{display:inline;animation:lmTraverse 8s linear var(--delay,.1s) infinite}
+}
+@media(max-width:460px){#idTrial{border:none;border-radius:0}}
+</style>
+<dialog id="idTrial" aria-labelledby="trialHeading"></dialog>
+<script>
+;(()=>{
+const box=document.getElementById('idTrial')
+const colors=['#89d8fe','#ff98c3','#8fe5be','#ffda80','#c99af8','#ff987f']
+const ideas=[
+ ['Estudiante','Repasar un tema durante 10 minutos'],
+ ['Artista','Hacer un boceto de 5 minutos'],
+ ['Deportista','Caminar 10 minutos'],
+ ['Profesional','Practicar una habilidad durante 10 minutos'],
+ ['Amigo','Mandarle un mensaje a un amigo'],
+ ['Pareja','Compartir 10 minutos sin pantallas']
+]
+function suggest(name){
+ const key=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ if(/econom/.test(key))return 'Leer un artículo de economía durante 10 minutos'
+ if(/lector|lectora|lectura/.test(key))return 'Leer dos páginas'
+ if(/music|guitarr|pianist/.test(key))return 'Practicar una canción durante 5 minutos'
+ if(/escritor/.test(key))return 'Escribir un párrafo'
+ if(/boxea|atleta|corredor/.test(key))return 'Hacer 5 minutos de calentamiento'
+ return ideas.find(([n])=>n.toLowerCase()===key)?.[1]||'Dedicar 5 minutos a una práctica de '+name
+}
+function start(){
+ if(box.open)return
+ let step=1,design='',tone='',name='',action='',previous='',done=''
+ const art=(n=0)=>markSVG(design||'Summit',n)
+ const button=(id,label,cls='link',attrs='')=>'<button type="button" data-do="'+id+'" class="'+cls+'" '+attrs+'>'+label+'</button>'
+ const pick=(id,label,yes,c=tone,i=0,cls='card',extra='')=>button(id,label,cls,'aria-pressed="'+yes+'" style="--tone:'+c+';--delay:'+(.1+i*2.4)+'s" '+extra)
+ function render(){
+ const hero='<div class="hero">'+art()+'</div>'
+ const title=['','¿En quién querés convertirte?','Elegí tu emblema','Hacelo tuyo','Dale un significado','Tu primera acción','Reto de 30 días'][step]
+ const h='<h2 tabindex="-1" id="trialHeading">'+(done||title)+'</h2>'
+ const chosen='<div class="row name">'+art()+'<span style="flex:1">'+esc(name)+'</span></div>'
+ let body=h
+ if(done)body=hero+h+'<p>'+esc(name)+' · '+esc(action)+'</p><p>En tu inicio, esta sería tu próxima acción. Solo marcala cuando la hayas hecho.</p><p>La simulación termina acá. Tus identidades, hábitos y XP siguen iguales.</p>'
+ else if(step===1)body='<div class="hero welcome">'+art()+'</div>'+h+'<p>Cada acción es una prueba de la persona que estás construyendo.</p>'
+ else if(step===2)body+='<p>Elegí el que más te guste. Vos le das significado.</p>'+markStyles.map((n,i)=>pick('art'+i,markSVG(n,0)+'<b>'+n+'</b>',design===n,colors[i],i)).join('')
+ else if(step===3)body+=hero+'<center>'+button('back','Cambiar emblema')+'</center><p>Elegí un color</p><div class="row">'+colors.map((c,i)=>pick('tone'+i,'<i>'+(c===tone?'✓':'')+'</i>',c===tone,c,i,'sw','aria-label="'+['Celeste','Rosa','Menta','Dorado','Lavanda','Coral'][i]+'"')).join('')+'</div><p>Así puede evolucionar</p><div class="row">'+['Inicial','Intermedio','Avanzado'].map((s,i)=>'<div class="stage" style="--delay:'+i*2.5+'s">'+art(i)+'<small>'+s+'</small></div>').join('')+'</div><small>Tu constancia suma brillo. Tus hitos suman insignias.</small>'
+ else if(step===4)body+='<p>¿Qué parte de vos querés desarrollar? Cualquier identidad va con tu emblema.</p><div class="grid">'+ideas.map(([n],i)=>pick('idea'+i,n,name===n)).join('')+'</div><label>O escribí tu propia identidad<input maxlength="36" autocomplete="off" placeholder="Mi identidad"></label><div class="hero">'+art()+'</div>'
+ else if(step===5)body+=chosen+'<p>¿Qué podrías hacer hoy?</p><label>Tu acción para hoy<input maxlength="110" autocomplete="off" placeholder="Escribí una acción pequeña"></label><div class="row">'+button('edit','Editar sugerencia')+button('own','Crear mi propia acción')+'</div>'+button('reset','Recuperar sugerencia')+'<p>Marcala cuando la hayas hecho. Elegirla todavía no suma XP.</p>'
+ else body+=chosen+'<p>Una acción por día para fortalecer tu identidad.</p><ol class="path">'+['Tu identidad','Primer destello','Insignia','Evolución','Compromiso','Emblema exclusivo'].map((t,i)=>'<li><b>Día '+[1,3,7,14,21,30][i]+'</b>'+t+'</li>').join('')+'</ol>'
+ box.style.setProperty('--tone',tone||colors[0])
+ box.innerHTML='<header>'+(step>1&&!done?button('back','←','','aria-label="Volver"'):'')+'<strong>Ⅰ Identity</strong>'+step+' / 6 '+button('close','Cerrar')+'</header><nav aria-hidden="true">'+Array.from({length:6},(_,i)=>'<i class="'+(i<step?'on':'')+'"></i>').join('')+'</nav><article>'+body+'</article><footer><small>Modo de prueba · Nada se guarda</small>'+button('next',done?'Volver a Lambda':['','Empezar','Continuar','Continuar','Continuar','Elegir esta acción','Empezar el reto'][step]+' →','go')+(done?button('retry','Probar otra vez'):step===6?button('skip','Seguir sin el reto'):'')+'</footer>'
+ const field=box.querySelector('input'),next=box.querySelector('.go')
+ if(step===2)next.disabled=!design
+ if(field){
+ field.value=step===4?name:action
+ field.oninput=()=>{
+ next.disabled=!field.value.trim()
+ if(step===4){
+ name=field.value
+ box.querySelectorAll('.grid button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===name))
+ }else action=field.value
+ }
+ field.oninput()
+ }
+ box.querySelector('h2').focus({preventScroll:true})
+ }
+ box.onclick=e=>{
+ const key=e.target.closest('button')?.dataset.do
+ if(!key)return
+ const i=Number(key.slice(-1)),f=box.querySelector('input')
+ if(key==='close'||done&&key==='next')return box.close()
+ if(key==='retry'){box.close();start();return}
+ if(key==='back')step--
+ else if(key.startsWith('art')){design=markStyles[i];tone=tone||colors[i]}
+ else if(key.startsWith('tone'))tone=colors[i]
+ else if(key.startsWith('idea')){f.value=ideas[i][0];f.oninput();return}
+ else if(['edit','own','reset'].includes(key)){
+ if(key!=='edit')f.value=key==='own'?'':suggest(name)
+ f.oninput();f.focus();f.select();return
+ }else if(step===6)done=key==='skip'?'Acción elegida':'Día 1 de 30'
+ else{
+ if(step===4){name=name.trim();if(previous!==name)action=suggest(name);previous=name}
+ if(step===5)action=action.trim()
+ step++
+ }
+ render()
+ if(key.startsWith('art')||key.startsWith('tone'))box.querySelector('[data-do="'+key+'"]').focus({preventScroll:true})
+ }
+ box.showModal()
+ render()
+}
+box.onclose=()=>{if(!box.open){box.replaceChildren();box.onclick=null}}
+document.getElementById('trialLaunch').onclick=start
+function direct(){if(location.hash==='#tutorial'){history.replaceState(null,'',location.pathname+location.search);start()}}
+window.addEventListener('hashchange',direct)
+direct()
+})()
+</script>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10839" data-build="10839" data-channel="lambda"></script>
+<script src="./update.js?v=10840" data-build="10840" data-channel="lambda"></script>
 </body>
 </html>
