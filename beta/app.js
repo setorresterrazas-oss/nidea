@@ -286,6 +286,7 @@ function render(keep=false){
   }
   look.append(select)
   app.querySelector('section p').after(look)
+  window.identityInstall?.offer(look)
   if(measurement.pending()){
    const opt=document.createElement('details')
    opt.innerHTML='<summary>Estadísticas de uso · opcionales</summary><small>Si aceptás, enviamos el día, las etapas de uso y el tiempo por tramos a Identity en ChatGPT Sites. No enviamos tu nombre, tus respuestas, tus hábitos ni tus objetivos. Podés cambiarlo en Tus datos.</small>'+btn('allowMetrics','Aceptar estadísticas','lite')+btn('denyMetrics','No compartir','lite')
@@ -988,7 +989,7 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 4.1.0 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 4.1.1 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
  <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
@@ -1026,7 +1027,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 4.1.0 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 4.1.1 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -1249,7 +1250,7 @@ function betaPanel(title,html){
  rmSheet={beta:true}
  const el=document.getElementById('node-sheet')
  el.className='dash-sheet'
- el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.0</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
+ el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.1</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
  el.querySelector('#ns-title').textContent=title
  el.querySelector('#ns-close').onclick=rmHide
  el.scrollTop=0;rmShow()
@@ -6907,6 +6908,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:49,version:"4.1.1",date:"1 ene 2027",title:"Identity en tu pantalla de inicio",items:["Tocá Instalar Identity para tener tu reto a mano. También podés seguir desde el navegador."]},
  {id:48,version:'4.1.0',date:'1 ene 2027',title:'Tu temporada, en un solo lugar',items:['En Inicio → Temporada → Próximas acciones podés ver tus hitos y registrar hábitos, incluso sin objetivo.','Desplegá tu identidad para ver cómo evoluciona. El calendario del reto de 30 días se abre con un toque.','En Revisión vas a encontrar primero el avance de tu plan. Para repasar la guía, tocá ¿Perdido?']},
  {id:47,version:'4.0.5',date:'30 dic 2026',title:'Tus primeros hitos en Nuevo objetivo',items:['Tocá «Agregar un hito» para sumar los primeros pasos sin salir del formulario. Podés elegir prioridad, fecha y si se desbloquean en orden.']},
  {id:46,version:'4.0.4',date:'30 dic 2026',title:'Sumá un hábito a tu nuevo objetivo',items:['En Nuevo objetivo, tocá «Crear un hábito». Elegí la frecuencia y guardá ambos juntos. El hábito aparecerá en Hábitos y en el Road map del objetivo.']},
