@@ -1,3 +1,890 @@
+const markStyles=['Summit','Pulse','Constellation']
+const markSwatches=['89bde0','56b6ec','769aff','9694ed','bb9cea','d498e3','db97ba','f18fa2','ed8675','edab77','dfbb76','d6ce82','b5cd79','80cd8a','65c39f','8acbbb','50caca','84c9d9','d6d9de','a8b1c3','698ca6','9874b7','ad6072','508975'].map(x=>'#'+x)
+function markName(k,marks=GSTATE.cfg.identityMarks){
+ return markStyles.includes(marks?.[k])?marks[k]:markStyles[['c','a','t'].indexOf(k)]||'Summit'
+}
+function markStage(xp){
+ return xp>=ID_RANKS[5].m?2:xp>=ID_RANKS[2].m?1:0
+}
+// La silueta conserva el rango total. El contorno solo lee la constancia actual.
+const lmSteps=[0,5,35,75,165,330,500,750,1250,1900]
+function lmGrowth(d){
+ const xp=Math.max(0,Number(d)||0)
+ const next=lmSteps.findIndex(x=>x>xp)
+ if(next<0)return {xp,level:lmSteps.length-1,percent:100,left:0}
+ const level=next-1,part=(xp-lmSteps[level])/(lmSteps[next]-lmSteps[level])
+ return {xp,level,percent:100*(level+part)/(lmSteps.length-1),left:lmSteps[next]-d}
+}
+function lmEtch(name,d){
+ const {percent,level}=lmGrowth(d)
+ if(!percent)return ''
+ const track=name==='Pulse'?'M31 67C5 65 -9 39 1 16Q4 9 13 5':
+  name==='Constellation'?'M31 67L12 60L-2 42L-2 21L11 6':'M31 67L0 51V14L22 1'
+ const side=`<path d="${track}" pathLength="100" stroke-dasharray="${percent.toFixed(3)} 105"/>`
+ const dots=name==='Constellation'?[[12,60,3],[-2,42,5],[-2,21,8],[11,6,9]]:[]
+ const detail=side+dots.filter(x=>level>=x[2]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.9" fill="currentColor" stroke="none"/>`).join('')
+ return `<g class="lmEtch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="${1.1+level*.065}" opacity="${.52+level*.045}">${detail}<g transform="translate(64 0) scale(-1 1)">${detail}</g></g>`
+}
+function lmReadout(d){
+ const {level,percent,left}=lmGrowth(d)
+ return `<div class="lmGrowth"><div><b>Constancia · ${level}/${lmSteps.length-1}</b><span>${d} Discipline XP</span></div><div class="lmRule" aria-hidden="true"><i style="width:${percent}%"></i></div><small>${left?'El contorno crece con tu práctica. '+(left===1?'Falta 1 XP':'Faltan '+left+' XP')+' para el próximo trazo.':'Contorno completo. Tu constancia sigue sumando XP.'}</small></div>`
+}
+// Insignias calculadas sobre el saldo de Progress XP de cada identidad.
+const lmAwards=[50,400,2100]
+function lmCount(p){return lmAwards.filter(x=>p>=x).length}
+function lmBadges(name,p){
+ const count=lmCount(p)
+ if(!count)return ''
+ const icon=name==='Pulse'?'<path d="M0 -5C-1 -2 -5 0 -3 3C0 7 6 2 0 -5Z"/>':
+  name==='Constellation'?'<path d="M0 -5L1.6 -1.6L5 0L1.6 1.6L0 5L-1.6 1.6L-5 0L-1.6 -1.6Z"/>':'<path d="M-5 3L0 -4L5 3Z"/>'
+ return '<g class="lmGold lmAwards" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">'+Array.from({length:count},(_,i)=>`<g transform="translate(${32+16*(i-(count-1)/2)} 77)">${icon}</g>`).join('')+'</g>'
+}
+function lmAwardInfo(p){
+ const n=lmCount(p),left=lmAwards[n]-p
+ return `<div class="lmGrowth lmAwardInfo"><div><b>Insignias · ${n}/${lmAwards.length}</b><span>${p} Progress XP</span></div><small>${n===lmAwards.length?'Conseguiste las tres insignias doradas.':(left===1?'Falta 1 XP':'Faltan '+left+' XP')+' para la próxima insignia dorada.'}</small></div>`
+}
+function markSVG(name,stage,d=0,p=0){
+ const mid=stage>0,high=stage===2
+ let line,gold='',lights
+ if(name==='Pulse'){
+  line='M30 56C4 40 48 28 35 6C60 32 21 35 30 56'
+  if(mid)line+=' M30 56C27 39 57 38 44 20'
+  if(stage===1)line+=' M19 34C-8 58 70 32 54 25Q51 23 48 24'
+  if(high){
+   line+=' M34 53Q63 42 50 29 M23 13C7 18 3 39 16 49 M46 12Q68 28 51 47'
+   gold='M17 52L25 56M39 56L47 52'
+  }
+  lights=high?[[35,6],[13,20],[50,29],[51,47]]:mid?[[35,6],[54,25],[26,41]]:[[35,6]]
+ }else if(name==='Constellation'){
+  line=mid?'M11 28L30 12L52 24L43 41L22 49Z M11 28Q37 40 52 24':'M46 15L13 30L31 47'
+  const nodes=mid?[[11,28],[30,12],[52,24],[43,41],[22,49]]:[[46,15],[13,30],[31,47]]
+  if(high){
+   line+=' M30 12L31 31L52 24M22 49L31 31L43 41M11 28L31 31 M6 43C-1 29 57 5 59 20S13 59 6 43Z'
+   nodes.push([31,31])
+  }
+  line+=nodes.map(([x,y])=>' M'+(x-2.7)+' '+y+'a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0').join('')
+  lights=high?[[30,9],[11,25],[31,31],[43,44]]:mid?[[30,9],[52,21],[22,46]]:[[46,15]]
+ }else{
+  line=mid?'M5 46L17 27L21 33M12 47L32 15L52 47L32 29L12 47M32 15V29M43 33L47 27L59 46':'M8 51L32 12L56 51L35 33L38 43'
+  if(high){line+=' M7 33V18L32 4L57 18V33M7 43V47L32 61L57 47V43';gold='M22 50L32 55L42 50'}
+  lights=high?[[32,4],[17,27],[47,27],[32,29]]:mid?[[32,15],[17,27],[47,27]]:[[20,31.5]]
+ }
+ // Usar un tramo continuo del propio dibujo evita saltos entre subtrazos.
+ const routes=line.split(/(?=M)/).map(part=>part.trim())
+ const route=name==='Summit'&&mid?routes[1]:routes[0]
+ const sweep=`<g class="lmSweep">${['lmAura','lmTrail','lmPoint'].map(cls=>`<path class="${cls}" d="${route}" pathLength="100"/>`).join('')}</g>`
+ const star=(x,y,r,g=false)=>`<g transform="translate(${x} ${y})" fill="currentColor" ${g?'class="lmGold"':''}><circle r="${r*.65}" class="lmHalo"/><path transform="scale(${r/4})" d="M0 -5Q.55 -.55 4 0Q.55 .55 0 5Q-.55 .55 -4 0Q-.55 -.55 0 -5"/></g>`
+ return `<svg class="lmMark lm${stage}" viewBox="-5 -5 74 90" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${line}"/><path class="lmGold" d="${gold}"/></g>${lmEtch(name,d)}${sweep}${lights.map(([x,y])=>star(x,y,[2.5,3.1,3.5][stage])).join('')}${high?star(32,name==='Pulse'?57:name==='Summit'?10:5,4,true):''}${lmBadges(name,p)}</svg>`
+}
+function thetaStart(){
+ const box=document.getElementById('idTrial'),root=box.firstElementChild.shadowRoot||box.firstElementChild.attachShadow({mode:'open'})
+ box.oncancel=e=>e.preventDefault()
+ root.innerHTML=`<style>
+*{box-sizing:border-box}:host{margin:0;background:#050608;color:#fcf6e9;font:16px/1.48 system-ui;--gold:#ffcf77}main{max-width:460px;margin:auto;padding:0 18px 14px;min-height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse at 100% 0,#191924,transparent 55%),#0b0b10}header,.row,.badge{display:flex;align-items:center;gap:10px}header{justify-content:space-between;font:24px Georgia;color:var(--gold)}small,p{color:#babac6}small{font:13px/1.45 system-ui}h1{font:36px/1.09 Georgia;letter-spacing:-1px;margin:18px 0}h2{font:23px Georgia}button,input,textarea{display:block;border:1px solid #393943;color:inherit;background:#15151c;border-radius:15px;text-align:left;width:100%;font:inherit;padding:14px;margin:10px 0;cursor:pointer;min-height:48px}textarea,input{background:#07070b;cursor:text;resize:vertical}button:hover,button:focus-visible,input:focus,textarea:focus,.sel{outline:1px solid var(--ink);border-color:var(--ink)}.go{background:var(--gold);color:#170f04;text-align:center;font-weight:700}.lite{background:none;border:0;text-align:center;color:#ddd;font-size:14px}.row button{flex:1;padding:9px;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{margin:0;padding:10px;font-size:15px}.card,.badge{background:#16161f;border-radius:16px;padding:16px;margin:12px 0}.badge{color:var(--ink);font:22px Georgia;overflow-wrap:anywhere;padding:6px 12px}.badge button{width:auto;margin-left:auto}.tag,label{color:var(--gold);font-size:13px;letter-spacing:.04em}label{display:block;margin:15px 0}label input,label textarea{font-size:16px;color:white;letter-spacing:normal}svg{color:var(--ink);width:62px;flex:none;display:block;filter:drop-shadow(0 0 5px currentColor)}.hero svg{width:130px;margin:auto}.lmHalo{opacity:.3}.lmGold{color:var(--gold)}.lmSweep{stroke-dasharray:2 110;opacity:0}.lmTrail{stroke-width:3}.lmAura{opacity:.25;stroke-width:5}.lmPoint{stroke:white}.dot{height:30px;width:30px;display:block;margin:auto;border-radius:50%;color:#17151e;font-weight:bold}.line{border-left:1px solid var(--ink);margin:20px 8px;padding-left:20px}.node{margin:16px 0;position:relative;overflow-wrap:anywhere}.node:before{content:"";width:9px;height:9px;background:var(--ink);border-radius:100%;position:absolute;left:-25px;top:7px}.node small{display:block;color:var(--ink)}progress{width:100%;height:5px;accent-color:var(--gold);margin:18px 0}section{flex:1;overflow-wrap:anywhere}footer{text-align:center}button:disabled{opacity:.42}
+@media(prefers-reduced-motion:no-preference){section{animation:up .32s ease-out}.lmSweep{animation:spark 5s infinite}button:nth-child(2) .lmSweep{animation-delay:1s}button:nth-child(3) .lmSweep{animation-delay:2s}@keyframes up{from{opacity:.1;transform:translateY(9px)}}@keyframes spark{0%,48%,100%{opacity:0}12%,35%{opacity:1}48%{stroke-dashoffset:-100}}}
+
+main{display:flex;flex-direction:column}
+header{position:sticky;top:0;background:#101017;z-index:2;padding: max(6px,env(safe-area-inset-top)) 0 5px;gap:4px}
+header button{margin:0;width:auto;font-size:14px;padding:6px;min-height:44px;background:transparent;border:0;color:#f7dfb1;font-family:system-ui}
+header small{font-size:12px}
+h1{font-size:clamp(29px,8vw,36px);outline:none}
+progress{margin:8px 0 14px}
+.lmSweep{fill:none;stroke:currentColor;stroke-linecap:round}
+svg{filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 45%,transparent))}
+.row button{min-width:0;padding:8px 0}
+footer{padding-bottom:env(safe-area-inset-bottom)}
+button{overflow-wrap:anywhere}
+.badge{display:grid;grid-template-columns:auto 1fr auto}
+.badge button{padding:4px}
+.evo{display:flex;justify-content:space-around;align-items:center;color:var(--gold)}
+.evo svg{width:24%}
+details{padding:10px 0}summary{color:var(--gold);cursor:pointer}
+.mini{font-size:14px;margin:4px 0}
+.thread{width:100%;height:70px;color:var(--ink)}
+.thread circle{fill:var(--gold)}
+.emblem{font:21px Georgia;text-align:left}
+.emblem svg{width:54px}
+.birth{display:flex;align-items:center;gap:10px;font:24px Georgia;color:var(--ink)}
+.birth svg{width:85px}
+.birth button{margin-left:auto;width:auto}
+@media(prefers-reduced-motion:no-preference){
+.thread path,.emblem svg>g:first-child>path{stroke-dasharray:430;animation:trace 1.45s ease-out calc(var(--i,0)*.14s) backwards}
+.thread circle{animation:light .75s ease-out calc(var(--i)*.22s) backwards}
+.birth svg{animation:light 1.45s ease-out}
+.evo svg{animation:up .5s ease-out backwards}
+.evo svg:nth-child(2){animation-delay:.18s}
+.evo svg:nth-child(3){animation-delay:.36s}
+@keyframes trace{from{stroke-dashoffset:430}to{stroke-dashoffset:0}}
+@keyframes light{0%{opacity:.3}47%{opacity:1;filter:drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px var(--gold))}}
+}
+:host{display:block;min-height:100%;background:transparent}
+main{min-height:min(100dvh,880px)}
+main.inside{background:var(--bg);color:var(--text);--gold:var(--accent)}
+.inside header{background:var(--bg);color:var(--gold)}
+.inside :is(small,p,.lite,header button){color:var(--muted)}
+.inside :is(.card,.badge,button,input){background:var(--bg2);color:var(--text);border-color:var(--border3)}
+.inside :is(.lite,header button){background:transparent;color:var(--text)}
+.inside .go{background:var(--gold);color:var(--on-key)}
+.inside .badge,.inside .node small,.inside .lmMark{color:var(--ink)}
+.inside .sel{border-color:var(--ink)}
+.inside .birth{display:grid}
+main.home{padding-inline:clamp(12px,4vw,20px);background:radial-gradient(ellipse at 95% 20%,color-mix(in srgb,var(--ink) 6%,transparent),transparent 45%),var(--bg)}
+.home header{flex-wrap:wrap}
+.home strong{font:25px Georgia;color:var(--text)}
+.home strong i{color:var(--gold);font-style:normal}
+.home header button{font-size:13px}
+.home nav{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid var(--border2)}
+.home nav button{background:none;border-radius:0;padding:0 1px;white-space:nowrap;font:500 clamp(11px,3vw,14px) system-ui;margin:0;width:auto;color:var(--muted)}
+.home nav button[aria-current]{color:var(--gold);border-bottom:2px solid var(--gold)}
+.home h1{font-size:clamp(28px,7.7vw,36px);margin:16px 0;letter-spacing:-.8px}
+.home .emblemCard{background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--ink) 11%,transparent),transparent 62%),var(--bg2);padding:10px 14px 14px;border:1px solid var(--border3);border-radius:20px;text-align:center}
+.home .emblemCard svg{width:clamp(65px,12dvh,105px);margin:auto}
+.home .emblemCard b{font:28px Georgia;display:block;margin:-8px 0 12px}
+.home .meters{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border2);padding-top:10px;font:20px Georgia}
+.meters small{display:block;font:13px system-ui;margin-bottom:3px}
+.meters span+span{border-left:1px solid var(--border2)}
+.hint{margin:18px 2px 14px;position:relative;padding-left:26px}
+.hint:before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:22px}
+.hint b{font:21px Georgia}
+.hint p{margin:4px 0;font-size:15px}
+.home .card{border:1px solid var(--border2);margin:0;padding:14px 16px}
+.home .card h2{margin:0 0 8px}
+.home .card button{margin-bottom:0}
+.home footer{margin-top:8px}
+.home .links{display:flex;justify-content:space-between}
+.home .links button{padding:5px 0;margin:0;width:auto}
+@media(prefers-reduced-motion:no-preference){
+.home .emblemCard .lmMark{animation:light 1.3s .44s ease-out}
+.home .hint{animation:up .55s .55s backwards}
+.home .card .go{animation:invite 2s .9s ease-out}
+@keyframes invite{50%{box-shadow:0 0 16px color-mix(in srgb,var(--gold) 38%,transparent)}}
+}
+.home h1{text-wrap:balance}
+.home .hint svg{position:absolute;right:10px;top:8px;width:32px;color:var(--gold);pointer-events:none;filter:none}
+.home .hint{padding-right:32px}
+.home section{flex:none}
+@media(max-height:730px){
+ .home h1{font-size:26px;margin:10px 0}
+ .home .emblemCard svg{width:60px}
+ .home .emblemCard b{font-size:24px;margin-bottom:6px}
+ .home .emblemCard{padding-block:5px 9px}
+ .home .hint{margin:10px 0}
+ .home .card{padding-block:9px}
+ .home .card button{padding:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .home .hint path{stroke-dasharray:430;animation:trace 1.2s .55s backwards}
+ .home.arriving header,.home.arriving h1,.home.arriving .meters,.home.arriving .emblemCard b{animation:up .6s .12s backwards}
+}
+main.inside select{display:block;width:100%;min-height:44px;border-radius:12px;border:1px solid var(--border3);background:var(--bg2);color:var(--text);font:16px system-ui;padding:8px;margin-top:6px}
+main.inside .tag,main.inside label{color:var(--gold)}
+main.inside input{color:var(--text)}
+main.inside header{background:var(--bg)}
+</style><main></main>`
+ box.showModal()
+const tourRoutes=[
+ {problem:'Dejo lo importante para después',tool:'Concentración',title:'Empecemos por una acción pequeña',question:'¿Qué te frena al momento de empezar?',options:[
+  ['No sé por dónde arrancar','En Concentración, elegí una acción de dos minutos. Si vas a estudiar, probá con leer la primera consigna.'],
+  ['Siempre aparece algo más urgente','En Tu día, reservá diez minutos para tu prioridad antes de llenar el resto de la agenda.'],
+ ],help:'En <b>Concentración</b> vas a elegir una primera acción y reservarle un rato. Por ejemplo, si venís postergando estudiar, podés empezar por leer la primera consigna.',result:'Cuando te cueste arrancar, abrí Concentración y dedicá dos minutos a la primera acción.'},
+ {problem:'Tengo demasiados pendientes',tool:'Tu día',title:'Elijamos qué merece tu tiempo hoy',question:'¿Qué hace que se te acumulen los pendientes?',options:[
+  ['Me cuesta decidir qué va primero','Elegí una tarea que acerque un objetivo y ponela primero en Tu día. Dejá el resto para revisarlo después.'],
+  ['Armo un plan, pero el día cambia','Reservá un bloque corto en Tu día. Si aparece un imprevisto, mové el bloque a otro horario que sí puedas cumplir.'],
+ ],help:'En <b>Tu día</b> vas a ver qué tenés previsto y elegir qué hacer primero. Podés reservarle un horario a esa acción y moverlo si cambia tu día.',result:'En Tu día podés mover una actividad de hora sin cambiar la fecha límite del objetivo.'},
+ {problem:'Empiezo y después abandono',tool:'Hábitos',title:'Busquemos un ritmo que puedas sostener',question:'¿En qué momento solés perder el ritmo?',options:[
+  ['El hábito me exige demasiado','Reducí el hábito a una versión fácil de repetir. Diez páginas pueden convertirse en una sola y podés registrar esa versión en Hábitos.'],
+  ['Si paso un día sin hacerlo, me cuesta retomar','Elegí la próxima ocasión realista para repetir el hábito. Registrá ese día en Hábitos y retomá desde ahí.'],
+ ],help:'En <b>Hábitos</b> vas a registrar una acción corta que puedas repetir. Si el ritmo te queda grande, podés ajustar la frecuencia y retomar con tu historial.',result:'Si perdés el ritmo, ajustá la frecuencia en Gestionar → Hábitos. Podés retomar sin empezar de cero.'},
+ {problem:'Me esfuerzo y no veo avances',tool:'Road map',title:'Hagamos visible tu avance',question:'¿Qué te cuesta ver de tu progreso?',options:[
+  ['Mi meta está demasiado lejos','En Road map, elegí un hito que puedas alcanzar pronto. Si querés correr 5 km, probá primero con completar 1 km.'],
+  ['Hago cosas, pero no sé si me acercan a mi meta','Elegí una evidencia concreta para tu próximo hito. Si estudiás para un parcial, resolver un simulacro te da algo que podés revisar.'],
+ ],help:'En <b>Road map</b> vas a definir un hito que te muestre cuánto avanzaste. Por ejemplo, si querés correr 5 km, completar el primer kilómetro ya te da una señal concreta.',result:'Si un hito te queda lejos, dividilo en misiones más pequeñas en el Road map.'}
+]
+const fastExamples=[
+ ['Lectura','Lector','Leer 12 libros este año','Leer las primeras 10 páginas','Leer 10 páginas'],
+ ['Estudio','Estudiante','Aprobar el próximo parcial','Repasar una consigna','Estudiar 15 minutos'],
+ ['Deporte','Deportista constante','Completar una carrera de 5 km','Caminar cinco minutos','Caminar 10 minutos'],
+ ['Carrera profesional','Profesional activo','Completar una certificación','Elegir el primer curso','Aprender 15 minutos'],
+ ['Idiomas','Aprendiz de idiomas','Mantener una conversación en otro idioma','Elegir un tema de conversación','Practicar 10 minutos'],
+ ['Emprendimiento','Emprendedor','Validar una idea de negocio','Escribir el problema que quiero resolver','Investigar 10 minutos'],
+ ['Creatividad','Artista constante','Terminar una pieza creativa','Hacer un primer boceto','Crear 10 minutos'],
+ ['Organización','Persona organizada','Organizar mi semana','Elegir tres prioridades','Planificar 5 minutos']
+]
+const app=root.querySelector('main'),styles=['Summit','Pulse','Constellation'],colors=['#89d8fe','#ff98c3','#8fe5be','#ffda80','#c99af8','#ff987f']
+fastExamples.unshift(['Economía','Economista','Publicar mi primer informe','Explicar un gráfico con mis palabras','Leer un artículo durante 10 minutos'])
+let editing=null,practice=false,step=0,r=0,a=0,art=-1,c=-1,plan=['','','',''],freq='Cada día',challenge=false,past=[]
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(k,t,cl='')=>'<button data-key="'+k+'" class="'+cl+'">'+t+'</button>'
+function render(keep=false){
+ const theme=validSkin(GSTATE.cfg.appearance)
+ app.className='inside'
+
+ const route=tourRoutes[r],tip=route.options[a]?.[1]||route.help
+ const ink=colors[c]||colors[art]||theme.colors[2]
+ const colorsNow=theme.colors.slice()
+ colorsNow[2]=ink
+ const palette=skinTokens({...theme,colors:colorsNow}).v
+ for(const k of ['bg','bg2','text','muted','border2','border3','on-key'])app.style.setProperty('--'+k,palette[k])
+ app.style.setProperty('--accent',palette.gold)
+ app.style.setProperty('--ink',step===2||step===3?palette['c-text']:palette.gold)
+ const svg=(stage=0)=>markSVG(styles[art]||styles[0],stage)
+ const [name,goal,mile,habit]=plan.map(esc)
+ const badge='<div class="badge">'+svg()+'<span>'+name+'</span>'+(editing===null?btn('edit','Editar','lite'):'')+'</div>'
+ const inputs=(i,t,ph)=>'<label>'+t+'<input data-id="'+i+'" maxlength="'+(i?70:22)+'" value="'+esc(plan[i])+'" placeholder="'+ph+'"></label>'
+ const path='<div class="line"><div class="node"><small>Hoy · '+freq+'</small>'+habit+'</div><div class="node"><small>Primer hito</small>'+mile+'</div><div class="node"><small>Objetivo</small>'+goal+'</div></div>'
+ const stages=['Encuesta','Encuesta','Emblema','Identidad','Hábito','Objetivo','Tu plan','Práctica','Identity 30','Inicio','Road map','Hábitos','Estadísticas','Revisión','Primera semana','Tu identidad']
+ let title,body='',next='Continuar →',extra=''
+ switch(step){
+ case 0:title='¿Qué te está costando últimamente?';body='<p>Dos preguntas para elegir por dónde empezar. Después vas a crear tu plan, elegir una temporada y conocer el reto de 30 días.</p>'+tourRoutes.map((x,i)=>btn('r'+i,x.problem)).join('');next='';break
+ case 1:title=route.question;body='<p>'+route.title+'.</p>'+route.options.map(([s],i)=>btn('a'+i,s)).join('')+btn('a2','Otra situación','lite');next='';break
+ case 15:{
+ const bridges=[
+  [
+   ['Si te cuesta arrancar, elegir quién querés ser te da una pregunta más fácil de responder. ¿Qué haría hoy esa persona durante dos minutos?','Si querés ser escritor, podés empezar con una sola frase. Ya sabés por dónde arrancar.'],
+   ['Si siempre aparece algo urgente, lo que querés hacer puede quedar para después. Elegir quién querés ser te ayuda a decidir a qué reservarle tiempo hoy.','Si querés ser músico, quizá valga la pena guardar diez minutos para tocar antes de abrir los mensajes.'],
+   ['Cuando venís postergando algo, pensar en quién querés ser puede ayudarte a encontrar un primer paso que tenga sentido para vos.','Si querés ser alguien que cuida sus vínculos, hoy podés empezar por escribirle a un amigo.']
+  ],
+  [
+   ['Cuando todo parece igual de importante, elegir quién querés ser te da un criterio para ordenar tus pendientes. ¿Cuál de ellos te acerca más a esa persona?','Si querés ser un amigo más presente, devolver esa llamada puede ir primero.'],
+   ['Si el día cambia, también puede cambiar tu plan. Tener claro quién querés ser te ayuda a decidir qué conservar y qué adaptar.','Si querés ser alguien activo y se canceló tu entrenamiento, una caminata corta sigue teniendo sentido.'],
+   ['Con tantos pendientes, es fácil llenar el día y dejar de lado lo que te importa. Elegir quién querés ser te ayuda a hacerle lugar a una prioridad.','Si querés ser artista, podés reservar un rato para dibujar y dejar algo menos importante para mañana.']
+  ],
+  [
+   ['Si tu hábito te exige demasiado, separar quién querés ser de cuánto hacés cada día te permite bajar la exigencia sin perder el rumbo.','Si querés ser lector, una página en un día difícil también cuenta.'],
+   ['Cuando cuesta retomar, una racha cortada puede sentirse como empezar de cero. Por eso te proponemos elegir quién querés ser. Esa elección sigue en pie aunque ayer hayas hecho una pausa.','Si querés ser lector, hoy podés volver con una página. No tenés que recuperar las de ayer.'],
+   ['Si solés abandonar, tener claro quién querés ser te da una razón para volver incluso cuando se te pasan las ganas del principio.','Si querés ser músico, volver a practicar un acorde después de una pausa también es parte del camino.']
+  ],
+  [
+   ['Cuando tu meta queda lejos, elegir quién querés ser te ayuda a reconocer avances que ya podés ver antes de llegar.','Si querés ser corredor y tu meta son cinco kilómetros, completar el primero ya muestra un cambio.'],
+   ['Si hacés muchas cosas y dudás de si te acercan a tu meta, pensar en quién querés ser te ayuda a elegir qué progreso medir. ¿Qué podrías hacer que antes te costaba?','Si querés ser un estudiante más autónomo, resolver un ejercicio sin ayuda muestra algo que las horas de estudio por sí solas no te dicen.'],
+   ['Cuando tu esfuerzo pasa desapercibido, elegir quién querés ser te permite buscar señales concretas de que estás avanzando.','Si querés ser fotógrafo, comparar dos retratos puede mostrarte cómo mejoró tu manejo de la luz.']
+  ]
+ ]
+ const [why,example]=bridges[r][a]
+ title=['Empezar en pequeño','Una prioridad tuya','Volver también cuenta','Hacé visible tu avance'][r]
+ body='<p>'+why+'</p><p>'+example+'</p><svg class="thread" viewBox="0 0 320 72" aria-hidden="true"><path d="M4 54 Q70 60 103 36 T160 32 T226 32 T316 13" fill="none" stroke="currentColor" stroke-width="1.2"/>'+[[4,54],[103,36],[160,32],[226,32],[316,13]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===2?3:2)+'" fill="currentColor" style="--i:'+i+'"/>').join('')+'</svg><h2>¿Y si empezamos por quién querés ser?</h2><p>En Identity llamamos <strong>identidad</strong> a esa parte de vos que querés desarrollar.</p><p class="tag">Primero elegí un emblema que te guste. Después decidís qué significa para vos.</p>'
+ next='Construir mi primera identidad →'
+ break}
+ case 2:
+ title='Dale forma a tu evolución'
+ body='<p>Tu constancia le da brillo al emblema. Tus logros le suman insignias doradas.</p><p>Elegí el que más te guste. Después le das tu propio significado.</p>'+styles.map((n,i)=>btn('d'+i,'<span class="row emblem" style="--ink:'+colors[i]+';--i:'+i+'">'+markSVG(n,0)+n+(i===art?' ✓':'')+'</span>',i===art?'sel':'')).join('')+(art<0?'':'<div class="evo">'+svg()+' → '+markSVG(styles[art],1,165,50)+' → '+markSVG(styles[art],2,1900,2100)+'</div><small>Así puede evolucionar '+styles[art]+' con el tiempo.</small>')
+ next='Personalizar emblema →';break
+ case 3:title='¿En quién querés convertirte?';body='<div class="hero">'+svg()+'</div><div class="row">'+colors.map((x,i)=>btn('c'+i,'<span aria-label="'+['Celeste','Rosa','Menta','Dorado','Lavanda','Coral'][i]+'" class="dot" style="background:'+x+'">'+(i===(c<0?art:c)?'✓':'')+'</span>','lite')).join('')+'</div>'+inputs(0,'Tu identidad','Escribí un nombre')+'<details><summary>Ver ejemplos editables</summary><small>Elegí un nombre para empezar. Podés cambiarlo después.</small><div class="grid">'+fastExamples.map(([s],i)=>btn('p'+i,s)).join('')+'</div></details>';next='Crear identidad y entrar →';break
+ }
+ const pos=step===15?3:step<2?step+1:step+2
+ app.innerHTML='<header>'+(past.length?btn('back','← Atrás'):'Ⅰ Identity')+'<small>Paso '+pos+' / 5</small>'+btn('profiles','Perfiles')+'</header><progress aria-label="Avance" max="5" value="'+pos+'"></progress><section><span class="tag">'+stages[step]+'</span><h1 tabindex="-1">'+title+'</h1>'+body+'</section><footer>'+(next?btn('next',next,'go'):'')+'<small>Beta pública · Tu plan queda en este navegador</small></footer>'
+ if(step===0){
+  const look=document.createElement('label')
+  look.textContent='Hacé tuya la interfaz · Apariencia'
+  const select=document.createElement('select')
+  select.setAttribute('aria-label','Apariencia')
+  palettes.forEach(([name])=>select.add(new Option(name,name,false,name===theme.name)))
+  select.onchange=()=>{
+   GSTATE.cfg.appearance=validSkin({name:select.value,style:theme.style})
+   applySkin(GSTATE.cfg.appearance);render(true)
+   app.querySelector('select').focus({preventScroll:true})
+  }
+  look.append(select)
+  app.querySelector('section p').after(look)
+  if(measurement.pending()){
+   const opt=document.createElement('details')
+   opt.innerHTML='<summary>Estadísticas de uso · opcionales</summary><small>Si aceptás, enviamos el día, las etapas de uso y el tiempo por tramos a Identity en ChatGPT Sites. No enviamos tu nombre, tus respuestas, tus hábitos ni tus objetivos. Podés cambiarlo en Tus datos.</small>'+btn('allowMetrics','Aceptar estadísticas','lite')+btn('denyMetrics','No compartir','lite')
+   app.querySelector('section').append(opt)
+  }
+  measurement.stage('survey')
+ }
+ const field=app.querySelector('input')
+ const enable=()=>{const b=app.querySelector('.go');if(b)b.disabled=step===2&&art<0||!!field&&!field.value.trim()}
+ if(field)field.oninput=()=>{plan[0]=field.value;enable()}
+ enable()
+ if(!keep){box.scrollTop=0;app.querySelector('h1').focus({preventScroll:true})}
+}
+app.onclick=e=>{
+ const k=e.target.closest('button')?.dataset.key
+ if(!k)return
+ if(k==='allowMetrics'||k==='denyMetrics'){
+  measurement.choose(k==='allowMetrics',true)
+  measurement.stage('survey')
+  e.target.closest('details').textContent=measurement.enabled()?'Estadísticas activadas. Podés cambiarlas en Tus datos.':'Estadísticas desactivadas.'
+  return
+ }
+ const i=+k.slice(-1)
+ const go=n=>{past.push(step);step=n}
+ if(k==='profiles'){
+  const list=readProfiles()
+  app.innerHTML='<header>'+btn('resume','← Volver')+'</header><section><h1>Perfiles de Identity</h1><p>Podés retomar otro perfil en este navegador.</p>'+Object.entries(list).map(([key,n],j)=>btn('choose'+j,(pid===key?'✓ ':'')+esc(n))).join('')+'</section>'
+  return
+ }
+ if(k.startsWith('choose')){
+  const id=Object.keys(readProfiles())[Number(k.slice(6))]
+  if(id&&id!==pid)return enterProfile(id)
+ }
+ if(k==='back')step=past.pop()
+ else if(k==='next'){
+  if(step===3){
+   if(!plan[0].trim()||art<0)return
+   const from=app.querySelector('.hero svg').getBoundingClientRect()
+   const skin=validSkin(GSTATE.cfg.appearance)
+   skin.colors[2]=colors[c]||colors[art]
+   const next={...GSTATE,onboarded:true,cfg:{...GSTATE.cfg,ids:{c:plan[0].trim()},activeIds:['c'],identityMarks:{c:styles[art]},appearance:skin,homeMode:'full',thetaIntro:true}}
+   try{db.setItem(GOALS_KEY,JSON.stringify(next))}catch{app.querySelector('footer small').textContent='No se pudo guardar en este navegador. Revisá el espacio disponible.';return}
+   measurement.stage('plan_saved')
+   try{nativeStore.setItem(prefix+'newsSeen',String(RELEASES[0].id))}catch{}
+   const news=document.getElementById('newsLaunch')
+   news.classList.remove('unread');news.setAttribute('aria-label','Novedades')
+   GSTATE=next;applyIds();applySkin(skin);saveGoals();box.close();root.replaceChildren();setTab('home')
+   const dest=document.querySelector('#tab-home .xpMini svg.lmMark')
+   if(dest?.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const to=dest.getBoundingClientRect()
+    dest.animate([{transform:'translateY('+(from.top-to.top)+'px) scale(1.35)'},{transform:'none'}],{duration:620,easing:'ease-out'})
+   }
+   return
+  }
+  if(step===2)measurement.stage('plan_review')
+  go(step===15?2:step+1)
+ }else if(k[0]==='r'&&k!=='resume'){measurement.stage('question_two');r=i;go(1)}
+ else if(k[0]==='a'){measurement.stage('answers');a=i;go(15)}
+ else if(k[0]==='d')art=i
+ else if(k[0]==='c'&&!k.startsWith('choose'))c=i
+ else if(k[0]==='p')plan[0]=fastExamples[i][1]
+ render(/^[dc]\d$/.test(k))
+}
+render()
+}
+function thetaHome(host){
+ if(!GSTATE.onboarded||!GSTATE.cfg.thetaIntro||document.body.classList.contains('practicing'))return
+ const blank=!activeHabits().length&&!GSTATE.goals.length
+ if(!blank)return
+ const ids=host.querySelector('.allIdentityXP')
+ if(!ids)return
+ host.prepend(ids)
+ const welcome=document.createElement('div')
+ welcome.className='thetaWelcome'
+ welcome.innerHTML='<div class="thetaK">IDENTITY · by nidea</div><h1>Te damos la bienvenida a Identity</h1>'
+ const look=document.createElement('button')
+ look.type='button';look.className='ed-add'
+ look.textContent='Personalizá los colores y el estilo de Identity'
+ look.onclick=appearance
+ welcome.append(look)
+ ids.before(welcome)
+ const first=document.createElement('section')
+ first.className='hm-card thetaFirst'
+ first.innerHTML='<div class="thetaK">✦ &nbsp; Tu primer paso</div><p>¿Qué acción pequeña podés repetir para fortalecer esta identidad?</p><button class="ns-btn">Ir a Hábitos →</button><button class="ed-add">Explorar por mi cuenta</button>'
+ ids.after(first)
+ if(!readJourney().paused&&!readJourney().finished)thetaPoint(first,950)
+ first.querySelector('p').textContent='Un hábito es una acción que repetís. Podés empezar con «'+thetaFor(activeKeys()[0]).habit+'» o elegir otra de dos minutos.'
+ first.querySelector('.ns-btn').onclick=()=>setTab('habits')
+ first.lastElementChild.onclick=()=>{GSTATE.cfg.thetaIntro=false;db.setItem('journeyV1',JSON.stringify({...readJourney(),paused:true}));saveGoals();setTab('home')}
+}
+
+// Una única señal por paso. Nunca abrir el teclado ni interrumpir la exploración.
+let thetaTimer
+function thetaCancel(){clearTimeout(thetaTimer)}
+for(const type of ['pointerdown','touchstart','wheel','keydown'])
+ window.addEventListener(type,thetaCancel,{passive:true,capture:true})
+function thetaPoint(el,delay=0){
+ thetaCancel()
+ document.querySelectorAll('.thetaLit').forEach(x=>x.classList.remove('thetaLit'))
+ document.querySelectorAll('.thetaPoint').forEach(x=>x.classList.remove('thetaPoint'))
+ if(!el||document.body.classList.contains('practicing'))return
+ el.classList.add('thetaPoint')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ thetaTimer=setTimeout(()=>{
+  if(!el.isConnected||!el.getClientRects().length||document.querySelector('dialog[open],#rules-panel.open')||document.hidden)return
+  const sheet=el.closest('#node-sheet')
+  if(!sheet&&document.body.classList.contains('dash-open'))return
+  const r=el.getBoundingClientRect()
+  const top=sheet?sheet.getBoundingClientRect().top+75:60
+  const navigation=el.closest('.trendPlot,.planTrend')?.nextElementSibling
+  const extra=navigation?.classList.contains('thetaChartNav')?navigation.offsetHeight+22:0
+  const bottom=sheet?sheet.getBoundingClientRect().bottom-20:innerHeight-95
+  if(extra&&navigation.getBoundingClientRect().bottom-r.top<=bottom-top){
+   const end=navigation.getBoundingClientRect().bottom
+   if(r.top<top||end>bottom)window.scrollBy({top:(r.top+end-top-bottom)/2,behavior:reduced?'instant':'smooth'})
+   return
+  }
+  if(r.height>bottom-top){
+   window.scrollBy({top:r.top-top,behavior:reduced?'instant':'smooth'})
+   return
+  }
+  if(r.top>=top&&r.bottom<=bottom)return
+  el.scrollIntoView({block:'center',inline:'nearest',behavior:reduced?'instant':'smooth'})
+ },reduced?0:delay)
+}
+function thetaGuideClick(go){
+ go()
+ const sheet=document.querySelector('#node-overlay.open #node-sheet')
+ if(sheet){
+  sheet.scrollTop=0
+  const field=sheet.querySelector('#ed-name,#ms-title,#eh-name,#day')
+  if(field)field.classList.add("thetaPoint")
+  if(field){
+   const save=sheet.querySelector('#ed-save,#eh-save,#record')
+   field.addEventListener('input',()=>{
+    if(field.value.trim()&&save){
+     field.classList.remove('thetaPoint')
+     save.classList.add('thetaPoint')
+    }
+   },{once:true})
+  }
+ }
+}
+function thetaVisit(tab){
+ document.querySelectorAll('.thetaReturn').forEach(el=>el.remove())
+ const target=document.querySelector({roadmap:'#tab-roadmap .rm-chip',stats:'#st-chart',week:'#wk-chart'}[tab])
+ if(!target)return
+ const block=target.closest('.mapList,.trendPlot,.planTrend')||target
+ const nav=document.createElement('div')
+ nav.className='thetaReturn thetaChartNav'
+ const next=document.querySelector('#journey .thetaAlt')
+ if(next){
+  const advance=document.createElement('button')
+  advance.type='button'
+  advance.textContent=next.textContent
+  advance.onclick=()=>{if(curTab===tab&&next.isConnected)next.click()}
+  nav.append(advance)
+ }
+ const back=document.createElement('button')
+ back.type='button'
+ back.textContent='↑ Volver a la guía'
+ back.onclick=thetaRead
+ nav.append(back)
+ block.after(nav)
+ thetaPoint(target,250)
+
+}
+
+function thetaRead(){
+ const box=document.getElementById('journey')
+ if(box&&!box.hidden&&!rmSheet)thetaPoint(box,200)
+}
+function thetaPractice(){
+ const action=dailyMission(today()),goals=activeGoals()
+ const goal=goals.find(g=>g.id===rmArea&&curTab==='roadmap')||action?.g||goals[0]
+ const step=goal?.ms.find(t=>t.id===action?.m?.id)||goal?.ms.find(t=>!rmIsDone(t))||goal?.ms[0]
+ const list=activeHabits()
+ const h=list.find(x=>goal&&GSTATE.hab[x.id]?.goal===goal.id)||list.find(x=>x.k===goal?.k)||list[0]
+ if(!h&&!step)return showToast('Tu práctica',0,'Creá un hábito o un hito para ensayar con tu ejemplo.')
+ tryMission(step?.title,h?.name,goal?.name,step?.w)
+}
+function thetaRevealMap(goal,add){
+ const graph=document.getElementById('rm-graph')
+ if(!graph||!realGuide())return
+ const task=goal.ms.find(t=>rmStatus(t)==='avail')||goal.ms[0]
+ const node=graph.querySelector('[data-id="'+CSS.escape(task.id)+'"]')
+ document.querySelectorAll('.thetaReturn').forEach(el=>el.remove())
+ const back=document.createElement('button')
+ back.type='button';back.className='ed-add thetaReturn'
+ back.textContent='↑ Volver a la guía';back.onclick=thetaRead
+ graph.after(back)
+ if(add){
+  const note=document.createElement('section')
+  note.className='guideRoute thetaReturn'
+  note.textContent='Tocá «＋ Hito» para sumar otro paso. Si depende de «'+task.title+'», elegilo en Requiere. Si preferís seguir, volvé a la guía.'
+  const button=document.getElementById('rm-newms')
+  if(button)button.parentElement.before(note)
+  else graph.before(note)
+  thetaPoint(note,200)
+  button?.classList.add('thetaLit')
+  node?.classList.add('thetaLit')
+ }else thetaPoint(node||graph)
+ graph.querySelector('.rm-goal')?.classList.add('thetaLit')
+}
+function thetaHabitStep(){
+ return curTab==='habits'&&realGuide()&&!activeHabits().length
+}
+function thetaAddHabit(){
+ const open=()=>rmOpenEdHab('')
+ if(thetaHabitStep())thetaGuideClick(open)
+ else open()
+}
+function thetaFirstLog(){
+ return realGuide()&&!HABITS.some(h=>D[h.id]?.hist?.some(day=>day<=today()))
+}
+function thetaFindRecord(h){
+ if(!realGuide()||rmSheet)return
+ if(curTab!=='habits')setTab('habits')
+ if(collapsed[h.k]){collapsed[h.k]=false;render()}
+ queueMicrotask(()=>{
+  if(curTab!=='habits'||rmSheet||!realGuide())return
+  const btn=document.querySelector('#habits-container [data-theta-habit="'+CSS.escape(h.id)+'"] .checkbox')
+  if(!btn)return
+  thetaPoint(btn,220)
+  const row=btn.closest('[data-theta-habit]')
+  if(!row)return
+  document.querySelectorAll('.thetaRecordHint').forEach(el=>el.remove())
+  const hint=document.createElement('p')
+  hint.className='thetaRecordHint'
+  hint.textContent=habMeta(h.id).target?'Tocá la casilla y anotá cuánto hiciste.':'Marcá la casilla solo si ya lo hiciste. Para cambiar la fecha o agregar una nota, usá Registro.'
+  row.after(hint)
+ })
+}
+function thetaLogFields(q,amt){
+ if(!thetaFirstLog())return
+ const save=q('#record')
+ ;(amt||save).classList.add('thetaPoint')
+ if(amt)amt.addEventListener('input',()=>{
+  const ready=amt.value!==''&&amt.validity.valid
+  amt.classList.toggle('thetaPoint',!ready)
+  save.classList.toggle('thetaPoint',ready)
+ })
+}
+function thetaDiscipline(h,before,day){
+ // El registro ya pasó la confirmación y el guardado. Solo leer el saldo.
+ queueMicrotask(()=>{
+  if(failed||!realGuide()||manager||rmSheet||!D[h.id]?.hist?.includes(day))return
+  if(curTab!=='habits')setTab('habits')
+  paintJourney()
+  const grid=document.getElementById('identity-grid')
+  const card=grid.querySelector('.xpMini[data-channel="'+CSS.escape(h.k)+'"]')
+  if(!card)return
+  const after=xpReader()(h.k).d,delta=after-before
+  const panel=document.createElement('section')
+  panel.className='thetaDiscipline'
+  panel.setAttribute('role','status')
+  panel.innerHTML='<small></small><div><strong></strong><span></span></div><p></p><button type="button">Seguir con la guía →</button>'
+  panel.querySelector('small').textContent=ID_CFG[h.k].label+' · Discipline XP'
+  panel.querySelector('strong').textContent=before+' → '+after+' XP'
+  panel.querySelector('span').textContent=delta?sgn(delta)+' XP':'Sin cambio'
+  panel.querySelector('p').textContent='Registraste «'+habitTitle(h)+'». Este total refleja tu constancia en los hábitos de esta identidad. Tocá el emblema para ver tu evolución.'
+  panel.querySelector('button').onclick=()=>{
+   panel.remove()
+   thetaRead()
+  }
+  const rest=document.createElement('button')
+  rest.type='button';rest.className='thetaRest';rest.textContent='Terminar por hoy'
+  rest.onclick=()=>{panel.remove();thetaDoneToday()}
+  panel.append(rest)
+  grid.append(panel)
+  thetaPoint(panel,320)
+  card.classList.add('thetaLit')
+ })
+}
+
+function thetaDock(sheet){
+ if(!realGuide())return
+ const btn=sheet.querySelector('#ed-save,#eh-save,#ns-toggle,#ns-plus,#record,#ns-editgoal,#linkSave,#se-save,#joinChallenge')
+ if(!btn||btn.closest('.guideDock'))return
+ const dock=document.createElement('div')
+ dock.className='guideDock'
+ const msg=sheet.querySelector('#ed-msg')||sheet.querySelector('#eh-msg')||sheet.querySelector('#challengeError')
+ if(msg)dock.append(msg)
+ dock.append(btn)
+ sheet.append(dock)
+}
+function thetaRequirements(sheet,g){
+ const checks=[...sheet.querySelectorAll('.ms-req')]
+ if(!checks.length||!realGuide())return
+ const card=document.createElement('section')
+ card.className='guideRoute'
+ card.innerHTML='<strong>¿Qué tiene que pasar antes?</strong><p>Si podés avanzar en paralelo, dejá las casillas vacías. Si necesitás otros hitos, marcá todos los que deben cumplirse primero.</p><details><summary>Ejemplo</summary><p></p></details><b>Requiere</b>'
+ const ex=thetaFor(g.k)
+ card.querySelector('summary').textContent='Ejemplo · '+ex.goal
+ card.querySelector('details p').textContent='Podés avanzar con «'+ex.step+'» y «'+ex.parallel+'» en paralelo. Si «'+ex.after+'» necesita ambos, marcá los dos.'
+ const result=document.createElement('p')
+ result.setAttribute('aria-live','polite')
+ const header=checks[0].parentElement.previousElementSibling
+ header.remove()
+ for(const check of checks){
+  card.append(check.parentElement)
+  check.onchange=update
+ }
+ function update(){
+  const selected=checks.filter(el=>el.checked)
+  result.textContent=selected.length?'Se habilita al completar '+selected.map(el=>'«'+el.parentElement.textContent.trim()+'»').join(' y ')+'.':'En paralelo · podés empezar de inmediato.'
+ }
+ card.append(result);update()
+ sheet.querySelector('#ms-title').closest('label').after(card)
+}
+function thetaLink(h,g,save){
+ const freq=FREQ_NUM[rulesAt(h.id,today())?.f||h.f]||7
+ const q=betaPanel('Tu hábito en el Road map','<p class="ns-desc">Desde hoy, cada día que marques «'+esc(h.name)+'» suma una repetición a «'+esc(g.name)+'».</p><p class="guideRoute">'+(D[h.id]?.hist?.includes(today())?'Empezás con 1 repetición por el registro de hoy.':'Empezás en 0. Tu próxima marca suma 1.')+' Los días anteriores conservan su XP y quedan fuera del contador.</p><label class="ed-f guideRoute"><span>Cantidad total</span><input id="linkTotal" type="number" required min="1" max="99" step="1" inputmode="numeric" value="'+freq+'"></label><p class="ns-note">Tomamos tu frecuencia semanal como meta inicial. El total se acumula sin reiniciarse. Ajustalo acá o en Editar hito → Cantidad total.</p><button class="ed-add" id="linkCancel">Volver</button><button class="ns-btn" id="linkSave">Vincular hábito</button>')
+ thetaDock(document.getElementById('node-sheet'))
+ q('#linkCancel').onclick=rmHide
+ q('#linkSave').onclick=()=>{
+  const input=q('#linkTotal')
+  if(!input.reportValidity())return
+  const c=GSTATE.cust.find(x=>x.id===h.id)
+  if(!c||habRoots(h.id).length||!activeGoals().includes(g))return rmHide()
+  const id=uid('m'),td=today()
+  const counter={id,title:c.name,label:c.name.slice(0,18),w:1,pri:2,desc:'',due:'',min:0,linked:'',locked:false,req:[],missions:[],unit:['vez','veces'],count:+input.value}
+  g.ms.push(counter)
+  c.roots.push(id)
+  c.guideCounter=id
+  Object.assign(habMeta(h.id),{goal:g.id,kind:'linked'})
+  reindex();regHabit(c)
+  if(D[h.id]?.hist.includes(td))PSTATE.count[id]=[td]
+  saveGoals();savePlan()
+  rmHide();rmPick(g.id);rmRefresh()
+  save({map:true,route:null,linkGoal:null});renderRoadmap()
+  showToast(h.name,0,'Contador vinculado · '+rmCount(counter)+'/'+counter.count)
+ }
+}
+function thetaRoute(g,h,state,show,save,map,toMap){
+ const route=state.route===g.id
+ const add=()=>thetaGuideClick(()=>rmOpenEdMs(null,g.id))
+ const finish=()=>{save({map:true,route:null,linkGoal:null});renderRoadmap()}
+ const eligible=h&&GSTATE.cust.some(c=>c.id===h.id)&&!habRoots(h.id).length&&(!habMeta(h.id).goal||habMeta(h.id).goal===g.id)
+ const next=()=>eligible?save({linkGoal:g.id,route:null}):finish()
+ if(!map)return show(4,'Tu recorrido en «'+g.name+'»','En el mapa podés sumar hitos y decidir en qué orden hacerlos.','Ir al Road map →',toMap)
+ if(state.linkGoal===g.id&&eligible){
+  return show(4,'¿Este hábito te acerca a tu objetivo?','Un contador registra en el mapa de «'+g.name+'» cada repetición de «'+h.name+'». Es el mismo hábito. Sin contador también ganás Discipline XP.','Configurar contador',()=>thetaLink(h,g,save),'Seguir sin contador',finish)
+ }
+ if(!route){
+  return show(4,'Tu objetivo puede tener varias etapas','Seguí las flechas desde START. Cuando completes todos los hitos, el objetivo quedará terminado. Podés sumar pasos antes de marcarlo.','Ver mi recorrido',()=>{
+   save({route:g.id})
+   thetaRevealMap(g,add)
+  },eligible?'Elegir si vinculo mi hábito':'Continuar a mi ritmo',next)
+ }
+ const more=g.ms.length>1
+ const linked=g.ms.some(m=>m.req.length),counter=g.ms.some(m=>m.count)
+ const suggestion=!linked?'¿Qué resultado necesita los pasos anteriores? Elegí «Con requisitos» para unirlos.':!counter?'¿Hay una acción que necesites repetir? Elegí «Repetir» para crear un contador o continuá para vincular tu hábito.':'Ya combinaste requisitos y repeticiones. Pensá en el resultado final que te indicará que alcanzaste tu objetivo.'
+ return show(4,more?'¿Querés sumar algo más?':'Sumá otro hito a tu recorrido',more?suggestion:'¿Qué más necesitás para «'+g.name+'»? Podés avanzar en paralelo o elegir «'+g.ms[0].title+'» como requisito.','＋ Agregar otro hito',add,eligible?'Elegir si vinculo mi hábito':more?'Ya está, continuar':'Por ahora está bien',next)
+}
+
+// El editor real conserva los valores elegidos al abrir o cerrar la ayuda.
+function thetaStepCoach(sheet,g){
+ if(!realGuide())return
+ const title=sheet.querySelector('#ms-title'),type=sheet.querySelector('#ms-type')
+ const req=sheet.querySelector('.guideRoute'),count=sheet.querySelector('#ms-countbox')
+ const panel=document.createElement('div')
+ panel.className='stepCoach'
+ panel.innerHTML='<div class="coachQuestion">¿Qué falta para lograrlo?</div><div class="stepOptions"><button type="button" data-mode="parallel">En paralelo</button><button type="button" data-mode="after">Con requisitos</button><button type="button" data-mode="repeat">Repetir</button></div><p aria-live="polite"></p>'
+ title.closest('label').after(panel)
+ panel.after(count)
+ type.parentElement.hidden=true
+ count.classList.add('stepCount')
+ const boxes=[...sheet.querySelectorAll('.ms-req')]
+ const options=[...panel.querySelectorAll('button')]
+ const tip=panel.querySelector('p')
+ const ex=thetaFor(g.k),last=g.ms.at(-1)
+ function update(){
+  const selected=boxes.filter(b=>b.checked)
+  const mode=!count.hidden?'repeat':selected.length?'after':'parallel'
+  options.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
+  if(mode==='repeat'){
+   const n=sheet.querySelector('#ms-count').value
+   tip.textContent='Ejemplo · '+ex.repeat+'. Cada +1 suma una repetición'+(n?' de '+n:'')+'. '+(selected.length?'Primero completá los requisitos que marcaste abajo.':'Si ya tenés ese hábito, vinculalo al continuar para evitar duplicarlo.')
+   title.placeholder='Ej. '+ex.repeat
+  }else if(mode==='after'){
+   tip.textContent='Revisá las casillas de abajo. Preseleccionamos el último hito si todavía no elegiste ninguno. Podés cambiarlo o elegir varios.'
+   title.placeholder='Ej. '+ex.after
+  }else{
+   tip.textContent='Pensá en algo que podés empezar hoy sin esperar el paso anterior. Por ejemplo, «'+ex.parallel+'» mientras avanzás con «'+ex.step+'».'
+   title.placeholder='Ej. '+ex.parallel
+  }
+ }
+ let suggested=null
+ for(const b of boxes)b.addEventListener('change',e=>{
+  if(e.isTrusted)suggested=null
+  update()
+ })
+ sheet.querySelector('#ms-count').addEventListener('input',update)
+ for(const button of type.querySelectorAll('button'))button.addEventListener('click',update)
+ for(const button of options)button.onclick=()=>{
+  const mode=button.dataset.mode
+  type.querySelector(mode==='repeat'?'[data-t=count]':'[data-t=simple]').click()
+  if(mode==='repeat'&&suggested){suggested.checked=false;suggested=null}
+  if(mode==='parallel'){boxes.forEach(b=>b.checked=false);suggested=null}
+  if(mode==='after'&&!boxes.some(b=>b.checked)){
+   const pick=boxes.find(b=>b.value===last?.id)||boxes.at(-1)
+   suggested=pick;pick.checked=true
+  }
+  boxes[0].dispatchEvent(new Event('change'))
+  update()
+  if(mode==='after')thetaPoint(req)
+  if(mode==='repeat')thetaPoint(sheet.querySelector('#ms-count'))
+ }
+ update()
+}
+
+function thetaJourneyPatch(patch){
+ db.setItem('journeyV1',JSON.stringify({...readJourney(),...patch}))
+}
+function thetaSeasonPending(){
+ const j=readJourney()
+ return realGuide()&&j.map&&!j.seasonId&&!j.challengeChoice&&!j.stats
+}
+function thetaSeasonChallenge(se,td){
+ if(document.body.classList.contains('practicing'))return ''
+ const j=readJourney(),ch=GSTATE.cfg.challenge30
+ if(!ch?.from&&!j.seasonId&&!j.paused&&!j.finished&&!j.stats&&!j.challengeChoice)return ''
+ const offer=!ch?.from&&!j.challengeChoice&&j.seasonId
+ const future=ch?.from>td
+ return thetaSeasonFold(td)+
+  (offer?'<b>Tu temporada está lista</b><p class="ns-note">¿Querés acompañar tu plan con 30 días de práctica? La inscripción es opcional.</p>':'')+
+  (future?'<p class="ns-note">Tu guía ya suma actividad. El reto cuenta desde el '+fmtShort(ch.from)+'.</p>':'')+
+  challengeCard(td)+(offer?'<button type="button" class="ed-add" id="seasonSkip">Seguir sin el reto</button>':'')+
+  (j.seasonId&&!j.finished&&!j.paused?'<button type="button" class="ed-add" id="seasonBack">Volver a la guía ↑</button>':'')+'</details>'
+}
+function thetaReturnSeason(){
+ if(curTab!=='home'||rmSheet)return
+ const hub=document.querySelector('#tab-home .seasonHub')
+ if(!hub)return
+ hub.hidden=false
+ const calendar=hub.querySelector('#seasonReto')
+ if(calendar){expandedPanels.add('calendar');calendar.open=true}
+ thetaPoint(calendar||hub.querySelector('.seasonCover'),240)
+}
+function thetaDeferChallenge(){
+ milestone('declined')
+ thetaJourneyPatch({challengeChoice:'later'})
+ rmRefresh()
+ queueMicrotask(thetaRead)
+}
+function thetaWireSeason(host){
+ const hub=host.querySelector('.seasonHub')
+ if(!hub)return
+ const j=readJourney()
+ if(j.map&&!j.paused&&!j.finished&&(!j.seasonId||!j.challengeChoice))hub.hidden=false
+ thetaPlanCue(hub)
+ hub.querySelectorAll('[data-switch]').forEach(el=>el.addEventListener('click',()=>thetaPlanCue(hub)))
+ const open=hub.querySelector('#challengeOpen')
+ if(open)open.onclick=challengePanel
+ const skip=hub.querySelector('#seasonSkip')
+ if(skip)skip.onclick=thetaDeferChallenge
+ const back=hub.querySelector('#seasonBack')
+ if(back){
+  if(j.challengeChoice==='joined')back.textContent='Seguir con la guía ↑'
+  back.onclick=thetaRead
+ }
+}
+
+// Las sugerencias se eligen localmente por el nombre, nunca por el emblema.
+const thetaExamples=[
+ [/guitarr|music|pian|cantant|violin|baterist|compositor/,'Música','Practicar un compás','Tocar una canción en vivo','Dominar el estribillo','Elegir una fecha','Dar el concierto','Grabar un ensayo'],
+ [/econom|finanz|financier|analista/,'Economía','Anotar un dato y su fuente','Publicar un informe económico','Interpretar un gráfico','Elegir una pregunta','Presentar el informe','Analizar una serie'],
+ [/idioma|ingles|biling|poliglot|frances|aleman|japones|portugues/,'Idiomas','Decir una frase en voz alta','Conversar diez minutos sin traducir','Presentarme sin leer','Buscar un compañero','Conversar sin guion','Practicar un diálogo'],
+ [/estudi|alumn|universit|academ|aprend|investig/,'Estudio','Resolver una consigna corta','Aprobar el próximo parcial','Resolver una guía sin ayuda','Conseguir un modelo de examen','Hacer un simulacro completo','Resolver un ejercicio'],
+ [/lector|lectura|leer|libros/,'Lectura','Leer una página','Terminar y comentar tres libros','Resumir el primer libro','Elegir un club de lectura','Compartir mi reseña','Leer un capítulo'],
+ [/escrit|autor|poet|redact/,'Escritura','Escribir una frase','Publicar un cuento','Terminar el primer borrador','Elegir un lector de prueba','Revisar el texto con comentarios','Revisar una escena'],
+ [/tenis|ping pong|padd?el|vole|futbol|basquet|deporte en equipo/,'Competición','Ensayar un gesto técnico','Jugar mi primer torneo','Dominar el saque','Inscribirme al torneo','Jugar el primer partido','Completar un entrenamiento'],
+ [/deport|atlet|runner|correr|corred|fitness|salud|entren|activ[oa] fisic/,'Movimiento','Caminar dos minutos','Completar una carrera de 5 km','Recorrer el primer kilómetro','Elegir una carrera','Completar el recorrido','Hacer una salida'],
+ [/emprend|negocio|vendedor|comercial|empres|freelanc/,'Emprendimiento','Anotar una necesidad del cliente','Conseguir mi primer cliente','Estudiar el mercado','Contactar a un cliente','Armar la propuesta','Entrevistar a un cliente'],
+ [/docen|profesor|maestr|educador/,'Docencia','Escribir una pregunta de repaso','Dictar mi primer taller','Diseñar la primera clase','Convocar a los alumnos','Dar el taller','Preparar una actividad'],
+ [/program|desarroll|software|tecnolog/,'Programación','Escribir una prueba breve','Publicar mi primera aplicación','Construir un prototipo','Convocar a tres usuarios','Probar la aplicación con usuarios','Resolver un error'],
+ [/profesional|laboral|carrera|trabaja|empleo/,'Carrera','Anotar un logro profesional','Conseguir una entrevista','Actualizar mi CV','Elegir tres empresas','Enviar mi candidatura','Preparar una respuesta'],
+ [/artist|creativ|dibuj|pintor|ilustr|disen|fotogr/,'Arte','Trazar un boceto','Exponer mi primera colección','Terminar la primera pieza','Buscar un espacio','Montar la exposición','Crear un estudio'],
+ [/amig|famil|pareja|vincul|social|conex|comunica|empati|padre|madre/,'Vínculos','Preguntar cómo fue su día','Organizar un encuentro con amigos','Acordar una fecha','Elegir un lugar','Reunir al grupo','Iniciar una conversación'],
+ [/organiz|orden|productiv|disciplin/,'Organización','Anotar una prioridad','Planificar un mes de proyectos','Ordenar mis pendientes','Reservar tiempo en mi agenda','Armar el calendario','Revisar una jornada'],
+ [/medit|calma|bienestar|conscient/,'Bienestar','Respirar con atención un minuto','Crear una rutina de calma','Probar una práctica guiada','Elegir un lugar tranquilo','Completar una sesión autónoma','Hacer una pausa consciente'],
+ [/$^/,'Personal','Dar un primer paso de dos minutos','Completar mi primer proyecto','Terminar una primera versión','Buscar a alguien que me dé su opinión','Compartir el resultado','Completar una sesión']
+]
+function thetaExample(label){
+ const raw=String(label||'').toLowerCase().replace(/ñ/g,'n').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ const [pattern,area,habit,goal,step,parallel,after,repeat]=thetaExamples.find(([re])=>re.test(raw))||thetaExamples.at(-1)
+ return {area,habit,goal,step,parallel,after,repeat}
+}
+function thetaFor(k){return thetaExample(ID_CFG[k]?.label)}
+function thetaSuggest(input,text){
+ if(!input)return
+ input.placeholder='Ej. '+text
+ const label=input.closest('label')
+ if(!label)return
+ let button=label.nextElementSibling
+ if(!button?.classList.contains('examplePick')){
+  button=document.createElement('button')
+  button.type='button';button.className='examplePick'
+  label.after(button)
+  input.addEventListener('input',()=>{button.hidden=!!input.value.trim()})
+ }
+ button.hidden=!!input.value.trim()
+ button.textContent='Usar «'+text+'»'
+ button.onclick=()=>{
+  if(input.value.trim())return
+  input.value=text
+  input.dispatchEvent(new Event('input',{bubbles:true}))
+  input.focus({preventScroll:true})
+ }
+}
+function thetaFormExample(sheet,prefix,label){
+ const ex=thetaExample(label)
+ thetaSuggest(sheet.querySelector('#'+prefix+'-name'),prefix==='eh'?ex.habit:ex.goal)
+ for(const [sel,hint] of [['#ed-goal',ex.after],['#eh-goal-name',ex.goal],['#ed-steps-list input[type=text]',ex.step],['#ed-new-habit #eh-name',ex.habit]]){
+  for(const field of sheet.querySelectorAll(sel))field.placeholder='Ej. '+hint
+ }
+ const note=sheet.querySelector('#ed-steps .ns-note')
+ if(note)note.textContent='Un hito muestra un avance concreto. Por ejemplo, «'+ex.step+'».'
+}
+function thetaExtra(sheet,first,last,caption){
+ if(!realGuide()||!first||!last||first.parentNode!==sheet||last.parentNode!==sheet)return
+ const fields=[...sheet.children],start=fields.indexOf(first),end=fields.indexOf(last)
+ if(end<start)return
+ const extra=document.createElement('details')
+ extra.className='pathDetails thetaExtra'
+ const summary=document.createElement('summary')
+ summary.textContent=caption
+ first.before(extra)
+ extra.append(summary,...fields.slice(start,end+1))
+ extra.addEventListener('invalid',()=>extra.open=true,true)
+}
+function thetaDoneToday(){
+ thetaJourneyPatch({restDay:today()})
+ paintJourney();thetaRead()
+}
+function thetaEvidence(g,td){
+ const first=goalDates(g,'0000-01-01',td,true).sort()[0]
+ return first?daysBetween(first,td)+1:0
+}
+function thetaStage(span,days){
+ if(!span)return 'start'
+ if(span>=DIAG_DAYS&&days<3)return 'sparse'
+ if(span<3||days<3)return 'early'
+ if(span<7)return 'sample'
+ if(span<DIAG_DAYS)return 'week'
+ return 'full'
+}
+
+let thetaIdsOpen=true
+function thetaHomeIds(){
+ const read=xpReader()
+ const score=activeKeys().map(k=>'<span style="color:var(--'+k+'-text)">'+read(k).total+' XP</span>').join('')
+ return '<details class="allIdentityXP" '+(thetaIdsOpen?'open':'')+'><summary><span class="idHeading">Identidades</span><span class="idNumbers">'+score+'</span></summary>'+identityCards()+'</details>'
+}
+function thetaWireIds(host){
+ const box=host.querySelector('.allIdentityXP')
+ box.ontoggle=()=>{if(box.isConnected)thetaIdsOpen=box.open}
+}
+function thetaSeasonFold(td){
+ const ch=GSTATE.cfg.challenge30
+ const label=ch?.from?challengeSummary(ch,td,challengeActivity()).active.length+' / 30 días con avance':'Elegí cuándo empezar'
+ return '<details class="seasonReto" id="seasonReto" data-more="calendar" '+(expandedPanels.has('calendar')?'open':'')+'><summary><span><b>✦ Reto de 30 días</b><small>'+label+'</small></span></summary>'
+}
+function thetaSeePlan(which){
+ if(curTab!=='home'){setTab('home');queueMicrotask(()=>thetaSeePlan(which));return}
+ const hub=document.querySelector('#tab-home .seasonHub')
+ if(!hub)return
+ hub.hidden=false
+ const target=hub.querySelector('[data-switch="'+which+'"]')
+ target.click()
+ const cue=hub.querySelector('.seasonCue')
+ thetaPoint(cue||hub.querySelector('.homeSwitch'),250)
+}
+function thetaPlanCue(hub){
+ hub.querySelector('.seasonCue')?.remove()
+ const state=readJourney()
+ if(!state.map||!state.seasonId||state.seasonTour==='done'||state.finished||state.paused||state.stats)return
+ const goals=homePanels.season==='goals'
+ const cue=document.createElement('div')
+ cue.className='seasonCue'
+ const label=document.createElement('strong'),note=document.createElement('p'),button=document.createElement('button')
+ label.textContent=goals?'Objetivos de tu temporada':'Próximas acciones'
+ note.textContent=goals?'Acá ves tu destino y el avance de cada objetivo. Tocá uno para abrir su mapa.':'Si te perdés, volvé a Inicio → Temporada → Próximas acciones. Acá podés abrir el siguiente hito y registrar tus hábitos, incluso los que van por separado.'
+ button.type='button'
+ button.textContent=goals?'Ver próximas acciones →':'Continuar con la guía →'
+ button.onclick=()=>{
+  if(goals){thetaSeePlan('actions');return}
+  thetaJourneyPatch({seasonTour:'done'})
+  cue.remove()
+  paintJourney()
+  if(!state.challengeChoice||GSTATE.cfg.challenge30?.from)queueMicrotask(thetaReturnSeason)
+  else thetaRead()
+ }
+ cue.append(label,note,button)
+ hub.querySelector('.homeSwitch').before(cue)
+}
+
+;
 const identityMark='data:image/png;base64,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'
 // Only the encrypted backup format is accepted. Profiles stay on this origin.
 const format='THE-GAME-PUBLIC-2',maxBytes=4*1024*1024
@@ -101,7 +988,7 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 4.0.5 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 4.1.0 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
  <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
@@ -139,7 +1026,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 4.0.5 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 4.1.0 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -234,7 +1121,7 @@ function openFocus(showHelp=false){
  if(inFocus)return
  focusPane='map';focusScroll=window.scrollY;inFocus=true
  document.body.classList.add('inFocus')
- document.getElementById('todayOnly').hidden=false; 
+ document.getElementById('todayOnly').hidden=false;
  drawFocus();window.scrollTo(0,0)
  const intro=document.getElementById('focusIntro')
  intro.open=showHelp
@@ -362,7 +1249,7 @@ function betaPanel(title,html){
  rmSheet={beta:true}
  const el=document.getElementById('node-sheet')
  el.className='dash-sheet'
- el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY · BETA</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
+ el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.0</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
  el.querySelector('#ns-title').textContent=title
  el.querySelector('#ns-close').onclick=rmHide
  el.scrollTop=0;rmShow()
@@ -404,8 +1291,7 @@ function changeRule(c,f,days,from){
  c.f=rulesAt(c.id,today()).f
 }
 // La guía orienta, pero nunca otorga XP por pulsar «Continuar».
-const QUICK_ENTRY_MS=60000
-let guideStep=0,guideSince=0
+let guideStep=0
 function realGuide(){
  if(!guideStep||document.body.classList.contains('practicing'))return false
  const state=readJourney()
@@ -415,8 +1301,28 @@ function realHint(text){
  return realGuide()?`<p class="realHint">${esc(text)}</p>`:''
 }
 // Posponer toda la operación, incluso la sincronización de contadores y rachas.
-function checkEntry(label,commit){
- if(!realGuide()||Date.now()-guideSince>=QUICK_ENTRY_MS)return commit()
+function thetaHitKind(t){
+ if(t.count&&rmCount(t)+1<t.count)return 'repeat'
+ return areaOf(t.area)?.ms.every(x=>x.id===t.id||rmIsDone(x))?'last':'milestone'
+}
+function checkEntry(label,commit,kind='habit'){
+ const hit=kind==='milestone'||kind==='last'||kind==='repeat'
+ if(!realGuide())return commit()
+ const journey=readJourney(),key=hit?'hitConfirmed':'habitConfirmed'
+ if(journey[key]||journey.first&&journey.first<today()||[...challengeActivity()].some(d=>d<today()))return commit()
+ document.getElementById('realTitle').textContent=hit?'¿Ya cumpliste este hito?':'¿Ya hiciste esta acción?'
+ document.getElementById('realWhy').textContent=hit?'El avance empieza con la acción. Marcá el hito solo si ya lo cumpliste. Si todavía te falta, volvé cuando estés listo.':'Marcá la casilla solo si ya lo hiciste. Cuando tengas un rato, podés empezar con apenas dos minutos.'
+ document.getElementById('realLater').textContent='Volver por ahora'
+ document.getElementById('realYes').textContent=hit?'Sí, cumplí el hito':'Sí, ya lo hice'
+ if(kind==='last'){
+  document.getElementById('realWhy').textContent='El avance empieza con la acción. Este es el último hito del mapa. Al marcarlo también completás el objetivo. Si te quedan etapas, volvé y sumalas con «＋ Hito».'
+  document.getElementById('realYes').textContent='Sí, alcancé el objetivo'
+ }
+ if(kind==='repeat'){
+  document.getElementById('realTitle').textContent='¿Ya hiciste esta repetición?'
+  document.getElementById('realWhy').textContent='Sumá solo la práctica que ya hiciste. Podés volver cuando tengas tiempo.'
+  document.getElementById('realYes').textContent='Sí, sumar una repetición'
+ }
  const dialog=document.getElementById('realCheck')
  if(dialog.open)return
  const day=today()
@@ -428,6 +1334,7 @@ function checkEntry(label,commit){
   dialog.close()
   if(!save)return
   if(day!==today()){showToast('Cambió el día',0,'Revisá la fecha antes de registrar.');return}
+  db.setItem("journeyV1",JSON.stringify({...readJourney(),[key]:true}))
   commit()
   queueMicrotask(paintJourney)
  }
@@ -450,6 +1357,7 @@ function logDay(id,ds=today()){
  ${done||d.entries?.[ds]?'<button class="ed-danger" id="clearDay">Quitar registro de este día</button>':''}
  <button class="ed-add" id="config">Editar hábito</button>
  <p class="ns-note">Últimos registros</p><div class="recent">${[...new Set([...d.hist,...Object.keys(d.entries||{})])].sort().reverse().slice(0,14).map(x=>`<button class="rules-btn" data-when="${esc(x)}">${fmtShort(x)}</button>`).join('')||'Todavía no hay registros.'}</div>`)
+ thetaDock(document.getElementById('node-sheet'))
  q('#day').onchange=e=>{if(e.target.value&&e.target.value<=today())logDay(id,e.target.value);else e.target.value=ds}
  q('#yday').onclick=()=>logDay(id,addDays(today(),-1));q('#now').onclick=()=>logDay(id)
  q('#config').onclick=()=>rmOpenEdHab(id)
@@ -460,7 +1368,8 @@ function logDay(id,ds=today()){
  if(amt&&!clear&&(!amt.value||!amt.checkValidity())){amt.required=true;amt.reportValidity();return}
  const on=!clear&&(!amt||+amt.value>=m.target)
  if(!done&&on&&isLocked(id))return showToast(h.name,0,'Saldá una penalidad para continuar')
- if(!confirmed&&!done&&on&&ds===today())return checkEntry(habitTitle(h),()=>commit(false,true))
+ if(!confirmed&&!done&&on&&(ds===today()||thetaFirstLog()))return checkEntry(habitTitle(h),()=>commit(false,true))
+ const explain=on&&!done&&thetaFirstLog()
  const prev=JSON.stringify([D,PSTATE]),oldRankXP=habitXP(h),before=xpReader()(h.k)
  d.entries??={}
  if(clear)delete d.entries[ds];else d.entries[ds]={amount:amt?+amt.value:null,note:q('#note').value.trim(),target:m.target||0}
@@ -474,6 +1383,7 @@ function logDay(id,ds=today()){
  delete d.blunderLog[date];D._debts=(D._debts||[]).filter(x=>x.hid!==id||x.kind!=='break'||x.date!==date||x.paid)
  }
  saveData(D);savePlan();finishHabitChange();if(ds===today())celebrateHabit(id,oldRankXP,habitXP(h))
+ if(explain)thetaDiscipline(h,before.d,ds)
  if(on&&!done)xpFeedback(h.k,before,'¡Hábito registrado!',d.prevStreak,q('#qual')?.value||'good',h.name)
  if(!failed&&!document.body.classList.contains('practicing')){
  const undo=document.getElementById('undo-day')
@@ -481,6 +1391,7 @@ function logDay(id,ds=today()){
  undo.timer=setTimeout(()=>undo.hidden=true,7000)
  }
  }
+ if(!done)thetaLogFields(q,amt)
  q('#record').onclick=()=>commit(false)
  if(q('#clearDay'))q('#clearDay').onclick=()=>commit(true)
 }
@@ -502,7 +1413,7 @@ function writeGoal(sheet,name,k,se,g=null){
     const o=isNew?{id:uid('g'),ms:[],archived:false}:g;
     o.name=name;o.k=k;o.goal=sheet.querySelector('#ed-goal').value.trim();o.ctx=sheet.querySelector('#ed-ctx').value.trim();
     o.cat=sheet.querySelector('#ed-cat').value;o.prio=+sheet.querySelector('#ed-prio').value;o.due=sheet.querySelector('#ed-due').value||'';
-    if(isNew)GSTATE.goals.push(o)
+    if(isNew){GSTATE.goals.push(o);GSTATE.cfg.thetaIntro=false}
     if(se){
      const include=sheet.querySelector('#ed-season').checked
      if(include&&!se.pri.includes(o.id))se.pri.push(o.id)
@@ -565,6 +1476,12 @@ function editFields(c,isNew,se,withinGoal=false){
  ${[...RUT_HABS,SPORT_HAB].includes(c.id)?`<label class="ed-chk"><input type="checkbox" id="autoFreq" ${c.manual?'':'checked'}> Tomar frecuencia de la rutina</label>`:''}`
 }
 function wireEdit(sheet,c,isNew){
+ const freqField=sheet.querySelector('#eh-f'),hint=sheet.querySelector('#thetaShields')
+ if(freqField&&hint){
+  const sync=()=>{const n=FREQ_NUM[freqField.value]||7,m=7-n;hint.textContent=m?'🛡 '+m+(m===1?' escudo':' escudos')+' por semana completa. Los días de descanso protegen tu racha sin sumar XP.':'Cada día que cumplís suma a tu racha. Sin escudos semanales.'}
+  freqField.addEventListener('change',sync);sync()
+ }
+
  const q=s=>sheet.querySelector(s),rule=GSTATE.hab[c.id]?.rules?.at(-1)
  if(rule)q('#eh-f').value=rule.f
  if(rule?.from>today()){q('#when').parentElement.insertAdjacentHTML('afterend','<p class="ns-note">Cambio programado para '+fmtShort(rule.from)+'. Frecuencia actual · '+esc(c.f)+'</p>')}
@@ -624,10 +1541,7 @@ function getQuality(qid){return QUALITIES.find(q=>q.id===qid)||QUALITIES[2];}
 const FREQ_NUM={'Diario':7,'6x/sem':6,'5x/sem':5,'4x/sem':4,'3x/sem':3,'2x/sem':2,'Semanal':1};
 
 // ── UTILS ────────────────────────────────────────────────
-function today(){
-  const d=new Date();
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
+function today(){return localStr(new Date())}
 function localStr(d){
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
@@ -793,7 +1707,7 @@ HABITS.forEach(h=>{
 });
 
 function yesterday(){
-  const d=new Date();d.setDate(d.getDate()-1);return localStr(d);
+  return addDays(today(),-1);
 }
 
 // ── AUTO-BLUNDER (lógica separada, no relacionada con calidad manual) ──
@@ -955,6 +1869,7 @@ function toggle(id,confirmed=false){
 function applyQuality(id,qualityId){
   const td=today(),d=D[id],h=HABITS.find(x=>x.id===id);
   if(isLocked(id))return;
+  const explain=curTab==='habits'&&thetaFirstLog()
   const oldRankXP=habitXP(h),before=xpReader()(h.k);
   if(!d.hist.includes(td)){
     d.hist.push(td);d.completedAt=Date.now();
@@ -970,6 +1885,7 @@ function applyQuality(id,qualityId){
   const q=getQuality(qualityId);
   const ns=calcStreak(d.hist,h.f);celebrateHabit(id,oldRankXP,habitXP(h));
 
+  if(explain)thetaDiscipline(h,before.d,td)
   xpFeedback(h.k,before,h.name,ns,qualityId,getRank(habitXP(h),HABIT_RANKS).n);
   render();
 }
@@ -1058,6 +1974,7 @@ function habitRow(h,td,k,indented){
   const showPicker=activePicker===h.id&&!isDone;
 
   const wrap=document.createElement('div');
+  wrap.dataset.thetaHabit=h.id
   if(indented)wrap.style.marginLeft='20px';
 
   // Shields
@@ -1105,7 +2022,7 @@ function habitRow(h,td,k,indented){
   if(badge)nameRow.appendChild(badge);
 
   item.innerHTML=`
-    <div class="checkbox ${isDone?'checked '+k:''}"></div>
+    <button type="button" class="checkbox ${isDone?'checked '+k:''}" role="checkbox" aria-checked="${isDone}" aria-label="${esc(habitTitle(h))}"></button>
     <div class="habit-info">
       <div class="habit-meta">
         <span style="opacity:0.7">${h.f}${esc(habLinkTxt(h.id))}</span>
@@ -1830,7 +2747,7 @@ function habRootsAny(hid){return (HAB_CHAIN[hid]||[]).map(id=>PTASK[id]).filter(
 function render(){drawFocus();
   const td=today();
   renderAudit();
-  const fmt=new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+  const fmt=new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(today()+'T12:00:00'));
   document.getElementById('date-badge').textContent=fmt.charAt(0).toUpperCase()+fmt.slice(1);
 
   document.getElementById('identity-grid').innerHTML=identityCards(true)
@@ -2000,7 +2917,7 @@ function skinTokens({name,colors}){
  const raised=standard?tintHex(soft,light?'#ffffff':ink,.045):tintHex(soft,light?'#ffffff':'#000000',.05)
  const surfaces=[base,panel,soft,raised]
  const visible=c=>readable(c,surfaces)
- const badgeInk=light?'#ffffff':'#000000' 
+ const badgeInk=light?'#ffffff':'#000000'
  const key=visible(accent)
  const v={bg:base,bg2:panel,bg3:soft,bg4:raised,gold:key,gold2:key,'on-key':light?'#ffffff':'#000000','key-rgb':rgbColor(key).join(','),up:visible(light?'#126535':'#81d792'),down:visible(light?'#ad2635':'#ff9991')}
  // Los indicadores también se usan como fondo en el calendario.
@@ -2132,6 +3049,9 @@ function rmToggleDone(id){
 }
 function rmCountAdd(id,delta){
   const t=PTASK[id],hid=habOfMs(t),a=PSTATE.count[id]||(PSTATE.count[id]=[]);
+  if(delta>0&&a.includes(today())&&GSTATE.cust.some(c=>c.guideCounter===id)){
+    showToast(t.title,0,'Hoy ya cuenta para este hábito');return false
+  }
   if(delta>0&&hid&&isLocked(hid)&&!D[hid].hist.includes(today())){showToast(HABITS.find(x=>x.id===hid).name,0,'🔒 Bloqueado: saldá una penalidad para seguir');return false;}
   if(delta>0&&a.length<t.count)a.push(today());else if(delta<0&&a.length)a.pop();
   savePlan();
@@ -2202,6 +3122,14 @@ function focusRanks(rows){
  const button=x=>`<button class="focusRow" data-task="${esc(x.m.id)}"><span aria-hidden="true">◇</span><span>${esc(x.m.title)}<small>${esc(x.g.name)} · ${esc(x.label)}</small></span></button>`
  return (front.length?'<h2>Prioridades del Road map</h2>':'')+front.map(button).join('')+(extra.length?`<details id="morePlan"><summary>Más acciones · ${extra.length}</summary>${extra.map(button).join('')}</details>`:'')
 }
+function roadActions(){
+ const ranked=nextActions(activeMs().length),seen=new Set(ranked.map(x=>x.m.id))
+ for(const g of activeGoals())for(const m of g.ms){
+  if(m.count&&!seen.has(m.id)&&rmStatus(m)==='avail')
+   ranked.push({m,g,label:'Contador · '+rmCount(m)+'/'+m.count})
+ }
+ return ranked
+}
 function nextAction(){return nextActions(1)[0]||null;}
 
 // ── Pestañas ─────────────────────────────────────────────
@@ -2212,13 +3140,16 @@ function tabOrder(){return TAB_IDS.filter(t=>!document.getElementById('tb-'+t).h
 function setTab(name,noScroll){
   const usage=document.getElementById('usagePrompt')
   if(name!=='home'&&usage?.parentElement?.id==='tab-home')document.getElementById('helpTour').after(usage)
+  document.querySelectorAll('.thetaRecordHint').forEach(el=>el.remove())
   const quick=document.getElementById("quickCreate")
   const planning=name==='home'||name==='roadmap'
   quick.textContent=planning?'＋ Objetivo':'＋ Hábito'
-  quick.onclick=()=>{if(planning){goRoadmap();rmOpenEdGoal()}else rmOpenEdHab('')}
+  quick.onclick=()=>{if(planning){if(curTab!=='roadmap')goRoadmap();if(realGuide())thetaGuideClick(()=>rmOpenEdGoal());else rmOpenEdGoal()}else thetaAddHabit()}
   syncCustomHabits();
   syncTabs();
   if(!tabOrder().includes(name))name='home';
+  if(name==='home'&&curTab!=='home')thetaIdsOpen=true
+  const previousTab=curTab
   curTab=name;try{db.setItem('lastTab',name)}catch{}
   TAB_IDS.forEach(t=>{
     document.getElementById('tab-'+t).hidden=(t!==name);
@@ -2227,6 +3158,12 @@ function setTab(name,noScroll){
   });
   if(name==='home')renderHome();else if(name==='roadmap')renderRoadmap();else if(name==='stats')renderStats();else if(name==='week')renderWeek();else render();
   queueMicrotask(paintJourney)
+  if(!noScroll&&previousTab!==name&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const panel=document.getElementById('tab-'+name)
+    const offset=tabOrder().indexOf(name)>tabOrder().indexOf(previousTab)?34:-34
+    panel.slideIn?.cancel()
+    panel.slideIn=panel.animate?.([{transform:'translateX('+offset+'px)',opacity:.6},{transform:'translateX(0)',opacity:1}],{duration:245,easing:'cubic-bezier(.2,.8,.2,1)'})
+  }
   if(!noScroll&&!document.body.classList.contains('practicing'))window.scrollTo(0,0);
 }
 function initTabs(){
@@ -2268,9 +3205,15 @@ function supportCard(g){
  return `<button class="hm-row" data-practice="${esc(h.id)}"><span class="hm-t">${esc(habitTitle(h))}</span><span class="hm-s">${w.n} d esta semana ›</span><span class="hm-d">${esc(h.f)}${isOff(h.id,today())?' · descanso o pausa':D[h.id]?.hist.includes(today())?' · hecho hoy':' · registrar'}</span></button>`
  }).join('')||'<p class="ns-note">¿Qué práctica te acercaría al próximo hito? Podés elegirla ahora o más adelante.</p>'}
  <div class="rm-actions"><button id="supportNew">＋ Hábito</button>${free.length?'<button id="supportLink">Vincular existente</button>':''}</div>
+ ${g.ms.length&&readJourney().map?'<button type="button" id="repeatRoute" class="ed-add">Repasar hitos y contadores</button>':''}
  <div id="linkList" hidden><p class="ns-note">Elegí un hábito sin objetivo. Conservás su historial.</p>${free.map(h=>`<button class="hm-row" data-attach="${esc(h.id)}">${esc(habitTitle(h))}</button>`).join('')}</div></section>`
 }
 function wireSupport(host,g){
+ const replay=host.querySelector('#repeatRoute')
+ if(replay)replay.onclick=()=>{
+  db.setItem('journeyV1',JSON.stringify({...readJourney(),started:true,paused:false,finished:false,map:false,route:null,linkGoal:null}))
+  renderRoadmap();paintJourney();thetaRead()
+ }
  host.querySelector('#supportNew').onclick=()=>rmOpenEdHab('',g.id)
  host.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>logDay(b.dataset.practice))
  const link=host.querySelector('#supportLink'),list=host.querySelector('#linkList')
@@ -2289,7 +3232,7 @@ function renderRoadmap(){
   if(!goals.find(g=>g.id===rmArea)&&goals.length)rmPick(goals[0].id);
   const a=goals.find(g=>g.id===rmArea);
   const tot=rmTotalPct(),avail=activeMs().filter(t=>rmStatus(t)==='avail').length;
-  const nx=nextActions(activeMs().length).find(x=>x.g.id===a?.id),arch=GSTATE.goals.filter(g=>g.archived);
+  const nx=roadActions().find(x=>x.g.id===a?.id),arch=GSTATE.goals.filter(g=>g.archived);
   const xp=xpSum(),lv=xpLevel(xp),td0=today(),mon0=weekMonday(td0),wkx=xpSum(e=>e.d>=mon0&&e.d<=td0);
   const dis=disciplineTotal(),disW=dis-disciplineTotal(addDays(mon0,-1));
   const points=`
@@ -2325,12 +3268,12 @@ function renderRoadmap(){
   host.innerHTML=head+body+(a?supportCard(a):'')+(counters?`<details class="secondary"><summary>Hitos con contador</summary>${counters}</details>`:'')+points+archHTML;
   if(a)wireSupport(host,a)
   wireHabCard(host);
-  host.querySelectorAll('.rm-chip[data-area]').forEach(b=>b.onclick=()=>{rmPick(b.dataset.area);renderRoadmap();});
+  host.querySelectorAll('.rm-chip[data-area]').forEach(b=>b.onclick=()=>{rmPick(b.dataset.area);renderRoadmap();queueMicrotask(paintJourney);});
   const nxb=host.querySelector('.rm-next');if(nxb)nxb.onclick=()=>rmOpenSheet(nxb.dataset.open);
 
   host.querySelector('#xp-open').onclick=rmOpenXp;
   const eg=host.querySelector('#rm-editgoal');if(eg)eg.onclick=()=>rmOpenEdGoal(a.id);
-  const nm=host.querySelector('#rm-newms');if(nm)nm.onclick=()=>rmOpenEdMs(null);
+  const nm=host.querySelector('#rm-newms');if(nm)nm.onclick=()=>realGuide()?thetaGuideClick(()=>rmOpenEdMs(null)):rmOpenEdMs(null);
   const at=host.querySelector('#rm-archtg');if(at)at.onclick=()=>{rmShowArch=!rmShowArch;renderRoadmap();};
   host.querySelectorAll('[data-arch]').forEach(b=>b.onclick=()=>rmOpenEdGoal(b.dataset.arch));
   if(a&&a.ms.length)rmDrawGraph();
@@ -2421,6 +3364,7 @@ function rmShow(){
   }
 }
 function rmHide(){
+ const returnSeason=curTab==='home'&&!!(rmSheet?.season||document.querySelector('#node-sheet #challengeDate,#node-sheet #challengeBack'))
  if(rmSheet?.trialOffer&&!GSTATE.cfg.challenge30?.from){
   milestone(rmSheet.trialOffer===3?'trial_done':'trial_left');challengeEnroll(true);return
  }
@@ -2436,6 +3380,8 @@ function rmHide(){
   ov.classList.remove('open');ov.setAttribute('aria-hidden','true');
   if(!document.getElementById('dash-overlay').classList.contains('open'))document.body.classList.remove('dash-open');
   rmSheet=null;
+  if(returnSeason)queueMicrotask(thetaReturnSeason)
+  if(thetaHabitStep()||curTab==='habits'&&guideStep===2&&thetaFirstLog())queueMicrotask(thetaRead)
 }
 function rmOpenSheet(id){rmSheet={id};rmRenderSheet();rmShow();}
 function rmOpenGoal(){rmSheet={goal:true};rmRenderSheet();rmShow();}
@@ -2546,7 +3492,7 @@ function rmRenderSheet(){
       <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
       ${t.desc?`<p class="ns-desc">${esc(t.desc)}</p>`:''}
       <div class="ns-meta">${pills}</div>
-      ${!done&&!t.locked?realHint(t.count?'Hacé una repetición real antes de sumarla.':'Para avanzar, completá el hito fuera de la app. Después tocá «Marcar como hecho».'):''}
+      ${!done&&!t.locked?realHint(t.count?'Hacé una repetición real antes de sumarla.':'El avance empieza con la acción. Marcá el hito solo cuando lo hayas cumplido. Si es el último y te queda camino, agregá otro antes de cerrar tu objetivo.'):''}
       ${reqs}${mis}${notes}
       <div class="dash-h" style="margin-top:14px"><span>Evidencia o resultado</span></div>
       <textarea class="ns-evid" id="ns-evid" placeholder="Opcional: dato, enlace o resultado que lo respalde" aria-label="Evidencia o resultado">${esc(PSTATE.ev[t.id]||'')}</textarea>
@@ -2561,7 +3507,7 @@ function rmRenderSheet(){
         const before=xpReader()(a.k)
         PSTATE.mis[id]=today();savePlan();rmRefresh()
         xpFeedback(a.k,before,'¡Misión cumplida!',0,'good',label)
-      })
+      },'milestone')
     });
   }
   sheet.querySelector('#ns-close').onclick=rmHide;
@@ -2581,7 +3527,7 @@ function rmRenderSheet(){
       rmHide();rmRefresh();
       const qq=reached?'brilliant':msQual(t);
       xpFeedback(a.k,before,reached?'¡Objetivo alcanzado!':'¡Hito cumplido!',0,qq,reached?(a.goal||a.name):t.title);
-    })
+    },thetaHitKind(t))
   };
   const pl=sheet.querySelector('#ns-plus'),mn=sheet.querySelector('#ns-minus');
   if(pl)pl.onclick=()=>{
@@ -2590,9 +3536,10 @@ function rmRenderSheet(){
     const k=areaOf(t.area).k,before=xpReader()(k);if(rmCountAdd(t.id,1)===false)return;
     xpFeedback(k,before,rmIsDone(t)?'¡Hito cumplido!':t.label,streakFor(t),'good',rmCount(t)+'/'+t.count);
     rmRefresh();
-    })
+    },thetaHitKind(t))
   };
   if(mn)mn.onclick=()=>{rmCountAdd(rmSheet.id,-1);rmRefresh();};
+  thetaDock(sheet)
   sheet.scrollTop=keep;
 }
 
@@ -2712,7 +3659,7 @@ function identityCards(only=false){
   const done=habits.filter(h=>D[h.id]?.hist?.includes(td)).length
   const label=only?v.d+' Discipline XP':rank+', '+v.p+' Progress XP y '+v.d+' Discipline XP'
   return `<button type="button" class="xpMini" style="--idColor:var(--${k}-text);--idBg:var(--${k}-bg);--idBorder:var(--${k}-border)" data-go="chart" data-channel="${k}" data-discipline="${only}" aria-label="${name}, ${label}. Ver evolución">
-    <span class="xpName">${name}</span><strong>${num} <small>XP</small></strong>
+    ${markSVG(markName(k),markStage(v.total),v.d,v.p)}<span class="xpName">${name}</span><strong>${num} <small>XP</small></strong>
     <span class="xpRank">${only?done+'/'+habits.length+' hoy':rank}</span>
     ${identityGraph(points,only)}
     ${only?'':`<span class="xpPair"><span>${v.p}</span><span>${v.d}</span></span>`}
@@ -3157,17 +4104,25 @@ function goalPctAt(g,ds){
   const W=g.ms.reduce((s,t)=>s+t.w,0);
   return W?g.ms.reduce((s,t)=>s+msFracAt(t,ds)*t.w,0)/W*100:0;
 }
-function goalActiveDays(g,from,to,includePractice=false){
+function goalDates(g,from,to,includePractice=false){
   const set=includePractice?practiceDates(g,from,to):new Set();
   g.ms.forEach(m=>{
     (PSTATE.count[m.id]||[]).forEach(d=>set.add(d));
     if(!m.linked&&!m.locked&&!m.count){const v=PSTATE.done[m.id];if(v&&v.d)set.add(v.d);}
     m.missions.forEach(x=>{const d=PSTATE.mis[x.id];if(d)set.add(d);});
   });
-  return [...set].filter(d=>d>=from&&d<=to).length;
+  return [...set].filter(d=>d>=from&&d<=to);
+}
+function goalActiveDays(g,from,to,includePractice=false){
+  return goalDates(g,from,to,includePractice).length;
 }
 const DIAG_DAYS=14;
 const DIAG={
+  start:['Tu punto de partida','Registrá un avance o practicá un hábito vinculado para empezar.'],
+  sparse:['Pocos datos recientes','Para volver a medir el ritmo, registrá actividad en tres días distintos dentro de dos semanas.'],
+  early:['Primeros registros','Sumá actividad en tres días distintos para ver tu primera lectura.'],
+  sample:['Tres días o más con actividad','¿Qué te ayudó a volver? Probá repetirlo en tu próxima sesión.'],
+  week:['Una semana de recorrido','Revisá qué práctica te acercó a un hito y elegí cuál sostener.'],
   ok:['Progreso sostenible','Constancia y avance al mismo tiempo. Seguí así.'],
   busy:['Constancia sostenida','Hay constancia. Revisá qué falta para demostrar el próximo avance.'],
   irr:['Avance irregular','Avanzás, pero sin constancia: asegurá un ritmo mínimo semanal.'],
@@ -3178,16 +4133,17 @@ const DIAG={
 function diagOf(g){
   const td=today(),from=addDays(td,-(DIAG_DAYS-1)),cfg=GSTATE.cfg.matrix;
   const pct=goalPctAt(g,td),delta=pct-goalPctAt(g,addDays(from,-1)),days=goalActiveDays(g,from,td,true);
+  const stage=thetaStage(thetaEvidence(g,td),days);
   const hiD=days>=cfg.dis,hiP=delta>=cfg.prog;
-  const st=g.ms.length&&g.ms.every(rmIsDone)?'done':hiD&&hiP?'ok':hiD?'busy':hiP?'irr':days||delta>0?'building':'stuck';
+  const st=g.ms.length&&g.ms.every(rmIsDone)?'done':stage!=='full'?stage:hiD&&hiP?'ok':hiD?'busy':hiP?'irr':days||delta>0?'building':'stuck';
   let pace='';
   if(st!=='done'&&g.due){
     const left=daysBetween(td,g.due);
     if(left<0)pace='Venció el '+fmtShort(g.due)+' con '+Math.round(pct)+'% de avance.';
-    else{const wk=Math.max(left,1)/7,need=(100-pct)/wk,cur=delta/(DIAG_DAYS/7);
+    else if(stage==='full'){const wk=Math.max(left,1)/7,need=(100-pct)/wk,cur=delta/(DIAG_DAYS/7);
       pace='Vas a '+(Math.round(cur*10)/10)+' pp/sem; para llegar al '+fmtShort(g.due)+' necesitás '+(Math.round(need*10)/10)+' pp/sem.';}
   }
-  return{g,pct:Math.round(pct),delta:Math.round(delta*10)/10,days,st,pace};
+  return{stage,g,pct:Math.round(pct),delta:Math.round(delta*10)/10,days,st,pace};
 }
 function diagSVG(items){
   const cfg=GSTATE.cfg.matrix,Wd=320,Hd=230,L=34,R=10,T=10,B=26,pw=Wd-L-R,ph=Hd-T-B;
@@ -3231,6 +4187,8 @@ function identityChoice(prefix,k,isNew){
     error=q('id-error')
     const buttons=sheet.querySelectorAll('#'+prefix+'-k button')
     let priorGoal=''
+    const examples=()=>{if(isNew&&realGuide())thetaFormExample(sheet,prefix,creating?field.value:ID_CFG[k].label)}
+    examples()
     function selectIdentity(next,create=false){
       if(habit&&creating!==create){
         if(create){
@@ -3243,6 +4201,7 @@ function identityChoice(prefix,k,isNew){
       sheet.className='dash-sheet '+(creating?slot:k)
       buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(!creating&&btn.dataset.k===k)))
       q('msg').textContent=''
+      examples()
       if(!add)return
       add.setAttribute('aria-expanded',String(creating))
       add.textContent=creating?'Cancelar nueva identidad':'＋ Crear otra identidad'
@@ -3256,7 +4215,7 @@ function identityChoice(prefix,k,isNew){
     buttons.forEach(b=>b.onclick=()=>selectIdentity(b.dataset.k))
     if(add){
       add.onclick=()=>selectIdentity(k,!creating)
-      field.oninput=()=>{error.textContent='';field.removeAttribute('aria-invalid')}
+      field.oninput=()=>{examples();error.textContent='';field.removeAttribute('aria-invalid')}
     }
   }
   function commit(){
@@ -3284,6 +4243,7 @@ function identityChoice(prefix,k,isNew){
 function habitDetails(c,isNew,se,withinGoal=false){
   return `
     <label class="ed-f"><span>Frecuencia</span><select id="eh-f">${Object.keys(FREQ_NUM).map(f=>`<option value="${f}"${f===c.f?' selected':''}>${f==='Diario'?'Todos los días':f==='Semanal'?'1 vez por semana':f.replace('x/sem',' veces por semana')}</option>`).join('')}</select></label>
+    <p class="ns-note" id="thetaShields" aria-live="polite"></p>
     ${editFields(c,isNew,se,withinGoal)}
     <label class="ed-f"><span>Penalidad si cortás la racha</span><input id="eh-pen" maxlength="90" value="${esc(c.pen||'')}" placeholder="Ej. 10 min extra del hábito, sin celular"></label></details>`
 }
@@ -3300,7 +4260,7 @@ function writeHabit(sheet,draft,k,linkedGoal,c=null){
     const {name,f,days}=draft,q=s=>sheet.querySelector(s),isNew=!c
     const o=isNew?{id:uid('h_'),roots:[]}:c
     const m=habMeta(o.id),last=m.rules?.at(-1)
-    if(isNew)o.f=f
+    if(isNew){o.f=f;GSTATE.cfg.thetaIntro=false}
     if(f!==(last?.f||o.f)||JSON.stringify(days)!==JSON.stringify(last?.days??null)){
       changeRule(o,f,days,!isNew&&q('#when').value==='next'?addDays(weekMonday(today()),7):today())
     }
@@ -3363,7 +4323,7 @@ function rmRenderEdHab(sheet){
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">${isNew?'NUEVO HÁBITO':'EDITAR HÁBITO'}</div><div class="ns-title" id="ns-title">${isNew?'Hábito':esc(c.name)}</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
-    <label class="ed-f"><span>Nombre</span><input id="eh-name" maxlength="40" value="${esc(c.name)}" placeholder="Ej. Meditar, Leer, Entrenar"></label>
+    ${isNew?'<p class="ns-note"><b>Regla de los 2 minutos</b> · Elegí una primera acción de dos minutos o menos que puedas repetir incluso en un día difícil.</p>':''}<label class="ed-f"><span>Nombre</span><input id="eh-name" maxlength="40" value="${esc(c.name)}" placeholder="Ej. Meditar, Leer, Entrenar"></label>
     ${iconPickerHTML(c.id)}
     ${identity.html}
     ${habitDetails(c,isNew,se)}
@@ -3373,9 +4333,15 @@ function rmRenderEdHab(sheet){
     <div class="habitActions"><button id="eh-arch">Archivar</button><button id="eh-del" data-action="delete">Eliminar</button></div>`}
     <button class="ns-btn" id="eh-save">${isNew?'Crear hábito':'Guardar cambios'}</button>`;
   sheet.querySelector('#ns-close').onclick=rmHide;
+  thetaDock(sheet)
   const inlineGoal=isNew?wireHabitGoal(sheet,identity):null
   identity.bind(sheet,inlineGoal?.refresh)
   wireEdit(sheet,c,isNew);wireIconPicker(sheet);
+  if(isNew&&realGuide()){
+    const icon=sheet.querySelector('.iconsPanel')
+    sheet.querySelector('#assoc').closest('label').before(icon)
+    thetaExtra(sheet,icon,sheet.querySelector('#eh-pen').closest('details'),'Ícono, objetivo y más opciones')
+  }
   sheet.querySelector('#eh-save').onclick=()=>{
     const draft=readHabit(sheet)
     if(!draft)return
@@ -3385,12 +4351,16 @@ function rmRenderEdHab(sheet){
     const k=identity.commit()
     if(!k)return
     const linkedGoal=goalName?writeGoal(sheet,goalName,k,se):null
-    writeHabit(sheet,draft,k,linkedGoal,isNew?null:c)
+    const firstGuided=isNew&&!manager&&thetaHabitStep()
+    const created=writeHabit(sheet,draft,k,linkedGoal,isNew?null:c)
+    if(firstGuided)db.setItem("journeyV1",JSON.stringify({...readJourney(),firstHabit:created.id}))
+    if(firstGuided)collapsed[k]=false
     if(linkedGoal)reindex()
     const notice=linkedGoal?'Hábito vinculado a «'+linkedGoal.name+'»':isNew?'Hábito creado':'Cambios guardados'
     saveData(D);saveGoals();if(manager){manager.notice=notice+' · '+name;finishHabitChange()}
     else{rmHide();render();rmRefresh();if(isNew&&curTab!=='roadmap')setTab('habits')}
-    if(!manager)showToast(name,0,identity.creating&&!linkedGoal?'Hábito creado · '+ID_CFG[k].label:notice);
+    if(firstGuided)queueMicrotask(thetaRead)
+    else if(!manager)showToast(name,0,identity.creating&&!linkedGoal?'Hábito creado · '+ID_CFG[k].label:notice);
   };
   if(!isNew){
     sheet.querySelector('#eh-arch').onclick=()=>manageHabit('archive',[c.id])
@@ -3761,21 +4731,23 @@ function startHeader(q,label,action,handler){
 }
 // A short rehearsal has no profile references after its labels are copied.
 function tryMission(step,habit,goal,weight=1,auto=false){
- const title=step||'Leer las primeras 10 páginas'
- const routine=habit||'Leer 10 minutos'
- const target=goal||'Terminar un libro'
+ const title=step||'Tu primer hito'
+ const routine=habit||'Tu hábito'
+ const target=goal||'Tu objetivo'
  const p=xpAmt({t:'ms',w:weight}),d=dMult()
  function draw(i){
-  const headings=['Tu próximo paso','Completá una misión','Registrá un hábito','Así se ve un día de avance']
-  const action=['Probar sin guardar','Marcar como hecha en práctica','Registrar en práctica',auto?'Conocer el reto de 30 días':'Volver a mi plan']
-  const n=i>1?p:0,disc=i>2?d:0
+  const headings=['Tu próximo paso','Probá tu hábito','Probá tu hito','Así se ve tu avance']
+  const action=['Probar sin guardar','Marcar hábito en práctica','Marcar hito en práctica',auto?'Conocer el reto de 30 días':'Volver a mi plan']
+  const n=i>2&&step?p:0,disc=i>1&&habit?d:0
+  const total=habit&&step?3:2
+  const stage=i===3?total:i===2&&!habit?1:i
   const q=betaPanel(headings[i],`
    <div class="trialBox">
-    <div class="trialLabel">${i?'PRÁCTICA · '+i+' DE 3':'MISIÓN DEL DÍA'}</div>
-    <h2>${esc(i===2?routine:i===3?'✦ Primer paso':title)}</h2>
-    <p>${i===0?'Hacé esta acción y volvé a Inicio para marcarla como hecha. Si querés conocer el sistema ahora, ensayá en tres pasos.':i===1?'Imaginá que ya lo hiciste. Este hito te acerca a tu objetivo «'+esc(target)+'».':i===2?'El hito suma XP de progreso. Ahora imaginá que repetiste este hábito. '+(habit?'':'Usamos un ejemplo porque no elegiste un hábito.'):'El hábito suma XP de disciplina. En Identity 30, dos acciones en la misma fecha cuentan como un día y desbloquean la primera insignia.'}</p>
+    <div class="trialLabel">${i?'PRÁCTICA · '+stage+' DE '+total:'PRÓXIMAS ACCIONES'}</div>
+    <h2>${esc(i===3?'Tu recorrido':i===2?title:routine)}</h2>
+    <p>${i===3?'Los hábitos suman Discipline XP. Los hitos suman Progress XP.':i===2?'Imaginá que alcanzaste este resultado para «'+esc(target)+'». Podés conectar varios hitos en el Road map.':'Imaginá que hiciste tu hábito. En Hábitos lo marcás con la casilla junto al nombre.'}</p>
     ${i?`<div class="trialXP" role="status"><div>Progreso<b>+${n} XP</b></div><div>Disciplina<b>+${disc} XP</b></div></div>`:''}
-    ${i===3?'<p>Cuando hagas tu misión de verdad, marcala en Inicio. En Revisión vas a poder comparar tus resultados con tu constancia.</p>':''}
+    ${i===3?'<p>Cuando tengas tiempo, hacé tu acción real y marcala en Hábitos.</p>':''}
    </div>
    <p class="ns-note">Simulación sin guardar. Tu misión, tus XP, tus rachas y tu reto quedan intactos.</p>
    <button class="ns-btn" id="trialNext">${action[i]}</button>
@@ -3788,15 +4760,15 @@ function tryMission(step,habit,goal,weight=1,auto=false){
     challengeEnroll(true)
     return
    }
-   rmHide();document.querySelector(auto?'#journey':'#tab-home .dailyMission')?.scrollIntoView({block:'center'})
+   rmHide();if(realGuide())thetaRead()
   }
   q('#ns-close').onclick=leave
-  q('#trialNext').onclick=()=>i===3?leave():draw(i+1)
-  q('#trialExit').onclick=()=>i===3?draw(1):leave()
+  q('#trialNext').onclick=()=>i===3?leave():draw(i===1&&!step?3:i+1)
+  q('#trialExit').onclick=()=>i===3?draw(habit?1:2):leave()
   q('#ns-title').tabIndex=-1
   q('#ns-title').focus({preventScroll:true})
  }
- draw(auto?1:0)
+ draw(habit?1:2)
 }
 function fastStart(draft,back=null){
  const se=seasonNow()
@@ -4752,13 +5724,14 @@ function wireCal(host){
  host.querySelector('#reserveSlot').onclick=()=>planSlot()
 }
 function goRoadmap(gid){if(gid)rmPick(gid);setTab('roadmap');}
-const homePanels={season:'goals',daily:'day'}
+const homePanels={season:'actions',daily:'day'}
 const expandedPanels=new Set()
 function homeSwitch(section,label,panels){
  const active=homePanels[section]
  return `<div class="homeSwitch" role="group" aria-label="${label}">${panels.map(([key,name])=>`<button type="button" data-switch="${key}" aria-controls="panel-${key}" aria-pressed="${active===key}">${name}</button>`).join('')}</div>`
 }
 function wirePanels(host){
+ host.querySelectorAll('[data-season-habit]').forEach(b=>b.onclick=()=>logDay(b.dataset.seasonHabit))
  const edit=host.querySelector('#editPicks')
  if(edit)edit.onclick=()=>pickSeason(seasonNow())
  host.querySelector('#newPath').onclick=quickPath
@@ -4781,6 +5754,16 @@ function seasonList(rows,id,noun){
  if(rows.length<=2)return rows.join('')
  return rows.slice(0,2).join('')+`<details class="seasonMore" data-more="${id}" ${expandedPanels.has(id)?'open':''}><summary><span>Ver ${rows.length-2} ${rows.length===3?noun[0]:noun[1]} más</span><span>Mostrar menos</span></summary>${rows.slice(2).join('')}</details>`
 }
+function seasonHabits(td){
+ const items=activeHabits().map(h=>{
+  const done=!!D[h.id]?.hist?.includes(td),off=isOff(h.id,td)
+  const status=done?'✓ Hecho':off?'Descanso':'Registrar ›'
+  return {sort:done?2:off?1:0,row:`<button type="button" class="hm-row habitToday" data-season-habit="${esc(h.id)}"><span>${esc(habitTitle(h))}<small>${esc(ID_CFG[h.k]?.label||'')} · ${esc(rulesAt(h.id,td)?.f||h.f)}</small></span><b>${status}</b></button>`}
+ })
+ if(!items.length)return ''
+ const rows=items.sort((a,b)=>a.sort-b.sort).map(x=>x.row)
+ return '<div class="seasonLabel">Hábitos de hoy · '+items.filter(x=>x.sort===2).length+'/'+items.length+'</div>'+seasonList(rows,'seasonHabits',['hábito','hábitos'])
+}
 function seasonCard(se,td){
  const {seasonal,pri}=homeGoalSelection(GSTATE.goals,se,td)
  const goals=pri.map(g=>{
@@ -4791,7 +5774,8 @@ function seasonCard(se,td){
     ${p.total?`<div class="rm-bar ${g.k}"><i style="width:${p.pct}%"></i></div>`:''}</button>
     <button class="seasonPen" data-goal-edit="${esc(g.id)}" aria-label="Editar objetivo ${esc(g.name)}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></button></div>`
  })
- const actions=nextActions(Infinity).filter(x=>seasonal.has(x.g.id)).map(x=>`<button type="button" class="hm-row"  data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`)
+ const scoped=roadActions().filter(x=>!se||seasonal.has(x.g.id))
+ const actions=scoped.map((x,i)=>`<button type="button" class="hm-row${i===0?' seasonLead':''}"   data-m="${esc(x.m.id)}"><span class="hm-t">${esc(x.m.title)}</span><span class="hm-s">${esc(x.g.name)}</span><span class="hm-d">${esc(x.label)}${x.m.min?' · ~'+x.m.min+' min':''}</span></button>`)
  let cover='<button class="seasonCover" id="hm-newseason"><span><small>Temporada</small><b>Crear temporada ＋</b></span></button>'
  if(se){
   const total=Math.max(1,daysBetween(se.from,se.to)+1),el=Math.max(0,Math.min(total,daysBetween(se.from,td)+1)),left=Math.max(0,daysBetween(td,se.to))
@@ -4805,15 +5789,21 @@ function seasonCard(se,td){
  }
  return `<section data-home="season" class="hm-card seasonHub" aria-label="Temporada">
  ${cover}
+ ${se?.destination?'<p class="seasonDestination"><b>Destino</b> · '+esc(se.destination)+'</p>':''}
  ${homeSwitch('season','Plan de temporada',[['goals','Objetivos'],['actions','Próximas acciones']])}
  <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
  ${seasonList(goals,'goals',['objetivo','objetivos'])||(se?'<p class="ns-note">Elegí qué objetivos querés ver esta temporada.</p>':'')}
  <div class="pathChips">${se&&activeGoals().length?`<button id="editPicks">${pri.length?'Editar selección':'Elegir objetivos'}</button>`:''}<button id="newPath">＋ Crear camino</button></div>
  </div>
  <div id="panel-actions" ${homePanels.season==='actions'?'':'hidden'}>
- ${seasonList(actions,'actions',['acción','acciones'])||'<p class="ns-note">Sin hitos pendientes disponibles en la selección. Concentración reúne todo el Road map.</p>'}
+ ${actions.length?'<div class="seasonLabel">Siguiente paso · '+fmtShort(td)+'</div>':''}
+ ${seasonList(actions,'actions',['acción','acciones'])||'<p class="ns-note">Sin hitos pendientes en esta selección.</p>'}
+ ${canCompleteDaily(scoped[0]?.m)?'<button class="ed-add" id="seasonCheck" data-step="'+esc(scoped[0].m.id)+'">Marcar «'+esc(scoped[0].m.title)+'» como hecho</button>':''}
+ ${seasonHabits(td)}
+ <button class="ed-add" id="trialAgain">Practicar sin guardar</button>
  <button class="hm-link seasonLink" id="hm-exp">Exportar a Notion ›</button></div>
- <div class="homeTools"><button data-go="cmd13">◎ Concentración</button><button data-go="cmd14">Organizar inicio</button></div>
+ ${thetaSeasonChallenge(se,td)}
+ <div class="homeTools"><button id="homeMode" aria-pressed="${essentialHome()}">${essentialHome()?'Vista completa':'Vista esencial'}</button><button data-go="cmd13">◎ Concentración</button><button data-go="cmd14">Organizar inicio</button></div>
  </section>`
 }
 function dailyCard(){
@@ -4844,50 +5834,27 @@ function dailyMission(td){
  // Celebrate work already completed today, even if it was registered in another view.
  const done=activeMs().find(m=>valid(m)&&!m.count&&!m.linked&&PSTATE.done[planKey(m)]?.d===td)
  if(done)return {m:done,g:areaOf(done.area)}
- return nextAction()
+ return roadActions()[0]||null
 }
 function canCompleteDaily(m){
  return !!m&&!m.locked&&!m.linked&&!m.count&&!m.missions.length&&rmStatus(m)==='avail'&&!areaOf(m.area)?.archived
-}
-function dailyMissionHTML(td){
- const action=dailyMission(td),m=action?.m,g=action?.g,essential=essentialHome()
- const pending=focusList(td).find(h=>!D[h.id]?.hist.includes(td))
- let body=''
- if(m){
-  const done=rmIsDone(m),read=xpReader()(g.k)
-  body=`<div class="missionStatus"><span>${done?'✓ Misión cumplida':'Tu siguiente paso'}</span><span>${esc(ID_CFG[g.k].label)} · ${read.total} XP</span></div>
-  <h2>${esc(m.title)}</h2><p class="missionGoal">${esc(g.name)}</p>
-  ${done?`<p class="missionSuccess">Un paso más hacia quien querés ser. Tu avance quedó registrado.</p><button class="ed-add" id="missionDetails">Ver registro</button><button class="ed-add" data-go="cmd13">Ver próximas acciones</button>`:
-  `${canCompleteDaily(m)?'<button class="ns-btn" id="missionComplete">Marcar como hecha</button>':'<button class="ns-btn" id="missionDetails">Abrir misión</button>'}${canCompleteDaily(m)?'<button class="ed-add" id="missionDetails">Ver detalles</button>':''}`}`
- }else if(pending){
-  body=`<div class="missionStatus"><span>Tu hábito de hoy</span><span>${esc(ID_CFG[pending.k].label)}</span></div><h2>${esc(habitTitle(pending))}</h2><p class="missionGoal">Una acción repetida construye tu constancia.</p><button class="ns-btn" id="missionHabit">Registrar hábito</button>`
- }else{
-  body=activeGoals().length?`<h2>Sin acciones pendientes disponibles</h2><p class="missionGoal">Revisá tu camino o elegí un próximo paso.</p><button class="ns-btn" id="missionPlan">Abrir Road map</button>`:`<h2>Empezá con un objetivo</h2><p class="missionGoal">Elegí quién querés ser y el primer paso que vas a dar.</p><button class="ns-btn" id="missionCreate">Crear un camino</button>`
- }
- return `<section class="hm-card dailyMission" aria-label="Misión del día"><div class="missionTop"><span>Misión del día</span><button type="button" id="homeMode" aria-pressed="${essential}" aria-label="${essential?'Cambiar a vista completa':'Cambiar a vista esencial'}">${essential?'Vista completa':'Vista esencial'}</button></div>${body}<button type="button" class="ed-add" id="trialAgain">Practicar sin guardar</button>${essential&&!(m&&rmIsDone(m))?'<div class="missionLinks"><button data-go="cmd13">◎ Concentración</button></div>':''}</section>`
 }
 function wireDailyMission(host,td){
  const q=s=>host.querySelector(s)
  const switchMode=()=>{GSTATE.cfg.homeMode=essentialHome()?'full':'essential';saveGoals();renderHome();q('#homeMode')?.focus({preventScroll:true})}
  if(q('#homeMode'))q('#homeMode').onclick=switchMode
- const action=dailyMission(td),m=action?.m
- if(q('#trialAgain'))q('#trialAgain').onclick=()=>{
-  const g=action?.g,h=g&&HABITS.find(item=>GSTATE.hab[item.id]?.goal===g.id)
-  tryMission(m?.title,h?.name,g?.name,m?.w)
+ if(q('#trialAgain'))q('#trialAgain').onclick=thetaPractice
+ const quick=q('#seasonCheck')
+ if(quick)quick.onclick=()=>{
+  const m=PTASK[quick.dataset.step]
+  if(!canCompleteDaily(m)||td!==today())return
+  checkEntry(m.title,()=>{
+   if(!canCompleteDaily(m)||td!==today())return
+   const before=xpReader()(areaOf(m.area).k)
+   rmToggleDone(m.id);rmRefresh()
+   xpFeedback(areaOf(m.area).k,before,'¡Hito cumplido!',0,'great',m.title)
+  },thetaHitKind(m))
  }
- if(q('#missionDetails'))q('#missionDetails').onclick=()=>{
-  if(!m)return;GSTATE.cfg.dailyMission={day:td,id:m.id};saveGoals();rmOpenSheet(m.id)
- }
- if(q('#missionComplete'))q('#missionComplete').onclick=()=>checkEntry(m.title,()=>{
-  if(td!==today()||!canCompleteDaily(m))return
-  const before=xpReader()(action.g.k)
-  GSTATE.cfg.dailyMission={day:td,id:m.id};saveGoals()
-  rmToggleDone(m.id);rmRefresh()
-  xpFeedback(action.g.k,before,rmAreaProg(action.g.id).pct===100?'¡Objetivo alcanzado!':'¡Misión cumplida!',0,'great',m.title)
- })
- if(q('#missionHabit'))q('#missionHabit').onclick=()=>{const h=focusList(td).find(x=>!D[x.id]?.hist.includes(td));if(h)logDay(h.id)}
- if(q('#missionCreate'))q('#missionCreate').onclick=quickPath
- if(q('#missionPlan'))q('#missionPlan').onclick=()=>goRoadmap()
 }
 function challengeSummary(ch,td,events){
  const days=Array.from({length:30},(_,i)=>addDays(ch.from,i))
@@ -4928,7 +5895,7 @@ function challengeCard(td){
  const last=a.earned.at(-1)
  return `<section class="hm-card challengeCard" aria-label="Reto de 30 días"><div class="challengeTop"><span class="challengeKicker">IDENTITY 30 · ${esc(status)}</span><button id="challengeOpen" class="hm-link">${a.final?'Ver mi tarjeta':'Ver reto'}</button></div><h2>${a.n}<small> / 30 días con avance</small></h2>${ascentMeter(a.n)}<div class="challengeGrid">${grid}</div>
  ${last?`<p class="ascentPioneer">✦ ${esc(last[1])} · ${a.earned.length}/6 insignias</p>`:''}
- <p>${activity.has(td)?'Hoy ya diste un paso. ':''}${a.final?a.advice:a.next?'Próxima insignia: '+a.next[1]+' · '+a.next[0]+' días con avance.':''}</p></section>`
+ <p>${activity.has(td)?'Hoy ya diste un paso. ':''}${a.final?a.advice:a.next?'Próxima insignia: '+a.next[1]+' · '+a.next[0]+(a.next[0]===1?' día con avance.':' días con avance.'):''}</p></section>`
 }
 function challengePanel(){
  const td=today(),ch=GSTATE.cfg.challenge30
@@ -5006,7 +5973,7 @@ function ascentResult(host,a){
 }
 function challengeEnroll(intro=false){
  intro=intro===true
- if(intro)milestone('offer')
+ milestone('offer')
  const td=today(),launch=td<='2027-01-01',q=betaPanel('Identity 30 · Un día, un paso',`<div class="ascentTitle"><img class="brandMark" src="${identityMark}" width="48" height="48" alt=""><div><small>30 DÍAS · 6 INSIGNIAS</small><strong>¿Te sumás al reto?</strong></div></div>
  ${intro?`<div class="nyIntro"><b>Tu plan ya está guardado</b><span>${esc(dailyMission(td)?.m?.title||'Elegí una acción pequeña para hoy')}. La práctica no suma puntos.</span></div>`:''}
  <p class="ns-desc">Registrá una misión o un hábito real por día. Cada fecha cuenta una vez. Si faltás, podés retomar sin empezar de cero.</p>
@@ -5022,13 +5989,25 @@ function challengeEnroll(intro=false){
  q('#joinChallenge').onclick=()=>{
   const input=q('#challengeDate'),from=input.value
   if(!from||from<td||!input.checkValidity()){q('#challengeError').textContent='Elegí una fecha de inicio válida, desde hoy.';return}
-  GSTATE.cfg.challenge30={from};saveGoals()
-  if(intro){rmSheet.introOffer=false;milestone('accepted')}
+  const se=seasonNow()
+  GSTATE.cfg.challenge30={from,seasonId:se?.id}
+  thetaJourneyPatch({challengeChoice:'joined'})
+  saveGoals()
+  if(intro)rmSheet.introOffer=false
+  milestone('accepted')
   measurement.stage('challenge_join')
   rmHide();rmRefresh();if(intro)window.scrollTo(0,0)
+  if(curTab==='home')queueMicrotask(thetaReturnSeason)
   showToast(from>td?'¡Reto programado!':'¡Reto iniciado!',0,'Comienza el '+fmtShort(from),'good')
  }
+ if(!intro&&curTab==='home'){
+  const field=q('#challengeDate').closest('label')
+  q('.ns-desc').after(field)
+  field.insertAdjacentHTML('afterend','<p class="ns-note">El reto cuenta 30 días desde la fecha elegida. La guía también reconoce lo que ya hiciste antes. Si tu temporada termina antes, tu reto continúa.</p>')
+  thetaDock(document.getElementById('node-sheet'))
+ }
  q('#challengeCancel').onclick=()=>{
+  if(!intro&&curTab==='home'&&!GSTATE.cfg.challenge30?.from){rmHide();thetaDeferChallenge();return}
   if(intro){rmSheet.introOffer=false;milestone('declined')}
   rmHide();if(intro)window.scrollTo(0,0)
  }
@@ -5045,8 +6024,10 @@ function strategyCard(se){
 function diagnosisCard(thresholdId='hm-thr'){
   // diagnóstico
   const items=activeGoals().filter(g=>g.ms.length).map(diagOf).map((d,i)=>Object.assign(d,{n:i+1}));
-  return `<div data-home="diagnosis" class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="${thresholdId}">Umbrales</button></div>`+(items.length?diagSVG(items)+
-    items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.delta>=0?'+':''}${i.delta} pp en ${DIAG_DAYS} d · ${i.days} día${i.days===1?'':'s'} con actividad</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
+  const mature=items.filter(i=>i.stage==='full'&&i.st!=='done');
+  const hint=items.some(i=>i.stage!=='full'&&i.st!=='done')?'<p class="ns-note">El ritmo de cada objetivo se evalúa desde el día 14 de su primer registro, con actividad en al menos 3 de los últimos 14 días.</p>':'';
+  return `<div data-home="diagnosis" class="hm-card"><div class="dash-h"><span>Diagnóstico</span><button type="button" class="hm-link" id="${thresholdId}" ${mature.length?"":"hidden"}>Umbrales</button></div>`+(items.length?hint+(mature.length?diagSVG(mature):'')+
+    items.map(i=>`<button type="button" class="hm-row dgrow" data-g="${esc(i.g.id)}"><span class="hm-t"><span class="dgn" style="background:var(--${i.g.k}-fill)">${i.n}</span>${esc(i.g.name)}</span><span class="hm-s ${i.st}">${DIAG[i.st][0]}</span><span class="hm-d">${i.pct}% · ${i.stage==='full'?(i.delta>=0?'+':'')+i.delta+' pp en 14 d · ':''}${i.days} día${i.days===1?'':'s'} con actividad en los últimos 14 días</span>${i.st==='done'?'':`<span class="hm-d">${DIAG[i.st][1]}</span>`}${i.pace?`<span class="hm-d">${i.pace}</span>`:''}</button>`).join('')
     :'<p class="ns-note">Todavía no hay objetivos con hitos para diagnosticar.</p>')+`</div>`;
 }
 function renderHome(){
@@ -5054,9 +6035,9 @@ function renderHome(){
   let html='';
   if(!GSTATE.goals.length&&!HABITS.length)html+=`<div data-home="start" class="hm-card"><div class="dash-h"><span>Cómo empezar</span></div><p class="ns-note" style="margin:0 0 8px">Elegí un objetivo que te acerque a quien querés ser. Elegí un hito que demuestre tu avance y un hábito que lo sostenga.</p><button type="button" class="ns-btn" id="em-goal">＋ Crear objetivo</button><button type="button" class="ed-add" id="em-hab">＋ Crear hábito</button><button type="button" class="ed-add" id="em-ex">Ver caminos de ejemplo</button></div>`;
   const essential=essentialHome(),showMission=GSTATE.onboarded&&!document.body.classList.contains('practicing')
-  const mission=showMission?dailyMissionHTML(td):'',ids='<section aria-label="Identidades" class="allIdentityXP">'+identityCards()+'</section>'
+  const ids=thetaHomeIds()
   host.classList.toggle('essentialHome',essential)
-  html=(essential?mission+ids:ids+mission)+(showMission?challengeCard(td):'')+seasonCard(se,td)+dailyCard()+html
+  html=ids+seasonCard(se,td)+dailyCard()+html
   html+=mondayHTML().replace('class="hm-card','data-home="monday" class="hm-card');
   const linkedCard=habCardHTML(activeMs().filter(m=>m.count&&!m.locked&&!rmIsDone(m)&&rmStatus(m)!=='lock').slice(0,8),'Hábitos');
   const pendD=pendingDebts();
@@ -5082,8 +6063,8 @@ function renderHome(){
  }).join('')+'</div>':'')+'</div>'
   const usage=document.getElementById('usagePrompt')
   if(usage&&host.contains(usage))document.getElementById('helpTour').after(usage)
-  host.innerHTML=html;arrangeHome(host);wirePanels(host);if(showMission){wireDailyMission(host,td);host.querySelector('#challengeOpen').onclick=challengePanel}
-  if(essential&&showMission&&usage)host.querySelector('.dailyMission').after(usage)
+  host.innerHTML=html;arrangeHome(host);thetaHome(host);wirePanels(host);thetaWireIds(host);if(showMission){wireDailyMission(host,td);thetaWireSeason(host)}
+  if(essential&&showMission&&usage)host.querySelector('.seasonHub').after(usage)
   host.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>logDay(b.dataset.local))
   const q=s=>host.querySelector(s);
   wireHabCard(host);wireRut(host);wireMonday(host);wireCal(host);
@@ -5143,8 +6124,10 @@ function rmRenderSeason(sheet){
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">${isNew?'NUEVA TEMPORADA':'TEMPORADA'}</div><div class="ns-title" id="ns-title">${isNew?'Temporada':esc(se.name)}</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
+    ${thetaSeasonPending()?'<p class="guideRoute">Elegí el período y los objetivos que querés priorizar. Tu destino es el resultado que querés poder mostrar al cierre.</p>':''}
     <label class="ed-f"><span>Nombre</span><input id="se-name" maxlength="50" value="${esc(se.name)}"></label>
     <div class="ed-row"><label class="ed-f"><span>Inicio</span><input id="se-from" type="date" value="${esc(se.from)}"></label><label class="ed-f"><span>Fin</span><input id="se-to" type="date" value="${esc(se.to)}"></label></div>
+    <label class="ed-f"><span>Mi destino al cierre</span><input id="se-destination" maxlength="140" value="${esc(se.destination||'')}" placeholder="Ej. Tener una canción lista para tocar"></label>
     <details class="pathDetails"><summary>Reparto del esfuerzo (%) · Opcional</summary>
     <div class="ed-row">${CAT_KEYS.slice(0,2).map(c=>`<label class="ed-f"><span>${CATS[c][0]}</span><input class="se-d" data-c="${c}" type="number" inputmode="numeric" min="0" max="100" value="${se.dist[c]}"></label>`).join('')}</div>
     <div class="ed-row">${CAT_KEYS.slice(2).map(c=>`<label class="ed-f"><span>${CATS[c][0]}</span><input class="se-d" data-c="${c}" type="number" inputmode="numeric" min="0" max="100" value="${se.dist[c]}"></label>`).join('')}</div>
@@ -5158,15 +6141,36 @@ function rmRenderSeason(sheet){
     ${isNew?'':`<button type="button" class="ns-btn ghost" id="se-new" style="margin-top:14px">＋ Nueva temporada</button>${GSTATE.seasons.length>1?'<button type="button" class="ed-danger" id="se-del">Eliminar temporada</button>':''}`}`;
   const q=s=>sheet.querySelector(s);
   q('#ns-close').onclick=rmHide;
+  const guided=thetaSeasonPending()&&curTab==='home'&&(!base||base.id===se.id)
+  if(guided){
+    const optional=q('.pathDetails')
+    const lastGoal=[...sheet.querySelectorAll('.se-p')].at(-1)?.closest('label')
+    if(optional&&lastGoal)lastGoal.nextElementSibling.after(optional)
+    const selected=sheet.querySelector('.se-p:checked')
+    if(!selected){
+      const suggested=[...sheet.querySelectorAll('.se-p')].find(x=>x.value===rmArea)||q('.se-p')
+      if(suggested)suggested.checked=true
+    }
+    q('#se-destination').classList.add('thetaPoint')
+    const suggestDestination=()=>thetaSuggest(q('#se-destination'),thetaFor(areaOf(q('.se-p:checked')?.value)?.k||activeKeys()[0]).after)
+    sheet.querySelectorAll('.se-p').forEach(el=>el.addEventListener('change',suggestDestination))
+    suggestDestination()
+    q('#se-save').textContent='Guardar y volver a Temporada'
+    thetaDock(sheet)
+  }
   q('#se-save').onclick=()=>{
     const name=q('#se-name').value.trim(),f=q('#se-from').value,t=q('#se-to').value,m=q('#ed-msg');
     if(!name){m.textContent='Poné un nombre a la temporada.';return;}
     if(!f||!t||t<f){m.textContent='Revisá las fechas: el fin no puede ser anterior al inicio.';return;}
+    if(guided&&!sheet.querySelector('.se-p:checked')){m.textContent='Elegí al menos un objetivo de tu mapa para esta temporada.';return}
     const dist={};sheet.querySelectorAll('.se-d').forEach(i=>{dist[i.dataset.c]=Math.max(0,Math.min(100,Math.round(+i.value||0)));});
     const o=cur||{id:uid('s')};
-    Object.assign(o,{name,from:f,to:t,dist,pri:[...sheet.querySelectorAll('.se-p:checked')].map(c=>c.value)});
+    Object.assign(o,{name,destination:q('#se-destination').value.trim(),from:f,to:t,dist,pri:[...sheet.querySelectorAll('.se-p:checked')].map(c=>c.value)});
     if(!cur)GSTATE.seasons.push(o);
-    saveGoals();rmHide();rmRefresh();showToast(name,0,isNew?'Temporada creada':'Temporada guardada');
+    if(guided)thetaJourneyPatch({seasonId:o.id,seasonTour:'start'})
+    saveGoals();rmHide();rmRefresh()
+    if(guided)queueMicrotask(()=>thetaSeePlan('goals'))
+    showToast(name,0,isNew?'Temporada creada':'Temporada guardada');
   };
   sheet.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>rmOpenSeason(b.dataset.s));
   const nw=q('#se-new');if(nw)nw.onclick=()=>rmOpenSeason('new');
@@ -5256,7 +6260,14 @@ function syncCustomHabits(){
   try{
     let ch=false;const td=today();
     const reg=regHabit;
-    GSTATE.cust.forEach(reg);
+    for(const c of GSTATE.cust){
+      if(c.guideCounter&&!PTASK[c.guideCounter]?.count){
+        c.roots=c.roots.filter(id=>id!==c.guideCounter)
+        delete c.guideCounter
+        ch=true
+      }
+      reg(c)
+    }
     const covered=new Set();
     for(const c of [...habitBin().map(x=>x.c),...hiddenHabits()]){
       for(const r of c.roots||[])if(PTASK[r])chainOf(PTASK[r]).forEach(x=>covered.add(x.id))
@@ -5280,7 +6291,7 @@ function syncCustomHabits(){
 }
 function habPlus(id,confirmed=false){
   const t=PTASK[id];if(!t||!t.count||rmCount(t)>=t.count)return;
-  if(!confirmed)return checkEntry(t.title,()=>habPlus(id,true))
+  if(!confirmed)return checkEntry(t.title,()=>habPlus(id,true),thetaHitKind(t))
   const k=areaOf(t.area).k,before=xpReader()(k);if(rmCountAdd(id,1)===false)return;
   const n=rmCount(t);
   xpFeedback(k,before,n>=t.count?'¡Hito cumplido!':t.label,streakFor(t),'good',n+'/'+t.count);
@@ -5365,32 +6376,6 @@ function hitDates(){
    if(d)dates.set(key,d)
  }
  return [...dates.values()]
-}
-function weeklyChart(mon,td){
- const completions=hitDates()
- const read=xpReader()
- const weeks=Array.from({length:8},(_,i)=>{
-   const start=addDays(mon,7*(i-7)),end=addDays(start,6)>td?td:addDays(start,6)
-   const period=xpBalance(read,end,start)
-   return {start,end,xp:period.total,hits:completions.filter(d=>d>=start&&d<=end).length,period}
- })
- const now=weeks[7],prev=weeks[6],lo=Math.min(0,...weeks.map(w=>w.xp)),hi=Math.max(1,...weeks.map(w=>w.xp))
- const cap=Math.max(1,...weeks.map(w=>w.hits))
- const y=v=>18+116*(hi-v)/(hi-lo),x=i=>48+34*i,py=v=>134-116*v/cap
- const bars=weeks.map((w,i)=>`<rect x="${x(i)-9}" y="${Math.min(y(w.xp),y(0))}" width="18" height="${Math.abs(y(w.xp)-y(0))}" fill="var(--gold)" opacity="${i===7?1:.80}" rx="2"/><text x="${x(i)}" y="151" text-anchor="middle">${w.start.slice(8)}/${w.start.slice(5,7)}</text>`).join('')
- const line=weeks.map((w,i)=>x(i)+','+py(w.hits)).join(' ')
- return `<div class="weekTop"><div class="weeklyLabel">XP semanal e hitos logrados</div>
- <div class="weekScore"><strong>${sgn(now.xp)} XP</strong><span>${now.hits} ${now.hits===1?'hito':'hitos'}</span></div>
- <small>${now.end<addDays(mon,6)?'Semana en curso · ':''}Semana anterior · ${sgn(prev.xp)} XP · ${prev.hits} ${prev.hits===1?'hito':'hitos'}</small>
- <svg viewBox="0 0 336 161" role="img" aria-label="Ocho semanas. Barras de XP semanal y línea de hitos completados. Valores en el detalle.">
- ${(cap%2?[0,cap]:[0,cap/2,cap]).map(v=>`<path d="M32 ${py(v)}H302" stroke="var(--border2)"/><text x="306" y="${py(v)+3}">${v}</text>`).join('')}
- <text x="29" y="20" text-anchor="end">${hi}</text><text x="29" y="137" text-anchor="end">${lo}</text>
- <path d="M32 ${y(0)}H302" stroke="var(--muted)"/>${bars}
- <polyline points="${line}" fill="none" stroke="var(--text)" stroke-width="2"/>
- ${weeks.map((w,i)=>`<circle cx="${x(i)}" cy="${py(w.hits)}" r="3" fill="var(--text)"/>`).join('')}</svg>
- <details><summary>▮ XP semanal　 ━ Hitos logrados</summary>
- <table><thead><tr><th>Desde</th><th>Progress</th><th>Discipline</th><th>XP</th><th>Hitos</th></tr></thead><tbody>${weeks.map(w=>`<tr><td>${fmtShort(w.start)}</td><td>${w.period.p}</td><td>${w.period.d}</td><td>${w.xp}</td><td>${w.hits}</td></tr>`).join('')}</tbody></table>
- <p>Cada hito cuenta una vez al completarlo. Los hitos con contador cuentan cuando alcanzás la meta.</p></details></div>`
 }
 function renderStats(){
   const host=document.getElementById('tab-stats'),td=today();
@@ -5518,6 +6503,10 @@ function wireFirstSteps(sheet,refresh){
     }
     rows.push(item)
     q('ed-steps-list').appendChild(row)
+    if(realGuide()){
+      const ex=thetaExample(sheet.querySelector('#ed-k [aria-pressed=true]')?.textContent||q('ed-identity')?.value)
+      input.placeholder='Ej. '+(rows.length===1?ex.step:rows.length===2?ex.parallel:ex.after)
+    }
     update();input.focus()
   }
   return ()=>{
@@ -5544,14 +6533,15 @@ function wireFirstSteps(sheet,refresh){
 }
 function rmRenderEdGoal(sheet){
   const isNew=!rmSheet.id,se=seasonNow();
-  const g=isNew?{name:'',k:activeKeys()[0],goal:'',ctx:'',prio:2,due:'',archived:false,ms:[]}:areaOf(rmSheet.id);
+  const g=isNew?{name:'',k:(realGuide()&&activeHabits().find(x=>x.id===readJourney().firstHabit)?.k)||activeKeys()[0],goal:'',ctx:'',prio:2,due:'',archived:false,ms:[]}:areaOf(rmSheet.id);
   if(!g){rmHide();return;}
   const identity=identityChoice('ed',g.k,isNew)
   sheet.className='dash-sheet '+g.k;
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">${isNew?'NUEVO OBJETIVO':'EDITAR OBJETIVO'}</div><div class="ns-title" id="ns-title">${isNew?'Objetivo':esc(g.name)}</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
-    <label class="ed-f"><span>Nombre</span><input id="ed-name" maxlength="60" value="${esc(g.name)}" placeholder="Ej. Profesor de inglés"></label>
+    ${isNew?realHint('Pensá en un logro que te entusiasme y merezca varias etapas. ¿Qué te daría orgullo haber conseguido dentro de unos meses?'):''}
+    <label class="ed-f"><span>Nombre</span><input id="ed-name" maxlength="60" value="${esc(g.name)}" placeholder="Ej. Publicar mi primer libro"></label>
     ${identity.html}
     ${goalDetails(g,se,isNew)}
     ${isNew?firstStepsHTML()+goalHabitForm():''}
@@ -5560,9 +6550,11 @@ function rmRenderEdGoal(sheet){
     ${isNew?'':`<button type="button" class="ed-danger" id="ed-arch">${g.archived?'Restaurar objetivo':'Archivar objetivo'}</button>
     <button type="button" class="ed-danger" id="ed-del">Eliminar objetivo</button>`}`;
   sheet.querySelector('#ns-close').onclick=rmHide;
+  thetaDock(sheet)
   const inlineHabit=isNew?wireGoalHabit(sheet,identity):null
   const readSteps=isNew?wireFirstSteps(sheet,inlineHabit.refresh):null
   identity.bind(sheet,inlineHabit?.refresh)
+  if(isNew)thetaExtra(sheet,sheet.querySelector('#ed-season')?.closest('label')||sheet.querySelector('#ed-goal').closest('details'),sheet.querySelector('#ed-new-habit'),'Fecha, primeros hitos y hábito asociado')
   sheet.querySelector('#ed-save').onclick=()=>{
     const name=sheet.querySelector('#ed-name').value.trim();
     if(!name){sheet.querySelector('#ed-msg').textContent='Poné un nombre al objetivo.';return;}
@@ -5585,6 +6577,7 @@ function rmRenderEdGoal(sheet){
      if(manager.page==='steps')manager.steps.goalId=o.id
     }else rmPick(o.id);
     rmHide();rmRefresh();
+    if(isNew&&curTab==='roadmap'&&realGuide())queueMicrotask(thetaRead)
     showToast(name,0,habit?'Hábito vinculado · '+habit.name:identity.creating?'Objetivo creado · '+ID_CFG[k].label:isNew?'Objetivo creado':'Cambios guardados');
   };
   const ar=sheet.querySelector('#ed-arch');
@@ -5616,6 +6609,7 @@ function rmRenderEdMs(sheet){
   sheet.innerHTML=`
     <div class="dash-top"><div><div class="dash-kicker">${isNew?'NUEVO HITO':'EDITAR HITO'} · ${esc(g.name.toUpperCase())}</div><div class="ns-title" id="ns-title">${isNew?'Hito':esc(m.title)}</div></div>
     <button class="dash-close" id="ns-close" aria-label="Cerrar">✕</button></div>
+    ${isNew&&!cand.length?realHint('Elegí un resultado que puedas comprobar. Después podés sumar pasos y conectarlos con flechas.'):''}
     <label class="ed-f"><span>Título</span><input id="ms-title" maxlength="100" value="${esc(m.title)}" placeholder="Ej. Conseguir el primer alumno"></label>
     <label class="ed-f"><span>Prioridad del hito</span><select id="ms-pri">${[1,2,3].map(v=>`<option value="${v}" ${v===(m.pri||2)?'selected':''}>${['','Alta','Media','Baja'][v]}</option>`).join('')}</select></label>
     <label class="ed-f"><span>Nombre corto (para el mapa)</span><input id="ms-label" maxlength="22" value="${esc(isNew?'':m.label)}" placeholder="Ej. Primer alumno"></label>
@@ -5642,10 +6636,24 @@ function rmRenderEdMs(sheet){
     ${isNew?'':'<button type="button" class="ed-danger" id="ed-del">Eliminar hito</button>'}`;
   const q=s=>sheet.querySelector(s);
   q('#ns-close').onclick=rmHide;
+  if(isNew&&realGuide()){
+    thetaRequirements(sheet,g)
+    if(!cand.length){
+      thetaSuggest(q('#ms-title'),thetaFor(g.k).step)
+      const requirements=q('#ms-lockbox').nextElementSibling
+      requirements.hidden=true
+      requirements.nextElementSibling.hidden=true
+    }
+    q('#ms-label').placeholder='Una versión breve del título'
+    thetaExtra(sheet,q('#ms-pri').closest('label'),q('#ms-due').closest('.ed-row'),'Prioridad, descripción y fecha')
+    thetaExtra(sheet,q('#ms-mlist').previousElementSibling,q('#ms-addm'),'Misiones opcionales')
+  }
+  thetaDock(sheet)
   sheet.querySelectorAll('#ms-type button').forEach(b=>b.onclick=()=>{
     type=b.dataset.t;sheet.querySelectorAll('#ms-type button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     q('#ms-countbox').hidden=(type!=='count');q('#ms-lockbox').hidden=(type!=='simple');
   });
+  if(isNew&&cand.length)thetaStepCoach(sheet,g)
   const wireX=r=>{r.querySelector('.ed-mx').onclick=()=>r.remove();const bb=r.querySelector('.ed-big'),ii=r.querySelector('input');bb.onclick=()=>{const on=ii.dataset.big!=='1';ii.dataset.big=on?'1':'0';bb.setAttribute('aria-pressed',String(on));};};
   sheet.querySelectorAll('.ed-mis').forEach(wireX);
   q('#ms-addm').onclick=()=>{const d=document.createElement('div');d.innerHTML=mrow('','',false);const r=d.firstChild;q('#ms-mlist').appendChild(r);wireX(r);r.querySelector('input').focus();};
@@ -5661,11 +6669,17 @@ function rmRenderEdMs(sheet){
     o.locked=type==='simple'&&q('#ms-locked').checked;
     o.req=[...sheet.querySelectorAll('.ms-req:checked')].map(c=>c.value).concat(cross);
     o.missions=[...sheet.querySelectorAll('.ed-m')].map(i=>({id:i.dataset.id||uid('mi'),t:i.value.trim(),big:i.dataset.big==='1'})).filter(x=>x.t);
-    if(isNew)g.ms.push(o);
+    if(isNew){
+      g.ms.push(o)
+      if(realGuide()&&!readJourney().map&&g.ms.length>1)db.setItem('journeyV1',JSON.stringify({...readJourney(),route:g.id,linkGoal:null}))
+    }
     saveGoals();reindex();
     if(manager){
       if(isNew){manager.steps.search='';manager.scroll=0}
       rmHide();rmRefresh();showToast(title,0,isNew?'Hito creado':'Cambios guardados');return
+    }
+    if(isNew&&curTab==='roadmap'&&realGuide()){
+      rmPick(g.id);rmHide();rmRefresh();queueMicrotask(thetaRead);return
     }
     rmSheet={id:o.id};rmRefresh();rmRenderSheet();
     document.getElementById('node-sheet').scrollTop=0;
@@ -5686,7 +6700,7 @@ function wkEvents(){
   const ev={};
   const get=d=>ev[d]||(ev[d]={tasks:[],habits:[]});
   Object.keys(PSTATE.done).forEach(k=>{const t=PTASK[k],v=PSTATE.done[k];if(t&&v&&v.d)get(v.d).tasks.push({title:t.label,area:t.area,k:areaOf(t.area).k,t:v.t||0});});
-  Object.keys(PSTATE.count).forEach(id=>{const t=PTASK[id];if(!t)return;PSTATE.count[id].forEach(d=>get(d).tasks.push({title:t.label+' +1',area:t.area,k:areaOf(t.area).k,t:0,rep:true}));});
+  Object.keys(PSTATE.count).forEach(id=>{const t=PTASK[id];if(!t)return;PSTATE.count[id].forEach(d=>get(d).tasks.push({title:t.label+' +1',area:t.area,k:areaOf(t.area).k,t:0,rep:true,counterId:id}));});
   HABITS.forEach(h=>(D[h.id]&&D[h.id].hist||[]).forEach(d=>get(d).habits.push({name:h.name,k:h.k})));
   return ev;
 }
@@ -5705,15 +6719,19 @@ function renderWeek(){
   const host=document.getElementById('tab-week'),td=today(),ev=wkEvents();
   const mon=addDays(weekMonday(td),wkOff*7),days=datesInWeek(mon),pmon=addDays(mon,-7),pdays=datesInWeek(pmon);
   const cnt=(ds,key)=>ds.reduce((s,d)=>s+((ev[d]&&ev[d][key])?ev[d][key].length:0),0);
-  const rc=ds=>ds.reduce((s,d)=>s+(ev[d]?ev[d].tasks.filter(x=>x.rep).length:0),0);
-  const tk=cnt(days,'tasks')-rc(days),tkp=cnt(pdays,'tasks')-rc(pdays),hb=cnt(days,'habits')+rc(days),hbp=cnt(pdays,'habits')+rc(pdays);
+  const steps=ds=>ds.reduce((n,d)=>n+(ev[d]?.tasks.filter(x=>!x.rep).length||0),0);
+  const rc=ds=>ds.reduce((s,d)=>s+(ev[d]?ev[d].tasks.filter(x=>x.rep&&!D[habOfMs(PTASK[x.counterId])]?.hist?.includes(d)).length:0),0);
+  const tk=steps(days),tkp=steps(pdays),hb=cnt(days,'habits')+rc(days),hbp=cnt(pdays,'habits')+rc(pdays);
   const act=days.filter(d=>ev[d]&&(ev[d].tasks.length||ev[d].habits.length)).length;
   const areas=new Set();days.forEach(d=>ev[d]&&ev[d].tasks.forEach(x=>areas.add(x.area)));
   const isCur=wkOff===0;
+  const planEnd=isCur?td:days[6]
+  const oldest=Object.keys(ev).filter(d=>d<=planEnd).sort()[0]
+  const planStart=[addDays(planEnd,-59),[oldest||planEnd,addDays(planEnd,-6)].sort()[0]].sort()[1]
   const label=fmtShort(days[0])+' – '+fmtShort(days[6])+(isCur?' · esta semana':'');
   const dayHTML=days.map(ds=>{
     const e=ev[ds]||{tasks:[],habits:[]},fut=ds>td;
-    const rp=e.tasks.filter(x=>x.rep).length,hn=e.habits.length+rp;
+    const rp=e.tasks.filter(x=>x.rep).length,hn=e.habits.length+rc([ds]);
     const items=e.tasks.slice().sort((p,q)=>p.t-q.t).map(x=>`<div class="wk-item"><span class="wk-dot ${x.k}"></span><span>${esc(x.title)}</span><small>${esc(areaOf(x.area).name)}</small></div>`).join('');
     return `<div class="wk-day${ds===td?' today':''}${fut?' fut':''}">
       <div class="wk-dh"><b>${fmtD(ds)}</b><span>${fut?'':(e.tasks.length-rp)+' paso'+((e.tasks.length-rp)===1?'':'s')+' · '+hn+' hábito'+(hn===1?'':'s')}</span></div>
@@ -5728,20 +6746,19 @@ function renderWeek(){
       <strong>${label}</strong>
       <button type="button" id="wk-next" aria-label="Semana siguiente" ${isCur?'disabled':''}>›</button>
     </div>
-    ${weeklyChart(mon,td)}
-    ${balanceHTML(isCur?td:days[6],mon)}
-    <div class="dash-tiles">
+    <div class="dash-card planTrend">
+      <div class="planHeader"><b>Avance del plan en el tiempo</b><strong>${planPctAt(planEnd)}%</strong></div>
+      <div class="chart-host wk-chart" id="wk-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Avance acumulado del plan hasta ${fmtShort(planEnd)}. Usá las flechas para recorrer los días."></div>
+      <div class="dash-note">${fmtShort(planStart)} – ${fmtShort(planEnd)} · Tocá la curva para ver cómo sumaron tus hitos y las repeticiones de tus contadores.</div>
+    </div>
+    <div class="dash-tiles reviewTiles">
       <div class="tile"><div class="tile-l">Pasos del plan</div><div class="tile-v">${tk}</div><div class="tile-s">${trendBadge(tk-tkp,true)} vs semana anterior</div></div>
       <div class="tile"><div class="tile-l">Hábitos y repeticiones</div><div class="tile-v">${hb}</div><div class="tile-s">${trendBadge(hb-hbp,true)} vs semana anterior</div></div>
       <div class="tile"><div class="tile-l">Días con avance</div><div class="tile-v">${act}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / 7</span></div><div class="tile-s">algún paso o hábito</div></div>
       <div class="tile"><div class="tile-l">Áreas tocadas</div><div class="tile-v">${areas.size}<span style="font-size:13px;color:var(--muted2);font-weight:500"> / ${activeGoals().length}</span></div><div class="tile-s">del plan</div></div>
     </div>
 
-    <div class="dash-card planTrend">
-      <div class="dash-h"><span>Avance del plan en el tiempo</span><span style="text-transform:none;letter-spacing:0">${rmTotalPct()}% hoy</span></div>
-      <div class="chart-host wk-chart" id="wk-chart" style="--ik:var(--gold)" tabindex="0" role="img" aria-label="Avance acumulado del plan. Usá las flechas para recorrer los días."></div>
-      <div class="dash-note">Porcentaje de pasos completados a cada fecha. El road map no fija fechas: este gráfico muestra cuándo fuiste avanzando.</div>
-    </div>
+    ${balanceHTML(isCur?td:days[6],mon)}
     <details class="weekDays"><summary>Días de actividad · ${act} de 7</summary>${dayHTML}</details>
     ${isCur?`<section class="weekAnalysis"><h3>Situación actual</h3>${strategyCard(seasonNow())}${diagnosisCard('weekThresholds')}</section>`:''}
     ${reviewHTML(mon)}
@@ -5754,16 +6771,13 @@ function renderWeek(){
   host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.m];if(m)rmOpenSheet(m.id);});
   document.getElementById('wk-prev').onclick=()=>{wkOff--;renderWeek();};
   document.getElementById('wk-next').onclick=()=>{if(wkOff<0){wkOff++;renderWeek();}};
-  // gráfico acumulado
-  let first=td;Object.keys(ev).forEach(d=>{if(d<first)first=d;});
-  let from=addDays(td,-6);if(first<from)from=first;
-  const lo=addDays(td,-59);if(from<lo)from=lo;
-  const dates=dateRange(from,td),vals=dates.map(planPctAt);
+  const dates=dateRange(planStart,planEnd),vals=dates.map(planPctAt)
   drawLine(document.getElementById('wk-chart'),dates,vals,i=>{
-    if(i===0)return 'punto de partida';
-    const df=Math.round((vals[i]-vals[i-1])*10)/10;
-    return df>0?'+'+df+' pp de avance ese día':'sin avance ese día';
-  },null,'%');
+    if(!i)return 'Punto de partida'
+    const delta=Math.round((vals[i]-vals[i-1])*10)/10
+    return delta>0?'+'+delta+' puntos de avance':'Sin cambios ese día'
+  },null,'%')
+
 }
 
 // Anonymous daily totals only. Never pass application data to this endpoint.
@@ -5853,7 +6867,7 @@ const measurement=(()=>{
  }
  function init(){
    const holder=document.getElementById('usagePrompt')
-   if(pending()&&!document.getElementById('surveyChoice')&&!document.querySelector?.('.surveyStep')){
+   if(pending()&&!document.getElementById('idTrial')?.open&&!document.getElementById('surveyChoice')&&!document.querySelector?.('.surveyStep')){
      holder.hidden=false
    }
    document.getElementById('usageYes').onclick=()=>choose(true)
@@ -5893,6 +6907,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:48,version:'4.1.0',date:'1 ene 2027',title:'Tu temporada, en un solo lugar',items:['En Inicio → Temporada → Próximas acciones podés ver tus hitos y registrar hábitos, incluso sin objetivo.','Desplegá tu identidad para ver cómo evoluciona. El calendario del reto de 30 días se abre con un toque.','En Revisión vas a encontrar primero el avance de tu plan. Para repasar la guía, tocá ¿Perdido?']},
  {id:47,version:'4.0.5',date:'30 dic 2026',title:'Tus primeros hitos en Nuevo objetivo',items:['Tocá «Agregar un hito» para sumar los primeros pasos sin salir del formulario. Podés elegir prioridad, fecha y si se desbloquean en orden.']},
  {id:46,version:'4.0.4',date:'30 dic 2026',title:'Sumá un hábito a tu nuevo objetivo',items:['En Nuevo objetivo, tocá «Crear un hábito». Elegí la frecuencia y guardá ambos juntos. El hábito aparecerá en Hábitos y en el Road map del objetivo.']},
  {id:45,version:'4.0.3',date:'30 dic 2026',title:'Creá un objetivo desde tu hábito',items:['En Nuevo hábito, tocá «Crear un objetivo» debajo de Objetivo asociado. Al guardar, ambos quedan vinculados a la misma identidad.']},
@@ -5951,7 +6966,8 @@ function initProductNews(){
  document.getElementById('newsGuide').onclick=()=>{autoIntroPending=false;dialog.close();if(GSTATE.onboarded)replayGuide();else runTour(true,null,true)}
  button.onclick=()=>open(false)
  refresh()
- if(GSTATE.onboarded && !rmSheet && !document.querySelector('dialog[open]') && newsUnread(read()).length)open(true)
+ if(GSTATE.onboarded&&!rmSheet&&!document.querySelector('dialog[open]')&&newsUnread(read()).length)open(true)
+
 }
 let autoIntroPending=false
 function maybeAutoIntro(){
@@ -6004,6 +7020,7 @@ function readJourney(){
  try{return JSON.parse(db.getItem('journeyV1')||'{}')||{}}catch{return {}}
 }
 function paintJourney(){
+
  const box=document.getElementById('journey')
  if(!box||document.body.classList.contains('practicing'))return
  const state=readJourney(),td=today()
@@ -6018,67 +7035,98 @@ function paintJourney(){
    if(count>=7)measurement.stage('challenge_week')
   }
  }
- const save=patch=>{Object.assign(state,patch);db.setItem('journeyV1',JSON.stringify(state));paintJourney()}
- if(!GSTATE.onboarded||state.paused||state.finished){guideStep=0;box.hidden=true;box.dataset.key='';return}
+ const save=patch=>{db.setItem('journeyV1',JSON.stringify({...readJourney(),...patch}));paintJourney()}
+ if(!GSTATE.onboarded||state.paused||state.finished){
+  if(guideStep){thetaPoint(null);document.querySelectorAll('.thetaReturn,.thetaRecordHint,.thetaDiscipline').forEach(x=>x.remove())}
+  guideStep=0;box.hidden=true;box.dataset.key='';return}
  const days=[...challengeActivity()].filter(d=>d<=td)
  if(!state.started&&days.length>=7){box.hidden=true;return}
  if(!state.started){state.started=true;state.first=td;db.setItem('journeyV1',JSON.stringify(state))}
- const h=activeHabits()[0],m=dailyMission(td)?.m
+ const h=activeHabits().find(x=>x.id===state.firstHabit)||activeHabits()[0],m=dailyMission(td)?.m
  const logged=HABITS.some(x=>D[x.id]?.hist?.some(d=>d<=td))
- function show(n,title,desc,label,go,requiresAction=false){
+ function show(n,title,desc,label,go,alternate,other){
   if(typeof measurement!=='undefined'&&!rmSheet)measurement.stage('guide'+n)
-  if(n!==guideStep){guideStep=n;guideSince=Date.now()}
-  const key=JSON.stringify([td,n,title,desc,label,m?.id,h?.id,curTab])
+  guideStep=n
+  const key=JSON.stringify([td,n,title,desc,label,m?.id,h?.id,curTab,rmArea,alternate,n===4?areaOf(rmArea)?.ms.length:null])
   if(!box.hidden&&box.dataset.key===key)return
+  document.querySelectorAll('.thetaReturn,.thetaRecordHint,.thetaDiscipline').forEach(x=>x.remove())
   box.dataset.key=key;box.hidden=false
-  box.innerHTML=`<header><strong>GUÍA · ${n} DE 6</strong><button type="button" id="pauseJourney">Pausar guía</button></header>
-   <progress aria-label="Etapas completadas de la guía" value="${n-1}" max="6"></progress>
-   <div aria-live="polite">${requiresAction?'<p class="realStep">Para avanzar, hacelo primero y registralo después.</p>':''}<h2>${esc(title)}</h2><p>${esc(desc)}</p></div>
-   <button type="button" class="ns-btn" id="journeyNext">${esc(label)}</button>`
+  box.innerHTML=`<header><strong>GUÍA · ${n} DE 8</strong><button type="button" id="pauseJourney">Pausar guía</button></header>
+   <progress aria-label="Etapas completadas de la guía" value="${n-1}" max="8"></progress>
+   <div aria-live="polite"><h2>${esc(title)}</h2><p>${esc(desc)}</p></div>
+   <button type="button" class="ns-btn" id="journeyNext">${esc(label)}</button>
+   ${alternate?'<button type="button" class="thetaAlt">'+esc(alternate)+'</button>':''}`
   box.querySelector('#pauseJourney').onclick=()=>{if(typeof measurement!=='undefined')measurement.stage('paused');save({paused:true});document.getElementById('helpTour').focus()}
   box.querySelector('#journeyNext').onclick=go
+  if(alternate)box.querySelector('.thetaAlt').onclick=other
+  if(!rmSheet)thetaRead()
  }
  function visit(n,tab,name,title,desc,flag){
   const here=curTab===tab
-  show(n,title,here?desc:'Entrá en '+name+' para '+title.toLowerCase()+'.',here?(flag==='finished'?'Terminar guía y volver a Inicio':'Ya lo encontré · Continuar'):'Ir a '+name,()=>{
+  show(n,title,desc,here?'Mostrar el gráfico':'Ir a '+name,()=>{
    if(!here){setTab(tab);return}
+   thetaVisit(tab)
+  },here?(flag==='finished'?'Terminar la guía':'Continuar a Revisión'):null,()=>{
    if(flag==='finished'&&typeof measurement!=='undefined')measurement.stage('completed')
-   save({[flag]:true});setTab('home')
-   if(flag==='finished')document.querySelector('.dailyMission')?.scrollIntoView({block:'center'})
+   save({[flag]:true});setTab(flag==='finished'?'home':'week')
+   if(flag==='finished')showToast('Guía completada',0,'Volvé a Temporada → Próximas acciones.','good')
   })
  }
- if(!state.map)return visit(1,'roadmap','Road map','Ubicar tu primer objetivo','Buscá tu objetivo en Objetivos pendientes o Completados. Cada hito es un paso que podés completar para acercarte a ese objetivo.','map')
- if(m&&!rmIsDone(m)&&!days.length)return show(2,m.title,canCompleteDaily(m)?'Cuando termines, volvé a Inicio y tocá «Marcar como hecha». Si solo querés probar, elegí «Practicar sin guardar».':'En Inicio, tocá «Abrir misión». Completá la acción y registrá lo que hiciste.','Ver mi misión',()=>{
-  setTab('home');document.querySelector('.dailyMission')?.scrollIntoView({block:'center'})
- },true)
- if(!logged&&!h)return show(3,'Elegí algo que puedas repetir','Un hábito te permite sumar XP de disciplina. Empezá con una acción fácil de sostener.','Crear un hábito',()=>rmOpenEdHab(''))
- function record(n){
-  show(n,habitTitle(h),n===3?'Cuando termines, tocá «Abrir registro», elegí la fecha y pulsá «Guardar registro».':'Para desbloquear Revisión necesitás actividad en dos fechas distintas. Hacé el hábito hoy y guardá el registro.','Abrir registro',()=>{setTab('habits');logDay(h.id)},true)
+ const habits=curTab==='habits',map=curTab==='roadmap'
+ const quick=()=>thetaPoint(document.getElementById('quickCreate'))
+ if(!h&&!logged){
+  if(curTab==='home'&&GSTATE.cfg.thetaIntro){box.hidden=true;box.dataset.key='';return}
+  return show(1,'Tu primer hábito',habits?'Elegí una acción de dos minutos. Tocá «＋ Hábito» junto a Novedades. Para crear otro, volvé a esta pestaña.':'Elegí algo chico que puedas repetir incluso en un día difícil.',habits?'Mostrar ＋ Hábito':'Ir a Hábitos →',habits?quick:()=>setTab('habits'))
  }
- if(!logged)return record(3)
- if(!state.stats)return visit(4,'stats','Estadísticas','Ver tu constancia','Tocá el gráfico para comparar tus identidades. Los hitos muestran cuánto avanzás y los días con actividad muestran con qué frecuencia volvés.','stats')
- if(days.length<2){
-  if(!days.includes(td)&&h)return record(5)
-  if(!h&&!days.includes(td))return show(5,'Retomá tu rutina','Creá un hábito y registralo en otro día para abrir la revisión.','Crear hábito',()=>rmOpenEdHab(''))
-  return show(5,'Hoy ya sumaste','Volvé otro día y completá un hábito o una misión para abrir Revisión en la guía. Mientras tanto podés seguir practicando sin sumar XP.','Practicar sin guardar',()=>{setTab('home');document.getElementById('trialAgain')?.click()})
+ if(!logged){
+  const measured=habMeta(h.id).target
+  return show(2,habitTitle(h),'Dos minutos alcanzan para empezar. Cada registro suma Discipline XP. Después podés vincularlo a un objetivo. '+(measured?'Tocá la casilla y anotá la cantidad real. Al alcanzar la meta avanzás en la guía.':'Cuando lo hayas hecho, marcá la casilla junto al nombre para continuar.'),habits?'Mostrar la casilla':'Ir a Hábitos →',habits?()=>thetaFindRecord(h):()=>setTab('habits'),'Practicar sin guardar',thetaPractice)
  }
- return visit(6,'week','Revisión','Revisar tu semana','Compará tus XP e hitos con la semana anterior y elegí qué repetir mañana. En adelante, Inicio te muestra tu próxima misión.','finished')
+ if(state.restDay===td)return show(3,'Listo por hoy','Guardamos tu avance en este navegador. Mañana retomamos desde acá.','Seguir ahora',()=>save({restDay:null}))
+ const goals=activeGoals(),chosen=goals.find(g=>g.id===rmArea)||goals[0]
+ const toMap=()=>goRoadmap(chosen?.id)
+ const add=()=>{if(!document.getElementById('rm-newms'))toMap();thetaPoint(document.getElementById('rm-newms'))}
+ if(!chosen)return show(3,'¿Qué te daría orgullo lograr?',(state.restDay&&state.restDay<td?'¡Qué bueno que volviste! ':'')+'El hábito es lo que repetís. El objetivo es lo que querés lograr. En el mapa, tocá «＋ Objetivo».',map?'Mostrar ＋ Objetivo':'Ir al Road map →',map?quick:toMap,'Retomar mañana',thetaDoneToday)
+ if(!chosen.ms.length&&(!state.map||!goals.some(g=>g.ms.length)))return show(4,'Un primer hito para «'+chosen.name+'»','Un hito es un resultado intermedio. Elegí uno que puedas comprobar. Después podés conectar varios.',map?'Mostrar ＋ Primer hito':'Ir al Road map →',map?add:toMap,'Practicar sin guardar',thetaPractice)
+ if(!state.map)return thetaRoute(chosen,h,state,show,save,map&&rmArea===chosen.id,toMap)
+ const se=seasonNow(),home=curTab==='home'
+ const goHome=()=>setTab('home')
+ if(!state.seasonId&&!state.stats&&!state.challengeChoice){
+  return show(5,'Dale un plazo a tu plan','Una temporada reúne los objetivos que querés priorizar durante un período. Elegí hasta dónde querés llegar con «'+chosen.name+'».',home?'Configurar mi temporada':'Ir a Temporada en Inicio',home?()=>rmOpenSeason(se?.id||'new'):goHome)
+ }
+ if(state.seasonId&&state.seasonTour!=='done'&&!state.stats){
+  return show(5,'Tu plan vive en Temporada','En Inicio podés revisar tus objetivos y elegir qué hacer hoy.','Mostrar mis objetivos',()=>thetaSeePlan('goals'),'Ver próximas acciones',()=>thetaSeePlan('actions'))
+ }
+ if(!state.challengeChoice&&!GSTATE.cfg.challenge30?.from&&!state.stats){
+  milestone('offer')
+  return show(6,'Un reto dentro de tu temporada','Tu temporada marca el destino. El reto te invita a practicar 30 días. Podés sumarte ahora o más adelante.',home?'Ver inscripción en Temporada':'Ir a Temporada',home?thetaReturnSeason:goHome,'Ahora no',thetaDeferChallenge)
+ }
+ if(days.length<3){
+  const ready=h&&!D[h.id]?.hist?.includes(td)&&!isOff(h.id,td)
+  const todayDone=days.includes(td)
+  const detail=todayDone?'Hoy ya cuenta. Volvé otro día para desbloquear Estadísticas.':'Con tres días de práctica desbloqueás Estadísticas. Pueden ser días separados.'
+  return show(7,days.length+' de 3 días con actividad',detail+' Volvé a Temporada para ver tus próximos pasos y hábitos.','Ver próximas acciones',()=>thetaSeePlan('actions'),ready?'Mostrar la casilla':'Ver mi mapa',ready?()=>thetaFindRecord(h):toMap)
+ }
+ if(!state.stats)return visit(7,'stats','Estadísticas','Ya tenés '+days.length+' días de actividad','Mirá cómo creció tu Discipline XP. Tocá el gráfico para comparar tu constancia con el progreso de tus objetivos.','stats')
+ return visit(8,'week','Revisión','Revisá tu semana','Tocá la curva para ver cuándo avanzaste. El diagnóstico de cada objetivo se completa cuando hay suficiente historial.','finished')
 }
 document.getElementById('resumeJourney').onclick=()=>{
  toggleRules()
- db.setItem('journeyV1',JSON.stringify({...readJourney(),started:true,paused:false,finished:false,...(readJourney().finished?{map:false,stats:false}:{})}))
+ db.setItem('journeyV1',JSON.stringify({...readJourney(),started:true,paused:false,finished:false,...(readJourney().finished?{map:false,stats:false,linkGoal:null,route:null,seasonTour:'start'}:{})}))
  setTab('home');paintJourney()
 }
 for(const event of ['click','submit','visibilitychange','change'])document.addEventListener(event,()=>queueMicrotask(paintJourney))
 window.addEventListener('pageshow',paintJourney)
 function replayGuide(){
  if(document.getElementById('rules-panel').classList.contains('open'))toggleRules()
- runTour()
+ const q=betaPanel('Guía de Identity','<p class="ns-desc">Retomá la guía con tu plan actual o practicá sin guardar cambios. Podés crear otro perfil desde Perfiles.</p><button class="ns-btn" id="thetaResume">Retomar guía</button><button class="ed-add" id="thetaWalk">Practicar sin guardar</button>')
+ q('#thetaResume').onclick=()=>{db.setItem('journeyV1',JSON.stringify({...readJourney(),started:true,paused:false,finished:false,map:false,stats:false,seasonTour:'start',restDay:null}));rmHide();setTab('home')}
+ q('#thetaWalk').onclick=()=>activeHabits().length||activeGoals().length?thetaPractice():runTour()
 }
 document.getElementById('repeatTour').onclick=replayGuide
 document.getElementById('helpTour').onclick=replayGuide
 if(!GSTATE.onboarded){
- if(!GSTATE.goals.length&&!HABITS.length&&!Object.keys(GSTATE.cfg.ids).length)runTour(true,null,true)
+ if(!GSTATE.goals.length&&!HABITS.length&&!Object.keys(GSTATE.cfg.ids).length)thetaStart()
  else{GSTATE.onboarded=true;saveGoals()}
 }
 paintJourney()
@@ -6112,7 +7160,7 @@ document.addEventListener('click',event=>{
  case 'cmd7':{toggleRules();setTab('week');break}
  case 'cmd8':{feedbackPanel();break}
  case 'cmd9':{backupPanel();break}
- case 'cmd10':{rmOpenEdHab();break}
+ case 'cmd10':{thetaAddHabit();break}
  case 'cmd11':{rmOpenHabs();manager.view=habitBin().length?"bin":"arch";showManager();break}
  case 'cmd12':{rmOpenEdGoal();break}
  case 'cmd13':{openFocus();break}
