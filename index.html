@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.55 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.56 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1858,7 +1858,19 @@ body.inFocus>#sectionXP{display:none}
 .seasonHub .habitToday small{display:block;color:var(--muted);margin-top:3px}
 .seasonHub .habitToday b{font-size:12px;white-space:nowrap;font-weight:600;color:var(--gold2)}
 .seasonHub .habitToday span{min-width:0}
-</style></head>
+</style><style>
+#counterChoice{width:min(90vw,390px);box-sizing:border-box;padding:22px;border:1px solid var(--border2);border-radius:22px;background:var(--bg2);color:var(--text);max-height:88dvh;overflow:auto;text-align:left;overflow-wrap:anywhere}
+#counterChoice::backdrop{background:#090706b8}
+#counterChoice small{color:var(--gold);letter-spacing:.12em;font-weight:700}
+#counterChoice h2{font:600 25px/1.18 Georgia,serif;margin:12px 0}
+#counterChoice p,#counterChoice label{font:15px/1.45 system-ui;color:var(--text);margin:12px 0}
+#counterChoice button,#counterChoice input{box-sizing:border-box;width:100%;margin-top:9px;min-height:46px;font-size:16px;border-radius:13px}
+#counterChoice input,#counterChoice .ed-add{background:var(--bg3);color:var(--text);border:1px solid var(--border2);padding:10px}
+#counterChoice .ns-btn{background:var(--ui-gold,var(--gold));color:var(--ui-on-key,var(--on-key,#241905))}
+#counterChoice [hidden],#counterChoice p:empty{display:none}
+#counterChoice form{margin-top:16px}
+</style>
+</head>
 <body><div id="identitySplash" aria-hidden="true"><div class="identitySplashInner"><img src="./lambda-192-f897b009.png" alt="" width="192" height="192" fetchpriority="high"><span class="identitySplashMaker">by nidea</span></div></div><script src="./startup.js"></script><div role="alert" id="save-error" hidden></div><button hidden id="undo-day">Registro actualizado · Deshacer</button>
 
 <div class="dash-overlay" id="dash-overlay" aria-hidden="true">
@@ -1878,7 +1890,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.55</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.56</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1918,7 +1930,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.55</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.56</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -2743,7 +2755,7 @@ function checkAutoBlunders(){
   const td=today();
   if(D._lastAutoCheck===td)return;
   HABITS.forEach(h=>{
-    const d=D[h.id];if(!d||isArch(h.id))return;
+    const d=D[h.id];if(!d||counterPhase(h.id)||isArch(h.id))return;
     const prev=d.prevStreak||0;
     const cur=calcStreak(d.hist,h.f);
     if(penalties(h.id)&&prev>=3&&cur===0&&d.lastAutoBlunderDate!==td){
@@ -2801,7 +2813,7 @@ function checkWeeklyDrops(){
     const prevM=addDays(w,-7);
     if(prevM>=D._start){
       HABITS.forEach(h=>{
-        const d=D[h.id];if(!d||isArch(h.id)||datesInWeek(w).some(x=>pauseOn(h.id,x)))return;
+        const d=D[h.id];if(!d||counterPhase(h.id)||isArch(h.id)||datesInWeek(w).some(x=>pauseOn(h.id,x)))return;
         const a=weekPtsOf(d,prevM),b=weekPtsOf(d,w);
         if(!(a>0&&b<a))return;
         const drop=(a-b)/a,lv=drop>=.5?3:drop>=.25?2:1;
@@ -4264,6 +4276,7 @@ function rmCountAdd(id,delta){
   lmWatch();if(delta>0&&a.length<t.count)a.push(today());else if(delta<0&&a.length)a.pop();
   savePlan();
   if(hid)habSyncFromChain(hid);
+  if(delta>0&&a.length===t.count)counterReached(hid,t);
   return true;
 }
 function daysLeft(ds){return Math.round((new Date(ds+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);}
@@ -4795,7 +4808,7 @@ function rmRenderSheet(){
       const u=t.unit||['vez','veces'],un=n===1?u[0]:u[1];
       body=`<div class="ns-count"><button class="ns-minus" id="ns-minus" aria-label="Desmarcar hoy" ${last===today()?'':'disabled'}>−</button>
         <div><b>${n}/${t.count}</b><small>${esc(un)} hechas${last?' · última: '+fmtShort(last):''}</small></div></div>
-        <button class="ns-btn" id="ns-plus" ${n>=t.count||arr.includes(today())?'disabled':''}>${n>=t.count?'Completado':arr.includes(today())?'Registrado hoy':'Sumar 1 '+esc(u[0])+' hecha'}</button>`;
+        <button class="ns-btn" id="ns-plus" ${n>=t.count||habChain(habOfMs(t))?.some(x=>PSTATE.count[x.id]?.includes(today()))?'disabled':''}>${n>=t.count?'Completado':habChain(habOfMs(t))?.some(x=>PSTATE.count[x.id]?.includes(today()))?'Registrado hoy':'Sumar 1 '+esc(u[0])+' hecha'}</button>`;
     }else{
       body=done
         ?`<button class="ns-btn ghost" id="ns-toggle">Desmarcar</button>`
@@ -4856,6 +4869,15 @@ function rmRenderSheet(){
     }else rmRefresh();
   };
   const pl=sheet.querySelector('#ns-plus'),mn=sheet.querySelector('#ns-minus');
+  if(pl&&rmSheet?.id){
+    const current=PTASK[rmSheet.id],hid=current&&habOfMs(current)
+    if(hid&&counterPhase(hid)==='done'&&habChain(hid).at(-1)===current&&!areaOf(current.area)?.archived){
+      const again=document.createElement('button')
+      again.type='button';again.className='ed-add';again.textContent='＋ Crear otro contador'
+      again.onclick=()=>counterChoice(hid,current)
+      pl.after(again)
+    }
+  }
   if(pl)pl.onclick=()=>{
     const t=PTASK[rmSheet.id];if(rmCountAdd(t.id,1)===false)return;
     showToast(t.label,streakFor(t),Q_SYM.good+' Good · '+rmCount(t)+'/'+t.count+(rmCount(t)>=t.count?' · completado':' · +'+dMult()+' Discipline XP'),'good');
@@ -5088,7 +5110,7 @@ function rmRenderXp(sheet){
 // ── Archivo de hábitos, domingos libres y pausas (v26) ───
 function isArch(hid){const m=GSTATE.hab[hid];return !!(m&&m.arch)||suppressed(hid);}
 function hRef(hid,ref){const m=GSTATE.hab[hid],r=ref||today();return (m&&m.arch&&r>m.arch.on)?m.arch.on:r;}
-function activeHabits(){return HABITS.filter(h=>!isArch(h.id));}
+function activeHabits(){return HABITS.filter(h=>!isArch(h.id)&&!counterPhase(h.id));}
 function hptsAt(h,ref){return ptsAt(D[h.id]||{hist:[]},h.f,hRef(h.id,ref));}
 function isRestDay(hid,ds){
   const rule=rulesAt(hid,ds)
@@ -5123,7 +5145,7 @@ function recoveryDraft(rows,td){
   for(const row of rows){
    const {h,days,extend}=row,id=h.id,d=D[id],old=original[id],changed=new Set()
    let count=0,free=0
-   if(!d||isArch(id))continue
+   if(!d||isArch(id)||counterPhase(id))continue
    const prev=calcStreak(old.hist,h.f,td,id)
    const before=new Map(Object.keys(old.blunderLog||{}).map(ds=>[ds,calcStreak(old.hist,h.f,ds,id,true)]))
    let segment=null
@@ -5535,9 +5557,11 @@ function rmRenderHabs(sheet){
  <div class="manageHelp"><p>${help[state.view]}</p><button id="selectHab">${state.multi?'Cancelar':'Seleccionar'}</button></div>
  <div role="status" class="manageNote">${esc(state.notice)}</div>
  <div id="manageRows"></div>
+ ${state.view==='active'&&!state.multi?counterHistory():''}
  ${state.multi?`<div id="batchActions" class="habitActions"><strong></strong>${buttons(true)}</div>`:''}`
  const q=s=>sheet.querySelector(s)
  q('#ns-close').onclick=rmHide
+ sheet.querySelectorAll('[data-counter-history]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.counterHistory))
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  const count=()=>{
    if(!state.multi)return
@@ -6046,7 +6070,7 @@ function rmRenderSpEd(sheet){
   sheet.scrollTop=keep;
 }
 function rutHab(hid,on){
-  if(isArch(hid)||suppressed(hid))return false;
+  if(isArch(hid)||counterPhase(hid)||suppressed(hid))return false;
   const d=D[hid];if(!d)return false;const td=today(),has=d.hist.includes(td);
   if(on&&!has){
     if(isLocked(hid)){showToast(HABITS.find(h=>h.id===hid).name,0,'🔒 Bloqueado: saldá una penalidad para seguir');return false;}
@@ -8111,14 +8135,92 @@ function habSyncToChain(hid,on,td=today(),draft=false){
   if(on&&!draft)lmWatch()
   const ch=habChain(hid);if(!ch)return;
   if(on){
-    habRoots(hid).forEach(r=>{
-      const rc=chainOf(r);
-      if(rc.some(x=>(PSTATE.count[x.id]||[]).includes(td)))return;
-      const c=chainActiveMs(rc);if(c){(PSTATE.count[c.id]??=[]).push(td);PSTATE.count[c.id].sort()}
-    });
+    if(ch.some(m=>PSTATE.count[m.id]?.includes(td)))return
+    const c=chainActiveMs(ch)
+    if(!c)return
+    ;(PSTATE.count[c.id]??=[]).push(td)
+    PSTATE.count[c.id].sort()
+    if(!draft&&td===today())counterReached(hid,c)
   }else ch.forEach(x=>{if(PSTATE.count[x.id])PSTATE.count[x.id]=PSTATE.count[x.id].filter(d=>d!==td);});
   if(!draft)savePlan();
 }
+// Completion is derived from the plan. Undo and goal edits need no second flag.
+function counterPhase(hid){
+  const ch=habChain(hid)
+  if(!ch)return ''
+  if(ch.every(rmIsDone))return 'done'
+  return chainActiveMs(ch)?'':'waiting'
+}
+function counterNext(t){
+  return areaOf(t.area)?.ms.find(m=>m.count&&m.req.includes(t.id)&&rmStatus(m)==='avail')
+}
+function extendCounter(hid,t,total){
+  const g=areaOf(t.area),c=GSTATE.cust.find(h=>h.id===hid)
+  if(!c||!g||g.archived||PTASK[t.id]!==t||habOfMs(t)!==hid||counterPhase(hid)!=='done'||!Number.isInteger(total)||total<1||total>99)return
+  const stage=habChain(hid).length+1
+  const title=c.name+' · '+stage
+  const m={id:uid('m'),area:g.id,title,label:c.name.slice(0,13)+' · '+stage,desc:'',min:0,w:1,pri:t.pri||2,due:'',linked:'',locked:false,missions:[],count:total,unit:t.unit||['vez','veces'],req:[t.id],singleHabit:true}
+  g.ms.push(m);c.roots.push(m.id);reindex();regHabit(c)
+  try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE))}
+  catch{g.ms.pop();c.roots.pop();reindex();regHabit(c);return}
+  saveGoals();syncCustomHabits()
+  return m
+}
+function counterChoice(hid,t){
+  if(!t||!hid||counterPhase(hid)!=='done'||document.body.classList.contains('practicing'))return
+  const h=HABITS.find(x=>x.id===hid),g=areaOf(t.area)
+  if(!h||!g||g.archived||document.getElementById('counterChoice')?.open)return
+  const dlg=document.createElement('dialog')
+  dlg.id='counterChoice';dlg.setAttribute('aria-labelledby','counterTitle')
+  dlg.innerHTML=`<small>ROAD MAP · ${rmCount(t)}/${t.count}</small>
+    <h2 id="counterTitle">¡Completaste ${esc(h.name)}!</h2>
+    <p>El hábito sale de tu lista diaria. Podés verlo en Gestionar → Hábitos → Completados. Conservás tu historial.</p>
+    <button class="ns-btn" type="button" id="endHabit" autofocus>Finalizar hábito</button>
+    <button class="ed-add" type="button" id="beginNext">＋ Crear otro contador</button>
+    <form hidden><label for="nextTotal">Repeticiones de la próxima etapa</label>
+      <input id="nextTotal" type="number" inputmode="numeric" min="1" max="99" step="1" required value="${Math.min(99,t.count)}">
+      <p>Seguís con el mismo hábito desde cero.${D[hid]?.hist.includes(today())?' Tu próxima marca cuenta desde mañana.':''}${g.ms.every(rmIsDone)?' El objetivo volverá a estar pendiente.':''}</p>
+      <button class="ns-btn" type="submit">Empezar nueva etapa</button><p role="alert"></p>
+    </form>`
+  document.body.appendChild(dlg)
+  const q=s=>dlg.querySelector(s)
+  dlg.onclose=()=>dlg.remove()
+  q('#endHabit').onclick=()=>dlg.close()
+  q('#beginNext').onclick=()=>{q('#beginNext').hidden=true;q('form').hidden=false;q('input').focus();q('input').select()}
+  q('form').onsubmit=e=>{
+    e.preventDefault()
+    const m=extendCounter(hid,t,Number(q('input').value))
+    if(!m){q('[role=alert]').textContent='No se pudo guardar la etapa. Revisá el contador e intentá de nuevo.';return}
+    dlg.close()
+    if(rmSheet?.habs&&manager){manager.view='active';manager.search='';showManager()}
+    else if(rmSheet?.id===t.id)rmSheet.id=m.id
+    rmRefresh()
+    showToast(h.name,0,'Nueva etapa · 0/'+m.count)
+  }
+  dlg.showModal()
+}
+function counterReached(hid,t){
+  if(!t||!rmIsDone(t)||typeof document==='undefined'||document.body.classList.contains('practicing'))return
+  queueMicrotask(()=>{
+    if(PTASK[t.id]!==t||!rmIsDone(t)||habOfMs(t)!==hid||document.body.classList.contains('practicing'))return
+    const next=chainActiveMs(habChain(hid))||counterNext(t)
+    if(next)showToast('¡Nueva etapa desbloqueada!',0,next.title+' · '+rmCount(next)+'/'+next.count)
+    else if(counterPhase(hid)==='done')counterChoice(hid,t)
+    else showToast(t.title,0,'Etapa completada. La siguiente espera sus requisitos.')
+  })
+}
+function counterHistory(){
+ const done=[],waiting=[]
+ for(const h of HABITS){
+   const phase=counterPhase(h.id)
+   if(!phase)continue
+   const chain=habChain(h.id),t=phase==='done'?chain.at(-1):chain.find(x=>!rmIsDone(x))
+   const list=phase==='done'?done:waiting
+   list.push(`<button type="button" class="hm-row" data-counter-history="${esc(t.id)}"><span>${esc(h.name)}</span><span>${rmCount(t)}/${t.count} ›</span></button>`)
+ }
+ return [[done,'Completados'],[waiting,'Esperando requisitos']].map(([list,title])=>list.length?`<details class="moreSettings"><summary>${title} · ${list.length}</summary>${list.join('')}</details>`:'').join('')
+}
+
 function habLinkTxt(hid){const ch=habChain(hid);if(!ch)return '';const c=chainActiveMs(ch)||ch[ch.length-1];return ' · Road map: '+c.label+' '+rmCount(c)+'/'+c.count;}
 // Todo contador del road map tiene su hábito (los que no están en el catálogo se crean solos)
 function regHabit(c){
@@ -8261,7 +8363,7 @@ function habCardHTML(list,title){
   if(!list.length)return '';
   return `<div class="hm-card habcard"><div class="dash-h"><span>${title||'Hábitos'}</span><span style="text-transform:none;letter-spacing:0">+${dMult()} Discipline XP por repetición</span></div>`+list.map(m=>{
     const n=rmCount(m),st=rmStatus(m),u=m.unit||['vez','veces'],g=areaOf(m.area);
-    return `<div class="hab-row${st==='lock'?' lock':''}"><button type="button" class="hab-info" data-open="${esc(m.id)}"><span class="hab-t">${esc(cleanIcon(GSTATE.hab[habOfMs(m)]?.icon))} ${esc(m.title)}</span><small>${esc(g?g.name:'')} · ${n}/${m.count} ${esc(m.count===1?u[0]:u[1])}${st==='lock'?' · bloqueado':''}${(()=>{const k=st==='lock'?0:streakFor(m);return k>=2?' · <b class="stk">racha '+k+' d</b>':'';})()}</small><div class="rm-bar" style="--ik:var(--q-good);margin:5px 0 0"><i style="width:${Math.round(rmFrac(m)*100)}%"></i></div></button>${st==='done'?'<span class="q-badge q-good">!?</span>':`<button type="button" class="hab-plus" ${st==="lock"||PSTATE.count[m.id]?.includes(today())?"disabled":""} data-plus="${esc(m.id)}" aria-label="Sumar una repetición: ${esc(m.title)}">${PSTATE.count[m.id]?.includes(today())?"✓":"+1"}</button>`}</div>`;
+    return `<div class="hab-row${st==='lock'?' lock':''}"><button type="button" class="hab-info" data-open="${esc(m.id)}"><span class="hab-t">${esc(cleanIcon(GSTATE.hab[habOfMs(m)]?.icon))} ${esc(m.title)}</span><small>${esc(g?g.name:'')} · ${n}/${m.count} ${esc(m.count===1?u[0]:u[1])}${st==='lock'?' · bloqueado':''}${(()=>{const k=st==='lock'?0:streakFor(m);return k>=2?' · <b class="stk">racha '+k+' d</b>':'';})()}</small><div class="rm-bar" style="--ik:var(--q-good);margin:5px 0 0"><i style="width:${Math.round(rmFrac(m)*100)}%"></i></div></button>${st==='done'?'<span class="q-badge q-good">!?</span>':`<button type="button" class="hab-plus" ${st==="lock"||habChain(habOfMs(m))?.some(x=>PSTATE.count[x.id]?.includes(today()))?"disabled":""} data-plus="${esc(m.id)}" aria-label="Sumar una repetición: ${esc(m.title)}">${PSTATE.count[m.id]?.includes(today())?"✓":"+1"}</button>`}</div>`;
   }).join('')+`</div>`;
 }
 function wireHabCard(host){
@@ -8855,6 +8957,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10855" data-build="10855" data-channel="lambda"></script>
+<script src="./update.js?v=10856" data-build="10856" data-channel="lambda"></script>
 </body>
 </html>

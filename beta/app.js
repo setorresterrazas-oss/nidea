@@ -989,7 +989,7 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 4.1.2 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 4.1.3 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
  <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
@@ -1027,7 +1027,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 4.1.2 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 4.1.3 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -1250,7 +1250,7 @@ function betaPanel(title,html){
  rmSheet={beta:true}
  const el=document.getElementById('node-sheet')
  el.className='dash-sheet'
- el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.2</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
+ el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.3</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
  el.querySelector('#ns-title').textContent=title
  el.querySelector('#ns-close').onclick=rmHide
  el.scrollTop=0;rmShow()
@@ -1721,7 +1721,7 @@ function checkAutoBlunders(){
   const td=today();
   if(D._lastAutoCheck===td)return;
   HABITS.forEach(h=>{
-    const d=D[h.id];if(!d||isArch(h.id))return;
+    const d=D[h.id];if(!d||counterPhase(h.id)||isArch(h.id))return;
     const prev=d.prevStreak||0;
     const cur=calcStreak(d.hist,h.f);
     if(penalties(h.id)&&prev>=3&&cur===0&&d.lastAutoBlunderDate!==td){
@@ -1779,7 +1779,7 @@ function checkWeeklyDrops(){
     const prevM=addDays(w,-7);
     if(prevM>=D._start){
       HABITS.forEach(h=>{
-        const d=D[h.id];if(!d||isArch(h.id)||datesInWeek(w).some(x=>pauseOn(h.id,x)))return;
+        const d=D[h.id];if(!d||counterPhase(h.id)||isArch(h.id)||datesInWeek(w).some(x=>pauseOn(h.id,x)))return;
         const a=weekPtsOf(d,prevM),b=weekPtsOf(d,w);
         if(!(a>0&&b<a))return;
         const drop=(a-b)/a,lv=drop>=.5?3:drop>=.25?2:1;
@@ -3063,6 +3063,7 @@ function rmCountAdd(id,delta){
   if(delta>0&&a.length<t.count)a.push(today());else if(delta<0&&a.length)a.pop();
   savePlan();
   if(hid)habSyncFromChain(hid);
+  if(delta>0&&a.length===t.count)counterReached(hid,t);
   return true;
 }
 function daysLeft(ds){return Math.round((new Date(ds+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);}
@@ -3468,7 +3469,7 @@ function rmRenderSheet(){
       const u=t.unit||['vez','veces'],un=n===1?u[0]:u[1];
       body=`<div class="ns-count"><button class="ns-minus" id="ns-minus" aria-label="Desmarcar hoy" ${last===today()?'':'disabled'}>−</button>
         <div><b>${n}/${t.count}</b><small>${esc(un)} hechas${last?' · última: '+fmtShort(last):''}</small></div></div>
-        <button class="ns-btn" id="ns-plus" ${n>=t.count||arr.includes(today())?'disabled':''}>${n>=t.count?'Completado':arr.includes(today())?'Registrado hoy':'Sumar 1 '+esc(u[0])+' hecha'}</button>`;
+        <button class="ns-btn" id="ns-plus" ${n>=t.count||habChain(habOfMs(t))?.some(x=>PSTATE.count[x.id]?.includes(today()))?'disabled':''}>${n>=t.count?'Completado':habChain(habOfMs(t))?.some(x=>PSTATE.count[x.id]?.includes(today()))?'Registrado hoy':'Sumar 1 '+esc(u[0])+' hecha'}</button>`;
     }else{
       body=done
         ?`<button class="ns-btn ghost" id="ns-toggle">Desmarcar</button>`
@@ -3537,6 +3538,15 @@ function rmRenderSheet(){
     },thetaHitKind(t))
   };
   const pl=sheet.querySelector('#ns-plus'),mn=sheet.querySelector('#ns-minus');
+  if(pl&&rmSheet?.id){
+    const current=PTASK[rmSheet.id],hid=current&&habOfMs(current)
+    if(hid&&counterPhase(hid)==='done'&&habChain(hid).at(-1)===current&&!areaOf(current.area)?.archived){
+      const again=document.createElement('button')
+      again.type='button';again.className='ed-add';again.textContent='＋ Crear otro contador'
+      again.onclick=()=>counterChoice(hid,current)
+      pl.after(again)
+    }
+  }
   if(pl)pl.onclick=()=>{
     const t=PTASK[rmSheet.id]
     checkEntry(t.title,()=>{
@@ -3737,7 +3747,7 @@ function rmRenderXp(sheet){
 // ── Archivo de hábitos, domingos libres y pausas (v26) ───
 function isArch(hid){const m=GSTATE.hab[hid];return !!(m&&m.arch)||suppressed(hid);}
 function hRef(hid,ref){const m=GSTATE.hab[hid],r=ref||today();return (m&&m.arch&&r>m.arch.on)?m.arch.on:r;}
-function activeHabits(){return HABITS.filter(h=>!isArch(h.id));}
+function activeHabits(){return HABITS.filter(h=>!isArch(h.id)&&!counterPhase(h.id));}
 function hptsAt(h,ref){return ptsAt(D[h.id]||{hist:[]},h.f,hRef(h.id,ref));}
 function isRestDay(hid,ds){
   const rule=rulesAt(hid,ds)
@@ -4013,9 +4023,11 @@ function rmRenderHabs(sheet){
  <div class="manageHelp"><p>${help[state.view]}</p><button id="selectHab">${state.multi?'Cancelar':'Seleccionar'}</button></div>
  <div role="status" class="manageNote">${esc(state.notice)}</div>
  <div id="manageRows"></div>
+ ${state.view==='active'&&!state.multi?counterHistory():''}
  ${state.multi?`<div id="batchActions" class="habitActions"><strong></strong>${buttons(true)}</div>`:''}`
  const q=s=>sheet.querySelector(s)
  q('#ns-close').onclick=rmHide
+ sheet.querySelectorAll('[data-counter-history]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.counterHistory))
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  const count=()=>{
    if(!state.multi)return
@@ -5288,7 +5300,7 @@ function rmRenderSpEd(sheet){
   sheet.scrollTop=keep;
 }
 function rutHab(hid,on){
-  if(isArch(hid)||suppressed(hid))return false;
+  if(isArch(hid)||counterPhase(hid)||suppressed(hid))return false;
   const d=D[hid];if(!d)return false;const td=today(),has=d.hist.includes(td);
   if(on&&!has){
     if(isLocked(hid)){showToast(HABITS.find(h=>h.id===hid).name,0,'🔒 Bloqueado: saldá una penalidad para seguir');return false;}
@@ -6243,14 +6255,92 @@ function habSyncFromChain(hid){
 function habSyncToChain(hid,on,td=today()){
   const ch=habChain(hid);if(!ch)return;
   if(on){
-    habRoots(hid).forEach(r=>{
-      const rc=chainOf(r);
-      if(rc.some(x=>(PSTATE.count[x.id]||[]).includes(td)))return;
-      const c=chainActiveMs(rc);if(c){(PSTATE.count[c.id]??=[]).push(td);PSTATE.count[c.id].sort()}
-    });
+    if(ch.some(m=>PSTATE.count[m.id]?.includes(td)))return
+    const c=chainActiveMs(ch)
+    if(!c)return
+    ;(PSTATE.count[c.id]??=[]).push(td)
+    PSTATE.count[c.id].sort()
+    if(td===today())counterReached(hid,c)
   }else ch.forEach(x=>{if(PSTATE.count[x.id])PSTATE.count[x.id]=PSTATE.count[x.id].filter(d=>d!==td);});
   savePlan();
 }
+// Completion is derived from the plan. Undo and goal edits need no second flag.
+function counterPhase(hid){
+  const ch=habChain(hid)
+  if(!ch)return ''
+  if(ch.every(rmIsDone))return 'done'
+  return chainActiveMs(ch)?'':'waiting'
+}
+function counterNext(t){
+  return areaOf(t.area)?.ms.find(m=>m.count&&m.req.includes(t.id)&&rmStatus(m)==='avail')
+}
+function extendCounter(hid,t,total){
+  const g=areaOf(t.area),c=GSTATE.cust.find(h=>h.id===hid)
+  if(!c||!g||g.archived||PTASK[t.id]!==t||habOfMs(t)!==hid||counterPhase(hid)!=='done'||!Number.isInteger(total)||total<1||total>99)return
+  const stage=habChain(hid).length+1
+  const title=c.name+' · '+stage
+  const m={id:uid('m'),area:g.id,title,label:c.name.slice(0,13)+' · '+stage,desc:'',min:0,w:1,pri:t.pri||2,due:'',linked:'',locked:false,missions:[],count:total,unit:t.unit||['vez','veces'],req:[t.id],singleHabit:true}
+  g.ms.push(m);c.roots.push(m.id);reindex();regHabit(c)
+  try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE))}
+  catch{g.ms.pop();c.roots.pop();reindex();regHabit(c);return}
+  saveGoals();syncCustomHabits()
+  return m
+}
+function counterChoice(hid,t){
+  if(!t||!hid||counterPhase(hid)!=='done'||document.body.classList.contains('practicing'))return
+  const h=HABITS.find(x=>x.id===hid),g=areaOf(t.area)
+  if(!h||!g||g.archived||document.getElementById('counterChoice')?.open)return
+  const dlg=document.createElement('dialog')
+  dlg.id='counterChoice';dlg.setAttribute('aria-labelledby','counterTitle')
+  dlg.innerHTML=`<small>ROAD MAP · ${rmCount(t)}/${t.count}</small>
+    <h2 id="counterTitle">¡Completaste ${esc(h.name)}!</h2>
+    <p>El hábito sale de tu lista diaria. Podés verlo en Gestionar → Hábitos → Completados. Conservás tu historial.</p>
+    <button class="ns-btn" type="button" id="endHabit" autofocus>Finalizar hábito</button>
+    <button class="ed-add" type="button" id="beginNext">＋ Crear otro contador</button>
+    <form hidden><label for="nextTotal">Repeticiones de la próxima etapa</label>
+      <input id="nextTotal" type="number" inputmode="numeric" min="1" max="99" step="1" required value="${Math.min(99,t.count)}">
+      <p>Seguís con el mismo hábito desde cero.${D[hid]?.hist.includes(today())?' Tu próxima marca cuenta desde mañana.':''}${g.ms.every(rmIsDone)?' El objetivo volverá a estar pendiente.':''}</p>
+      <button class="ns-btn" type="submit">Empezar nueva etapa</button><p role="alert"></p>
+    </form>`
+  document.body.appendChild(dlg)
+  const q=s=>dlg.querySelector(s)
+  dlg.onclose=()=>dlg.remove()
+  q('#endHabit').onclick=()=>dlg.close()
+  q('#beginNext').onclick=()=>{q('#beginNext').hidden=true;q('form').hidden=false;q('input').focus();q('input').select()}
+  q('form').onsubmit=e=>{
+    e.preventDefault()
+    const m=extendCounter(hid,t,Number(q('input').value))
+    if(!m){q('[role=alert]').textContent='No se pudo guardar la etapa. Revisá el contador e intentá de nuevo.';return}
+    dlg.close()
+    if(rmSheet?.habs&&manager){manager.view='active';manager.search='';showManager()}
+    else if(rmSheet?.id===t.id)rmSheet.id=m.id
+    rmRefresh()
+    showToast(h.name,0,'Nueva etapa · 0/'+m.count)
+  }
+  dlg.showModal()
+}
+function counterReached(hid,t){
+  if(!t||!rmIsDone(t)||typeof document==='undefined'||document.body.classList.contains('practicing'))return
+  queueMicrotask(()=>{
+    if(PTASK[t.id]!==t||!rmIsDone(t)||habOfMs(t)!==hid||document.body.classList.contains('practicing'))return
+    const next=chainActiveMs(habChain(hid))||counterNext(t)
+    if(next)showToast('¡Nueva etapa desbloqueada!',0,next.title+' · '+rmCount(next)+'/'+next.count)
+    else if(counterPhase(hid)==='done')counterChoice(hid,t)
+    else showToast(t.title,0,'Etapa completada. La siguiente espera sus requisitos.')
+  })
+}
+function counterHistory(){
+ const done=[],waiting=[]
+ for(const h of HABITS){
+   const phase=counterPhase(h.id)
+   if(!phase)continue
+   const chain=habChain(h.id),t=phase==='done'?chain.at(-1):chain.find(x=>!rmIsDone(x))
+   const list=phase==='done'?done:waiting
+   list.push(`<button type="button" class="hm-row" data-counter-history="${esc(t.id)}"><span>${esc(h.name)}</span><span>${rmCount(t)}/${t.count} ›</span></button>`)
+ }
+ return [[done,'Completados'],[waiting,'Esperando requisitos']].map(([list,title])=>list.length?`<details class="moreSettings"><summary>${title} · ${list.length}</summary>${list.join('')}</details>`:'').join('')
+}
+
 function habLinkTxt(hid){const ch=habChain(hid);if(!ch)return '';const c=chainActiveMs(ch)||ch[ch.length-1];return ' · Road map: '+c.label+' '+rmCount(c)+'/'+c.count;}
 // Todo contador del road map tiene su hábito (los que no están en el catálogo se crean solos)
 function regHabit(c){
@@ -6394,7 +6484,7 @@ function habCardHTML(list,title){
   if(!list.length)return '';
   return `<div class="hm-card habcard"><div class="dash-h"><span>${title||'Hábitos'}</span><span style="text-transform:none;letter-spacing:0">+${dMult()} Discipline XP por repetición</span></div>`+list.map(m=>{
     const n=rmCount(m),st=rmStatus(m),u=m.unit||['vez','veces'],g=areaOf(m.area);
-    return `<div class="hab-row${st==='lock'?' lock':''}"><button type="button" class="hab-info" data-open="${esc(m.id)}"><span class="hab-t">${esc(cleanIcon(GSTATE.hab[habOfMs(m)]?.icon))} ${esc(m.title)}</span><small>${esc(g?g.name:'')} · ${n}/${m.count} ${esc(m.count===1?u[0]:u[1])}${st==='lock'?' · bloqueado':''}${(()=>{const k=st==='lock'?0:streakFor(m);return k>=2?' · <b class="stk">racha '+k+' d</b>':'';})()}</small><div class="rm-bar" style="--ik:var(--q-good);margin:5px 0 0"><i style="width:${Math.round(rmFrac(m)*100)}%"></i></div></button>${st==='done'?'<span class="q-badge q-good">!?</span>':`<button type="button" class="hab-plus" ${st==="lock"||PSTATE.count[m.id]?.includes(today())?"disabled":""} data-plus="${esc(m.id)}" aria-label="Sumar una repetición: ${esc(m.title)}">${PSTATE.count[m.id]?.includes(today())?"✓":"+1"}</button>`}</div>`;
+    return `<div class="hab-row${st==='lock'?' lock':''}"><button type="button" class="hab-info" data-open="${esc(m.id)}"><span class="hab-t">${esc(cleanIcon(GSTATE.hab[habOfMs(m)]?.icon))} ${esc(m.title)}</span><small>${esc(g?g.name:'')} · ${n}/${m.count} ${esc(m.count===1?u[0]:u[1])}${st==='lock'?' · bloqueado':''}${(()=>{const k=st==='lock'?0:streakFor(m);return k>=2?' · <b class="stk">racha '+k+' d</b>':'';})()}</small><div class="rm-bar" style="--ik:var(--q-good);margin:5px 0 0"><i style="width:${Math.round(rmFrac(m)*100)}%"></i></div></button>${st==='done'?'<span class="q-badge q-good">!?</span>':`<button type="button" class="hab-plus" ${st==="lock"||habChain(habOfMs(m))?.some(x=>PSTATE.count[x.id]?.includes(today()))?"disabled":""} data-plus="${esc(m.id)}" aria-label="Sumar una repetición: ${esc(m.title)}">${PSTATE.count[m.id]?.includes(today())?"✓":"+1"}</button>`}</div>`;
   }).join('')+`</div>`;
 }
 function wireHabCard(host){
@@ -7002,6 +7092,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:51,version:'4.1.3',date:'2 ene 2027',title:'Cuando completás un contador',items:['El hábito pasa a la siguiente etapa o sale de tu lista diaria. Podés crear otro contador al terminar o desde Gestionar → Hábitos → Completados.']},
  {id:50,version:'4.1.2',date:'2 ene 2027',title:'Un hábito, un contador',items:['Vincular un hábito a un objetivo crea un contador editable en el Road map. Cada día cuenta una vez desde cualquiera de las dos vistas. Los hábitos sin objetivo siguen independientes.']},
  {id:49,version:"4.1.1",date:"1 ene 2027",title:"Identity en tu pantalla de inicio",items:["Tocá Instalar Identity para tener tu reto a mano. También podés seguir desde el navegador."]},
  {id:48,version:'4.1.0',date:'1 ene 2027',title:'Tu temporada, en un solo lugar',items:['En Inicio → Temporada → Próximas acciones podés ver tus hitos y registrar hábitos, incluso sin objetivo.','Desplegá tu identidad para ver cómo evoluciona. El calendario del reto de 30 días se abre con un toque.','En Revisión vas a encontrar primero el avance de tu plan. Para repasar la guía, tocá ¿Perdido?']},
