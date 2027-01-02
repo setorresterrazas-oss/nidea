@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.49 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.50 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1870,7 +1870,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.49</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.50</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1910,7 +1910,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.49</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.50</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -4410,18 +4410,86 @@ function lmRoadIdentity(a,earned,t=null){
  const attr=`class="lmRoad" style="--route:var(--${k}-text)"`
  return t?`<div ${attr}>${inner}</div>`:`<button type="button" id="lmRoadOpen" ${attr}>${inner}<span aria-hidden="true">›</span></button>`
 }
+function roadSeason(){
+ const s=seasonNow(),d=today()
+ return GSTATE.personal===true&&s&&s.from<=d&&d<=s.to?s:null
+}
+function roadScope(all,se){
+ const steps=se?expectedMs(se):all.flatMap(g=>g.ms)
+ const ids=new Set(steps.map(m=>m.id)),goals=[],later=[]
+ for(const g of all)(!se||g.ms.some(m=>ids.has(m.id))?goals:later).push(g)
+ return {goals,later,steps,ids}
+}
+function roadDuplicates(all,habits){
+ const out=[]
+ function scan(rows,key,label){
+  const groups=new Map()
+  for(const r of rows){
+   const k=fdNorm(key(r))
+   if(!k)continue
+   if(!groups.has(k))groups.set(k,new Map())
+   groups.get(k).set(r.id,r)
+  }
+  for(const set of groups.values())if(set.size>1)out.push(label+' · '+key(set.values().next().value)+' × '+set.size)
+ }
+ scan(all,g=>g.name,'Objetivo')
+ for(const g of all)scan(g.ms.filter(m=>!m.linked),m=>m.title,g.name)
+ scan(habits,h=>h.name,'Hábito')
+ return out
+}
+function roadAdd(se,g,rows){
+ if(roadSeason()!==se||!activeGoals().includes(g))return false
+ const ids=seasonIds(se)
+ const valid=g.ms.filter(m=>rows.includes(m.id)&&!m.locked&&!rmIsDone(m))
+ if(!valid.length)return false
+ const next={...se,pri:[...new Set([...se.pri,g.id])],commitments:[...new Set([...ids,...valid.map(m=>m.id)])]}
+ const state={...GSTATE,seasons:GSTATE.seasons.map(x=>x===se?next:x)}
+ const previous=g.ms.filter(m=>!valid.includes(m))
+ if(PSTATE.xp['goal:'+g.id]&&previous.length&&previous.every(rmIsDone)){
+  state.cfg={...GSTATE.cfg,roadAwards:{...GSTATE.cfg.roadAwards,[g.id]:previous.map(m=>m.id)}}
+ }
+ db.setItem(GOALS_KEY,JSON.stringify(state))
+ GSTATE.cfg=state.cfg
+ Object.assign(se,next)
+ return true
+}
+function roadActivate(g,se){
+ const rows=g.ms.filter(m=>!m.locked&&!rmIsDone(m))
+ const q=betaPanel(g.name,'<p class="ns-note">'+esc(se.name)+' · Elegí qué hitos sumar. Los demás quedan disponibles en el mapa del objetivo.</p>'+
+ rows.map((m,i)=>'<label class="ed-chk"><input type="checkbox" id="ra'+i+'">'+esc(m.title)+'</label>').join('')+
+ (rows.length?'<button class="ns-btn" id="raSave">Activar en temporada</button>':'<p class="ns-note">Para activarlo necesitás un hito pendiente.</p>')+
+ '<button class="ed-add" id="raNew">＋ Crear y sumar un hito</button><div class="ed-msg" id="raError" role="alert"></div>')
+ q('#raNew').onclick=()=>{rmOpenEdMs(null,g.id);rmSheet.addToSeason=se.id}
+ if(rows.length)q('#raSave').onclick=()=>{
+  const picked=new Set(rows.filter((m,i)=>q('#ra'+i).checked).map(m=>m.id))
+  if(!picked.size){q('#raError').textContent='Elegí al menos un hito.';return}
+  try{
+   if(!roadAdd(se,g,[...picked])){q('#raError').textContent='Revisá la temporada y los hitos disponibles.';return}
+  }catch{q('#raError').textContent='No se pudo guardar. No se activó el objetivo.';return}
+  saveGoals();rmHide();rmPick(g.id);rmRefresh();showToast(g.name,0,'Sumado a la temporada')
+ }
+}
+
 function renderRoadmap(){
   const earned=lmRoadTotals()
   syncXPStrip('roadmap')
   const host=document.getElementById('tab-roadmap');
-  const goals=activeGoals();
+  const se=roadSeason(),all=activeGoals(),{goals,later,steps,ids}=roadScope(all,se)
+  const outside=later.find(g=>g.id===rmArea)
   const pending=[],completed=[];
-  for(const g of goals)(roadComplete(g)?completed:pending).push(g);
-  let a=goals.find(g=>g.id===rmArea);
-  if(!a||(roadComplete(a)&&!rmViewingDone&&pending.length)){rmArea='';a=null}
+  const selected=g=>g.ms.filter(m=>ids.has(m.id))
+  const finished=g=>!!g&&(se?selected(g).length>0&&selected(g).every(m=>seasonDone(m,se)):roadComplete(g))
+  const progress=g=>{
+    if(!se)return rmAreaProg(g.id)
+    const rows=selected(g),done=rows.filter(m=>seasonDone(m,se)).length
+    return {done,total:rows.length,pct:rows.length?Math.round(done*100/rows.length):0}
+  }
+  for(const g of goals)(finished(g)?completed:pending).push(g);
+  let a=outside||goals.find(g=>g.id===rmArea);
+  if(!a||(!outside&&roadComplete(a)&&!rmViewingDone&&pending.length)){rmArea='';a=null}
   if(!roadComplete(a))rmViewingDone=false;
-  const tot=rmTotalPct(),avail=activeMs().filter(t=>rmStatus(t)==='avail').length;
-  const ranked=roadActions(),nx=ranked.find(x=>x.g.id===a?.id),arch=GSTATE.goals.filter(g=>g.archived);
+  const tot=se?(steps.length?Math.round(100*steps.filter(m=>seasonDone(m,se)).length/steps.length):0):wpct(steps),avail=steps.filter(t=>rmStatus(t)==='avail').length;
+  const ranked=roadActions().filter(x=>ids.has(x.m.id)),nx=ranked.find(x=>x.g.id===a?.id),arch=GSTATE.goals.filter(g=>g.archived);
   const xp=xpSum(),lv=xpLevel(xp),td0=today(),mon0=weekMonday(td0),wkx=xpSum(e=>e.d>=mon0&&e.d<=td0);
   const dis=disciplineTotal(),disW=dis-disciplineTotal(addDays(mon0,-1));
   const points=`
@@ -4430,34 +4498,34 @@ function renderRoadmap(){
       <div class="xp-card"><small>Discipline XP · constancia</small><b>${dis}</b><span>${disW>=0?'+':''}${disW} esta semana</span></div>
     </div>
     `;
-  const head=`<h2 class="a2Page">Road map</h2><div class="rm-sum"><span>Avance del plan</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
+  const head=`<h2 class="a2Page">Road map</h2><div class="rm-sum"><span>${se?'Avance de temporada':'Avance del plan'}</span><span><b>${tot}%</b> · ${avail} paso${avail===1?'':'s'} disponible${avail===1?'':'s'}</span></div>
     <div class="rm-bar" style="--ik:var(--gold)"><i style="width:${tot}%"></i></div>
     <section class="joinedRoad"><div class="roadTop">
-    ${!a?`<div class="a2Label">Siguientes acciones</div>${ranked.slice(0,3).map(x=>`<button class="tinyNext" data-open="${esc(x.m.id)}">${esc(x.m.title)} <small>${esc(x.g.name)} ›</small></button>`).join('')||'Sin acciones disponibles'}`:''}
+    ${!a||outside?`<div class="a2Label">Siguientes acciones</div>${ranked.slice(0,3).map(x=>`<button class="tinyNext" data-open="${esc(x.m.id)}">${esc(x.m.title)} <small>${esc(x.g.name)} ›</small></button>`).join('')||'Sin acciones disponibles'}`:''}
     ${nx?`<button type="button" class="rm-next a2Hero" data-open="${esc(nx.m.id)}"><small>Siguiente acción</small>${esc(nx.m.title)}<span>${esc(nx.g.name)} · ${esc(nx.label)}${nx.m.min?' · ~'+nx.m.min+' min':''}</span><b class="a2Go">Abrir hito →</b></button>`:''}
-    ${a&&!nx?`<div class="a2Label">${roadComplete(a)?'Objetivo completado':'Sin acciones disponibles'}</div>`:''}
+    ${a&&!outside&&!nx?`<div class="a2Label">${finished(a)?'Compromisos completados':'Sin acciones disponibles'}</div>`:''}
     </div><div class="roadBottom">
     ${goals.length?`<div class="rm-sum" aria-live="polite"><span>Objetivos pendientes</span><span>${pending.length} de ${goals.length}</span></div>`:''}
-    ${pending.length?chips(pending,'Objetivos pendientes'):completed.length?'<p class="ns-note">✓ Completaste todos tus objetivos activos.</p>':''}
-    ${completed.length?`<details class="seasonMore" style="margin-bottom:16px" ${roadComplete(a)?'open':''}>
+    ${pending.length?chips(pending,'Objetivos pendientes'):completed.length?'<p class="ns-note">✓ Completaste todos los compromisos visibles.</p>':''}
+    ${completed.length?`<details class="seasonMore" style="margin-bottom:16px" ${!outside&&finished(a)?'open':''}>
       <summary>✓ Objetivos completados · ${completed.length}</summary>
       ${chips(completed,'Objetivos completados')}
     </details>`:''}</div></section>`;
   function chips(rows,title){
-    return `<div class="rm-chips" role="group" aria-label="${title}">${rows.map(x=>{const p=rmAreaProg(x.id);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="lmRouteLabel">${esc(ID_CFG[x.k].label)} · ${earned(x)} Progress XP</span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}</div>`;
+    return `<div class="rm-chips" role="group" aria-label="${title}">${rows.map(x=>{const p=progress(x);return `<button type="button" class="rm-chip ${x.k}" data-area="${esc(x.id)}" aria-pressed="${x.id===rmArea}"><span class="top"><span class="rm-dot"></span><span class="nm">${esc(x.name)}</span><span class="ct">${p.done}/${p.total}</span></span><span class="lmRouteLabel">${esc(ID_CFG[x.k].label)} · ${earned(x)} Progress XP</span><span class="mini"><i style="width:${p.pct}%"></i></span></button>`;}).join('')}</div>`;
   }
   let body='';
   if(!a){
-    body=`<div class="rm-empty">${goals.length?'Elegí un objetivo para ver su mapa.':'Creá un objetivo en ⚙ Gestionar → Objetivos.'}</div>`;
+    body=`<div class="rm-empty">${goals.length?'Elegí un objetivo para ver su mapa.':later.length?'Abrí «Fuera de temporada» para activar un objetivo.':'Creá un objetivo en ⚙ Gestionar → Objetivos.'}</div>`;
   }else{
     const ap=rmAreaProg(a.id),dl=dueLabel(a.due,a.ms.length&&a.ms.every(rmIsDone));
     body=`
-    <div class="rm-sum"><span>${esc(a.name)} · ${esc(ID_CFG[a.k].label)}</span><span><b>${ap.pct}%</b> · ${ap.done}/${ap.total} hitos</span></div>
+    <div class="rm-sum"><span>${se?"Mapa completo · ":""}${esc(a.name)} · ${esc(ID_CFG[a.k].label)}</span><span><b>${ap.pct}%</b> · ${ap.done}/${ap.total} hitos</span></div>
     <div class="rm-bar ${a.k}"><i style="width:${ap.pct}%"></i></div>
     ${dl?`<div class="rm-sum" style="margin-top:-6px"><span class="${dl.late?'':''}" style="${dl.late?'color:var(--down)':''}">${dl.txt}</span><span>Prioridad ${['','alta','media','baja'][a.prio]}</span></div>`:''}
     ${a.goal?`<p class="mapTarget">Meta · ${esc(a.goal)}</p>`:''}
     ${lmRoadIdentity(a,earned(a))}
-    ${parallelRoad(a)}
+    ${!se||!later.some(g=>[financePair(GSTATE).finance,financePair(GSTATE).imports].includes(g))?parallelRoad(a):""}
     ${summerSteps(a)}
     <div class="rm-actions"><button type="button" id="rm-newms">${a.ms.length?'＋ Hito':'＋ Primer hito'}</button><button type="button" id="rm-editgoal">Editar objetivo</button></div>
     ${a.ms.length?`<div class="rm-wrap ${a.k}" id="rm-graph"></div>
@@ -4465,7 +4533,21 @@ function renderRoadmap(){
     :`<div class="rm-empty">¿Qué resultado concreto te indicaría que avanzaste? Tocá ＋ Primer hito.</div>`}`;
   }
   const archHTML=arch.length?`<div class="rm-arch"><button type="button" id="rm-archtg" aria-expanded="${rmShowArch}">Archivados (${arch.length}) ${rmShowArch?'▴':'▾'}</button>${rmShowArch?arch.map(g=>`<button type="button" class="row" data-arch="${esc(g.id)}"><span>${esc(g.name)}</span><small>${rmAreaProg(g.id).pct}%</small></button>`).join(''):''}</div>`:'';
-  host.innerHTML=head+body+(a?supportCard(a):'')+points+archHTML;
+  const map=body+(a?supportCard(a):'')
+  const reserve=later.length?`<details class="seasonMore" id="roadLater" ${outside?'open':''}>
+    <summary>Fuera de temporada · ${later.length}</summary>
+    <p class="ns-note">Abrí el mapa o elegí qué hitos sumar a ${esc(se.name)}.</p>
+    ${later.map(g=>`<div style="display:flex;align-items:center;gap:8px">
+      <button type="button" class="hm-row" style="flex:1;min-width:0" data-later="${esc(g.id)}" aria-pressed="${outside===g}"><span class="hm-t">${esc(g.name)}</span><span class="hm-s">${g.ms.filter(rmIsDone).length}/${g.ms.length} hitos · Ver mapa</span></button>
+      <button class="ed-add" style="width:auto;min-height:44px" data-activate="${esc(g.id)}" aria-label="Activar ${esc(g.name)}">Activar</button></div>`).join('')}
+    ${outside?map:''}</details>`:''
+  const dup=se?roadDuplicates(all,activeHabits()):[]
+  const notice=dup.length?'<details class="seasonMore"><summary>Posibles duplicados · '+dup.length+'</summary><p class="ns-note">Revisá estos nombres en Gestionar antes de combinar registros.</p>'+dup.map(x=>'<p class="ns-note">'+esc(x)+'</p>').join('')+'</details>':''
+  host.innerHTML=head+(outside?'':map)+reserve+notice+points+archHTML
+  host.querySelectorAll('[data-activate]').forEach(b=>b.onclick=()=>roadActivate(areaOf(b.dataset.activate),se))
+  host.querySelectorAll('[data-later]').forEach(b=>b.onclick=()=>{rmPick(b.dataset.later);renderRoadmap();host.querySelector('#rm-editgoal')?.scrollIntoView({block:'center'})})
+  const fold=host.querySelector('#roadLater')
+  if(fold&&outside)fold.ontoggle=()=>{if(!fold.open&&fold.isConnected){rmPick('');renderRoadmap()}}
   host.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>rmOpenSheet(b.dataset.route))
   const peer=host.querySelector('#parallelRoad')
   if(peer)peer.onclick=()=>{const {finance,imports}=financePair(GSTATE);const other=a===finance?imports:finance;if(other)goRoadmap(other.id)}
@@ -4750,7 +4832,7 @@ function xpSync(){
       m.missions.forEach(x=>{exist.add('mi:'+x.id);if(PSTATE.mis[x.id])want['mi:'+x.id]={t:x.big?'big':'mi',d:PSTATE.mis[x.id],g:g.id,k:g.k};});
     });
     // Keep the original completion award when Foundations extends a finished goal.
-    const original=GSTATE.cfg.foundations?.earned?.[g.id]
+    const original=GSTATE.cfg.roadAwards?.[g.id]||GSTATE.cfg.foundations?.earned?.[g.id]
     if(Array.isArray(original)&&original.length&&PSTATE.xp['goal:'+g.id]&&original.every(id=>g.ms.some(m=>m.id===id&&rmIsDone(m))))want['goal:'+g.id]=PSTATE.xp['goal:'+g.id]
     if(g.ms.length&&g.ms.every(rmIsDone))want['goal:'+g.id]={t:'goal',d:(PSTATE.xp['goal:'+g.id]||{}).d||today(),g:g.id,k:g.k};
   });
@@ -5607,6 +5689,7 @@ function rmRenderEdHab(sheet){
   sheet.querySelector('#eh-save').onclick=()=>{
     const name=sheet.querySelector('#eh-name').value.trim();
     if(!name){sheet.querySelector('#eh-msg').textContent='Poné un nombre al hábito.';return;}
+    if(fdNorm(name)&&(isNew||fdNorm(c.name)!==fdNorm(name))&&[...HABITS,...GSTATE.cust,...hiddenHabits(),...habitBin().map(x=>x.c)].some(x=>x&&x.id!==c?.id&&fdNorm(x.name)===fdNorm(name))){sheet.querySelector('#eh-msg').textContent='Ya existe ese hábito. Revisá también los ocultos y archivados.';return}
     const o=isNew?{id:uid('h_'),roots:[]}:c;
     const q=s=>sheet.querySelector(s),f=q('#eh-f').value
     const days=q('#customRest').checked?[...sheet.querySelectorAll('.days input:checked')].map(x=>+x.value):null
@@ -7175,7 +7258,7 @@ function fdPreview(){
   const chosen=match?(match.archived?'skip':match.id):'new'
   const options=goals.filter(g=>!g.archived).map(g=>'<option value="'+esc(g.id)+'" '+(g.id===chosen?'selected':'')+'>'+esc(g.name)+'</option>').join('')
   const list=steps.map(([title,re],i)=>{
-   const found=all.find(({m})=>fdNorm(m.title)===fdNorm(title))||all.find(({m})=>re.test(fdNorm(m.title)))
+   const found=all.find(({m,g})=>g===match&&fdNorm(m.title)===fdNorm(title))||all.find(({m})=>fdNorm(m.title)===fdNorm(title))||all.find(({m,g})=>g===match&&re.test(fdNorm(m.title)))
    const include=found&&!found.g.archived&&!found.m.locked&&!seasonIds(se).has(found.m.id)&&!plan.ids.includes(found.m.id)&&match?.id===found.g.id
    return {title,found,html:include?check(code+'m'+i,'Sumar hito existente · '+found.m.title):found?'<p class="ns-note">↳ '+esc(title)+' · Ya existe en '+esc(found.g.name)+' · '+esc(found.m.title)+'</p>':check(code+'m'+i,title)}
   })
@@ -7203,6 +7286,8 @@ function fdPreview(){
     g={id:'g'+crypto.randomUUID(),name,k,goal:ctx||name,ctx:'',cat:code[0]==='R'?'intl':code[0]==='C'?'pers':['S01','S04','S05','S09'].includes(code)?'acad':'econ',prio:p>=15?1:p||code==='S10'?2:3,due:'',archived:false,ms:[]}
     draft.goals.push(g);added++
    }else reused++
+   const other=Object.keys(byCode).find(k=>byCode[k]===g.id)
+   if(other)throw Error(other+' y '+code+' apuntan al mismo objetivo. Elegí otro destino u omití uno.')
    byCode[code]=g.id
    if(!p)continue
    const parents=[]
@@ -7215,6 +7300,8 @@ function fdPreview(){
      return
     }
     if(!q('#'+code+'m'+i).checked)return
+    const same=g.ms.find(m=>fdNorm(m.title)===fdNorm(title)||schema[i][1].test(fdNorm(m.title)))
+    if(same){parents[i]=same.id;return}
     const prev=parents[schema[i][2]],id='m'+crypto.randomUUID()
     g.ms.push({id,area:g.id,title,label:title.slice(0,23),desc:'',min:30,pri:p>=15?2:3,w:1,due:'',req:prev?[prev]:[],count:0,unit:null,linked:'',locked:false,missions:[]})
     if(g.due==='2027-01-25'&&plan.ids.some(mid=>g.ms.some(m=>m.id===mid)))g.due=fdEnd
@@ -7885,6 +7972,7 @@ function rmRenderEdGoal(sheet){
   sheet.querySelector('#ed-save').onclick=()=>{
     const name=sheet.querySelector('#ed-name').value.trim();
     if(!name){sheet.querySelector('#ed-msg').textContent='Poné un nombre al objetivo.';return;}
+    if(fdNorm(name)&&(isNew||fdNorm(g.name)!==fdNorm(name))&&GSTATE.goals.some(x=>x!==g&&fdNorm(x.name)===fdNorm(name))){sheet.querySelector('#ed-msg').textContent='Ya existe ese objetivo. Revisá también los archivados.';return}
     const o=isNew?{id:uid('g'),ms:[],archived:false}:g;
     o.name=name;o.k=k;o.goal=sheet.querySelector('#ed-goal').value.trim();o.ctx=sheet.querySelector('#ed-ctx').value.trim();
     o.cat=sheet.querySelector('#ed-cat').value;o.prio=+sheet.querySelector('#ed-prio').value;o.due=sheet.querySelector('#ed-due').value||'';
@@ -7964,6 +8052,7 @@ function rmRenderEdMs(sheet){
     if(!title){q('#ed-msg').textContent='Poné un título al hito.';return;}
     let cnt=0;
     if(type==='count'){cnt=Math.round(+q('#ms-count').value);if(!(cnt>=1&&cnt<=99)){q('#ed-msg').textContent='La cantidad tiene que estar entre 1 y 99.';return;}}
+    if(fdNorm(title)&&(!t||fdNorm(t.title)!==fdNorm(title))&&g.ms.some(x=>x!==t&&fdNorm(x.title)===fdNorm(title))){q('#ed-msg').textContent='Este objetivo ya tiene un hito con ese título.';return}
     const o=isNew?{id:uid('m'),pri:2,min:0,linked:''}:t;
     o.title=title;o.label=q('#ms-label').value.trim()||title.slice(0,18);o.desc=q('#ms-desc').value.trim();
     o.pri=+q('#ms-pri').value;o.w=+q('#ms-w').value;o.due=q('#ms-due').value||'';
@@ -7971,7 +8060,13 @@ function rmRenderEdMs(sheet){
     o.locked=type==='simple'&&q('#ms-locked').checked;
     o.req=[...sheet.querySelectorAll('.ms-req:checked')].map(c=>c.value).concat(cross);
     o.missions=[...sheet.querySelectorAll('.ed-m')].map(i=>({id:i.dataset.id||uid('mi'),t:i.value.trim(),big:i.dataset.big==='1'})).filter(x=>x.t);
-    if(isNew)g.ms.push(o);
+    if(isNew&&rmSheet.addToSeason){
+      const se=roadSeason()
+      if(!se||se.id!==rmSheet.addToSeason||o.locked){q('#ed-msg').textContent='Elegí un hito pendiente para la temporada vigente.';return}
+      g.ms.push(o)
+      try{if(!roadAdd(se,g,[o.id]))throw Error()}catch{g.ms.pop();q('#ed-msg').textContent='No se pudo guardar el hito.';return}
+      rmPick(g.id)
+    }else if(isNew)g.ms.push(o);
     saveGoals();reindex();
     if(manager){
       if(isNew){manager.steps.search='';manager.scroll=0}
@@ -8276,6 +8371,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10849" data-build="10849" data-channel="lambda"></script>
+<script src="./update.js?v=10850" data-build="10850" data-channel="lambda"></script>
 </body>
 </html>
