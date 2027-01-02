@@ -994,10 +994,10 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 4.1.4 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 4.1.5 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
- <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. Los pasos se agrupan por fecha de inicio. Si falla la conexión, reintentamos los envíos durante un máximo de 48 horas. Al desactivar se descartan los pendientes. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
+ <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de carga, apertura visible, visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. Los pasos se agrupan por fecha de inicio. Si falla la conexión, reintentamos los envíos durante un máximo de 48 horas. Al desactivar se descartan los pendientes. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
  <button class="ed-add" id="usageToggle">${measurement.enabled()?'Desactivar':'Activar'} estadísticas de uso</button>
  <p>Tu progreso queda en este navegador y no se sincroniza con el otro enlace. Para cambiar de enlace usá una copia cifrada.</p><p><b>Vos decidís.</b> Solo se cifran los archivos .tg2. Si copiás o compartís un resumen, revisá su contenido y el destino. La app no envía opiniones automáticamente.</p>
  <button class="ns-btn" id="copies">Copias cifradas</button><button class="ed-add" id="opinions">Opinar sobre la beta</button>
@@ -1032,7 +1032,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 4.1.4 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 4.1.5 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -1245,6 +1245,25 @@ function warning(){
 function readProfiles(){return JSON.parse(nativeStore.getItem(listKey)||'{"base":"Mi perfil"}')}
 const pid=[session.getItem(profileKey),nativeStore.getItem(profileKey)].find(k=>k&&Object.hasOwn(readProfiles(),k))||Object.keys(readProfiles())[0]
 const prefix=profileKey+pid+':'
+// Per-document state, never persisted. No request until the active profile opts in.
+const startupCount=(()=>{
+ let loaded=false,visible=false,ready=false,cohort
+ function count(event){
+   try{
+    fetch('https://the-game-identidades.awaredough32.chatgpt.site/usage',{redirect:'error',method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({event,cohort}),keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{})
+   }catch{}
+ }
+ function sync(isReady=false){
+   if(isReady)ready=true
+   try{
+    if(memoryOnly||location.hash==='#verificar-analitica'||JSON.parse(nativeStore.getItem(prefix+'usageV2')||'{}')?.allow!==true)return
+    if(!loaded){loaded=true;cohort=new Date().toISOString().slice(0,10);count('loads415')}
+    if(ready&&!visible&&!document.hidden){visible=true;count('ready415')}
+   }catch{}
+ }
+ sync()
+ return sync
+})()
 let db={getItem:k=>nativeStore.getItem(prefix+k),removeItem:k=>nativeStore.removeItem(prefix+k),setItem(k,v){
  try{nativeStore.setItem(prefix+k,v)}catch(e){warning();throw e}
 }}
@@ -1255,7 +1274,7 @@ function betaPanel(title,html){
  rmSheet={beta:true}
  const el=document.getElementById('node-sheet')
  el.className='dash-sheet'
- el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.4</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
+ el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.5</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
  el.querySelector('#ns-title').textContent=title
  el.querySelector('#ns-close').onclick=rmHide
  el.scrollTop=0;rmShow()
@@ -4865,7 +4884,7 @@ function runTour(first=false,backToStart=null,gradual=false){
    <div class="tourOptions">${tourRoutes.map((r,i)=>`<button data-problem="${i}">${r.problem}</button>`).join('')}</div>
    <p class="ns-note">${gradual?'Dos preguntas para elegir por dónde empezar. Después vas a practicar sin afectar tus puntos.':'Tu respuesta orienta la práctica. Si tocás Saltar, '+(first?'pasás a elegir tu identidad':'volvés a tu perfil')+'.'}</p>
    <button type="button" class="ed-add" id="focusShortcut" ${gradual?'hidden style="display:none"':''}>Solo quiero concentrarme</button>
-   ${ask?`<div id="surveyChoice" class="usageAsk"><b>¿Compartís estadísticas opcionales?</b><p>Enviamos a Identity en ChatGPT Sites solo el día y etapas de uso, tiempo por tramos, regreso, guía y reto. Sin respuestas, nombres, metas ni identificadores personales. Podés cambiarlo en Tus datos.</p><div><button id="surveyNo">No, gracias</button><button id="surveyYes">Aceptar</button></div></div>`:''}
+   ${ask?`<div id="surveyChoice" class="usageAsk"><b>¿Compartís estadísticas opcionales?</b><p>Enviamos a Identity en ChatGPT Sites solo el día, cargas, aperturas visibles y etapas de uso, tiempo por tramos, regreso, guía y reto. Sin respuestas, nombres, metas ni identificadores personales. Podés cambiarlo en Tus datos.</p><div><button id="surveyNo">No, gracias</button><button id="surveyYes">Aceptar</button></div></div>`:''}
    <details class="methodSources"><summary>¿Cómo funciona Identity?</summary>${document.querySelector('#rules-panel .gamePromise').outerHTML}</details>
    ${first?'<button type="button" class="ed-add install-link" data-go="install" aria-haspopup="dialog">Cómo instalar la app</button><button class="ed-add" id="tourRecover">Abrir perfil o restaurar una copia</button><small class="ns-note">Beta para adultos · Tu plan queda en este navegador.</small>':''}`,backToStart)
   if(ask){
@@ -7070,6 +7089,7 @@ const measurement=(()=>{
  function active(){
    const data=read(),now=day()
    if(document.hidden||data.allow!==true)return
+   if(typeof startupCount==='function')startupCount()
    if(!opened){opened=true;send('opens',now)}
    if(data.last===now)return
    const debut=!data.first
@@ -7179,6 +7199,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:53,version:'4.1.5',date:'2 ene 2027',title:'Inicio de la app',items:['Si compartís estadísticas, distinguimos cuándo carga la app y cuándo se ve la interfaz. Solo sumamos totales por día y plataforma. Podés cambiar tu elección en Tus datos.']},
  {id:52,version:'4.1.4',date:'2 ene 2027',title:'Estadísticas opcionales',items:['Podés ayudarnos a detectar dónde se traba la guía. Tu elección se respeta y podés cambiarla en Tus datos. No compartimos tus respuestas, hábitos ni objetivos.']},
  {id:51,version:'4.1.3',date:'2 ene 2027',title:'Cuando completás un contador',items:['El hábito pasa a la siguiente etapa o sale de tu lista diaria. Podés crear otro contador al terminar o desde Gestionar → Hábitos → Completados.']},
  {id:50,version:'4.1.2',date:'2 ene 2027',title:'Un hábito, un contador',items:['Vincular un hábito a un objetivo crea un contador editable en el Road map. Cada día cuenta una vez desde cualquiera de las dos vistas. Los hábitos sin objetivo siguen independientes.']},
@@ -7411,7 +7432,7 @@ if(!GSTATE.onboarded){
 }
 paintJourney()
 initReturningIntro()
-Promise.resolve(window.identitySplashDone).then(()=>{initProductNews();initReturnInvite(priorVisit);measurement.init()})
+Promise.resolve(window.identitySplashDone).then(()=>{initProductNews();initReturnInvite(priorVisit);measurement.init();startupCount(true)})
 let _rw=window.innerWidth;
 window.addEventListener('resize',()=>{
   if(document.body.classList.contains('practicing'))return
