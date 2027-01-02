@@ -989,7 +989,7 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 4.1.1 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 4.1.2 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
  <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
@@ -1027,7 +1027,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 4.1.1 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 4.1.2 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -1250,7 +1250,7 @@ function betaPanel(title,html){
  rmSheet={beta:true}
  const el=document.getElementById('node-sheet')
  el.className='dash-sheet'
- el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.1</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
+ el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.2</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
  el.querySelector('#ns-title').textContent=title
  el.querySelector('#ns-close').onclick=rmHide
  el.scrollTop=0;rmShow()
@@ -1427,7 +1427,7 @@ function habitGoalForm(se){
   <section id="eh-new-goal" hidden aria-label="Nuevo objetivo asociado">
     <label class="ed-f"><span>Nombre del objetivo</span><input id="eh-goal-name" maxlength="60" autocomplete="off" placeholder="Ej. Correr 5 km" aria-describedby="eh-goal-help eh-goal-error"></label>
     <div id="eh-goal-error" role="alert"></div>
-    <p class="ns-note" id="eh-goal-help">El objetivo y el hábito compartirán la identidad que elijas arriba. Podés agregar hitos después en Road map.</p>
+    <p class="ns-note" id="eh-goal-help">El hábito tendrá un contador en el Road map. La meta inicial es su frecuencia semanal y se puede editar.</p>
     ${goalDetails({goal:'',ctx:'',prio:2,due:''},se,true)}
   </section>`
 }
@@ -1464,7 +1464,7 @@ function wireHabitGoal(sheet,identity){
 function editFields(c,isNew,se,withinGoal=false){
  const m=isNew?{goal:rmSheet.goalId||"",kind:withinGoal?'linked':'maint'}:GSTATE.hab[c.id]||{},rule=m.rules?.at(-1)
  return `${!isNew?`<label class="ed-f"><span>Aplicar nueva frecuencia y descansos</span><select id="when"><option value="next">Desde el próximo lunes · ${fmtShort(addDays(weekMonday(today()),7))}</option><option value="today">Desde hoy</option></select></label>`:''}
- ${withinGoal?'':` <label class="ed-f"><span>Objetivo asociado</span><select id="assoc"><option value="">Sin objetivo</option>${GSTATE.goals.filter(x=>!x.archived||x.id===m.goal).map(x=>`<option value="${esc(x.id)}" ${x.id===m.goal?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+ ${withinGoal?'':` <label class="ed-f"><span>Objetivo asociado · con contador</span><select id="assoc"><option value="">Sin objetivo</option>${GSTATE.goals.filter(x=>!x.archived||x.id===m.goal).map(x=>`<option value="${esc(x.id)}" ${x.id===m.goal?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
  ${isNew?habitGoalForm(se):''}
 `}
  <details class="hm-card"><summary>Medición y descanso</summary>
@@ -1497,6 +1497,7 @@ function wireEdit(sheet,c,isNew){
  q('#recordDay').onclick=()=>logDay(c.id)
  q('#duplicate').onclick=()=>{
  const o={...c,id:uid('h_'),name:(c.name.slice(0,30)+' · copia'),roots:[]}
+ delete o.parkedCounters;delete o.boundGoal;delete o.guideCounter
  GSTATE.cust.push(o);const {arch,rules,...m}=habMeta(c.id);GSTATE.hab[o.id]={...m}
  regHabit(o);saveGoals();saveData(D);render();rmRefresh();rmOpenEdHab(o.id)
  }
@@ -3050,8 +3051,13 @@ function rmToggleDone(id){
 }
 function rmCountAdd(id,delta){
   const t=PTASK[id],hid=habOfMs(t),a=PSTATE.count[id]||(PSTATE.count[id]=[]);
-  if(delta>0&&a.includes(today())&&GSTATE.cust.some(c=>c.guideCounter===id)){
+  if(delta>0&&t.req&&rmStatus(t)==='lock'){showToast(t.title,0,'Completá los requisitos primero');return false}
+  if(!hid){showToast(t.title,0,'Reactivá el hábito para registrar');return false}
+  if(delta>0&&habChain(hid).some(m=>PSTATE.count[m.id]?.includes(today()))){
     showToast(t.title,0,'Hoy ya cuenta para este hábito');return false
+  }
+  if(delta<0&&a.length&&a[a.length-1]!==today()){
+    showToast(t.title,0,'Editá ese día en el historial del hábito');return false
   }
   if(delta>0&&hid&&isLocked(hid)&&!D[hid].hist.includes(today())){showToast(HABITS.find(x=>x.id===hid).name,0,'🔒 Bloqueado: saldá una penalidad para seguir');return false;}
   if(delta>0&&a.length<t.count)a.push(today());else if(delta<0&&a.length)a.pop();
@@ -3207,7 +3213,7 @@ function supportCard(g){
  }).join('')||'<p class="ns-note">¿Qué práctica te acercaría al próximo hito? Podés elegirla ahora o más adelante.</p>'}
  <div class="rm-actions"><button id="supportNew">＋ Hábito</button>${free.length?'<button id="supportLink">Vincular existente</button>':''}</div>
  ${g.ms.length&&readJourney().map?'<button type="button" id="repeatRoute" class="ed-add">Repasar hitos y contadores</button>':''}
- <div id="linkList" hidden><p class="ns-note">Elegí un hábito sin objetivo. Conservás su historial.</p>${free.map(h=>`<button class="hm-row" data-attach="${esc(h.id)}">${esc(habitTitle(h))}</button>`).join('')}</div></section>`
+ <div id="linkList" hidden><p class="ns-note">Al vincularlo se crea un contador desde hoy. La meta inicial es su frecuencia semanal. Podés editarla en el hito.</p>${free.map(h=>`<button class="hm-row" data-attach="${esc(h.id)}">${esc(habitTitle(h))}</button>`).join('')}</div></section>`
 }
 function wireSupport(host,g){
  const replay=host.querySelector('#repeatRoute')
@@ -3224,7 +3230,7 @@ function wireSupport(host,g){
   if(m.goal)return
   m.goal=g.id
   try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE))}catch{m.goal='';return}
-  saveGoals();renderRoadmap()
+  syncCustomHabits();saveGoals();renderRoadmap()
  })
 }
 function renderRoadmap(){
@@ -3460,9 +3466,9 @@ function rmRenderSheet(){
     }else if(t.count){
       const n=rmCount(t),arr=PSTATE.count[t.id]||[],last=arr[arr.length-1];
       const u=t.unit||['vez','veces'],un=n===1?u[0]:u[1];
-      body=`<div class="ns-count"><button class="ns-minus" id="ns-minus" aria-label="Restar uno" ${n?'':'disabled'}>−</button>
+      body=`<div class="ns-count"><button class="ns-minus" id="ns-minus" aria-label="Desmarcar hoy" ${last===today()?'':'disabled'}>−</button>
         <div><b>${n}/${t.count}</b><small>${esc(un)} hechas${last?' · última: '+fmtShort(last):''}</small></div></div>
-        <button class="ns-btn" id="ns-plus" ${n>=t.count?'disabled':''}>${n>=t.count?'Completado':'Sumar 1 '+esc(u[0])+' hecha'}</button>`;
+        <button class="ns-btn" id="ns-plus" ${n>=t.count||arr.includes(today())?'disabled':''}>${n>=t.count?'Completado':arr.includes(today())?'Registrado hoy':'Sumar 1 '+esc(u[0])+' hecha'}</button>`;
     }else{
       body=done
         ?`<button class="ns-btn ghost" id="ns-toggle">Desmarcar</button>`
@@ -3582,7 +3588,7 @@ function activeKeys(){
 function identityFor(k){const keys=activeKeys();return keys.includes(k)?k:keys[0]}
 function habitXP(h,ref){return hptsAt(h,ref)*dMult()}
 function independentReps(){
- const linked=new Set()
+ const linked=new Set(Array.isArray(PSTATE.habitCounters)?PSTATE.habitCounters:[])
  for(const id of Object.keys(HAB_CHAIN)){
   for(const root of habRootsAny(id)){
    linked.add(root.id)
@@ -3926,8 +3932,8 @@ function manageHabit(action,ids){
  if(!valid.length)return
  const names=valid.map(id=>(GSTATE.cust.find(c=>c.id===id)||bin.find(x=>x.c.id===id).c).name)
  const subject=valid.length===1?'«'+names[0]+'»':valid.length+' hábitos'
- if(action==='delete'&&!confirm('¿Mover '+subject+' a la papelera?\nDejará de sumar XP. Podés restaurarlo con su historial. Los objetivos, rutinas e hitos se conservan.'))return
- if(action==='purge'&&!confirm('¿Borrar definitivamente '+subject+' y su historial de este perfil? No se puede deshacer. Los hitos y sus registros se conservan.'))return
+ if(action==='delete'&&!confirm('¿Mover '+subject+' a la papelera?\nDejará de sumar XP. Podés restaurarlo con su historial. Su contador se aparta hasta que recuperes el hábito. Los demás hitos se conservan.'))return
+ if(action==='purge'&&!confirm('¿Borrar definitivamente '+subject+' y su historial de este perfil? No se puede deshacer. También se elimina su contador apartado.'))return
  const before=JSON.stringify(GSTATE)
  const dataBefore=action==='purge'?JSON.stringify(D):null
  for(const id of valid){
@@ -4276,7 +4282,7 @@ function goalHabitForm(){
   return `<button class="ed-add" id="ed-add-habit" type="button" aria-controls="ed-new-habit" aria-expanded="false">＋ Crear un hábito</button>
   <section id="ed-new-habit" aria-label="Nuevo hábito asociado" hidden>
     <label class="ed-f"><span>Nombre del hábito</span><input id="eh-name" maxlength="40" placeholder="Ej. Trotar 15 minutos" aria-describedby="ed-habit-help eh-msg"></label>
-    <p class="ns-note" id="ed-habit-help">El hábito quedará vinculado a este objetivo y sumará XP de disciplina a la misma identidad.</p>
+    <p class="ns-note" id="ed-habit-help">Se crea un contador en este objetivo. La meta inicial es la frecuencia semanal y podés editarla en el hito.</p>
     ${iconPickerHTML()}
     ${habitDetails({f:'Diario'},true,null,true)}
     <div class="ed-msg" id="eh-msg" role="alert"></div>
@@ -6193,8 +6199,9 @@ function msQual(m){
 }
 function isSun(ds){return GSTATE.cfg.rest.on&&ds>=GSTATE.cfg.rest.from&&new Date(ds+'T12:00:00').getDay()===0;}
 function chainOf(m){
+  if(m.singleHabit)return [m];
   const g=areaOf(m.area),seen=new Set([m.id]),q=[m];
-  while(q.length){const c=q.pop();g.ms.forEach(x=>{if(x.count&&!seen.has(x.id)&&(c.req.includes(x.id)||x.req.includes(c.id))){seen.add(x.id);q.push(x);}});}
+  while(q.length){const c=q.pop();g.ms.forEach(x=>{if(x.count&&!x.singleHabit&&!seen.has(x.id)&&(c.req.includes(x.id)||x.req.includes(c.id))){seen.add(x.id);q.push(x);}});}
   return g.ms.filter(x=>seen.has(x.id));
 }
 function chainDates(m){const s=new Set();chainOf(m).forEach(x=>(PSTATE.count[x.id]||[]).forEach(d=>s.add(d)));return s;}
@@ -6219,8 +6226,8 @@ function habChain(hid){
   return out.length?out:null;
 }
 function streakFor(m){const hid=habOfMs(m);if(hid){const h=HABITS.find(x=>x.id===hid);return calcStreak(D[hid].hist,h.f);}return streakOf(chainDates(m));}
-function habOfMs(m){for(const hid in HAB_CHAIN){const ch=habChain(hid);if(ch&&ch.some(x=>x.id===m.id))return hid;}return null;}
-function linkedCounterIds(){const o=new Set();for(const hid in HAB_CHAIN){const ch=habChain(hid);if(ch)ch.forEach(x=>o.add(x.id));}return o;}
+function habOfMs(m){if(m?.linked&&PTASK[m.linked]?.count)m=PTASK[m.linked];for(const hid in HAB_CHAIN){const ch=habChain(hid);if(ch&&ch.some(x=>x.id===m.id))return hid;}return null;}
+function linkedCounterIds(){const o=new Set(Array.isArray(PSTATE.habitCounters)?PSTATE.habitCounters:[]);for(const hid in HAB_CHAIN){const ch=habChain(hid);if(ch)ch.forEach(x=>o.add(x.id));}return o;}
 function chainActiveMs(ch){return ch.find(x=>!rmIsDone(x)&&rmStatus(x)!=='lock')||null;}
 function habMark(hid){
   const d=D[hid],h=HABITS.find(x=>x.id===hid),td=today();if(!d||d.hist.includes(td))return;
@@ -6239,7 +6246,7 @@ function habSyncToChain(hid,on,td=today()){
     habRoots(hid).forEach(r=>{
       const rc=chainOf(r);
       if(rc.some(x=>(PSTATE.count[x.id]||[]).includes(td)))return;
-      const c=chainActiveMs(rc);if(c)(PSTATE.count[c.id]||(PSTATE.count[c.id]=[])).push(td);
+      const c=chainActiveMs(rc);if(c){(PSTATE.count[c.id]??=[]).push(td);PSTATE.count[c.id].sort()}
     });
   }else ch.forEach(x=>{if(PSTATE.count[x.id])PSTATE.count[x.id]=PSTATE.count[x.id].filter(d=>d!==td);});
   savePlan();
@@ -6256,30 +6263,110 @@ function regHabit(c){
   D[c.id].qualityLog=D[c.id].qualityLog||{};D[c.id].blunderLog=D[c.id].blunderLog||{};
   PENALTIES[c.id]=l=>c.pen?`${c.pen}${l>1?' (×'+l+')':''}`:`${l} ${l>1?'sesiones extra':'sesión extra'} de ${c.name}`;
 }
+// Each explicit counter has its own habit. Older multi-stage chains stay together.
+function reconcileCounters(td){
+  let changed=false,plan=false
+  const owners=new Set()
+  const members=r=>chainOf(r).map(m=>m.id)
+  const goalOf=id=>GSTATE.goals.find(g=>g.id===id)
+  const participants=[...GSTATE.cust,...habitBin().map(x=>x.c)]
+  for(const c of participants){
+    const meta=habMeta(c.id)
+    if(!Array.isArray(c.parkedCounters)&&c.parkedCounters)delete c.parkedCounters
+    let roots=c.roots.map(id=>PTASK[id]).filter(m=>m?.count)
+    if(roots.length!==c.roots.length){
+      if(!roots.length){meta.goal='';delete c.guideCounter}
+      c.roots=roots.map(m=>m.id);changed=true
+    }
+    if(roots.length&&!meta.goal&&!c.boundGoal){meta.goal=roots[0].area;changed=true}
+    // A detached counter is kept with the habit, including its editable target.
+    // Its dated repetitions stay under their original plan key.
+    const archived=isArch(c.id)
+    if(roots.length&&(archived||c.boundGoal!==undefined&&meta.goal!==c.boundGoal)){
+      const ids=new Set(roots.flatMap(members))
+      for(const g of GSTATE.goals){
+        const items=g.ms.filter(m=>ids.has(m.id))
+        if(!items.length)continue
+        const deps=GSTATE.goals.flatMap(a=>a.ms).filter(m=>!ids.has(m.id)&&m.req.some(id=>ids.has(id))).map(m=>[m.id,m.req.filter(id=>ids.has(id))])
+        ;(c.parkedCounters??=[]).push({goal:g.id,items,deps,roots:c.roots.filter(id=>items.some(m=>m.id===id))})
+        g.ms=g.ms.filter(m=>!ids.has(m.id))
+      }
+      roots=[];c.roots=[];delete c.guideCounter;delete c.boundGoal
+      reindex();changed=true
+    }
+    if(archived)continue
+    if(roots.length){
+      if(!roots.some(m=>m.area===meta.goal)){meta.goal=roots[0].area;changed=true}
+      if(c.boundGoal!==meta.goal){c.boundGoal=meta.goal;changed=true}
+      for(const r of roots){
+        for(const id of members(r))owners.add(id)
+        if(r.autoName&&r.title===r.autoName&&r.title!==c.name){
+          r.title=r.autoName=c.name;r.label=c.name.slice(0,18);changed=true
+        }
+      }
+    }
+  }
+  for(const c of GSTATE.cust){
+    const meta=habMeta(c.id)
+    const g=goalOf(meta.goal)
+    if(!g||g.archived||isArch(c.id)||c.roots.length)continue
+    const idx=c.parkedCounters?.findIndex(p=>p?.goal===g.id&&Array.isArray(p.items)&&Array.isArray(p.roots)&&Array.isArray(p.deps))
+    if(idx>=0){
+      const [p]=c.parkedCounters.splice(idx,1)
+      g.ms.push(...p.items);c.roots=p.roots
+      reindex()
+      for(const [id,refs] of p.deps){
+        const child=PTASK[id]
+        if(child)for(const ref of refs)if(PTASK[ref]&&!child.req.includes(ref)&&!dependsOn(PTASK[ref],child))child.req.push(ref)
+      }
+    }else{
+      const matches=g.ms.filter(m=>m.count&&!m.locked&&!m.linked&&!owners.has(m.id)&&m.title.trim().toLowerCase()===c.name.trim().toLowerCase())
+      let r=matches.length===1?matches[0]:null
+      if(!r){
+        const id=uid('m')
+        r={id,area:g.id,title:c.name,autoName:c.name,label:c.name.slice(0,18),w:1,pri:2,desc:'',due:'',min:0,linked:'',locked:false,req:[],missions:[],unit:['vez','veces'],count:FREQ_NUM[rulesAt(c.id,td)?.f||c.f]||7,singleHabit:true}
+        g.ms.push(r);PTASK[id]=r
+      }
+      c.roots=[r.id]
+    }
+    c.boundGoal=g.id
+    for(const id of c.roots){
+      const r=PTASK[id],chain=chainOf(r)
+      chain.forEach(x=>owners.add(x.id))
+      if(D[c.id]?.hist.includes(td)&&!chain.some(x=>PSTATE.count[x.id]?.includes(td))){
+        const target=chainActiveMs(chain)
+        if(target){(PSTATE.count[target.id]??=[]).push(td);plan=true}
+      }
+    }
+    changed=true
+  }
+  if(plan)savePlan()
+  return changed
+}
+
 function syncCustomHabits(){
   if(syncCustomHabits.busy)return;syncCustomHabits.busy=true;
   try{
     let ch=false;const td=today();
     const reg=regHabit;
-    for(const c of GSTATE.cust){
-      if(c.guideCounter&&!PTASK[c.guideCounter]?.count){
-        c.roots=c.roots.filter(id=>id!==c.guideCounter)
-        delete c.guideCounter
-        ch=true
-      }
-      reg(c)
-    }
+    ch=reconcileCounters(td)
+    for(const hid of Object.keys(HAB_CHAIN))if(!GSTATE.cust.some(c=>c.id===hid))delete HAB_CHAIN[hid]
+    GSTATE.cust.forEach(reg);
     const covered=new Set();
     for(const c of [...habitBin().map(x=>x.c),...hiddenHabits()]){
       for(const r of c.roots||[])if(PTASK[r])chainOf(PTASK[r]).forEach(x=>covered.add(x.id))
     }
     Object.keys(HAB_CHAIN).forEach(hid=>(HAB_CHAIN[hid]||[]).forEach(r=>{const m=PTASK[r];if(m)chainOf(m).forEach(x=>covered.add(x.id));}));
     activeGoals().forEach(g=>g.ms.forEach(m=>{
-      if(!m.count||m.locked||m.linked||covered.has(m.id))return;
+      if(!m.count||(m.linked&&PTASK[m.linked]?.count)||covered.has(m.id))return;
       const chn=chainOf(m);chn.forEach(x=>covered.add(x.id));
       const root=chn.find(x=>!x.req.some(r=>chn.some(y=>y.id===r)))||chn[0];
       if(suppressed('cx_'+root.id))return;
-      const c={id:'cx_'+root.id,name:root.label.replace(/\s+(I|II|III)$/,'')||root.title,k:g.k,f:root.count>=20?'Diario':'4x/sem',roots:[root.id]};
+      const previous=GSTATE.cust.find(h=>h.id==='cx_'+root.id)
+      if(previous&&!previous.roots.length&&!habMeta(previous.id).goal&&!isArch(previous.id)){
+        previous.roots=[root.id];previous.boundGoal=g.id;habMeta(previous.id).goal=g.id;reg(previous);ch=true;return
+      }
+      const c={id:previous?uid('h_'):'cx_'+root.id,boundGoal:g.id,name:(root.title||root.label).replace(/\s+(I|II|III)$/,'')||root.title,k:g.k,f:root.count>=20?'Diario':'4x/sem',roots:[root.id]};
       GSTATE.cust.push(c);reg(c);
       const hm=habMeta(c.id);hm.kind='linked';hm.goal=g.id;
       const d=D[c.id],ds=new Set();chn.forEach(x=>(PSTATE.count[x.id]||[]).forEach(e=>ds.add(e)));
@@ -6287,7 +6374,12 @@ function syncCustomHabits(){
       d.prevStreak=calcStreak(d.hist,c.f);d.best=Math.max(d.best||0,d.prevStreak);ch=true;
     }));
     GSTATE.cust.forEach(c=>{if(c.roots.length&&c.roots.every(r=>!PTASK[r])){const hm=habMeta(c.id);if(!hm.arch){hm.arch={on:td,to:'El contador ya no existe'};ch=true;}}});
-    if(ch){saveData(D);try{db.setItem(GOALS_KEY,JSON.stringify(GSTATE));}catch(e){}}
+    const paired=new Set(Array.isArray(PSTATE.habitCounters)?PSTATE.habitCounters:[])
+    for(const c of GSTATE.cust)for(const r of habRoots(c.id))for(const m of chainOf(r))paired.add(m.id)
+    if(paired.size!==(PSTATE.habitCounters||[]).length){
+      PSTATE.habitCounters=[...paired];savePlan()
+    }
+    if(ch){saveData(D);saveGoals()}
   }finally{syncCustomHabits.busy=false;}
 }
 function habPlus(id,confirmed=false){
@@ -6302,7 +6394,7 @@ function habCardHTML(list,title){
   if(!list.length)return '';
   return `<div class="hm-card habcard"><div class="dash-h"><span>${title||'Hábitos'}</span><span style="text-transform:none;letter-spacing:0">+${dMult()} Discipline XP por repetición</span></div>`+list.map(m=>{
     const n=rmCount(m),st=rmStatus(m),u=m.unit||['vez','veces'],g=areaOf(m.area);
-    return `<div class="hab-row${st==='lock'?' lock':''}"><button type="button" class="hab-info" data-open="${esc(m.id)}"><span class="hab-t">${esc(cleanIcon(GSTATE.hab[habOfMs(m)]?.icon))} ${esc(m.title)}</span><small>${esc(g?g.name:'')} · ${n}/${m.count} ${esc(m.count===1?u[0]:u[1])}${st==='lock'?' · bloqueado':''}${(()=>{const k=st==='lock'?0:streakFor(m);return k>=2?' · <b class="stk">racha '+k+' d</b>':'';})()}</small><div class="rm-bar" style="--ik:var(--q-good);margin:5px 0 0"><i style="width:${Math.round(rmFrac(m)*100)}%"></i></div></button>${st==='done'?'<span class="q-badge q-good">!?</span>':`<button type="button" class="hab-plus" data-plus="${esc(m.id)}" aria-label="Sumar una repetición: ${esc(m.title)}">+1</button>`}</div>`;
+    return `<div class="hab-row${st==='lock'?' lock':''}"><button type="button" class="hab-info" data-open="${esc(m.id)}"><span class="hab-t">${esc(cleanIcon(GSTATE.hab[habOfMs(m)]?.icon))} ${esc(m.title)}</span><small>${esc(g?g.name:'')} · ${n}/${m.count} ${esc(m.count===1?u[0]:u[1])}${st==='lock'?' · bloqueado':''}${(()=>{const k=st==='lock'?0:streakFor(m);return k>=2?' · <b class="stk">racha '+k+' d</b>':'';})()}</small><div class="rm-bar" style="--ik:var(--q-good);margin:5px 0 0"><i style="width:${Math.round(rmFrac(m)*100)}%"></i></div></button>${st==='done'?'<span class="q-badge q-good">!?</span>':`<button type="button" class="hab-plus" ${st==="lock"||PSTATE.count[m.id]?.includes(today())?"disabled":""} data-plus="${esc(m.id)}" aria-label="Sumar una repetición: ${esc(m.title)}">${PSTATE.count[m.id]?.includes(today())?"✓":"+1"}</button>`}</div>`;
   }).join('')+`</div>`;
 }
 function wireHabCard(host){
@@ -6621,6 +6713,7 @@ function rmRenderEdMs(sheet){
     </div>
     <div class="ed-f"><span>Tipo</span><div class="ed-seg" id="ms-type"><button type="button" data-t="simple" aria-pressed="${type==='simple'}">Hito simple</button><button type="button" data-t="count" aria-pressed="${type==='count'}">Contador</button></div></div>
     <div id="ms-countbox" ${type==='count'?'':'hidden'}>
+    <p class="ns-note">Este contador también aparece en Hábitos. Cada día cuenta una sola vez, marques donde marques.</p>
       <div class="ed-row"><label class="ed-f"><span>Cantidad total</span><input id="ms-count" type="number" inputmode="numeric" min="1" max="99" value="${m.count||5}"></label>
       <label class="ed-f"><span>Unidad (singular)</span><input id="ms-u1" maxlength="20" value="${esc(u[0])}"></label>
       <label class="ed-f"><span>Plural</span><input id="ms-u2" maxlength="20" value="${esc(u[1])}"></label></div>
@@ -6666,6 +6759,7 @@ function rmRenderEdMs(sheet){
     const o=isNew?{id:uid('m'),pri:2,min:0,linked:''}:t;
     o.title=title;o.label=q('#ms-label').value.trim()||title.slice(0,18);o.desc=q('#ms-desc').value.trim();
     o.pri=+q('#ms-pri').value;o.w=+q('#ms-w').value;o.due=q('#ms-due').value||'';
+    if(cnt&&!o.count)o.singleHabit=true;
     o.count=cnt;o.unit=cnt?[(q('#ms-u1').value.trim()||'vez'),(q('#ms-u2').value.trim()||'veces')]:null;
     o.locked=type==='simple'&&q('#ms-locked').checked;
     o.req=[...sheet.querySelectorAll('.ms-req:checked')].map(c=>c.value).concat(cross);
@@ -6908,6 +7002,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:50,version:'4.1.2',date:'2 ene 2027',title:'Un hábito, un contador',items:['Vincular un hábito a un objetivo crea un contador editable en el Road map. Cada día cuenta una vez desde cualquiera de las dos vistas. Los hábitos sin objetivo siguen independientes.']},
  {id:49,version:"4.1.1",date:"1 ene 2027",title:"Identity en tu pantalla de inicio",items:["Tocá Instalar Identity para tener tu reto a mano. También podés seguir desde el navegador."]},
  {id:48,version:'4.1.0',date:'1 ene 2027',title:'Tu temporada, en un solo lugar',items:['En Inicio → Temporada → Próximas acciones podés ver tus hitos y registrar hábitos, incluso sin objetivo.','Desplegá tu identidad para ver cómo evoluciona. El calendario del reto de 30 días se abre con un toque.','En Revisión vas a encontrar primero el avance de tu plan. Para repasar la guía, tocá ¿Perdido?']},
  {id:47,version:'4.0.5',date:'30 dic 2026',title:'Tus primeros hitos en Nuevo objetivo',items:['Tocá «Agregar un hito» para sumar los primeros pasos sin salir del formulario. Podés elegir prioridad, fecha y si se desbloquean en orden.']},
