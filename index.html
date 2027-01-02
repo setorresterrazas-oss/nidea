@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.48 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.49 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1870,7 +1870,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.48</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.49</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1910,7 +1910,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.48</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.49</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -2182,7 +2182,7 @@ function drawFocus(){
  const td=today(),list=focusList(td),done=list.filter(h=>D[h.id].hist.includes(td)),remaining=list.filter(h=>!D[h.id].hist.includes(td))
  const ranked=nextActions(Infinity)
  const current=ranked.find(x=>x.m.id===focusPreferred)||ranked[0]
- const alternatives=ranked.filter(x=>x!==current)
+ const alternatives=ranked.filter(x=>x!==current),fdFocus=GSTATE.cfg.foundations&&fdSeason()===seasonNow()&&td<=fdEnd
  const mission=current?.m.missions?.find(x=>!PSTATE.mis[x.id])
  const host=document.getElementById('todayOnly')
  const row=(h,checked)=>{
@@ -2210,6 +2210,7 @@ function drawFocus(){
  ${mission?`<p>Primer paso pendiente · ${esc(mission.t)}</p>`:''}
  <small>${esc(current.label)}${current.m.min?' · ~'+current.m.min+' min':''}</small>
  <button class="a2Start" data-task="${esc(current.m.id)}">Empezar →</button></section>`:'<p class="ns-note">Sin hitos disponibles. Podés revisar tus hábitos o tu rutina.</p>'}
+ ${fdFocus?focusRanks(alternatives.splice(0,2)):""}
  ${alternatives.length?`<details class="a2Choices" ${host.querySelector('.a2Choices')?.open?'open':''}><summary>Elegir otra acción · ${alternatives.length}</summary>${focusRanks(alternatives)}</details>`:''}
  ${GG.conn&&GG.cal?`<h2>Compromisos de Google</h2>${commitments.map(rowMarkup).join('')||'<p class="ns-note">Sin compromisos visibles ahora.</p>'}<button class="ed-add agendaStamp" id="focusGoogle">${esc(dayStamp())} · Google ›</button>`:''}
  ${history?`<details id="finishedMap" ${wasOpen?'open':''}><summary>Avances de hoy · ${completed.length}</summary>${history}</details>`:''}`:`
@@ -4748,6 +4749,9 @@ function xpSync(){
       }
       m.missions.forEach(x=>{exist.add('mi:'+x.id);if(PSTATE.mis[x.id])want['mi:'+x.id]={t:x.big?'big':'mi',d:PSTATE.mis[x.id],g:g.id,k:g.k};});
     });
+    // Keep the original completion award when Foundations extends a finished goal.
+    const original=GSTATE.cfg.foundations?.earned?.[g.id]
+    if(Array.isArray(original)&&original.length&&PSTATE.xp['goal:'+g.id]&&original.every(id=>g.ms.some(m=>m.id===id&&rmIsDone(m))))want['goal:'+g.id]=PSTATE.xp['goal:'+g.id]
     if(g.ms.length&&g.ms.every(rmIsDone))want['goal:'+g.id]={t:'goal',d:(PSTATE.xp['goal:'+g.id]||{}).d||today(),g:g.id,k:g.k};
   });
   let ch=false;
@@ -7054,6 +7058,213 @@ function parallelChoice(se){
  if(!finance||imports||GSTATE.cfg.summer27?.season!==se.id)return ''
  return '<label class="ed-f"><span>Proyecto paralelo a Finanzas (opcional)</span><select id="parallelPick"><option value="">Sin vincular</option>'+activeGoals().filter(g=>g!==finance).map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join('')+'</select></label>'
 }
+// Lambda · opt-in migration of the existing personal season
+const fdName='Season 01 · Foundations',fdEnd='2027-02-28',fdBackup='foundations01.backup'
+const fdPhases=[['2026-12-26','Activación','26 dic – 10 ene'],['2027-01-11','Ejecución','11 – 25 ene'],['2027-01-26','Transición','26 ene – 7 feb'],['2027-02-08','Consolidación','8 – 28 feb']]
+const fdNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const fdGroups=[
+ ['S02','Independencia económica · Clases',20,/independencia economica|clases de|profesor de ingles|tutorias/,0,[
+ ['Calcular el costo mensual de independizarme',/costo.*indepen|presupuesto.*indepen/],
+ ['Conseguir 3 alumnos recurrentes',/alumnos.*(recurrent|regular|fijo)/],
+ ['Reunir 3 testimonios de alumnos',/testimonios/],
+ ['Alcanzar USD 250 mensuales en clases',/\b250\b.*(mes|mensual|usd|clase)/],
+ ['Alcanzar USD 500 mensuales en clases',/\b500\b.*(mes|mensual|usd|clase)/,3],
+ ['Compatibilizar las clases con la universidad',/compatibilizar.*clase|clases.*universidad/]]],
+ ['S03','Power BI y análisis financiero',20,/power bi|analisis financiero|finanzas de la empresa/,5,[
+ ['Documentar la metodología del informe',/documentar.*(metod|actualizacion)/],
+ ['Anonimizar los datos financieros',/anonimiz/],
+ ['Armar un caso de portafolio financiero',/caso.*(portafolio|portfolio)/,1],
+ ['Publicar el proyecto anonimizado',/publicar.*(anonim|financ|power bi)/,2],
+ ['Completar Power BI Fundamentals',/power bi.*fundament/],
+ ['Resolver una práctica inicial de Python',/python/],
+ ['Resolver una práctica inicial de SQL',/\bsql\b/]]],
+ ['S07','Identity · lanzamiento y validación',20,/\b(identity|the game|nidea)\b/,4,[
+ ['Verificar la instalación en un celular',/instala.*(identity|celular|app|pwa)/],
+ ['Validar el tutorial con un usuario nuevo',/tutorial|onboarding/],
+ ['Observar si resulta fácil registrar una acción',/facilidad.*regist|registrar una accion/],
+ ['Entrevistar a 5 usuarios de Identity',/entrevist.*(usuario|tester)/],
+ ['Identificar las 3 principales dificultades de uso',/(3|tres).*dificultad/],
+ ['Medir la activación del piloto',/activacion|revisar el inicio del piloto/],
+ ['Llegar a 10 usuarios activos',/(10|diez).*usuarios activos/],
+ ['Medir la retención a 7 días',/retencion.*(7|siete|seman)/,5],
+ ['Identificar el punto de abandono',/punto.*abandono/],
+ ['Evaluar los resultados de la campaña',/evaluar.*(campana|anuncio)/],
+ ['Implementar una mejora basada en evidencia',/mejora.*evidencia/,4],
+ ['Formular una hipótesis conductual para Identity',/hipotesis conductual/],
+ ['Definir las variables de la hipótesis',/variables.*hipotesis/,11],
+ ['Diseñar la medición del experimento',/medicion.*experimento/,12],
+ ['Probar el experimento en un piloto voluntario',/experimento.*piloto/,13]]],
+ ['S01','Economía · Universidad',15,/universidad|facultad|estadistica i\b|licenciatura en economia/,7,[
+ ['Ordenar materias y correlatividades',/correlatividad/],
+ ['Planificar el primer cuatrimestre',/(primer|1er).*cuatrimestre/,0],
+ ['Preparar un contador visual de ejercicios',/contador.*ejercicio/],
+ ['Resolver 50 ejercicios y guardar las hojas',/\b50 ejercicios\b/],
+ ['Completar 100 ejercicios acumulados',/\b100 ejercicios\b/,3],
+ ['Encontrar una oportunidad de investigación en la UBA',/oportunidad.*investigacion/]]],
+ ['S04','Psicología científica',5,/psicologia (cientifica|experimental)|^psicologia$|ciencia.*comportamiento/,null,[
+ ['Elegir 3 artículos científicos sobre motivación',/(papers|articulos).*motivacion/],
+ ['Estudiar y resumir el primer artículo',/primer (paper|articulo)/,0],
+ ['Identificar 3 investigadores afines',/(3|tres) investigadores/],
+ ['Formular 5 preguntas de investigación',/preguntas.*investigacion/],
+ ['Conversar con un investigador',/(hablar|conversar).*investigador/,2]]],
+ ['C01','Música · Composición',5,/guitarra|musica|beatbox|composicion/,null,[
+ ['Elegir una herramienta de composición',/herramienta.*compos/],
+ ['Grabar 3 ideas musicales',/grabar.*ideas/],
+ ['Crear una progresión rítmica',/progresion ritmica/],
+ ['Grabar una pieza de un minuto',/pieza.*minuto/,2],
+ ['Terminar una composición propia',/composicion propia/,3]]],
+ ['R02','Exposición social',5,/exposicion social|habilidades sociales|hablar en publico|soft skills/,null,[
+ ['Iniciar 5 conversaciones',/(5|cinco) conversaciones/],
+ ['Contactar a un investigador',/contactar.*investigador/],
+ ['Mostrar un trabajo sin terminar',/mostrar.*(incompleto|sin terminar)/],
+ ['Grabar una explicación educativa de 5 minutos',/grabar.*explicacion/],
+ ['Participar en un encuentro intelectual',/encuentro intelectual/],
+ ['Hacer una exposición voluntaria',/exposicion voluntaria/]]],
+ ['S10','Importadora',0,/importadora|importacion/],
+ ['S05','Primera investigación conductual',0,/investigacion (conductual|del comportamiento)/,null,[], 'Preparar con Identity una hipótesis, variables, método de medición y piloto.'],
+ ['S06','Comunidad científica',0,/comunidad cientifica/],
+ ['S08','Portafolio profesional',0,/portafolio|portfolio/],
+ ['S09','Evaluar Psicología como segunda carrera',0,/segunda carrera|estudiar psicologia/],
+ ['C02','Tenis de mesa',0,/tenis de mesa|ping pong/],
+ ['C03','Condición física',0,/condicion fisica|estado fisico|forma fisica|^move$/],
+ ['C04','The Second Knock · Cortometraje',0,/second knock|cortometraje|golpean a la puerta/],
+ ['C05','Invención mecánica · Canicas',0,/canicas|invencion mecanica/],
+ ['R01','Red intelectual y profesional',0,/red (intelectual|profesional)|networking/],
+ ['R03','Mejorar mi pedagogía',0,/pedagogia|mejorar.*docencia/,null,[],'Usar las clases para poner a prueba distintas explicaciones.'],
+ ['R04','Negociación y liderazgo ético',0,/negociacion|liderazgo/],
+ ['R05','Relaciones personales significativas',0,/relaciones (personales|significativas)|vinculos/]
+]
+const fdHabits=[['Show Your Work',/show your work|mostrar.*(trabajo|avance)|compartir.*avance/,'Compartir un avance'],['Ask Anyway',/ask anyway|hacer una pregunta|preguntar.*(clase|duda)|pedir ayuda/,'Preguntar aunque dé vergüenza'],['Reach Out',/reach out|contactar.*(persona|alguien)|networking/,'Iniciar un contacto']]
+function fdSeason(){
+ return GSTATE.personal===true&&GSTATE.seasons.find(s=>s.id===GSTATE.cfg.summer27?.season)
+}
+function fdStage(){
+ return today()>fdEnd?'Cierre':fdPhases.filter(p=>p[0]<=today()).at(-1)?.[1]||'Preparación'
+}
+function fdCard(se){
+ if(!se||fdSeason()!==se)return ''
+ return '<button class="ed-add" data-foundations>'+(GSTATE.cfg.foundations?'◇ '+fdStage()+' · Etapas y respaldo':'Evolucionar a '+fdName+' ›')+'</button>'
+}
+function fdDownload(raw){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
+ a.download='Identity-Lambda-antes-de-Foundations.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function fdPreview(){
+ const se=fdSeason(),mark=GSTATE.cfg.foundations
+ if(!se)return betaPanel(fdName,'<p class="ns-note">Abrí el perfil personal de Lambda que contiene la temporada de Perú para ver el pase.</p>')
+ const phases=fdPhases.map(([,n,d])=>'<div class="hm-row"><span class="hm-t">'+(fdStage()===n?'◆ ':'')+n+'</span><span class="hm-s">'+d+'</span></div>').join('')
+ const overview='<p class="ns-note">'+esc(se.name)+' · '+esc(se.from)+' → '+esc(se.to>fdEnd?se.to:fdEnd)+'</p>'+phases+'<p class="ns-note">Orientación del esfuerzo · Clases, Power BI e Identity 20% cada uno · Universidad 15% · Manejo 10% según disponibilidad · Psicología, Música y Exposición social 5% cada uno. El avance se calcula por compromisos.</p>'
+ if(mark||se.name===fdName){
+  const raw=db.getItem(fdBackup)
+  const q=betaPanel(fdName,overview+(raw?'<button class="ed-add" id="fdGet">Descargar respaldo anterior</button>':'<p class="ns-note">Buscá el respaldo en el dispositivo donde hiciste el pase.</p>'))
+  if(raw)q('#fdGet').onclick=()=>fdDownload(raw)
+  return
+ }
+ const plan=GSTATE.cfg.summer27,goals=GSTATE.goals
+ const storage=()=>JSON.stringify(['tgc_goals','tgc_data','tgc_plan',fdBackup].map(k=>db.getItem(k)))
+ const storedGoals=JSON.parse(db.getItem(GOALS_KEY)||'null')
+ const before=storage(),snapshot=()=>JSON.stringify([GSTATE,PSTATE,D]),start=snapshot()
+ const all=goals.flatMap(g=>g.ms.map(m=>({m,g})))
+ const habits=[...HABITS,...GSTATE.cust,...(GSTATE.hiddenHabits||[]),...(GSTATE.habitBin||[]).map(x=>x.c)].filter(Boolean)
+ const check=(key,label,on=true)=>'<label class="ed-chk"><input type="checkbox" id="'+key+'" '+(on?'checked':'')+'> '+esc(label)+'</label>'
+ const rows=fdGroups.map(([code,name,p,rx,ix,steps=[]])=>{
+  const known=goals.find(g=>ix!=null&&plan.ids[ix]&&g.ms.some(m=>m.id===plan.ids[ix])||code==='S10'&&plan.importId===g.id)
+  const match=known||goals.find(g=>fdNorm(g.name)===fdNorm(name))||goals.find(g=>rx.test(fdNorm(g.name)))
+  const chosen=match?(match.archived?'skip':match.id):'new'
+  const options=goals.filter(g=>!g.archived).map(g=>'<option value="'+esc(g.id)+'" '+(g.id===chosen?'selected':'')+'>'+esc(g.name)+'</option>').join('')
+  const list=steps.map(([title,re],i)=>{
+   const found=all.find(({m})=>fdNorm(m.title)===fdNorm(title))||all.find(({m})=>re.test(fdNorm(m.title)))
+   const include=found&&!found.g.archived&&!found.m.locked&&!seasonIds(se).has(found.m.id)&&!plan.ids.includes(found.m.id)&&match?.id===found.g.id
+   return {title,found,html:include?check(code+'m'+i,'Sumar hito existente · '+found.m.title):found?'<p class="ns-note">↳ '+esc(title)+' · Ya existe en '+esc(found.g.name)+' · '+esc(found.m.title)+'</p>':check(code+'m'+i,title)}
+  })
+  return {code,list,html:'<details class="seasonMore"><summary>'+code+' · '+esc(name)+' <small id="'+code+'tag"></small></summary><label class="ed-f"><span>Destino'+(match?.archived?' · Coincidencia archivada, se omite':'')+'</span><select id="'+code+'"><option value="skip" '+(chosen==='skip'?'selected':'')+'>Omitir</option>'+(!match?'<option value="new" selected>Crear objetivo</option>':'')+options+'</select></label><div id="'+code+'steps">'+list.map(x=>x.html).join('')+'</div></details>'}
+ })
+ const hs=fdHabits.map(([n,re,hint],i)=>{
+  const old=habits.find(h=>re.test(fdNorm(h.name)))
+  return old?'<p class="ns-note">Ya existe · '+esc(old.name)+'</p>':check('fdh'+i,n+' · '+hint)
+ }).join('')
+ const selectors=['Estudio y trabajo','Deporte y creatividad','Conexiones'].map((label,i)=>'<label class="ed-f"><span>'+label+'</span><select id="fdKey'+i+'">'+activeKeys().map(k=>'<option value="'+k+'" '+(identityFor(['c','a','t'][i])===k?'selected':'')+'>'+esc(ID_CFG[k].label)+'</option>').join('')+'</select></label>').join('')
+ const q=betaPanel('Vista previa · '+fdName,overview+'<p class="ns-note">Conservás tus hitos, XP, agenda y hábitos. Abrí cada objetivo para elegir un destino o desmarcar pasos. Los nuevos quedan sin turnos automáticos. Si ya terminaste un objetivo, añadirle pasos lo volverá a mostrar como pendiente.</p><details class="seasonMore"><summary>Identidades para objetivos nuevos</summary>'+selectors+'</details><h3>Compromisos</h3>'+rows.slice(0,7).map(r=>r.html).join('')+'<h3>Roadmap · fuera del porcentaje</h3><p class="ns-note">Importadora sigue en paralelo. Los demás objetivos nuevos quedan sin vencimiento.</p>'+rows.slice(7).map(r=>r.html).join('')+'<h3>Hábitos semanales opcionales</h3><p class="ns-note">Sin penalidades automáticas.</p>'+hs+'<p id="fdSummary" class="ns-note" aria-live="polite"></p><p class="ns-note">Al confirmar se guarda una copia local y se solicita su descarga en JSON. Podés importarla desde Perfiles.</p><button id="fdApply" class="ns-btn">Respaldar y aplicar Foundations</button><button id="fdCancel" class="ed-add">Volver sin cambios</button><p class="ns-note" id="fdError" role="alert"></p>')
+ q('#fdCancel').onclick=rmHide
+ function prepare(){
+  const draft=structuredClone(GSTATE),s=draft.seasons.find(x=>x.id===se.id),ids=seasonIds(s,draft),prior=new Set(s.pri)
+  let added=0,reused=0,steps=0,count=0
+  const byCode={}
+  for(const [j,{code,list}] of rows.entries()){
+   const [,name,p,,,schema,ctx]=fdGroups[j],dest=q('#'+code).value
+   q('#'+code+'steps').hidden=dest==='skip'
+   q('#'+code+'tag').textContent=dest==='skip'?' · Omitir':dest==='new'?' · Nuevo':' · Usar existente'
+   if(dest==='skip')continue
+   let g=draft.goals.find(x=>x.id===dest)
+   if(!g){
+    const k=q('#fdKey'+'SCR'.indexOf(code[0])).value
+    g={id:'g'+crypto.randomUUID(),name,k,goal:ctx||name,ctx:'',cat:code[0]==='R'?'intl':code[0]==='C'?'pers':['S01','S04','S05','S09'].includes(code)?'acad':'econ',prio:p>=15?1:p||code==='S10'?2:3,due:'',archived:false,ms:[]}
+    draft.goals.push(g);added++
+   }else reused++
+   byCode[code]=g.id
+   if(!p)continue
+   const parents=[]
+   list.forEach(({title,found},i)=>{
+    if(found){
+     if(!found.g.archived&&!found.m.locked&&found.g.id===g.id){
+      parents[i]=found.m.id
+      if(!plan.ids.includes(found.m.id)&&!ids.has(found.m.id)&&q('#'+code+'m'+i)?.checked){ids.add(found.m.id);prior.add(g.id)}
+     }
+     return
+    }
+    if(!q('#'+code+'m'+i).checked)return
+    const prev=parents[schema[i][2]],id='m'+crypto.randomUUID()
+    g.ms.push({id,area:g.id,title,label:title.slice(0,23),desc:'',min:30,pri:p>=15?2:3,w:1,due:'',req:prev?[prev]:[],count:0,unit:null,linked:'',locked:false,missions:[]})
+    if(g.due==='2027-01-25'&&plan.ids.some(mid=>g.ms.some(m=>m.id===mid)))g.due=fdEnd
+    parents[i]=id;ids.add(id);prior.add(g.id);steps++
+   })
+  }
+  fdHabits.forEach(([name],i)=>{
+   if(!q('#fdh'+i)?.checked)return
+   const id='h'+crypto.randomUUID(),goal=byCode.R02||''
+   draft.cust.push({id,name,k:draft.goals.find(g=>g.id===goal)?.k||q('#fdKey2').value,f:'Semanal',pen:'',roots:[],manual:true})
+   draft.hab[id]={noPen:true,goal,kind:'simple',rules:[{from:today(),f:'Semanal',days:null}]};count++
+  })
+  s.name=fdName;if(s.to<fdEnd)s.to=fdEnd
+  s.pri=[...prior];s.commitments=[...ids]
+  if(byCode.S10&&!draft.cfg.summer27.importId)Object.assign(draft.cfg.summer27,{importId:byCode.S10,financeVersion:2})
+  const earned=Object.fromEntries(goals.filter(g=>PSTATE.xp['goal:'+g.id]&&g.ms.length&&g.ms.every(rmIsDone)&&draft.goals.find(x=>x.id===g.id).ms.length>g.ms.length).map(g=>[g.id,g.ms.map(m=>m.id)]))
+  draft.cfg.foundations={season:s.id,applied:today(),byCode,earned}
+  q('#fdSummary').textContent=added+' objetivos nuevos · '+reused+' reutilizados · '+steps+' hitos nuevos · '+count+' hábitos nuevos. Compromisos seleccionados · '+seasonIds(se).size+' → '+ids.size+'. El porcentaje puede bajar al sumar hitos. Los objetivos de Perú ampliados con vencimiento original pasan al 28 feb.'
+  return draft
+ }
+ const apply=q('#fdApply'),err=q('#fdError')
+ function recalc(){
+  try{err.textContent='';prepare();apply.disabled=false}
+  catch(e){err.textContent=e.message;apply.disabled=true}
+ }
+ rows.forEach(({code})=>q('#'+code).closest('details').onchange=recalc);fdHabits.forEach((_,i)=>{if(q('#fdh'+i))q('#fdh'+i).onchange=recalc})
+ recalc()
+ apply.onclick=()=>{
+  apply.disabled=true
+  try{
+   if(memoryOnly||failed)throw Error('No hay almacenamiento seguro. Descargá una copia desde Perfiles antes de continuar.')
+   if(storedGoals?.cfg?.foundations||start!==snapshot()||before!==storage()||GSTATE.cfg.foundations)throw Error('El perfil cambió. Recargá Lambda y revisá la vista previa.')
+   const draft=prepare(),raw=buildBackup(),encoded=JSON.stringify(draft)
+   db.setItem(fdBackup,raw)
+   if(db.getItem(fdBackup)!==raw)throw Error('No se pudo verificar el respaldo.')
+   fdDownload(raw)
+   db.setItem(GOALS_KEY,encoded)
+   GSTATE=draft
+  }catch(e){err.textContent='Pase detenido. '+e.message;return}
+  rmHide();reindex();saveGoals();rmRefresh();showToast(fdName,0,'Temporada actualizada')
+ }
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-foundations]'))fdPreview()})
+function fdLink(){
+ if(location.hash!=='#foundations'||pendingIdentity||!GSTATE.onboarded)return
+ history.replaceState(null,'',location.pathname+location.search)
+ if(inFocus)leaveFocus()
+ setTab('home');fdPreview()
+}
+
 function summerPreview(){
  const applied=GSTATE.cfg.summer27,goals=activeGoals(),td=today()
  const calendar=summerRows.map((r,i)=>{
@@ -7149,6 +7360,7 @@ function seasonCard(se,td){
  return `<section data-home="season" class="hm-card seasonHub" aria-label="Temporada">
  <div class="a2Hero">${cover}
  <button id="focusStart" class="a2Start" data-id="${esc(lead?.m.id||'')}" onclick="openFocus(this.dataset.id)">◎ Concentración</button></div>
+ ${fdCard(se)}
  ${homeSwitch('season','Plan de temporada',[['goals',se?'Compromisos':'Objetivos'],['actions','Próximas acciones']])}
  <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
  ${pri.length?`<div class="dash-h" aria-live="polite"><span>Objetivos pendientes</span><span>${goals.length} de ${pri.length}</span></div>`:''}
@@ -8050,6 +8262,7 @@ function summerLink(){
 }
 window.addEventListener('hashchange',summerLink)
 summerLink()
+window.addEventListener("hashchange",fdLink);fdLink()
 let _rw=window.innerWidth;
 window.addEventListener('resize',()=>{
   const w=window.innerWidth;if(w===_rw)return;_rw=w;
@@ -8063,6 +8276,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10848" data-build="10848" data-channel="lambda"></script>
+<script src="./update.js?v=10849" data-build="10849" data-channel="lambda"></script>
 </body>
 </html>
