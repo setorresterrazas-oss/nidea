@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.53 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.54 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1296,6 +1296,14 @@ body:is(.inFocus,.practicing,.dash-open) .identityUpdateNotice,body:is(.inFocus,
 .a2Hero .seasonCover b{font-size:clamp(20px,5.75vw,26px);letter-spacing:-.025em}
 .a2Hero .seasonDial{width:74px;height:74px}
 .a2Hero .seasonDial:before{inset:5px}
+#tab-home .phaseLink{display:flex;align-items:center;gap:10px;width:100%;padding:6px 2px;min-height:40px;background:transparent;color:inherit;border:0;cursor:pointer;font:600 13px/1.3 Inter,sans-serif}
+.phaseLink .phaseRail{flex:1;position:relative;display:flex;gap:3px;min-width:40px}
+.phaseRail i{height:5px;border-radius:5px;background:currentColor;opacity:.21}
+.phaseRail i.past{opacity:.6}
+.phaseRail i.now{opacity:1}
+.phaseRail::after{content:"";position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);height:9px;width:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px var(--bg4)}
+.phaseLink .phaseDay{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+#tab-home .phaseLink+#focusStart{margin-top:4px}
 .a2Hero .seasonStats{padding:4px 0 10px}
 .a2Next{border-top:1px solid var(--border);padding-top:13px;font:500 12px Inter,sans-serif}
 .a2Label,.a2Hero .seasonCover small,.rm-next.a2Hero small{font:700 10.5px/1.4 Inter,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--gold2);margin:0 0 6px}
@@ -1870,7 +1878,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.53</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.54</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1910,7 +1918,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.53</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.54</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -7263,7 +7271,16 @@ function fdStage(){
 }
 function fdCard(se){
  if(!se||fdSeason()!==se)return ''
- if(GSTATE.cfg.foundations?.january)return '<button class="ed-add" data-january>◇ '+fdStage()+' · Etapas, experimento y respaldo</button>'
+ if(GSTATE.cfg.foundations?.january){
+  const td=today(),date=td<janFrom?janFrom:td>janTo?janTo:td
+  const ix=janPhases.filter(p=>p[0]<=date).length-1
+  const lengths=janPhases.map(([start],i)=>janPhases[i+1]?daysBetween(start,janPhases[i+1][0]):daysBetween(start,janTo)+1)
+  const day=daysBetween(janPhases[ix][0],date)+1
+  const pos=(daysBetween(janFrom,date)+.5)*100/(daysBetween(janFrom,janTo)+1)
+  const label=td<janFrom?'Desde el 2 ene':td>janTo?'Finalizada':'Día '+day+' de '+lengths[ix]
+  const bars=lengths.map((n,i)=>'<i class="'+(i===ix?'now':i<ix?'past':'')+'" style="flex:'+n+'"></i>').join('')
+  return '<button type="button" class="phaseLink" data-january aria-label="'+fdStage()+', '+label+'. Ver etapas, experimento y respaldo"><span>'+fdStage()+'</span><span class="phaseRail" aria-hidden="true" style="--pos:'+pos+'%">'+bars+'</span><span class="phaseDay">'+label+'</span><span aria-hidden="true">›</span></button>'
+ }
  if(today()<=janTo)return '<button class="ed-add" data-january>Revisar y empezar enero reducido ›</button>'
  return '<button class="ed-add" data-foundations>'+(GSTATE.cfg.foundations?'◇ '+fdStage()+' · Etapas, experimento y respaldo':'Evolucionar a '+fdName+' ›')+'</button>'
 }
@@ -7806,8 +7823,9 @@ function seasonCard(se,td){
  }
  return `<section data-home="season" class="hm-card seasonHub" aria-label="Temporada">
  <div class="a2Hero">${cover}
+ ${GSTATE.cfg.foundations?.january?fdCard(se):''}
  <button id="focusStart" class="a2Start" data-id="${esc(lead?.m.id||'')}" onclick="openFocus(this.dataset.id)">◎ Concentración</button></div>
- ${fdCard(se)}
+ ${GSTATE.cfg.foundations?.january?'':fdCard(se)}
  ${homeSwitch('season','Plan de temporada',[['goals',se?'Compromisos':'Objetivos'],['actions','Próximas acciones']])}
  <div id="panel-goals" ${homePanels.season==='goals'?'':'hidden'}>
  ${pri.length?`<div class="dash-h" aria-live="polite"><span>Objetivos pendientes</span><span>${goals.length} de ${pri.length}</span></div>`:''}
@@ -8733,6 +8751,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10853" data-build="10853" data-channel="lambda"></script>
+<script src="./update.js?v=10854" data-build="10854" data-channel="lambda"></script>
 </body>
 </html>
