@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.51 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.52 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1870,7 +1870,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.51</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.52</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1910,7 +1910,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.51</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.52</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -7252,8 +7252,111 @@ function fdStage(){
 }
 function fdCard(se){
  if(!se||fdSeason()!==se)return ''
- return '<button class="ed-add" data-foundations>'+(GSTATE.cfg.foundations?'◇ '+fdStage()+' · Etapas y respaldo':'Evolucionar a '+fdName+' ›')+'</button>'
+ return '<button class="ed-add" data-foundations>'+(GSTATE.cfg.foundations?'◇ '+fdStage()+' · Etapas, experimento y respaldo':'Evolucionar a '+fdName+' ›')+'</button>'
 }
+// A vocational observation references an existing commitment. It never writes to the plan.
+function uxSeason(){
+ const s=fdSeason()
+ return s&&(GSTATE.cfg.foundations?.season===s.id||s.name===fdName)?s:null
+}
+function uxHistory(s){
+ return Object.entries(GSTATE.cfg.uxWeeks||{}).filter(([,v])=>v.season===s.id).sort(([a],[b])=>a.localeCompare(b))
+}
+function uxEntry(s){
+ if(!s||uxSeason()!==s)return ''
+ const n=uxHistory(s).length
+ return '<button type="button" class="ed-add" data-ux-week>Experimento vocacional · UX '+n+'/4 ›</button>'
+}
+function uxReview(s,td){
+ const mon=weekMonday(td),end=addDays(mon,6)<s.to?addDays(mon,6):s.to
+ const inWeek=d=>!!d&&d>=mon&&d<=end&&d>=s.from
+ const selected=expectedMs(s),plan=plGet(mon),booked=new Set(),all=new Set(),late=new Set()
+ const add=(ref,set)=>{
+  if(!['m','x'].includes(ref.k))return
+  const r=plResolve(ref)
+  if(r&&!r.g.archived&&!r.done&&!rmIsDone(PTASK[r.hid]))set.add(r.hid)
+ }
+ for(const item of [...plan.b1,...plan.b2])add(item,booked)
+ for(const item of GSTATE.cfg.slots||[])if(inWeek(item.date))add(item,booked)
+ for(const id of booked)all.add(id)
+ for(const g of activeGoals())for(const m of g.ms){
+  if(rmIsDone(m))continue
+  const deadline=m.due||g.due
+  if(deadline&&deadline<td){late.add(m.id);all.add(m.id)}
+  else if(inWeek(deadline))all.add(m.id)
+ }
+ const list=[]
+ for(const m of selected){
+  const g=areaOf(m.area),status=rmStatus(m)
+  const worked=inWeek(doneDateOf(m))||m.missions.some(x=>inWeek(PSTATE.mis[x.id]))||(PSTATE.count[m.id]||[]).some(inWeek)
+  if(status==='lock'||status==='done'&&!worked)continue
+  const topic=fdNorm([m.title,...m.missions.map(x=>x.t)].join(' '))
+  const ux=/usabilidad|experiencia de usuario|ux research|entrevist.*(usuario|tester)|prueba.*usuario|usuario.*prueba/.test(topic)||
+   (g.id===GSTATE.cfg.foundations?.byCode?.S07||/identity|nidea|the game/.test(fdNorm(g.name)))&&/entrevist|usuario|registro|registrar|tutorial|onboarding|piloto|primer uso|dificultad|abandono|activacion|retencion|feedback|evidencia|usabilidad|prototipo|testeo/.test(topic)
+  list.push({m,g,ux,worked,planned:booked.has(m.id),score:(worked?8:0)+(booked.has(m.id)?4:0)+(all.has(m.id)?2:0)+(status==='avail'?1:0)})
+ }
+ list.sort((a,b)=>Number(b.ux)-Number(a.ux)||b.score-a.score)
+ const history=uxHistory(s),saved=history.find(([key])=>key===mon)?.[1]
+ return {mon,end,history,saved,list,total:selected.length,pending:selected.filter(m=>!rmIsDone(m)).length,load:all.size,late:late.size,can:td>=s.from&&td<=s.to&&roadSeason()===s&&(!!saved||history.length<4)}
+}
+const uxPrompts=[
+ 'Observá el primer uso. ¿Qué esperaba encontrar la persona y dónde dudó?',
+ 'Durante una entrevista, preguntá por la última vez que intentó registrar una acción. ¿Qué hizo realmente?',
+ 'Contrastá lo que escuchaste con lo que observaste. Buscá un caso que contradiga tu explicación.',
+ 'Evaluá una decisión de diseño con la evidencia disponible. ¿Qué mantendrías o cambiarías?'
+]
+const uxScales=['Ganas de empezar','Concentración','Tolerancia a la parte rutinaria','Ganas de repetir','Interés en dominarlo']
+function uxPanel(){
+ const s=uxSeason()
+ if(!s)return
+ const td=today(),r=uxReview(s,td),n=r.history.length,prev=r.saved
+ const index=prev?n-1:n
+ const original=GSTATE,version=JSON.stringify(GSTATE),disk=db.getItem(GOALS_KEY)
+ const options=r.list.map(({m,g,worked,planned,ux},i)=>'<option value="'+i+'">'+esc((ux?'UX · ':'')+g.name+' · '+m.title+(worked?' · Con avance':planned?' · Planificado':''))+'</option>').join('')
+ const prompt=uxPrompts[index]
+ const trend=r.history.map(([,v])=>v.scores[3]).join(' → ')
+ const log=r.history.map(([mon,v],i)=>'<details class="seasonMore"><summary>Semana '+(i+1)+' · '+esc(fmtShort(mon))+' · Repetir '+v.scores[3]+'/5</summary><p class="ns-note">'+esc(v.title)+'</p><p>'+esc(v.note)+'</p><p class="ns-note">'+uxScales.map((k,j)=>k+' '+v.scores[j]+'/5').join(' · ')+'</p></details>').join('')
+ const summary=n===4?'<h3>Balance de las cuatro semanas</h3><p>Ganas de repetir · '+trend+'</p><p class="ns-note">Compará las últimas dos experiencias con las primeras. ¿Te sigue interesando investigar cuando pasa la novedad? Revisá qué evidencia obtuviste y qué parte querrías practicar de nuevo.</p><p>'+esc(r.history[3][1].decision)+'</p>':''
+ const fields=uxScales.map((label,i)=>'<label class="ed-f"><span>'+label+'</span><select id="uxRate'+i+'"><option value="">Elegir</option>'+[1,2,3,4,5].map(k=>'<option value="'+k+'" '+(prev?.scores[i]===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label>').join('')
+ const ready=r.can&&r.list.length>0
+ const choice=r.list.findIndex(x=>prev?x.m.id===prev.id:x.ux&&(x.worked||x.planned&&!r.late))
+ const q=betaPanel('Investigación de usuarios · '+n+'/4',
+  '<p class="ns-note">Foundations · Una observación por semana sobre trabajo que ya hacés en Identity. Hasta 3 minutos de reflexión. Sin turnos, XP ni tareas extra.</p>'+
+  '<p class="ns-note">'+r.pending+' de '+r.total+' hitos pendientes en temporada. En todo tu plan, '+r.load+' hitos pendientes agendados, en bloques o con vencimiento hasta el cierre semanal, incluidos '+r.late+' atrasados.</p>'+
+  (r.late&&n<4?'<p class="ns-note">Hay vencimientos pendientes. Usá solo una experiencia que ya ocurrió. No hace falta hacer otra prueba esta semana.</p>':'')+
+  summary+log+(ready?
+  '<h3>Semana '+(index+1)+' · '+esc(fmtShort(r.mon<s.from?s.from:r.mon))+' – '+esc(fmtShort(r.end))+'</h3><p>'+esc(prompt)+'</p>'+
+  '<p class="ns-note">'+(prev?'Ya registraste esta semana. Guardar actualiza tu reflexión.':choice<0?'Si ya hiciste una práctica de UX, elegí el hito que usaste, incluso si le pusiste otro nombre. Si no, dejá pasar esta semana.':'Usá una práctica ya prevista. Si estás con poco tiempo, podés saltarte la semana sin recuperar nada.')+'</p>'+
+  '<label class="ed-f"><span>Hito de Foundations que trabajaste</span><select id="uxPick"><option value="">Elegí una práctica realizada</option>'+options+'</select></label>'+
+  '<p class="ns-note">Evaluá tu experiencia del 1 (muy poco) al 5 (mucho).</p>'+fields+
+  '<label class="ed-f"><span>¿Qué descubriste? Anotá un resultado, un límite o un comentario recibido, sin datos personales.</span><textarea class="ns-evid" id="uxNote" maxlength="500">'+esc(prev?.note||'')+'</textarea></label>'+
+  (index===3?'<label class="ed-f"><span>Después de cuatro semanas</span><select id="uxDecision"><option value="">Elegí el próximo paso</option><option>Profundizar en UX</option><option>Probar otra especialidad</option><option>Necesito más evidencia</option></select></label>':'')+
+  '<p id="uxError" class="ed-msg" role="alert"></p><button class="ns-btn" id="uxSave">'+(prev?'Actualizar reflexión':'Guardar reflexión semanal')+'</button>':
+  n===4?'':r.can?'<p class="ns-note">Sin hitos disponibles esta semana. No se agrega ninguna actividad.</p>':'<p class="ns-note">Fuera del período de Foundations. Tus registros quedan disponibles.</p>')+
+  '<button class="ed-add" id="uxClose">Cerrar</button>')
+ q('#uxClose').onclick=rmHide
+ if(!ready)return
+ if(choice>=0)q('#uxPick').value=String(choice)
+ if(prev?.decision)q('#uxDecision').value=prev.decision
+ q('#uxSave').onclick=()=>{
+  const pick=r.list[q('#uxPick').value],scores=uxScales.map((_,i)=>Number(q('#uxRate'+i).value)),note=q('#uxNote').value.trim(),decision=q('#uxDecision')?.value||''
+  const err=q('#uxError')
+  if(!pick||scores.some(v=>!v)||!note||index===3&&!decision){err.textContent='Elegí el hito, completá las valoraciones y dejá tu conclusión.';return}
+  try{
+   if(failed||memoryOnly)throw Error('No hay almacenamiento seguro.')
+   if(today()!==td||original!==GSTATE||version!==JSON.stringify(GSTATE)||disk!==db.getItem(GOALS_KEY)||!expectedMs(s).includes(pick.m))throw Error('Cambió el perfil o la selección. Volvé a abrir el experimento.')
+   const entry={season:s.id,id:pick.m.id,title:pick.m.title,scores,note,decision,date:td}
+   const weeks={...GSTATE.cfg.uxWeeks,[r.mon]:entry}
+   db.setItem(GOALS_KEY,JSON.stringify({...GSTATE,cfg:{...GSTATE.cfg,uxWeeks:weeks}}))
+   GSTATE.cfg.uxWeeks=weeks
+  }catch(e){err.textContent='No se guardó. '+e.message;return}
+  saveGoals();rmHide();rmRefresh()
+  if(index===3)uxPanel()
+  else showToast('Reflexión guardada',0,'Investigación de usuarios · '+(index+1)+'/4')
+ }
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-ux-week]'))uxPanel()})
+
 function fdDownload(raw){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
@@ -7267,7 +7370,7 @@ function fdPreview(){
  const overview='<p class="ns-note">'+esc(se.name)+' · '+esc(se.from)+' → '+esc(se.to>fdEnd?se.to:fdEnd)+'</p>'+phases+'<p class="ns-note">Orientación del esfuerzo · Clases, Power BI e Identity 20% cada uno · Universidad 15% · Manejo 10% según disponibilidad · Psicología, Música y Exposición social 5% cada uno. El avance se calcula por compromisos.</p>'
  if(mark||se.name===fdName){
   const raw=db.getItem(fdBackup)
-  const q=betaPanel(fdName,overview+(raw?'<button class="ed-add" id="fdGet">Descargar respaldo anterior</button>':'<p class="ns-note">Buscá el respaldo en el dispositivo donde hiciste el pase.</p>'))
+  const q=betaPanel(fdName,overview+uxEntry(se)+(raw?'<button class="ed-add" id="fdGet">Descargar respaldo anterior</button>':'<p class="ns-note">Buscá el respaldo en el dispositivo donde hiciste el pase.</p>'))
   if(raw)q('#fdGet').onclick=()=>fdDownload(raw)
   return
  }
@@ -8252,6 +8355,7 @@ function renderWeek(){
 
     ${balanceHTML(isCur?td:days[6],mon)}
     ${insightsHTML(se&&se.to>end?{...se,to:end}:se,end)}</div>
+    ${isCur?uxEntry(uxSeason()):""}
     ${reviewHTML(mon)}
     <details class="weekDays"><summary>Detalle por día</summary>    <div class="a2Title">${act} de 7 días con actividad</div>
     <div class="a2Days">${days.map((d,i)=>`<span class="${hasActivity(d)?'active':''} ${d===td?'today':''}" title="${fmtD(d)}">${'LMXJVSD'[i]}</span>`).join('')}</div>${dayHTML}</details>`;
@@ -8397,6 +8501,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10851" data-build="10851" data-channel="lambda"></script>
+<script src="./update.js?v=10852" data-build="10852" data-channel="lambda"></script>
 </body>
 </html>
