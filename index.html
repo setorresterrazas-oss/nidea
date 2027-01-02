@@ -4,7 +4,7 @@
 <!-- Copyright © 2026 setorresterrazas-oss. Todos los derechos reservados. Ver LICENSE. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.52 — Sistema de Identidad</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./lambda-192-f897b009.png" type="image/png"><link rel="apple-touch-icon" href="./lambda-192-f897b009.png"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16110b"><title>Identity by nidea · Lambda λ 1.8.53 — Sistema de Identidad</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -1870,7 +1870,7 @@ body.inFocus>#sectionXP{display:none}
 <div id="rankNotice" hidden role="status" aria-atomic="true"></div><main id="todayOnly" hidden></main><div class="header">
   <div>
     <div class="title identityBrand"><img src="./lambda-192-f897b009.png" alt="" width="34" height="34"><span>Identity <small>by nidea</small></span></div>
-    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.52</div>
+    <div class="subtitle">Convertite en quien querés ser · Lambda λ 1.8.53</div>
   </div>
   <div class="a2Meta"><div class="date-badge" id="date-badge"></div><div class="headerTools">    <button type="button" class="lookLaunch" aria-label="Personalizar colores y estilo" aria-haspopup="dialog" title="Personalizar colores y estilo" onclick="appearance()"><i></i><i></i><i></i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button></div></div>
 
@@ -1910,7 +1910,7 @@ body.inFocus>#sectionXP{display:none}
     <div><b>5 · Revisá el resultado y la constancia</b><small>En Revisión, compará los hitos alcanzados con los días de práctica. Si practicás y seguís lejos de la meta, probá otra estrategia. Si te cuesta repetir, ajustá la frecuencia.</small></div>
   </div>
   <div class="gd-cta"><button class="gd-btn" onclick="toggleRules();rmOpenIds()">Mis identidades</button><button class="gd-btn" onclick="toggleRules();goRoadmap()">Abrir Road map</button><button class="gd-btn" onclick="toggleRules();setTab('week')">Revisar semana</button></div>
-  <div class="gd-h2">Guía rápida · Lambda λ 1.8.52</div>
+  <div class="gd-h2">Guía rápida · Lambda λ 1.8.53</div>
   <input id="guideFilter" type="search" aria-label="Buscar en la guía" placeholder="Buscar en la guía…">
   <p class="ns-note" id="guideNone" hidden>Sin resultados. Probá con «racha», «perfil» o «color».</p>
   <details class="gd-sec"><summary><span class="gd-ic">🗺️</span>El road map y sus nodos</summary><div class="gd-body">
@@ -2204,7 +2204,8 @@ function focusList(td,scope=dailyScope()){
 function drawFocus(){
  if(!inFocus)return
  const td=today(),scope=dailyScope(),list=focusList(td,scope),done=list.filter(h=>D[h.id].hist.includes(td)),remaining=list.filter(h=>!D[h.id].hist.includes(td))
- const ranked=scope?roadActions(scope.ids):nextActions(Infinity)
+ const allRanked=scope?roadActions(scope.ids):nextActions(Infinity)
+ const ranked=scope&&GSTATE.cfg.foundations?.january?allRanked.slice(0,3):allRanked
  const current=ranked.find(x=>x.m.id===focusPreferred)||ranked[0]
  const alternatives=ranked.filter(x=>x!==current),fdFocus=GSTATE.cfg.foundations&&fdSeason()===seasonNow()&&td<=fdEnd
  const mission=current?.m.missions?.find(x=>!PSTATE.mis[x.id])
@@ -4383,7 +4384,8 @@ function practiceDates(g,from,to){
 }
 function practiceDays(g,from,to){return practiceDates(g,from,to).size}
 function supportCard(g){
- const habits=goalSupport(g)
+ const scope=GSTATE.cfg.foundations?.january&&dailyScope()
+ const habits=goalSupport(g).filter(h=>!scope||scope.habit(h.id))
  const free=activeHabits().filter(h=>!GSTATE.hab[h.id]?.goal&&!habChain(h.id)?.length)
  return `<section class="hm-card supportCard"><div class="dash-h"><span>Hábitos que sostienen tu objetivo</span></div>
  ${habits.map(h=>{
@@ -4478,7 +4480,7 @@ function roadAdd(se,g,rows){
  return true
 }
 function roadActivate(g,se){
- const rows=g.ms.filter(m=>!m.locked&&!rmIsDone(m))
+ const rows=g.ms.filter(m=>!m.locked&&!rmIsDone(m)&&!seasonIds(se).has(m.id))
  const q=betaPanel(g.name,'<p class="ns-note">'+esc(se.name)+' · Elegí qué hitos sumar. Los demás quedan disponibles en el mapa del objetivo.</p>'+
  rows.map((m,i)=>'<label class="ed-chk"><input type="checkbox" id="ra'+i+'">'+esc(m.title)+'</label>').join('')+
  (rows.length?'<button class="ns-btn" id="raSave">Activar en temporada</button>':'<p class="ns-note">Para activarlo necesitás un hito pendiente.</p>')+
@@ -4486,7 +4488,10 @@ function roadActivate(g,se){
  q('#raNew').onclick=()=>{rmOpenEdMs(null,g.id);rmSheet.addToSeason=se.id}
  if(rows.length)q('#raSave').onclick=()=>{
   const picked=new Set(rows.filter((m,i)=>q('#ra'+i).checked).map(m=>m.id))
-  if(!picked.size){q('#raError').textContent='Elegí al menos un hito.';return}
+    const current=seasonIds(se)
+    const missing=rows.filter(m=>picked.has(m.id)).flatMap(m=>m.req||[]).filter(id=>PTASK[id]&&!rmIsDone(PTASK[id])&&!current.has(id)&&!picked.has(id))
+    if(missing.length){q('#raError').textContent='Sumá primero los requisitos · '+[...new Set(missing)].map(id=>PTASK[id].title).join(' · ');return}
+    if(!picked.size){q('#raError').textContent='Elegí al menos un hito.';return}
   try{
    if(!roadAdd(se,g,[...picked])){q('#raError').textContent='Revisá la temporada y los hitos disponibles.';return}
   }catch{q('#raError').textContent='No se pudo guardar. No se activó el objetivo.';return}
@@ -4542,15 +4547,16 @@ function renderRoadmap(){
   if(!a){
     body=`<div class="rm-empty">${goals.length?'Elegí un objetivo para ver su mapa.':later.length?'Abrí «Fuera de temporada» para activar un objetivo.':'Creá un objetivo en ⚙ Gestionar → Objetivos.'}</div>`;
   }else{
-    const ap=rmAreaProg(a.id),dl=dueLabel(a.due,a.ms.length&&a.ms.every(rmIsDone));
+    const narrow=se&&!outside&&GSTATE.cfg.foundations?.january
+    const ap=narrow?progress(a):rmAreaProg(a.id),dl=dueLabel(a.due,a.ms.length&&a.ms.every(rmIsDone));
     body=`
-    <div class="rm-sum"><span>${se?"Mapa completo · ":""}${esc(a.name)} · ${esc(ID_CFG[a.k].label)}</span><span><b>${ap.pct}%</b> · ${ap.done}/${ap.total} hitos</span></div>
+    <div class="rm-sum"><span>${narrow?"Enero · ":se?"Mapa completo · ":""}${esc(a.name)} · ${esc(ID_CFG[a.k].label)}</span><span><b>${ap.pct}%</b> · ${ap.done}/${ap.total} hitos</span></div>
     <div class="rm-bar ${a.k}"><i style="width:${ap.pct}%"></i></div>
     ${dl?`<div class="rm-sum" style="margin-top:-6px"><span class="${dl.late?'':''}" style="${dl.late?'color:var(--down)':''}">${dl.txt}</span><span>Prioridad ${['','alta','media','baja'][a.prio]}</span></div>`:''}
     ${a.goal?`<p class="mapTarget">Meta · ${esc(a.goal)}</p>`:''}
     ${lmRoadIdentity(a,earned(a))}
     ${!se||!later.some(g=>[financePair(GSTATE).finance,financePair(GSTATE).imports].includes(g))?parallelRoad(a):""}
-    ${summerSteps(a)}
+    ${narrow?"":summerSteps(a)}
     <div class="rm-actions"><button type="button" id="rm-newms">${a.ms.length?'＋ Hito':'＋ Primer hito'}</button><button type="button" id="rm-editgoal">Editar objetivo</button></div>
     ${a.ms.length?`<div class="rm-wrap ${a.k}" id="rm-graph"></div>
     <p class="rm-legend">Cada hito muestra sus Progress XP. + indica puntos por ganar y ✓ los ya sumados. La meta da un bono aparte. Tocá un hito para ver sus misiones.</p>`
@@ -4567,7 +4573,7 @@ function renderRoadmap(){
     ${outside?map:''}</details>`:''
   const dup=se?roadDuplicates(all,activeHabits()):[]
   const notice=dup.length?'<details class="seasonMore"><summary>Posibles duplicados · '+dup.length+'</summary><p class="ns-note">Revisá estos nombres en Gestionar antes de combinar registros.</p>'+dup.map(x=>'<p class="ns-note">'+esc(x)+'</p>').join('')+'</details>':''
-  host.innerHTML=head+(outside?'':map)+reserve+notice+points+archHTML
+  host.innerHTML=head+(outside?'':map)+(se&&GSTATE.cfg.foundations?.january?janLater(goals,ids):'')+reserve+notice+points+archHTML
   host.querySelectorAll('[data-activate]').forEach(b=>b.onclick=()=>roadActivate(areaOf(b.dataset.activate),se))
   host.querySelectorAll('[data-later]').forEach(b=>b.onclick=()=>{rmPick(b.dataset.later);renderRoadmap();host.querySelector('#rm-editgoal')?.scrollIntoView({block:'center'})})
   const fold=host.querySelector('#roadLater')
@@ -4591,7 +4597,9 @@ function renderRoadmap(){
 function rmDrawGraph(){
   const host=document.getElementById('rm-graph');if(!host)return;
   const a=areaOf(rmArea);if(!a)return;
-  const tasks=a.ms;
+  const scope=GSTATE.cfg.foundations?.january&&dailyScope()
+  const selected=scope&&a.ms.filter(m=>scope.ids.has(m.id))
+  const tasks=selected?.length?selected:a.ms;
   const by=Object.fromEntries(tasks.map(t=>[t.id,t]));
   const inReq=t=>t.req.filter(r=>by[r]);
   const tierOf={},vis={};
@@ -6400,11 +6408,12 @@ function plResolve(it){
   return null;
 }
 function plPool(pl){
+  const scope=GSTATE.cfg.foundations?.january&&dailyScope()
   const used=new Set([...pl.b1,...pl.b2].map(x=>x.id)),out=[];
   activeGoals().forEach(g=>{
     const items=[];
     g.ms.forEach(m=>{
-      if(m.locked||m.linked)return;const T=PTASK[m.id];if(!T)return;const dn=rmIsDone(T);
+      if(m.locked||m.linked||scope&&!scope.ids.has(m.id))return;const T=PTASK[m.id];if(!T)return;const dn=rmIsDone(T);
       if(!m.count&&!dn&&!used.has(m.id))items.push({k:'m',id:m.id,t:m.title});
       if(!dn)m.missions.forEach(x=>{if(!PSTATE.mis[x.id]&&!used.has(x.id))items.push({k:'x',id:x.id,t:x.t});});
     });
@@ -6413,10 +6422,11 @@ function plPool(pl){
   return out;
 }
 function plBlockHTML(pl,b,label){
-  const L=pl['b'+b];
+  const L=pl['b'+b],scope=GSTATE.cfg.foundations?.january&&dailyScope();
   return `<div class="pl-sub">${label}</div>`+L.map((it,i)=>{
     const r=plResolve(it);if(!r)return '';
-    return `<div class="pl-it${r.done?' done':''}"><button type="button" class="hm-row" data-pl-open="${esc(r.hid)}"><span class="hm-t">${r.done?'✓ ':''}${esc(r.title)}</span><span class="hm-s">${esc(r.g.name)}</span></button><button type="button" class="pl-x" data-pl-rm="${b}:${i}" aria-label="Quitar de la previsión">✕</button></div>`;
+    const row=`<div class="pl-it${r.done?' done':''}"><button type="button" class="hm-row" data-pl-open="${esc(r.hid)}"><span class="hm-t">${r.done?'✓ ':''}${esc(r.title)}</span><span class="hm-s">${esc(r.g.name)}</span></button><button type="button" class="pl-x" data-pl-rm="${b}:${i}" aria-label="Quitar de la previsión">✕</button></div>`;
+    return scope&&!scope.ids.has(r.hid)&&!r.done?'<details class="seasonMore"><summary>Fuera de temporada</summary>'+row+'</details>':row
   }).join('')+(L.length<PL_MAX?`<button type="button" class="pl-add" data-pl-add="${b}">＋ Agregar al ${label}</button>`:'');
 }
 function plHTML(mon){
@@ -6434,7 +6444,7 @@ function wirePl(host,mon){
   host.querySelectorAll('[data-pl-add]').forEach(b=>b.onclick=()=>{rmSheet={pl:true,b:+b.dataset.plAdd,mon};rmRenderSheet();rmShow();});
   host.querySelectorAll('[data-pl-rm]').forEach(b=>b.onclick=()=>{const[x,i]=b.dataset.plRm.split(':');plSet(mon)['b'+x].splice(+i,1);saveGoals();renderWeek();});
   host.querySelectorAll('[data-pl-open]').forEach(b=>b.onclick=()=>{const m=PTASK[b.dataset.plOpen];if(m){if(!GSTATE.personal){rmPick(m.area);setTab('roadmap');}rmOpenSheet(m.id);}});
-  const sg=host.querySelector('#pl-sug');if(sg)sg.onclick=()=>{const pl=plSet(mon),a=nextActions(Infinity,false,mon).filter(x=>!x.m.count).slice(0,6);a.slice(0,3).forEach(x=>pl.b1.push({k:'m',id:x.m.id}));a.slice(3,6).forEach(x=>pl.b2.push({k:'m',id:x.m.id}));saveGoals();renderWeek();};
+  const sg=host.querySelector('#pl-sug');if(sg)sg.onclick=()=>{const pl=plSet(mon),a=nextActions(Infinity,dailyScope()?.ids,mon).filter(x=>!x.m.count).slice(0,6);a.slice(0,3).forEach(x=>pl.b1.push({k:'m',id:x.m.id}));a.slice(3,6).forEach(x=>pl.b2.push({k:'m',id:x.m.id}));saveGoals();renderWeek();};
   const sa=host.querySelector('#sn-add');if(sa)sa.onclick=()=>{rmSheet={sn:true,id:'',mon};rmRenderSheet();rmShow();};
   host.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{rmSheet={sn:true,id:b.dataset.sn,mon};rmRenderSheet();rmShow();});
   const cs=host.querySelector('#rv-cs');if(cs)cs.onclick=()=>{rmSheet={cs:true};rmRenderSheet();rmShow();};
@@ -6502,7 +6512,7 @@ function claudeState(){
   if(rv.won||rv.adj||rv.focus)o.push('\n## Reflexión',(rv.won?'Funcionó: '+rv.won:''),(rv.adj?'Ajustar: '+rv.adj:''),(rv.focus?'Foco: '+rv.focus:''));
   const nt=GSTATE.notes.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6);
   if(nt.length)o.push('\n## Notas recientes',...nt.map(n=>'- '+n.d+(n.b?' B'+n.b:'')+': '+n.t+(n.url?' '+n.url:'')));
-  o.push('\n## Próximas acciones sugeridas',...nextActions(5,false).map(x=>'- '+x.m.title+' ('+x.g.name+')'));
+  o.push('\n## Próximas acciones sugeridas',...nextActions(5,dailyScope()?.ids).map(x=>'- '+x.m.title+' ('+x.g.name+')'));
   return o.filter(x=>x!=='').join('\n');
 }
 function rmRenderCs(sheet){
@@ -7248,10 +7258,13 @@ function fdSeason(){
  return GSTATE.personal===true&&GSTATE.seasons.find(s=>s.id===GSTATE.cfg.summer27?.season)
 }
 function fdStage(){
+ if(GSTATE.cfg.foundations?.january)return today()>janTo?'Cierre':janPhases.filter(p=>p[0]<=today()).at(-1)?.[1]||'Preparación'
  return today()>fdEnd?'Cierre':fdPhases.filter(p=>p[0]<=today()).at(-1)?.[1]||'Preparación'
 }
 function fdCard(se){
  if(!se||fdSeason()!==se)return ''
+ if(GSTATE.cfg.foundations?.january)return '<button class="ed-add" data-january>◇ '+fdStage()+' · Etapas, experimento y respaldo</button>'
+ if(today()<=janTo)return '<button class="ed-add" data-january>Revisar y empezar enero reducido ›</button>'
  return '<button class="ed-add" data-foundations>'+(GSTATE.cfg.foundations?'◇ '+fdStage()+' · Etapas, experimento y respaldo':'Evolucionar a '+fdName+' ›')+'</button>'
 }
 // A vocational observation references an existing commitment. It never writes to the plan.
@@ -7271,16 +7284,17 @@ function uxReview(s,td){
  const mon=weekMonday(td),end=addDays(mon,6)<s.to?addDays(mon,6):s.to
  const inWeek=d=>!!d&&d>=mon&&d<=end&&d>=s.from
  const selected=expectedMs(s),plan=plGet(mon),booked=new Set(),all=new Set(),late=new Set()
+ const include=GSTATE.cfg.foundations?.january?new Set(selected.map(m=>m.id)):null
  const add=(ref,set)=>{
   if(!['m','x'].includes(ref.k))return
   const r=plResolve(ref)
-  if(r&&!r.g.archived&&!r.done&&!rmIsDone(PTASK[r.hid]))set.add(r.hid)
+  if(r&&(!include||include.has(r.hid))&&!r.g.archived&&!r.done&&!rmIsDone(PTASK[r.hid]))set.add(r.hid)
  }
  for(const item of [...plan.b1,...plan.b2])add(item,booked)
  for(const item of GSTATE.cfg.slots||[])if(inWeek(item.date))add(item,booked)
  for(const id of booked)all.add(id)
  for(const g of activeGoals())for(const m of g.ms){
-  if(rmIsDone(m))continue
+  if(rmIsDone(m)||include&&!include.has(m.id))continue
   const deadline=m.due||g.due
   if(deadline&&deadline<td){late.add(m.id);all.add(m.id)}
   else if(inWeek(deadline))all.add(m.id)
@@ -7322,7 +7336,7 @@ function uxPanel(){
  const choice=r.list.findIndex(x=>prev?x.m.id===prev.id:x.ux&&(x.worked||x.planned&&!r.late))
  const q=betaPanel('Investigación de usuarios · '+n+'/4',
   '<p class="ns-note">Foundations · Una observación por semana sobre trabajo que ya hacés en Identity. Hasta 3 minutos de reflexión. Sin turnos, XP ni tareas extra.</p>'+
-  '<p class="ns-note">'+r.pending+' de '+r.total+' hitos pendientes en temporada. En todo tu plan, '+r.load+' hitos pendientes agendados, en bloques o con vencimiento hasta el cierre semanal, incluidos '+r.late+' atrasados.</p>'+
+  '<p class="ns-note">'+r.pending+' de '+r.total+' hitos pendientes en temporada. En el plan, '+r.load+' hitos pendientes agendados, en bloques o con vencimiento hasta el cierre semanal, incluidos '+r.late+' atrasados.</p>'+
   (r.late&&n<4?'<p class="ns-note">Hay vencimientos pendientes. Usá solo una experiencia que ya ocurrió. No hace falta hacer otra prueba esta semana.</p>':'')+
   summary+log+(ready?
   '<h3>Semana '+(index+1)+' · '+esc(fmtShort(r.mon<s.from?s.from:r.mon))+' – '+esc(fmtShort(r.end))+'</h3><p>'+esc(prompt)+'</p>'+
@@ -7357,13 +7371,230 @@ function uxPanel(){
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-ux-week]'))uxPanel()})
 
-function fdDownload(raw){
+// January is a single change of scope. Keep permanent goals and historical records.
+const janFrom='2027-01-02',janTo='2027-01-31',janBackup='foundations.jan27.before'
+const janPhases=[['2027-01-02','Restart','2–8 ene'],['2027-01-09','Momentum','9–15 ene'],['2027-01-16','Execution','16–22 ene'],['2027-01-23','Closure','23–31 ene']]
+const janPlan=[
+ ['S02',0,[
+ [4,'Actualizar disponibilidad y oferta de clases',/actualizar.*(clase|oferta|disponibilidad)|definir precios y turnos/],
+ [6,'Contactar a 5 posibles alumnos o referentes',/(5|cinco) (contactos|posibles alumnos|potenciales alumnos)/,0],
+ [12,'Dar una clase de prueba',/(dar|realizar|dictar) (una|1) clase de prueba/],
+ [21,'Conseguir un alumno recurrente',/(un|1|primer) alumno (recurrente|regular|fijo)/]]],
+ ['S03',5,[
+ [4,'Reunir y organizar los datos financieros',/(reunir|recopilar|organizar).*datos financieros/],
+ [7,'Limpiar los datos en Power Query',/power query/,0],
+ [12,'Calcular ingresos, egresos y rentabilidad',/ingresos.*egresos.*(margen|rentabilidad)/,1],
+ [18,'Terminar un dashboard financiero funcional',/(dashboard|tablero).*financiero/,2],
+ [22,'Presentar el dashboard y recoger comentarios',/presentar.*(dashboard|tablero|borrador del informe)/,3]]],
+ ['S07',4,[
+ [5,'Evaluar los resultados de la campaña',/evaluar.*(campana|anuncio)/],
+ [11,'Observar a 3 usuarios de Identity',/(3|tres) usuarios/],
+ [14,'Identificar los 3 problemas de usabilidad principales',/(3|tres).*?(dificultad|problema).*uso|problemas de usabilidad/,1],
+ [20,'Implementar una mejora basada en evidencia',/mejora.*evidencia/,2],
+ [26,'Evaluar resultados y decidir el siguiente paso de Identity',/decidir que hacer con identity|decidir.*paso.*identity/,3]]],
+ ['S01',7,[
+ [5,'Diagnóstico de Estadística I',/diagnostico.*estadistica/],
+ [8,'Identificar los dos temas más débiles',/identificar.*temas.*debil/,0],
+ [18,'Resolver 30 ejercicios acumulativos',/\b(30|treinta) ejercicios/],
+ [22,'Resolver y corregir un simulacro',/primer simulacro|corregir un simulacro/,2],
+ [26,'Organizar el intensivo y el regreso a la facultad',/organizar.*intensivo|dejar listo el intensivo/]]],
+ ['drive',null,[
+ [null,'Arrancar y detener el auto con control',/arrancar.*detener/],
+ [null,'Cambiar de marcha con suavidad',/cambiar de marcha/,0],
+ [null,'Maniobrar a baja velocidad',/maniobrar.*velocidad/,0],
+ [null,'Estacionar y salir del espacio',/estacionar/,2]]],
+ ['S04',null,[
+ [8,'Elegir un artículo sobre motivación, flow o comportamiento',/elegir (un|1) (paper|articulo)/],
+ [15,'Leer y explicar el artículo con mis palabras',/estudiar.*primer articulo|explicar.*articulo/,0],
+ [21,'Formular 3 preguntas de investigación para Identity',/(3|tres) preguntas de investigacion/,1]]],
+ ['C01',null,[
+ [13,'Grabar 2 ideas musicales',/(2|dos) ideas musicales/],
+ [25,'Desarrollar una pieza de 30 a 60 segundos',/pieza.*30.*60/,0]]],
+ ['R02',null,[
+ [15,'Iniciar 3 conversaciones nuevas',/(3|tres) conversaciones/],
+ [20,'Mostrar un trabajo todavía imperfecto',/mostrar.*(imperfecto|sin terminar|incompleto)/]]],
+ ['S10',null,[[19,'Calcular costos y margen de un producto de importación',/margen.*producto|rentabilidad.*producto/]]]
+]
+function janRows(state){
+ const p=state.cfg.summer27,by=state.cfg.foundations?.byCode||{},groups=state.goals
+ const used=new Set()
+ return janPlan.map(([code,ix,steps])=>{
+  const def=fdGroups.find(x=>x[0]===code),name=def?.[1]||'Manejo y licencia'
+  const original=code==='drive'?p.driveIds?.[0]:ix==null?null:p.ids[ix]
+  const g=groups.find(x=>x.id===by[code])||groups.find(x=>original&&x.ms.some(m=>m.id===original))||
+   groups.find(x=>code==='S10'&&x.id===p.importId)||groups.find(x=>(def?.[3]||/manejo|conduccion/).test(fdNorm(x.name)))
+  const items=steps.map(([day,title,rx,parent],i)=>{
+   const eligible=(g?.ms||[]).filter(m=>!m.locked&&!used.has(m.id))
+   const m=eligible.find(x=>fdNorm(x.title)===fdNorm(title))||eligible.find(x=>code==='drive'&&x.id===p.driveIds?.[i])||eligible.find(x=>rx.test(fdNorm(x.title)))
+   if(m)used.add(m.id)
+   return {day,title,parent,m,key:code+'_'+i}
+  })
+  return {code,name,g,items}
+ })
+}
+function janMake(src,rows,choice,extra,td){
+ const draft=structuredClone(src),p=draft.cfg.summer27,s=draft.seasons.find(x=>x.id===p.season)
+ const old=seasonIds(s,draft),ids=new Set(),seen=new Set(),warnings=[],created=[],moves=[],parents=new Map()
+ const byCode={...draft.cfg.foundations?.byCode},earned={...draft.cfg.foundations?.earned}
+ const steps=new Map(draft.goals.flatMap(g=>g.ms.map(m=>[m.id,m])))
+ for(const id of old)if(steps.has(id)&&rmIsDone(steps.get(id)))ids.add(id)
+ for(const id of extra)if(steps.has(id))ids.add(id)
+ for(const {code,name,g:base,items} of rows){
+  if(base?.archived)continue
+  let g=draft.goals.find(x=>x.id===base?.id)
+  const group=[]
+  items.forEach(({day,title,parent,key,m:match},i)=>{
+   const pick=choice[key]??match?.id??'new'
+   if(pick==='skip')return
+   if(!g){
+    g={id:'g'+crypto.randomUUID(),name,k:identityFor(code==='C01'?'a':code==='R02'?'t':'c'),goal:name,ctx:'',prio:code==='S10'?2:1,cat:['S01','S04'].includes(code)?'acad':['C01','drive'].includes(code)?'pers':code==='R02'?'intl':'econ',due:'',archived:false,ms:[]}
+    draft.goals.push(g)
+   }
+   let m=pick==='new'?g.ms.find(x=>fdNorm(x.title)===fdNorm(title)):g.ms.find(x=>x.id===pick)
+   if(!m&&pick!=='new')throw Error('Cambió el hito. Volvé a abrir la vista previa.')
+   if(!m){
+    if(base?.ms.length&&PSTATE.xp['goal:'+base.id]&&base.ms.every(rmIsDone))earned[base.id]=base.ms.map(x=>x.id)
+    m={id:'m'+crypto.randomUUID(),title,label:title.slice(0,23),area:g.id,desc:code==='drive'?'Practicar con el instructor cuando esté disponible.':'',min:30,pri:['C01','R02','S04','S10'].includes(code)?2:1,w:1,due:'',req:[],locked:false,count:0,unit:null,linked:'',missions:[]}
+    g.ms.push(m);steps.set(m.id,m);created.push(m.id)
+   }
+   if(seen.has(m.id))throw Error('Elegiste dos veces «'+m.title+'». Omití una de esas filas.')
+   seen.add(m.id);group[i]=m.id;ids.add(m.id);byCode[code]=g.id
+   if(rmIsDone(m))return
+   const j=p.ids.indexOf(m.id),auto=j>=0&&summerRows[j]?.title===m.title
+   if(auto)m.req=m.req.filter(id=>!summerDeps[j].some(idx=>p.ids[idx]===id))
+   const article=code==='S04'&&i===1&&m.title==='Estudiar y resumir el primer artículo'
+   if(article)m.req=m.req.filter(id=>steps.get(id)?.title!=='Elegir 3 artículos científicos sobre motivación')
+   if((auto||article||created.includes(m.id))&&group[parent])parents.set(m.id,group[parent])
+   const target=day?'2027-01-'+String(day).padStart(2,'0'):''
+   if(target&&(!m.due||auto&&m.due===summerRows[j].date||m.due<janFrom)){
+    const date=target<td?td:target
+    if(m.due!==date)moves.push([m.title,date])
+    m.due=date
+   }
+  })
+  if(g&&group.length&&['2027-01-25','2027-02-28'].includes(g.due)&&g.ms.some(m=>p.ids.includes(m.id)))g.due=janTo
+ }
+ for(const [id,req] of parents){
+  const m=steps.get(id)
+  if(!m.req.includes(req))m.req.push(req)
+ }
+ const safe=new Set(),path=new Set()
+ function valid(id){
+  const m=steps.get(id)
+  if(!m||rmIsDone(m)||safe.has(id))return true
+  if(!ids.has(id)||path.has(id))return false
+  path.add(id);const ok=m.req.every(valid);path.delete(id)
+  if(ok)safe.add(id)
+  return ok
+ }
+ for(const id of ids)if(!valid(id))warnings.push(steps.get(id).title)
+ for(const id of extra){
+  const m=steps.get(id)
+  if(m&&!rmIsDone(m)&&m.due&&m.due<janFrom){
+   m.due=td>'2027-01-08'?td:'2027-01-08'
+   moves.push([m.title,m.due])
+  }
+ }
+ const selected=draft.goals.filter(g=>!g.archived&&g.ms.some(m=>ids.has(m.id)))
+ const pending=selected.flatMap(g=>g.ms.filter(m=>ids.has(m.id)&&!rmIsDone(m)))
+ const delayed=draft.goals.filter(g=>!g.archived).flatMap(g=>g.ms.filter(m=>!ids.has(m.id)&&!rmIsDone(m)).map(m=>g.name+' · '+m.title))
+ const retired=[]
+ draft.cfg.slots=(draft.cfg.slots||[]).filter(slot=>{
+  const i=p.ids.indexOf(slot.id),r=summerRows[i]
+  if(slot.k!=='m'||!r||r.date!==slot.date||r.time!==slot.time||!ids.has(slot.id)||!steps.has(slot.id)||rmIsDone(steps.get(slot.id))||steps.get(slot.id).due===slot.date)return true
+  retired.push(slot);return false
+ })
+ Object.assign(s,{name:fdName,from:janFrom,to:janTo,pri:selected.map(g=>g.id),commitments:[...ids]})
+ draft.cfg.foundations={...draft.cfg.foundations,season:s.id,byCode,earned,applied:draft.cfg.foundations?.applied||td,january:{date:td,retired}}
+ if(byCode.S10&&!p.importId)Object.assign(p,{importId:byCode.S10,financeVersion:2})
+ return {draft,pending,delayed,warnings,moves,created,retired}
+}
+function janPreview(){
+ const se=fdSeason()
+ if(!se)return betaPanel('Foundations · Enero','<p class="ns-note">Abrí el perfil personal que contiene tu plan de Perú. No se modificó este perfil.</p>')
+ const td=today(),mark=GSTATE.cfg.foundations?.january
+ const stages=janPhases.map(([,n,d])=>'<div class="hm-row"><span class="hm-t">'+n+'</span><span class="hm-s">'+d+'</span></div>').join('')
+ if(mark){
+  const raw=db.getItem(janBackup),prior=db.getItem(fdBackup)
+  const q=betaPanel(fdName,stages+uxEntry(se)+'<p class="ns-note">El 27–31 queda libre para el viaje. Podés recuperar hitos desde Road map → Hitos postergados.</p>'+(raw?'<button class="ed-add" id="janGet">Respaldo anterior al ajuste de enero</button>':'')+(prior?'<button class="ed-add" id="janOld">Respaldo anterior a Foundations</button>':''))
+  if(raw)q('#janGet').onclick=()=>fdDownload(raw,'Identity-antes-de-enero.json')
+  if(prior)q('#janOld').onclick=()=>fdDownload(prior)
+  return
+ }
+ if(td>janTo)return betaPanel(fdName,'<p class="ns-note">El período de enero terminó. Tu plan sigue igual.</p>')
+ const rows=janRows(GSTATE),prior=seasonIds(se),matches=new Set(rows.flatMap(r=>r.items.map(x=>x.m?.id)))
+ const extra=activeGoals().flatMap(g=>g.ms.filter(m=>prior.has(m.id)&&!matches.has(m.id)&&!rmIsDone(m)).map(m=>({m,g})))
+ const snapshot=()=>JSON.stringify([GSTATE,D,PSTATE,...[GOALS_KEY,'tgc_plan','tgc_data',janBackup].map(k=>db.getItem(k))])
+ const start=snapshot()
+ const groups=rows.map(({name,g,items})=>'<details class="seasonMore"><summary>'+esc(g?.name||name)+' · '+(g?.archived?'Archivado':items.length)+'</summary>'+
+ (g?.archived?'Se conserva en el archivo.':items.map(({key,title,m,day})=>'<label class="ed-f"><span>'+esc(title)+' · '+(day?day+' ene':'con instructor')+'</span><select id="jan'+key+'">'+
+ (m?'':'<option value="new" selected>Crear si falta</option>')+
+ (g?.ms||[]).filter(x=>!x.locked).map(x=>'<option value="'+esc(x.id)+'" '+(m===x?'selected':'')+'>'+esc((rmIsDone(x)?'✓ ':'Usar · ')+x.title)+'</option>').join('')+
+ '<option value="skip">Omitir</option></select></label>').join(''))+'</details>').join('')
+ const choices=extra.map(({m,g},i)=>'<label class="ed-chk"><input type="checkbox" id="je'+i+'">'+esc(g.name+' · '+m.title)+'</label>').join('')
+ const q=betaPanel('Foundations · Enero reducido','<p class="ns-note">2–31 de enero · Hasta 31 hitos base. Primeros pasos desde hoy y últimos cinco días de margen. Máximo tres sugerencias en Concentración.</p>'+
+ '<details class="seasonMore"><summary>Etapas y dedicación orientativa</summary>'+stages+'<p class="ns-note">22,5 h semanales · Datos 5 h, universidad 5 h, Identity y UX 4 h, clases 3 h, manejo 2 h, psicología y música 1,5 h cada una, revisión 30 min. Importadora y conversaciones se integran en esas prácticas.</p></details>'+
+ '<p class="ns-note">Abrí un objetivo para reutilizar un hito manual u omitir una propuesta. Las fechas orientan los nuevos hitos. Se conservan los plazos personalizados vigentes y la disponibilidad del instructor.</p>'+groups+
+ '<details class="seasonMore"><summary>Otros compromisos actuales · '+extra.length+'</summary><p class="ns-note">Incluye posibles altas manuales. Marcá solo los que quieras mantener en enero. El resto se posterga.</p>'+choices+'</details>'+
+ '<div id="janStats" aria-live="polite"></div><p class="ns-note">Se mantienen los registros y los XP. Los logros anteriores al 2 de enero quedan en el historial. Guardaremos y descargaremos un respaldo antes del cambio.</p><p id="janErr" class="ed-msg" role="alert"></p><button class="ns-btn" id="janApply">Respaldar y empezar enero</button><button class="ed-add" id="janCancel">Volver sin cambios</button>')
+ const apply=q('#janApply'),err=q('#janErr')
+ let result
+ function refresh(){
+  result=null;apply.disabled=true;err.textContent=''
+  try{
+   const choice={}
+   for(const r of rows)if(!r.g?.archived)for(const x of r.items)choice[x.key]=q('#jan'+x.key).value
+   const kept=extra.filter((x,i)=>q('#je'+i).checked).map(x=>x.m.id)
+   const a=janMake(GSTATE,rows,choice,kept,td)
+   const fold=(label,lines)=>lines.length?'<details class="seasonMore"><summary>'+label+' · '+lines.length+'</summary>'+lines.map(t=>'<p class="ns-note">'+esc(t)+'</p>').join('')+'</details>':''
+   q('#janStats').innerHTML='<p>'+a.pending.length+' pendientes · '+a.created.length+' nuevos · '+a.delayed.length+' postergados</p>'+
+    fold('Plan de enero',a.pending.map(m=>(m.due?fmtShort(m.due):'Sin fecha')+' · '+m.title))+
+    fold('Hitos que quedan fuera',a.delayed)+fold('Reservas del plan anterior que se retiran',a.retired.map(x=>x.date+' · '+x.time+' · '+PTASK[x.id].title))
+   if(a.warnings.length)throw Error('Faltan requisitos o hay dependencias circulares. Revisá u omití estos hitos · '+a.warnings.join(' · '))
+   result=a;apply.disabled=false
+  }catch(e){err.textContent=e.message}
+ }
+ for(const r of rows)if(!r.g?.archived)for(const x of r.items)q('#jan'+x.key).onchange=refresh
+ extra.forEach((_,i)=>q('#je'+i).onchange=refresh)
+ refresh()
+ q('#janCancel').onclick=rmHide
+ apply.onclick=()=>{
+  if(!result||apply.disabled)return
+  apply.disabled=true
+  try{
+   if(memoryOnly||failed||td!==today()||start!==snapshot()||JSON.parse(db.getItem(GOALS_KEY)||'null')?.cfg?.foundations?.january)throw Error('El perfil cambió o no se puede guardar. Recargá Lambda antes de continuar.')
+   const raw=buildBackup(),json=JSON.stringify(result.draft)
+   db.setItem(janBackup,raw)
+   if(db.getItem(janBackup)!==raw)throw Error('No se pudo verificar la copia.')
+   fdDownload(raw,'Identity-antes-de-enero.json')
+   db.setItem(GOALS_KEY,json)
+   GSTATE=result.draft
+  }catch(e){err.textContent='Pase detenido. '+e.message;return}
+  rmHide();reindex();saveGoals();rmPick('');setTab('home');rmRefresh()
+  showToast('Foundations',0,'Enero actualizado')
+ }
+}
+function janLater(goals,ids){
+ const groups=goals.map(g=>({g,list:g.ms.filter(m=>!ids.has(m.id)&&!rmIsDone(m))})).filter(r=>r.list.length)
+ if(!groups.length)return ''
+ return '<details class="seasonMore"><summary>Hitos postergados · '+groups.reduce((n,x)=>n+x.list.length,0)+'</summary>'+groups.map(({g,list})=>'<details class="seasonMore"><summary>'+esc(g.name)+' · '+list.length+'</summary>'+list.map(m=>'<button class="hm-row" data-open="'+esc(m.id)+'">'+esc(m.title)+'</button>').join('')+'<button class="ed-add" data-activate="'+esc(g.id)+'">Elegir hitos para reactivar</button></details>').join('')+'</details>'
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-january]'))janPreview()})
+function janLink(){
+ if(location.hash!=='#enero'||pendingIdentity||!GSTATE.onboarded)return
+ history.replaceState(null,'',location.pathname+location.search)
+ if(inFocus)leaveFocus()
+ setTab('home');janPreview()
+}
+
+function fdDownload(raw,filename='Identity-Lambda-antes-de-Foundations.json'){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
- a.download='Identity-Lambda-antes-de-Foundations.json';a.click()
+ a.download=filename;a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function fdPreview(){
+ if(GSTATE.cfg.foundations?.january)return janPreview()
  const se=fdSeason(),mark=GSTATE.cfg.foundations
  if(!se)return betaPanel(fdName,'<p class="ns-note">Abrí el perfil personal de Lambda que contiene la temporada de Perú para ver el pase.</p>')
  const phases=fdPhases.map(([,n,d])=>'<div class="hm-row"><span class="hm-t">'+(fdStage()===n?'◆ ':'')+n+'</span><span class="hm-s">'+d+'</span></div>').join('')
@@ -7478,7 +7709,7 @@ function fdLink(){
  if(location.hash!=='#foundations'||pendingIdentity||!GSTATE.onboarded)return
  history.replaceState(null,'',location.pathname+location.search)
  if(inFocus)leaveFocus()
- setTab('home');fdPreview()
+ setTab('home');if(today()<=janTo)janPreview();else fdPreview()
 }
 
 function summerPreview(){
@@ -7920,7 +8151,7 @@ function wireHabCard(host){
 // ── Exportar próximas acciones (Notion) ──────────────────
 let expOpt={n:5,mis:true,min:true};
 function exportMarkdown(){
-  const se=seasonNow(),td=today(),scope=new Set(se?expectedMs(se):[]),L=nextActions(Infinity,false).filter(x=>!se||scope.has(x.m)).slice(0,expOpt.n);
+  const se=seasonNow(),td=today(),L=roadActions(se?new Set(expectedMs(se).map(m=>m.id)):null).slice(0,expOpt.n);
   let o='## Próximas acciones · Identity ('+fmtShort(td)+')\n';
   if(se)o+='Temporada: '+se.name+' ('+fmtShort(se.from)+' → '+fmtShort(se.to)+')\n';
   o+='\n';
@@ -8487,6 +8718,7 @@ function summerLink(){
 }
 window.addEventListener('hashchange',summerLink)
 summerLink()
+window.addEventListener("hashchange",janLink);janLink()
 window.addEventListener("hashchange",fdLink);fdLink()
 let _rw=window.innerWidth;
 window.addEventListener('resize',()=>{
@@ -8501,6 +8733,6 @@ document.addEventListener('click',e=>{const u=document.getElementById('undo-day'
 </script>
 <button type="button" id="identityCheckUpdate">Buscar actualizaciones</button>
 <script src="./lambda-reminders.js"></script>
-<script src="./update.js?v=10852" data-build="10852" data-channel="lambda"></script>
+<script src="./update.js?v=10853" data-build="10853" data-channel="lambda"></script>
 </body>
 </html>
