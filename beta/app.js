@@ -80,6 +80,10 @@ function thetaStart(){
  const box=document.getElementById('idTrial'),root=box.firstElementChild.shadowRoot||box.firstElementChild.attachShadow({mode:'open'})
  box.oncancel=e=>e.preventDefault()
  root.innerHTML=`<style>
+main.inside .metricsChoice{border:1px solid var(--border2);border-radius:14px;padding:10px;margin:10px 0;font:14px/1.4 system-ui}
+main.inside .metricsChoice small{font-size:13px;display:block;margin:4px 0;color:var(--text)}
+main.inside .metricsChoice div{display:flex;gap:7px}
+main.inside .metricsChoice button.lite{width:auto;flex:1;min-height:44px;font-size:14px;padding:6px;margin:0;text-align:center}
 *{box-sizing:border-box}:host{margin:0;background:#050608;color:#fcf6e9;font:16px/1.48 system-ui;--gold:#ffcf77}main{max-width:460px;margin:auto;padding:0 18px 14px;min-height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse at 100% 0,#191924,transparent 55%),#0b0b10}header,.row,.badge{display:flex;align-items:center;gap:10px}header{justify-content:space-between;font:24px Georgia;color:var(--gold)}small,p{color:#babac6}small{font:13px/1.45 system-ui}h1{font:36px/1.09 Georgia;letter-spacing:-1px;margin:18px 0}h2{font:23px Georgia}button,input,textarea{display:block;border:1px solid #393943;color:inherit;background:#15151c;border-radius:15px;text-align:left;width:100%;font:inherit;padding:14px;margin:10px 0;cursor:pointer;min-height:48px}textarea,input{background:#07070b;cursor:text;resize:vertical}button:hover,button:focus-visible,input:focus,textarea:focus,.sel{outline:1px solid var(--ink);border-color:var(--ink)}.go{background:var(--gold);color:#170f04;text-align:center;font-weight:700}.lite{background:none;border:0;text-align:center;color:#ddd;font-size:14px}.row button{flex:1;padding:9px;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{margin:0;padding:10px;font-size:15px}.card,.badge{background:#16161f;border-radius:16px;padding:16px;margin:12px 0}.badge{color:var(--ink);font:22px Georgia;overflow-wrap:anywhere;padding:6px 12px}.badge button{width:auto;margin-left:auto}.tag,label{color:var(--gold);font-size:13px;letter-spacing:.04em}label{display:block;margin:15px 0}label input,label textarea{font-size:16px;color:white;letter-spacing:normal}svg{color:var(--ink);width:62px;flex:none;display:block;filter:drop-shadow(0 0 5px currentColor)}.hero svg{width:130px;margin:auto}.lmHalo{opacity:.3}.lmGold{color:var(--gold)}.lmSweep{stroke-dasharray:2 110;opacity:0}.lmTrail{stroke-width:3}.lmAura{opacity:.25;stroke-width:5}.lmPoint{stroke:white}.dot{height:30px;width:30px;display:block;margin:auto;border-radius:50%;color:#17151e;font-weight:bold}.line{border-left:1px solid var(--ink);margin:20px 8px;padding-left:20px}.node{margin:16px 0;position:relative;overflow-wrap:anywhere}.node:before{content:"";width:9px;height:9px;background:var(--ink);border-radius:100%;position:absolute;left:-25px;top:7px}.node small{display:block;color:var(--ink)}progress{width:100%;height:5px;accent-color:var(--gold);margin:18px 0}section{flex:1;overflow-wrap:anywhere}footer{text-align:center}button:disabled{opacity:.42}
 @media(prefers-reduced-motion:no-preference){section{animation:up .32s ease-out}.lmSweep{animation:spark 5s infinite}button:nth-child(2) .lmSweep{animation-delay:1s}button:nth-child(3) .lmSweep{animation-delay:2s}@keyframes up{from{opacity:.1;transform:translateY(9px)}}@keyframes spark{0%,48%,100%{opacity:0}12%,35%{opacity:1}48%{stroke-dashoffset:-100}}}
 
@@ -288,9 +292,9 @@ function render(keep=false){
   app.querySelector('section p').after(look)
   window.identityInstall?.offer(look)
   if(measurement.pending()){
-   const opt=document.createElement('details')
-   opt.innerHTML='<summary>Estadísticas de uso · opcionales</summary><small>Si aceptás, enviamos el día, las etapas de uso y el tiempo por tramos a Identity en ChatGPT Sites. No enviamos tu nombre, tus respuestas, tus hábitos ni tus objetivos. Podés cambiarlo en Tus datos.</small>'+btn('allowMetrics','Aceptar estadísticas','lite')+btn('denyMetrics','No compartir','lite')
-   app.querySelector('section').append(opt)
+   const opt=document.createElement('aside');opt.className='metricsChoice'
+   opt.innerHTML='<b>¿Nos ayudás a mejorar Identity?</b><small>Opcional. Contamos aperturas, tiempo por tramos, pasos y reto por día y versión en Sites. Sin nombres ni respuestas. Cambialo en Tus datos.</small><div>'+btn('allowMetrics','Compartir','lite')+btn('denyMetrics','No compartir','lite')+'</div>'
+   look.before(opt)
   }
   measurement.stage('survey')
  }
@@ -306,7 +310,7 @@ app.onclick=e=>{
  if(k==='allowMetrics'||k==='denyMetrics'){
   measurement.choose(k==='allowMetrics',true)
   measurement.stage('survey')
-  e.target.closest('details').textContent=measurement.enabled()?'Estadísticas activadas. Podés cambiarlas en Tus datos.':'Estadísticas desactivadas.'
+  e.target.closest('.metricsChoice').textContent=measurement.enabled()?'Estadísticas activadas. Podés cambiarlas en Tus datos.':'Estadísticas desactivadas.'
   return
  }
  const i=+k.slice(-1)
@@ -341,6 +345,7 @@ app.onclick=e=>{
    }
    return
   }
+  if(step===15)measurement.stage('emblem_screen')
   if(step===2)measurement.stage('plan_review')
   go(step===15?2:step+1)
  }else if(k[0]==='r'&&k!=='resume'){measurement.stage('question_two');r=i;go(1)}
@@ -989,10 +994,10 @@ function backupPanel(){
 }
 function privacyPanel(){
  const q=betaPanel('Tus datos',`<div class="publicInfo">
- <p><strong>Beta pública 4.1.3 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
+ <p><strong>Beta pública 4.1.4 · New Year Edition · Solo para adultos.</strong> Probá con objetivos cotidianos. Evitá registrar datos sensibles, médicos, financieros o de otras personas.</p>
  <p><b>En tu navegador.</b> Tu plan, tus notas y tus registros se guardan localmente sin cifrar hasta que borres el perfil o los datos del sitio. Quien tenga acceso al navegador podrá verlos. Si usás navegación privada o borrás los datos, podés perder el progreso.</p>
  <p><b>En internet.</b> La app no envía tu plan al creador ni usa Google o rastreadores publicitarios. El alojamiento de GitHub Pages puede procesar datos técnicos, como la dirección IP, para servir y proteger el sitio.</p>
- <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
+ <p><b>Estadísticas opcionales de este perfil.</b> Si aceptás, enviamos a Identity en ChatGPT Sites un día UTC y códigos de visita, regreso, tiempo por tramos, etapas de la encuesta y guía, inscripción y avance del reto. Guardamos solo totales por día y origen. Los pasos se agrupan por fecha de inicio. Si falla la conexión, reintentamos los envíos durante un máximo de 48 horas. Al desactivar se descartan los pendientes. El alojamiento puede procesar la IP. Sin nombre, hábitos, metas, notas, respuestas ni identificadores de perfil. Al desactivar, se detienen los envíos y se conservan los totales anteriores.</p>
  <button class="ed-add" id="usageToggle">${measurement.enabled()?'Desactivar':'Activar'} estadísticas de uso</button>
  <p>Tu progreso queda en este navegador y no se sincroniza con el otro enlace. Para cambiar de enlace usá una copia cifrada.</p><p><b>Vos decidís.</b> Solo se cifran los archivos .tg2. Si copiás o compartís un resumen, revisá su contenido y el destino. La app no envía opiniones automáticamente.</p>
  <button class="ns-btn" id="copies">Copias cifradas</button><button class="ed-add" id="opinions">Opinar sobre la beta</button>
@@ -1027,7 +1032,7 @@ function feedbackPanel(){
  const stats=activeKeys().length+' identidades · '+activeGoals().length+' objetivos · '+activeHabits().length+' hábitos · '+new Set(activeHabits().flatMap(h=>D[h.id]?.hist||[])).size+' días con registros de hábitos'
  const msg=q('#statusOpinion')
  q('#statsOpt').onchange=e=>q('#statsPreview').textContent=e.target.checked?stats:''
- const message=()=>['IDENTITY 4.1.3 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
+ const message=()=>['IDENTITY 4.1.4 · '+q('#kind').value,q('#opinion').value.trim(),q('#statsOpt').checked?stats:''].filter(Boolean).join('\n')
  q('#copyOpinion').onclick=()=>copyText(message(),ok=>msg.textContent=ok?'Copiado. Pegalo en un mensaje a quien te invitó.':'El navegador no permitió copiar.')
  if(!navigator.share)q('#shareOpinion').style.display='none'
  else q('#shareOpinion').onclick=async()=>{try{await navigator.share({text:message()})}catch(e){if(e.name!=='AbortError')msg.textContent='Probá copiar la opinión.'}}
@@ -1250,7 +1255,7 @@ function betaPanel(title,html){
  rmSheet={beta:true}
  const el=document.getElementById('node-sheet')
  el.className='dash-sheet'
- el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.3</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
+ el.innerHTML='<div class="dash-top"><div><div class="dash-kicker">IDENTITY 4.1.4</div><div class="ns-title" id="ns-title"></div></div><button id="ns-close" class="dash-close" aria-label="Cerrar">✕</button></div>'+html
  el.querySelector('#ns-title').textContent=title
  el.querySelector('#ns-close').onclick=rmHide
  el.scrollTop=0;rmShow()
@@ -5991,6 +5996,7 @@ function ascentResult(host,a){
  }
 }
 function challengeEnroll(intro=false){
+ const askMetrics=measurement.pending?.()===true
  intro=intro===true
  milestone('offer')
  const td=today(),launch=td<='2027-01-01',q=betaPanel('Identity 30 · Un día, un paso',`<div class="ascentTitle"><img class="brandMark" src="${identityMark}" width="48" height="48" alt=""><div><small>30 DÍAS · 6 INSIGNIAS</small><strong>¿Te sumás al reto?</strong></div></div>
@@ -5998,17 +6004,22 @@ function challengeEnroll(intro=false){
  <p class="ns-desc">Registrá una misión o un hábito real por día. Cada fecha cuenta una vez. Si faltás, podés retomar sin empezar de cero.</p>
  ${launch?'<p class="ascentPioneer">✦ Primera edición · 1 al 30 de enero de 2027</p><p class="ns-note">Empezá el 1 de enero y registrá al menos un día de avance para recibir Identity Pioneer 2027. También podés elegir otra fecha.</p>':''}
  ${ascentBadges({n:0})}
- <p class="ns-note">Las seis insignias se desbloquean por días con avance. El día 30 recibís tu tarjeta personal, con cualquier resultado.</p><label class="ed-f"><span>Fecha de inicio</span><input type="date" id="challengeDate" min="${td}" value="${launch?'2027-01-01':td}" required></label><p class="ns-note">Participación privada y opcional. Podés salir cuando quieras sin perder el plan ni tus registros.</p><p id="challengeError" class="ed-msg" role="alert"></p><button class="ns-btn" id="joinChallenge">Sumarme al reto</button><button class="ed-add" id="challengeCancel">${intro?'Seguir con mi plan sin el reto':'Ahora no'}</button>`)
+ <p class="ns-note">Las seis insignias se desbloquean por días con avance. El día 30 recibís tu tarjeta personal, con cualquier resultado.</p><label class="ed-f"><span>Fecha de inicio</span><input type="date" id="challengeDate" min="${td}" value="${launch?'2027-01-01':td}" required></label><p class="ns-note">Participación privada y opcional. Podés salir cuando quieras sin perder el plan ni tus registros.</p>${askMetrics?'<label class="ns-note" style="display:flex;gap:8px;align-items:center;padding:10px 0"><input id="challengeMetrics" type="checkbox" style="width:21px;height:21px;flex-shrink:0">Opcional al sumarme. Compartir totales de visitas, tiempo por tramos, guía y reto por día y versión en Sites. Sin nombres ni respuestas. Se cambia en Tus datos.</label>':''}<p id="challengeError" class="ed-msg" role="alert"></p><button class="ns-btn" id="joinChallenge">Sumarme al reto</button><button class="ed-add" id="challengeCancel">${intro?'Seguir con mi plan sin el reto':'Ahora no'}</button>`)
  document.getElementById('node-sheet').classList.add('challengeSheet')
  if(intro){
   q('.dash-kicker').textContent='IDENTITY · NEW YEAR EDITION'
   rmSheet.introOffer=true
   q('#ns-title').tabIndex=-1;q('#ns-title').focus({preventScroll:true})
  }
+ measurement.stage('enroll_screen')
  q('#joinChallenge').onclick=()=>{
   const input=q('#challengeDate'),from=input.value
   if(!from||from<td||!input.checkValidity()){q('#challengeError').textContent='Elegí una fecha de inicio válida, desde hoy.';return}
   const se=seasonNow()
+  if(askMetrics&&q('#challengeMetrics')?.checked&&measurement.pending()){
+    measurement.choose(true)
+    measurement.stage('enroll_screen')
+  }
   GSTATE.cfg.challenge30={from,seasonId:se?.id}
   thetaJourneyPatch({challengeChoice:'joined'})
   saveGoals()
@@ -6977,20 +6988,69 @@ const measurement=(()=>{
  const write=value=>{try{nativeStore.setItem(key,JSON.stringify(value));return true}catch{return false}}
  let began=null,elapsed=0,hiddenAt=0,interval,firstPage=false
  const day=()=>new Date().toISOString().slice(0,10)
+ // Only fixed event names and UTC dates leave the device. The retry list
+ // belongs to this local profile and is discarded immediately on opt-out.
+ const outKey=key+'.pending414'
+ const sending=new Set()
+ let opened=false
+ const events=new Set('active joined returned s15 s30 s60 s180 s300 s600 quick guided finished invited replay survey question_two answers plan_review plan_saved trial_done trial_left offer accepted declined dismissed first_action second_day guide1 guide2 guide3 guide4 guide5 guide6 guide7 guide8 paused completed challenge_join challenge_day challenge_week opens enrollments emblem_screen habit_created goal_created milestone_created season_set enroll_screen new_enrolled day_one_return'.split(' '))
+ function queue(){
+   try{
+     const now=Date.parse(day())
+     return JSON.parse(nativeStore.getItem(outKey)||'[]').filter(x=>events.has(x.event)&&/^\d{4}-\d{2}-\d{2}$/.test(x.cohort)&&now-Date.parse(x.queued)<172800000&&now-Date.parse(x.cohort)<34*86400000).slice(-80)
+   }catch{return []}
+ }
+ function storeQueue(list){
+   try{nativeStore.setItem(outKey,JSON.stringify(list.slice(-80)))}catch{}
+ }
+ function remove(item){
+   storeQueue(queue().filter(x=>x.event!==item.event||x.cohort!==item.cohort))
+ }
+ function post(event,cohort){
+   return fetch('https://the-game-identidades.awaredough32.chatgpt.site/usage',{redirect:'error',method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({event,cohort}),keepalive:true,referrerPolicy:'no-referrer'})
+ }
+ function deliver(item){
+   const {event,cohort}=item,id=event+cohort
+   if(sending.has(id)||read().allow!==true)return
+   sending.add(id)
+   post(event,cohort)
+    .then(r=>{if(r.status===204||r.status===400)remove(item)})
+    .catch(()=>{}).finally(()=>sending.delete(id))
+ }
+ function retry(){
+   if(read().allow!==true||document.hidden)return
+   const list=queue()
+   storeQueue(list)
+   for(const item of list)deliver(item)
+ }
  function send(event,cohort){
-   if(!/^\d{4}-\d{2}-\d{2}$/.test(cohort))return
-   fetch('https://the-game-identidades.awaredough32.chatgpt.site/usage',{redirect:'error',method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,cohort}),keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{})
+   if(!events.has(event)||!/^\d{4}-\d{2}-\d{2}$/.test(cohort)||read().allow!==true)return
+   const item={event,cohort,queued:day()},list=queue()
+   if(!list.some(x=>x.event===event&&x.cohort===cohort))storeQueue([...list,item])
+   deliver(item)
  }
  function pending(){return !memoryOnly&&typeof read().allow!=='boolean'&&!refused()}
  function stage(event){
    const data=read()
-   if(data.allow!==true||!data.first||data[event]||daysBetween(data.first,day())>30)return
+   if(data.allow!==true||!data.first||data[event])return
+   if(event==='challenge_join'){
+     data.challenge_join=true
+     if(write(data)){
+       send('enrollments',day())
+       if(daysBetween(data.first,day())<=30){
+         send('challenge_join',data.first)
+         if(data.survey)send('new_enrolled',data.first)
+       }
+     }
+     return
+   }
+   if(daysBetween(data.first,day())>30)return
    // Never infer onboarding from existing records or count events before consent.
-   if(event!=='survey'&&!data.survey&&!event.startsWith('challenge_'))return
+   if(event!=='survey'&&!data.survey&&!event.startsWith('challenge_')&&event!=='enroll_screen')return
    if(event==='survey'&&data.existing)return
    if((event==='challenge_day'||event==='challenge_week')&&!data.challenge_join)return
-   if(event!=='survey'&&!event.startsWith('challenge_')&&!data.plan_saved&&
-      !['question_two','answers','plan_review','plan_saved'].includes(event))return
+   if(event!=='survey'&&event!=='enroll_screen'&&!event.startsWith('challenge_')&&!data.plan_saved&&
+      !['question_two','answers','emblem_screen','plan_review','plan_saved'].includes(event))return
    data[event]=true
    if(write(data))send(event,data.first)
  }
@@ -7009,7 +7069,9 @@ const measurement=(()=>{
  }
  function active(){
    const data=read(),now=day()
-   if(document.hidden||data.allow!==true||data.last===now)return
+   if(document.hidden||data.allow!==true)return
+   if(!opened){opened=true;send('opens',now)}
+   if(data.last===now)return
    const debut=!data.first
    if(debut)data.first=now
    data.last=now
@@ -7019,7 +7081,10 @@ const measurement=(()=>{
      send('joined',now)
      firstPage=true;began=performance.now();elapsed=0
      interval=setInterval(tick,1000)
-   }else if(now>data.first)once('returned')
+    }else if(now>data.first){
+     once('returned')
+     if(daysBetween(data.first,now)===1)once('day_one_return')
+   }
  }
  const thresholds=[15,30,60,180,300,600]
  function stop(){clearInterval(interval);firstPage=false;began=null}
@@ -7040,7 +7105,7 @@ const measurement=(()=>{
    }
  }
  function choose(allow,intro=false){
-   if(!allow)stop()
+   if(!allow){stop();storeQueue([])}
    const data=read()
    if(!write({...data,allow,existing:data.existing??(allow?!intro:undefined)}))return
    try{nativeStore.setItem(prefix+'usageV1',JSON.stringify({allow:false}))}catch{}
@@ -7057,13 +7122,35 @@ const measurement=(()=>{
    }
    document.getElementById('usageYes').onclick=()=>choose(true)
    document.getElementById('usageNo').onclick=()=>choose(false)
-   document.addEventListener('visibilitychange',visibility)
+   document.addEventListener('visibilitychange',()=>{visibility();retry()})
    window.addEventListener('pagehide',()=>{tick();stop()})
-   window.addEventListener('storage',e=>{if(e.key===key&&!read().allow)stop()})
+   window.addEventListener('storage',e=>{if(e.key===key&&!read().allow){stop();storeQueue([])}})
+   window.addEventListener('online',retry)
+   retry()
+   setInterval(retry,60000)
    active()
  }
- return {init,choose,once,stage,pending,enabled:()=>read().allow===true}
+ return {init,choose,once,stage,pending,probe:()=>post('check',day()),enabled:()=>read().allow===true}
 })()
+
+// Explicit diagnostic only. It never opts a profile in or records a visit.
+if(typeof location!=='undefined'&&location.hash==='#verificar-analitica'){
+ const check=document.createElement('dialog')
+ check.className='productDialog'
+ check.innerHTML='<h2>Comprobar conexión</h2><p>Enviar una prueba técnica con el día UTC a Sites. No activa las estadísticas ni cuenta como visita del reto.</p><p role="status"></p><button class="ns-btn">Probar conexión</button><button class="ed-add">Cerrar</button>'
+ document.body.append(check)
+ const [test,close]=check.querySelectorAll('button'),result=check.querySelector('[role=status]')
+ close.onclick=()=>{check.close();check.remove()}
+ test.onclick=async()=>{
+  test.disabled=true;result.textContent='Comprobando…'
+  try{
+   const res=await measurement.probe()
+   result.textContent=res.status===204?'Conexión confirmada · prueba separada de la campaña.':'Respuesta del servidor '+res.status
+  }catch{result.textContent='No se pudo confirmar la conexión.'}
+  finally{test.disabled=false}
+ }
+ window.addEventListener('load',()=>Promise.resolve(window.identitySplashDone).then(()=>check.showModal()))
+}
 
 let agendaDate=today()
 function publicRefresh(){if(document.body.classList.contains('practicing')||document.hidden)return;if(agendaDate!==today()){agendaDate=today();rmRefresh()}else repaintAgenda()}
@@ -7092,6 +7179,7 @@ function returnVisit(prev,legacy,date){
 }
 // Product releases are monotonic and independent of profile and backup schema versions.
 const RELEASES=[
+ {id:52,version:'4.1.4',date:'2 ene 2027',title:'Estadísticas opcionales',items:['Podés ayudarnos a detectar dónde se traba la guía. Tu elección se respeta y podés cambiarla en Tus datos. No compartimos tus respuestas, hábitos ni objetivos.']},
  {id:51,version:'4.1.3',date:'2 ene 2027',title:'Cuando completás un contador',items:['El hábito pasa a la siguiente etapa o sale de tu lista diaria. Podés crear otro contador al terminar o desde Gestionar → Hábitos → Completados.']},
  {id:50,version:'4.1.2',date:'2 ene 2027',title:'Un hábito, un contador',items:['Vincular un hábito a un objetivo crea un contador editable en el Road map. Cada día cuenta una vez desde cualquiera de las dos vistas. Los hábitos sin objetivo siguen independientes.']},
  {id:49,version:"4.1.1",date:"1 ene 2027",title:"Identity en tu pantalla de inicio",items:["Tocá Instalar Identity para tener tu reto a mano. También podés seguir desde el navegador."]},
@@ -7214,6 +7302,10 @@ function paintJourney(){
  const state=readJourney(),td=today()
  if(GSTATE.onboarded&&typeof measurement!=='undefined'&&measurement.enabled()){
   const activity=challengeActivity(),dates=[...activity].filter(d=>d<=td)
+  if(activeHabits().length)measurement.stage('habit_created')
+  if(activeGoals().length)measurement.stage('goal_created')
+  if(activeGoals().some(g=>g.ms?.length))measurement.stage('milestone_created')
+  if(state.seasonId)measurement.stage('season_set')
   if(dates.length)measurement.stage('first_action')
   if(dates.length>=2)measurement.stage('second_day')
   const ch=GSTATE.cfg.challenge30
